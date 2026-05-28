@@ -1,25 +1,16 @@
 {
   "name": "com.geurts.gameforge.diagnostics",
-  "version": "0.1.0",
-  "displayName": "Geurts Diagnostics",
-  "description": "Foundational diagnostics brick for Geurts Game Forge Unity projects. Requires Quantum Console and Odin Inspector. Milestone 001 package skeleton only; runtime scripts are intentionally not included yet.",
+  "version": "0.1.1",
+  "displayName": "Geurts Game Forge Diagnostics",
+  "description": "Foundational diagnostics brick for Geurts Game Forge Unity projects. Requires Quantum Console and Odin Inspector.",
   "unity": "2022.3",
   "author": {
     "name": "Geurts Game Forge"
   },
-  "keywords": [
-    "geurts",
-    "gameforge",
-    "diagnostics",
-    "logging",
-    "quantum-console",
-    "odin-inspector"
-  ],
-  "dependencies": {},
   "samples": [
     {
       "displayName": "Basic Diagnostics Setup",
-      "description": "Placeholder sample folder for the upcoming first vertical slice scene and scripts.",
+      "description": "Minimal scene showing logging, Quantum Console commands, and the performance overlay.",
       "path": "Samples~/BasicDiagnosticsSetup"
     }
   ]

@@ -1,16 +1,50 @@
-# Milestone 001 Package Skeleton Notes
+# Package Skeleton Notes
 
-This package skeleton was generated for:
+## Package Identity
+
+Technical package name:
 
 ```text
-Packages/com.geurts.gameforge.diagnostics/
+com.geurts.gameforge.diagnostics
 ```
 
-Assembly definitions are intentionally minimal:
+Human-facing Package Manager display name:
 
-- Runtime references: none yet.
-- Editor references: runtime assembly only.
+```text
+Geurts Game Forge Diagnostics
+```
 
-This makes the package easy to import before confirming exact Quantum Console and Odin Inspector assembly names.
+Current package version:
 
-No runtime C# scripts are included in this skeleton.
+```text
+0.1.1
+```
+
+## Update Workflow Rule
+
+Every future ChatGPT edit/update for this package should include:
+
+1. A package version bump in `package.json`.
+2. A changelog entry for that version.
+3. A downloadable update zip.
+4. A `.bat` updater placed directly inside the update folder.
+5. Staged update files under `UpdateFiles/`.
+6. An `UpdateManifest.txt` listing exactly which files should be copied into the real package.
+
+Expected unzip location:
+
+```text
+UnityProject/Packages/GeurtsDiagnostics_Update_vX_Y_Z/
+```
+
+Expected real package location:
+
+```text
+UnityProject/Packages/com.geurts.gameforge.diagnostics/
+```
+
+The updater should be run from inside the update folder and should update the sibling real package folder.
+
+## Scope Guard
+
+This update does not add runtime scripts, cloud logging, crash reporting, or advanced profiler features.

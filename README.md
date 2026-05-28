@@ -1,127 +1,66 @@
-# Geurts Diagnostics
+# Geurts Game Forge Diagnostics
 
-**Brick:** 001  
-**Package:** `com.geurts.gameforge.diagnostics`  
-**Milestone:** 001 - Project Skeleton  
-**Status:** Skeleton only, no runtime scripts included yet
+**Package Name:** `com.geurts.gameforge.diagnostics`  
+**Display Name:** `Geurts Game Forge Diagnostics`  
+**Current Version:** `0.1.1`  
+**Status:** Milestone 001 package skeleton / pre-runtime implementation
 
----
+`Geurts Game Forge Diagnostics` is the foundational diagnostics brick for Geurts Game Forge Unity projects.
 
-## Purpose
-
-`GeurtsDiagnostics` is the foundational diagnostics brick for Geurts Game Forge Unity projects.
-
-This package will eventually provide:
+It is planned to provide:
 
 - Centralised runtime logging.
 - Required Quantum Console integration.
 - Required Odin Inspector editor tooling.
 - Developer and Player diagnostic modes.
-- Runtime command registration.
-- Performance monitoring with a small overlay.
-
-This skeleton intentionally includes only package metadata, folder structure, documentation placeholders, and assembly definitions.
-
----
+- Filterable logs by category and severity.
+- Runtime command registration and help output.
+- Performance monitoring with a small runtime overlay.
+- Local log export for bug reporting and debugging.
 
 ## Required Dependencies
 
-Install these before implementing the runtime scripts:
+Install these in the Unity project before implementing or compiling the runtime slice:
 
-1. **Quantum Console**
-2. **Odin Inspector**
+1. Quantum Console.
+2. Odin Inspector.
 
-The assembly definitions currently keep references minimal so dependency assembly names can be patched after the assets are installed and verified.
+## Development Workflow
 
----
+This package is intended to be developed as a Unity Package Manager package.
 
-## Install
-
-Extract this zip at the Unity project root so the package lands here:
+Recommended package folder:
 
 ```text
 Packages/com.geurts.gameforge.diagnostics/
 ```
 
-Then open Unity and let it compile.
-
----
-
-## Current Contents
-
-Included now:
-
-- `package.json`
-- `README.md`
-- `CHANGELOG.md`
-- Runtime assembly definition
-- Editor assembly definition
-- Runtime folder placeholders
-- Editor folder placeholders
-- Sample folder placeholders
-- Test folder placeholders
-- Documentation placeholders
-
-Not included yet:
-
-- Runtime logging scripts
-- Quantum Console bridge scripts
-- Odin setup scripts
-- Performance overlay scripts
-- Tests
-- Sample scene
-
----
-
-## Assembly Strategy
-
-Runtime assembly:
+Recommended Git repository name:
 
 ```text
-Runtime/Geurts.GameForge.Diagnostics.Runtime.asmdef
+com.geurts.gameforge.diagnostics
 ```
 
-Editor assembly:
+## Versioning Rule
+
+Every ChatGPT-generated package update should increment the package version in `package.json`.
+
+This update sets the version to:
 
 ```text
-Editor/Geurts.GameForge.Diagnostics.Editor.asmdef
+0.1.1
 ```
 
-The runtime assembly currently has no explicit external references. The editor assembly references the runtime assembly only.
+## Current Update Notes
 
-Patch later after dependency verification:
-
-- Quantum Console runtime assembly reference.
-- Odin runtime-safe assembly reference, if runtime scripts require Odin attributes.
-- Odin editor assembly reference for editor tooling.
-
----
-
-## Scope Guard
-
-This skeleton does **not** include:
-
-- Cloud logging.
-- Crash reporting.
-- Remote console.
-- Advanced profiler graphs.
-- Full multiplayer diagnostics.
-
-Those are future features, not Milestone 001 skeleton work.
-
----
-
-## Next Implementation Step
-
-Build the first runtime vertical slice:
+This update locks the human-facing display name as:
 
 ```text
-GeurtsLogger
-→ GeurtsLogEntry
-→ GeurtsLogFormatter
-→ GeurtsQuantumConsoleLogSink
-→ Quantum Console
-→ Diagnostics.Help
-→ Performance.ToggleStats
-→ Performance Overlay
+Geurts Game Forge Diagnostics
+```
+
+The technical package name remains:
+
+```text
+com.geurts.gameforge.diagnostics
 ```
