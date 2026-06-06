@@ -1,4 +1,16 @@
-﻿## [0.1.2] - 2026-06-06
+﻿## [0.1.4] - 2026-06-06
+
+### Fixed
+- Delayed the Milestone 001 startup log until Quantum Console has finished processor startup.
+- Added a small pending-message queue in GeurtsQuantumConsoleLogSink so early diagnostics are not lost during Quantum Console initialization.
+- Preferred Quantum Console LogToConsole over async output when available for visible first-slice logs.
+## [0.1.3] - 2026-06-05
+
+### Added
+- Added Milestone 001 Phase 3 logging spine.
+- Added GeurtsLogEntry, GeurtsLogFormatter, GeurtsQuantumConsoleLogSink, GeurtsLogger, and GeurtsDiagnosticsManager.
+- Added startup routing for [Diagnostics][Info] GeurtsDiagnostics initialised. through the Geurts logging facade.
+## [0.1.2] - 2026-06-06
 
 - Fixed Odin Inspector parent group errors in GeurtsDiagnosticsSettings by using flat Milestone 001 Odin groups.
 - Updated the installer workflow to run from Project/Updates/<UpdateFolderName> and target Packages/com.geurts.gameforge.diagnostics.
@@ -31,4 +43,6 @@ All notable changes to this package should be documented in this file.
 - Added `CHANGELOG.md`.
 - Added Runtime and Editor assembly definition placeholders.
 - Added documentation, samples, and tests folders.
+
+
 

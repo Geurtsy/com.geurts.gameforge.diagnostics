@@ -1,18 +1,17 @@
 ﻿{
-  "name": "com.geurts.gameforge.diagnostics",
-  "version": "0.1.2",
-  "displayName": "Geurts Game Forge Diagnostics",
-  "description": "Foundational diagnostics brick for Geurts Game Forge Unity projects. Requires Quantum Console and Odin Inspector.",
-  "unity": "2022.3",
-  "author": {
-    "name": "Geurts Game Forge"
-  },
-  "samples": [
-    {
-      "displayName": "Basic Diagnostics Setup",
-      "description": "Minimal scene showing logging, Quantum Console commands, and the performance overlay.",
-      "path": "Samples~/BasicDiagnosticsSetup"
-    }
-  ]
+    "name":  "com.geurts.gameforge.diagnostics",
+    "version":  "0.1.4",
+    "displayName":  "Geurts Game Forge Diagnostics",
+    "description":  "Foundational diagnostics brick for Geurts Game Forge Unity projects. Requires Quantum Console and Odin Inspector.",
+    "unity":  "2022.3",
+    "author":  {
+                   "name":  "Geurts Game Forge"
+               },
+    "samples":  [
+                    {
+                        "displayName":  "Basic Diagnostics Setup",
+                        "description":  "Minimal scene showing logging, Quantum Console commands, and the performance overlay.",
+                        "path":  "Samples~/BasicDiagnosticsSetup"
+                    }
+                ]
 }
-
