@@ -1,3 +1,9 @@
+﻿## [0.1.2] - 2026-06-06
+
+- Fixed Odin Inspector parent group errors in GeurtsDiagnosticsSettings by using flat Milestone 001 Odin groups.
+- Updated the installer workflow to run from Project/Updates/<UpdateFolderName> and target Packages/com.geurts.gameforge.diagnostics.
+- Preserved runtime-only separation with no UnityEditor references in runtime scripts.
+
 # Changelog
 
 All notable changes to this package should be documented in this file.
@@ -25,3 +31,4 @@ All notable changes to this package should be documented in this file.
 - Added `CHANGELOG.md`.
 - Added Runtime and Editor assembly definition placeholders.
 - Added documentation, samples, and tests folders.
+
