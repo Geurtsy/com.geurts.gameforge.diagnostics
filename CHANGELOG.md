@@ -18,6 +18,13 @@
 
 # Changelog
 
+## [0.4.0] - 2026-09-22
+
+### Added
+- Performance overlay automatically fits its current metric content and reflows when the canvas changes size.
+- Persistent drag handle for repositioning and a bottom-left grip for manual resizing, with canvas-edge clamping.
+- Overlay settings expose auto-fit and a reset action while retaining manual size and position across sessions.
+
 ## [0.3.0] - 2026-09-22
 
 ### Added

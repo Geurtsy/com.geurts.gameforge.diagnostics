@@ -1,6 +1,6 @@
 # Geurts Game Forge Diagnostics
 
-Version **0.3.0**, review candidate. Standalone package `com.geurts.gameforge.diagnostics`; God **0.5.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
+Version **0.4.0**, review candidate. Standalone package `com.geurts.gameforge.diagnostics`; God **0.5.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
 Diagnostics extends the real Quantum Console with Player/Developer tabs, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its Odin Editor window shares the same God-owned service.
 
@@ -29,8 +29,8 @@ Register actual checks, read-only values and networking facts through `ForgeDiag
 
 Temporary on-disk history lasts for one application launch, across scenes, gameplay sessions and disable/enable. Stop drains all accepted messages; application-context exit removes only its owned file. The default loaded cap is 1,000 original records. Older sections remain available; unlimited warns about memory/performance. Grouping never deletes original occurrences.
 
-Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, actual GPU utilization, dedicated/shared graphics memory, and current-server ping (0 ms disconnected). Native Windows sampling runs away from the main thread; unavailable data is labelled honestly. No frame-time/error-count overlays or diagnostic export commands exist.
+Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, actual GPU utilization, dedicated/shared graphics memory, and current-server ping (0 ms disconnected). The overlay automatically fits enabled content, can be dragged and resized at runtime, and persists its manual layout. Native Windows sampling runs away from the main thread; unavailable data is labelled honestly. No frame-time/error-count overlays or diagnostic export commands exist.
 
 Testing override is compiled only for Editor or `GGF_INTERNAL_TESTS`, visibly labelled, and never bypasses host/server authority. Developer tab alone grants no override. Ending gameplay releases Diagnostics' owned simulation pause without cleaning old saves.
 
-Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this unreleased update is 0.3.0.
+Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this unreleased update is 0.4.0.

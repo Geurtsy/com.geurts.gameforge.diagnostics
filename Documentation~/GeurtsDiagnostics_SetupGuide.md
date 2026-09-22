@@ -1,6 +1,8 @@
-# Diagnostics 0.3.0 setup
+# Diagnostics 0.4.0 setup
 
-Use Unity 6000.3 with licensed Odin Inspector and Quantum Console imported. Validation uses Unity 6000.3.24f1, Odin 4.0.2.4 and QC 2.6.7. Install Documentation Companion explicitly, God 0.5.0, then standalone Diagnostics 0.3.0. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions.
+Use Unity 6000.3 with licensed Odin Inspector and Quantum Console imported. Validation uses Unity 6000.3.24f1, Odin 4.0.2.4 and QC 2.6.7. Install Documentation Companion explicitly, God 0.5.0, then standalone Diagnostics 0.4.0. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions.
+
+The performance overlay fits enabled metric content automatically. Drag its top bar to reposition it or drag the bottom-left grip to choose a manual size. Manual layout persists; use the Overlay view's auto-fit toggle or reset action to return to content-sized defaults.
 
 Enable Diagnostics in God's Brick Manager. Build Forge requires managed documentation folder definition 0.11.0 or newer. Run **Tools → Geurts Game Forge → Build Forge**. It configures the installed QC prefab and Diagnostics panel without editing vendor sources. Save dirty target scenes first.
 

@@ -30,6 +30,9 @@ namespace Geurts.GameForge.Diagnostics
         private readonly Stack<long> _newer = new Stack<long>();
         private readonly ConcurrentQueue<ConsoleRecord> _incoming = new ConcurrentQueue<ConsoleRecord>();
         private TextMeshProUGUI _status, _overlayText, _measure;
+        private string _overlayLayoutText;
+        private Vector2 _overlayParentSize;
+        private bool _overlayAutoSize;
         private long _before = long.MaxValue, _first;
         private int _revision = -1;
         private float _nextRefresh;
@@ -74,11 +77,17 @@ namespace Geurts.GameForge.Diagnostics
             // Measurement must explicitly use the same scale/wrapping as the subsequently visible rows.
             _measure.isOrthographic = true; _measure.textWrappingMode = TextWrappingModes.Normal; _measure.gameObject.SetActive(false);
             // Sibling of the console container: visible when the console is closed, but still part of its existing canvas.
-            _overlay = Rect("Diagnostics performance overlay", _container.parent); _overlay.anchorMin = Vector2.one; _overlay.anchorMax = Vector2.one; _overlay.pivot = Vector2.one; _overlay.anchoredPosition = new Vector2(-16, -16); _overlay.sizeDelta = new Vector2(410, 210);
+            _overlay = Rect("Diagnostics performance overlay", _container.parent); _overlay.anchorMin = Vector2.one; _overlay.anchorMax = Vector2.one; _overlay.pivot = Vector2.one;
             var overlayBackground = Background(_overlay, new Color(.02f, .025f, .035f, .88f)); overlayBackground.raycastTarget = false;
             _overlayText = Label(_overlay, ""); _overlayText.fontSize = 15; _overlayText.raycastTarget = false;
-            _overlay.SetAsFirstSibling();
-            var overlayRect = (RectTransform)_overlayText.transform; overlayRect.offsetMin = new Vector2(10, 8); overlayRect.offsetMax = new Vector2(-10, -8);
+            // Keep the small interactive overlay above the console canvas so its handles remain raycastable.
+            _overlay.SetAsLastSibling();
+            var overlayRect = (RectTransform)_overlayText.transform; overlayRect.offsetMin = new Vector2(10, 8); overlayRect.offsetMax = new Vector2(-10, -25);
+            AddOverlayHandle("Move performance overlay", _overlay, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -22), new Vector2(0, 0),
+                new Color(.12f, .35f, .43f, .72f), "Performance · drag", null, MoveOverlay);
+            AddOverlayHandle("Resize performance overlay", _overlay, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(22, 22),
+                new Color(.35f, .48f, .54f, .9f), "↙", BeginResize, ResizeOverlay);
+            ApplyOverlayLayout(true);
             _console.OnLog += CaptureConsole;
             _service.Changed += Changed; _service.ResponseReceived += ShowResponse; _dirty = true;
         }
@@ -115,6 +124,7 @@ namespace Geurts.GameForge.Diagnostics
             string overlay = DiagnosticsRuntime.Instance?.Performance?.Format(_service.Preferences) ?? "";
             if (_service.Session.TestingOverride) overlay = "TESTING OVERRIDE ACTIVE\nHost/server rules still apply\n" + overlay;
             _overlay.gameObject.SetActive(overlay.Length > 0); _overlayText.text = overlay;
+            if (overlay.Length > 0) ApplyOverlayLayout(overlay != _overlayLayoutText);
             if (!_console.IsActive) return;
             if (Mathf.Abs(_lastWidth - _scroll.viewport.rect.width) > .5f) { _lastWidth = _scroll.viewport.rect.width; _dirty = true; }
             if (_revision != _service.Revision || _dirty || _view == "Inspect" || (_view == "Health" && _service.Checking)) Rebuild();
@@ -216,6 +226,8 @@ namespace Geurts.GameForge.Diagnostics
                 Option("PC GPU — busiest engine", p.GpuUtilization, () => p.GpuUtilization = !p.GpuUtilization);
                 Option("PC graphics memory — dedicated / shared", p.GraphicsMemory, () => p.GraphicsMemory = !p.GraphicsMemory);
                 Option("Current server ping — 0 ms disconnected", p.Ping, () => p.Ping = !p.Ping);
+                Option("Auto-fit performance box to current content", p.OverlayAutoSize, () => p.OverlayAutoSize = !p.OverlayAutoSize);
+                EntryText("Reset performance box size and position", ResetOverlayLayout);
             }
             else if (_view == "Session")
             {
@@ -291,6 +303,75 @@ namespace Geurts.GameForge.Diagnostics
             var label = Label(rect, title); label.alignment = TextAlignmentOptions.MidlineLeft;
             if (title.Length > 0) { _controls[title] = button; label.enableAutoSizing = true; label.fontSizeMin = 12; label.fontSizeMax = 15; }
             if (action != null) button.onClick.AddListener(() => Try(action)); return button;
+        }
+        private void AddOverlayHandle(string name, RectTransform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax,
+            Color colour, string label, Action begin, Action<Vector2> drag)
+        {
+            var rect = Rect(name, parent); rect.anchorMin = anchorMin; rect.anchorMax = anchorMax; rect.offsetMin = offsetMin; rect.offsetMax = offsetMax;
+            var image = Background(rect, colour); image.raycastTarget = true;
+            var text = Label(rect, label); text.alignment = TextAlignmentOptions.Center; text.fontSize = 12;
+            rect.gameObject.AddComponent<DiagnosticsOverlayHandle>().Configure(begin, drag, SaveOverlayLayout);
+        }
+        private void BeginResize() { _service.Preferences.OverlayAutoSize = false; _overlayAutoSize = false; }
+        private void MoveOverlay(Vector2 delta)
+        {
+            _overlay.anchoredPosition += delta;
+            ClampOverlay();
+            _service.Preferences.OverlayPosition = _overlay.anchoredPosition;
+        }
+        private void ResizeOverlay(Vector2 delta)
+        {
+            _overlay.sizeDelta = ClampOverlaySize(_overlay.sizeDelta + new Vector2(-delta.x, -delta.y), ParentSize());
+            ClampOverlay();
+            _service.Preferences.OverlaySize = _overlay.sizeDelta;
+            _service.Preferences.OverlayPosition = _overlay.anchoredPosition;
+        }
+        private void SaveOverlayLayout()
+        {
+            _service.Preferences.OverlayPosition = _overlay.anchoredPosition;
+            _service.Preferences.OverlaySize = _overlay.sizeDelta;
+            _service.Save();
+        }
+        private void ResetOverlayLayout()
+        {
+            var preferences = _service.Preferences;
+            preferences.OverlayAutoSize = true;
+            preferences.OverlayPosition = new Vector2(-16, -16);
+            preferences.OverlaySize = new Vector2(410, 210);
+            _overlayLayoutText = null;
+            ApplyOverlayLayout(true);
+            _service.Save();
+        }
+        private void ApplyOverlayLayout(bool contentChanged)
+        {
+            if (!_overlay || !_overlayText || _service == null) return;
+            Vector2 parentSize = ParentSize();
+            var preferences = _service.Preferences;
+            if (preferences.OverlayAutoSize && (contentChanged || !_overlayAutoSize || parentSize != _overlayParentSize))
+            {
+                float contentWidth = Mathf.Max(180, Mathf.Min(500, parentSize.x - 36));
+                Vector2 preferred = _overlayText.GetPreferredValues(_overlayText.text, contentWidth, 100000);
+                _overlay.sizeDelta = ClampOverlaySize(new Vector2(preferred.x + 20, preferred.y + 37), parentSize);
+                preferences.OverlaySize = _overlay.sizeDelta;
+            }
+            else if (!_overlayAutoSize || parentSize != _overlayParentSize) _overlay.sizeDelta = ClampOverlaySize(preferences.OverlaySize, parentSize);
+            if (!_overlayAutoSize) _overlay.anchoredPosition = preferences.OverlayPosition;
+            _overlayLayoutText = _overlayText.text; _overlayParentSize = parentSize; _overlayAutoSize = preferences.OverlayAutoSize;
+            ClampOverlay();
+        }
+        private Vector2 ParentSize() => _overlay.parent is RectTransform parent ? parent.rect.size : new Vector2(Screen.width, Screen.height);
+        internal static Vector2 ClampOverlaySize(Vector2 size, Vector2 parentSize)
+        {
+            float maxWidth = Mathf.Max(1, parentSize.x - 16), maxHeight = Mathf.Max(1, parentSize.y - 16);
+            return new Vector2(Mathf.Clamp(size.x, Mathf.Min(220, maxWidth), maxWidth), Mathf.Clamp(size.y, Mathf.Min(60, maxHeight), maxHeight));
+        }
+        internal static Vector2 ClampOverlayPosition(Vector2 position, Vector2 size, Vector2 parentSize) => new Vector2(
+            Mathf.Clamp(position.x, -parentSize.x + size.x + 8, -8),
+            Mathf.Clamp(position.y, -parentSize.y + size.y + 8, -8));
+        private void ClampOverlay()
+        {
+            _overlay.anchoredPosition = ClampOverlayPosition(_overlay.anchoredPosition, _overlay.sizeDelta, ParentSize());
+            _service.Preferences.OverlayPosition = _overlay.anchoredPosition;
         }
         /// <summary>Checks the real runtime presentation only when explicitly requested.</summary>
         public static ForgeCheckResult CheckConnection()
