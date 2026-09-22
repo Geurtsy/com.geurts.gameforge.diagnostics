@@ -57,6 +57,12 @@ namespace Geurts.GameForge.Diagnostics
         [BoxGroup("Filters")] public DiagnosticsFilter Player = new DiagnosticsFilter(), Developer = new DiagnosticsFilter();
         [BoxGroup("Topic colours")] public List<DiagnosticsTopic> TopicColours = new List<DiagnosticsTopic>();
         [BoxGroup("Performance overlay")] public bool FramesPerSecond, ProcessMemory, SystemMemory, GpuUtilization, GraphicsMemory, Ping;
+        [BoxGroup("Performance overlay"), Tooltip("Automatically fits the overlay to its current metric content. Dragging the resize grip turns this off.")]
+        public bool OverlayAutoSize = true;
+        [BoxGroup("Performance overlay"), Tooltip("Saved pixel offset from the top-right corner of the runtime canvas.")]
+        public Vector2 OverlayPosition = new Vector2(-16, -16);
+        [BoxGroup("Performance overlay"), Tooltip("Saved manual overlay size used when automatic fitting is disabled.")]
+        public Vector2 OverlaySize = new Vector2(410, 210);
         [BoxGroup("Compatibility"), Tooltip("Retained from Diagnostics 0.2.0.")] public string TestMessage = "Hello from Geurts Game Forge Diagnostics";
         public DiagnosticsFilter Filter => LastTab == FORGE_AUDIENCE.PLAYER ? Player : Developer;
         /// <summary>Restores missing collections without deleting existing settings.</summary>
@@ -71,6 +77,9 @@ namespace Geurts.GameForge.Diagnostics
             Player.Topics.RemoveAll(string.IsNullOrWhiteSpace); Developer.Topics.RemoveAll(string.IsNullOrWhiteSpace);
             if (LastTab != FORGE_AUDIENCE.PLAYER && LastTab != FORGE_AUDIENCE.DEVELOPER) LastTab = FORGE_AUDIENCE.PLAYER;
             if (LoadedHistoryLimit == 0 || LoadedHistoryLimit < -1) LoadedHistoryLimit = 1000;
+            if (!Finite(OverlayPosition)) OverlayPosition = new Vector2(-16, -16);
+            if (!Finite(OverlaySize) || OverlaySize.x < 220 || OverlaySize.y < 60) OverlaySize = new Vector2(410, 210);
         }
+        private static bool Finite(Vector2 value) => !float.IsNaN(value.x) && !float.IsInfinity(value.x) && !float.IsNaN(value.y) && !float.IsInfinity(value.y);
     }
 }

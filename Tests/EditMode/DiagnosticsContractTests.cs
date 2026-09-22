@@ -209,6 +209,22 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(DiagnosticsPerformance.EngineIdentity("pid_1_luid_0x1_phys_0_eng_4_engtype_3D"), Is.Not.EqualTo(DiagnosticsPerformance.EngineIdentity("pid_1_luid_0x1_phys_0_eng_3_engtype_3D")));
             Assert.That(DiagnosticsPerformance.EngineIdentity("_Total"), Is.Null);
         }
+        [Test] public void OverlayLayoutClampsManualSizeAndPositionInsideCanvas()
+        {
+            Assert.That(DiagnosticsConsolePanel.ClampOverlaySize(new Vector2(50, 20), new Vector2(1920, 1080)), Is.EqualTo(new Vector2(220, 60)));
+            Assert.That(DiagnosticsConsolePanel.ClampOverlaySize(new Vector2(3000, 2000), new Vector2(800, 600)), Is.EqualTo(new Vector2(784, 584)));
+            Assert.That(DiagnosticsConsolePanel.ClampOverlaySize(new Vector2(300, 200), new Vector2(180, 50)), Is.EqualTo(new Vector2(164, 34)));
+            Assert.That(DiagnosticsConsolePanel.ClampOverlayPosition(new Vector2(200, 100), new Vector2(300, 120), new Vector2(800, 600)), Is.EqualTo(new Vector2(-8, -8)));
+            Assert.That(DiagnosticsConsolePanel.ClampOverlayPosition(new Vector2(-900, -700), new Vector2(300, 120), new Vector2(800, 600)), Is.EqualTo(new Vector2(-492, -472)));
+        }
+        [Test] public void OverlayPreferencesRepairInvalidPersistedLayoutWithoutOverwritingValidManualChoice()
+        {
+            var preferences = new DiagnosticsPreferences { OverlayAutoSize = false, OverlayPosition = new Vector2(-120, -80), OverlaySize = new Vector2(360, 140) };
+            preferences.Validate();
+            Assert.That(preferences.OverlayAutoSize, Is.False); Assert.That(preferences.OverlayPosition, Is.EqualTo(new Vector2(-120, -80))); Assert.That(preferences.OverlaySize, Is.EqualTo(new Vector2(360, 140)));
+            preferences.OverlayPosition = new Vector2(float.NaN, 0); preferences.OverlaySize = new Vector2(10, float.PositiveInfinity); preferences.Validate();
+            Assert.That(preferences.OverlayPosition, Is.EqualTo(new Vector2(-16, -16))); Assert.That(preferences.OverlaySize, Is.EqualTo(new Vector2(410, 210)));
+        }
         private sealed class Network : IForgeNetworkContext { public bool Host, Connected; public bool IsConnected => Connected; public bool HasHostAuthority => Host; public int PingMilliseconds => 47; }
     }
 }
