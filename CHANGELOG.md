@@ -18,6 +18,11 @@
 
 # Changelog
 
+## [0.4.2] - 2026-09-22
+
+### Changed
+- Reformatted Help output so every command name appears on its own line, with its permitted signatures, classifications and descriptions indented below it.
+
 ## [0.4.1] - 2026-09-22
 
 ### Fixed

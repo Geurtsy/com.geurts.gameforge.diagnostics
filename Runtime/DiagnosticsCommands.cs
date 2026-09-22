@@ -112,9 +112,24 @@ namespace Geurts.GameForge.Diagnostics
     {
         private static DiagnosticsService Service => DiagnosticsService.Current ?? throw new InvalidOperationException("Diagnostics is stopped. Enable it in God's Brick Manager.");
         [Command("GeurtsGameForge.Diagnostics.Help", "Lists permitted real Quantum Console commands, classifications and parameter guidance."), ForgeCommand(FORGE_AUDIENCE.PLAYER), Preserve]
-        private static string Help(string commandName = "") => string.Join("\n", QuantumConsoleProcessor.GetAllCommands().Where(DiagnosticsCommandGate.Visible)
-            .Where(x => string.IsNullOrEmpty(commandName) || x.CommandName.IndexOf(commandName, StringComparison.OrdinalIgnoreCase) >= 0)
-            .OrderBy(x => x.CommandName).Select(x => x.CommandSignature + " [" + DiagnosticsCommandGate.Policy(x).Audience + (DiagnosticsCommandGate.Policy(x).Cheat ? ", Cheat" : "") + "] — " + x.CommandDescription));
+        private static string Help(string commandName = "")
+        {
+            string[] commands = QuantumConsoleProcessor.GetAllCommands().Where(DiagnosticsCommandGate.Visible)
+                .Where(x => string.IsNullOrEmpty(commandName) || x.CommandName.IndexOf(commandName, StringComparison.OrdinalIgnoreCase) >= 0)
+                .OrderBy(x => x.CommandName, StringComparer.OrdinalIgnoreCase).ThenBy(x => x.CommandSignature, StringComparer.OrdinalIgnoreCase)
+                .GroupBy(x => x.CommandName, StringComparer.OrdinalIgnoreCase)
+                .Select(group => group.Key + "\n" + string.Join("\n", group.Select(command => "  " + HelpDetails(command))))
+                .ToArray();
+            return commands.Length == 0 ? "No permitted commands match '" + commandName + "'." : "Commands:\n\n" + string.Join("\n\n", commands);
+        }
+
+        private static string HelpDetails(CommandData command)
+        {
+            string parameters = string.Join(" ", new[] { command.GenericSignature, command.ParameterSignature }.Where(value => !string.IsNullOrWhiteSpace(value)));
+            var policy = DiagnosticsCommandGate.Policy(command);
+            string details = "Parameters: " + (string.IsNullOrEmpty(parameters) ? "(none)" : parameters) + " [" + policy.Audience + (policy.Cheat ? ", Cheat" : "") + "]";
+            return string.IsNullOrWhiteSpace(command.CommandDescription) ? details : details + " — " + command.CommandDescription;
+        }
         [Command("GeurtsGameForge.Diagnostics.SelectTab", "Select PLAYER or DEVELOPER freely. This grants no testing override."), ForgeCommand(FORGE_AUDIENCE.PLAYER), Preserve]
         private static string SelectTab(FORGE_AUDIENCE tab) { Service.SelectTab(tab); return "Selected " + tab + "."; }
         [Command("GeurtsGameForge.Diagnostics.Listen", "Select/unselect one registered topic in the current tab; includes earlier session history. Multiple topics match ANY."), ForgeCommand(FORGE_AUDIENCE.PLAYER), Preserve]

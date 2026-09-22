@@ -1,6 +1,8 @@
-# Diagnostics 0.4.1 command reference
+# Diagnostics 0.4.2 command reference
 
 Prefix every Diagnostics command below with `GeurtsGameForge.Diagnostics.`. They use the real QC parser. Player commands work in either tab. Developer commands require switching tabs, including when manually typed; this is not authentication.
+
+`Help` displays each command name on its own line, with permitted signatures, classifications and descriptions indented beneath it.
 
 | Name and arguments | Tab | Effect |
 |---|---|---|
