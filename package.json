@@ -1,9 +1,12 @@
 ﻿{
     "name":  "com.geurts.gameforge.diagnostics",
-    "version":  "0.1.4",
+    "version":  "0.3.0",
     "displayName":  "Geurts Game Forge Diagnostics",
     "description":  "Foundational diagnostics brick for Geurts Game Forge Unity projects. Requires Quantum Console and Odin Inspector.",
-    "unity":  "2022.3",
+    "unity":  "6000.3",
+    "dependencies": {
+        "com.geurts.gameforge.god": "0.4.2"
+    },
     "author":  {
                    "name":  "Geurts Game Forge"
                },

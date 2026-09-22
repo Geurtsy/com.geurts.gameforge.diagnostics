@@ -18,6 +18,20 @@
 
 # Changelog
 
+## [0.3.0] - 2026-09-22
+
+### Added
+- Rebased the package on Geurts Game Forge God lifecycle and optional capability contracts.
+- Added a thread-safe Unity log capture service, project logging facade, Player/Developer classification, multi-topic OR filtering, independent severity overrides, consecutive repeat grouping and per-application temporary JSONL history.
+- Added persisted topic colour and display preferences, history load-limit controls, command hooks, health/inspection/session/network extension contracts and a `DisplayPause` command that continues recording.
+
+### Changed
+- Targets Unity 6000.3 and declares the God 0.4.2 dependency.
+- Removed the old reflection-based Quantum Console sink from the active service path. Quantum Console continues to receive Unity logs through its supported built-in interception.
+
+### Known integration boundary
+- This release deliberately does not alter vendor Quantum Console prefabs or sources. A project-specific Quantum Console panel renderer must consume `IDiagnosticsService`; the API exposes the full filtered history state without creating a parallel console.
+
 All notable changes to this package should be documented in this file.
 
 ## [0.1.1] - 2026-05-29
