@@ -1,0 +1,177 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
+using Geurts.GameForge.God;
+using UnityEngine;
+
+namespace Geurts.GameForge.Diagnostics
+{
+    /// <summary>Shared Editor/runtime service, started and stopped exclusively by God.</summary>
+    public sealed class DiagnosticsService : IForgeLogCapture, IDisposable
+    {
+        private readonly ConcurrentQueue<ForgeLogMessage> _pending = new ConcurrentQueue<ForgeLogMessage>();
+        private readonly object _captureGate = new object();
+        private bool _accepting = true;
+        private readonly BrickSettingsStore _store;
+        private IDisposable _attachment;
+        private IDisposable _commandPolicy;
+        private ContextLogHandler _handler;
+        private bool _disposed, _dirty;
+        private long _pausedAt = long.MaxValue;
+        public static DiagnosticsService Current { get; internal set; }
+        public DiagnosticsHistory History { get; }
+        public DiagnosticsPreferences Preferences { get; }
+        public DiagnosticsSession Session => DiagnosticsApplication.Session;
+        public List<ForgeCheckResult> CheckResults { get; } = new List<ForgeCheckResult>();
+        public bool Checking { get; private set; }
+        public string Stage { get; private set; } = "Checks run only when requested.";
+        public string StorageError { get; private set; }
+        public string SettingsError { get; private set; }
+        public int Revision { get; private set; }
+        public int ContractVersion => 1;
+        public bool DisplayPaused => _pausedAt != long.MaxValue;
+        public bool IsDisposed => _disposed;
+        public event Action Changed;
+        public event Action ResponseReceived;
+        /// <summary>Starts capture using God's settings and an application-owned history.</summary>
+        public DiagnosticsService(BrickSettingsStore store, DiagnosticsHistory history)
+        {
+            _store = store; History = history; Preferences = store.Load<DiagnosticsPreferences>(DiagnosticsBrick.PackageId); Preferences.Validate();
+            ForgeLog.RegisterTopics("GameForge", "Diagnostics", "Unity", "QuantumConsole");
+            SynchronizeTopics();
+            try
+            {
+                _attachment = ForgeLog.Attach(this);
+                _commandPolicy = ForgeDiagnostics.RegisterCommandPolicy(this);
+                _handler = new ContextLogHandler(Debug.unityLogger.logHandler); Debug.unityLogger.logHandler = _handler;
+                Application.logMessageReceivedThreaded += UnityLog;
+            }
+            catch
+            {
+                Application.logMessageReceivedThreaded -= UnityLog;
+                if (_handler != null && ReferenceEquals(Debug.unityLogger.logHandler, _handler)) Debug.unityLogger.logHandler = _handler.Previous;
+                _commandPolicy?.Dispose(); _attachment?.Dispose(); throw;
+            }
+        }
+        /// <summary>Queues a record from any thread; serialization and Unity context inspection happen on the main thread.</summary>
+        public void Capture(ForgeLogMessage message) { lock (_captureGate) if (_accepting) _pending.Enqueue(message); }
+        private void UnityLog(string message, string trace, LogType type)
+        {
+            ForgeLog.CaptureExternal(new ForgeLogMessage(message, type == LogType.Warning ? FORGE_SEVERITY.WARNING : type == LogType.Log ? FORGE_SEVERITY.INFO : FORGE_SEVERITY.ERROR,
+                FORGE_AUDIENCE.DEVELOPER, new[] { "Unity" }, trace, ContextLogHandler.Context));
+        }
+        /// <summary>Drains a bounded batch and updates registered topics. Called by the owning runtime or Editor pump.</summary>
+        public void Tick()
+        {
+            if (_disposed) return;
+            bool changed = false, response = false;
+            for (int i = 0; i < 2048 && _pending.TryDequeue(out var message); i++)
+            {
+                string contextName = "";
+                if (message.Context) contextName = message.Context.name + " (" + message.Context.GetType().Name + ")";
+                Append(new DiagnosticsRecord { UtcTicks = message.TimestampUtc.Ticks, Message = message.Message, Details = message.Details, ContextName = contextName,
+                    Severity = message.Severity, Audience = message.Audience, Topics = message.Topics, Context = message.Context, Response = message.Response }); changed = true;
+                response |= message.Response && (message.Audience == FORGE_AUDIENCE.PLAYER || Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER);
+            }
+            SynchronizeTopics();
+            if (_dirty) Save();
+            if (changed && (!DisplayPaused || response)) Notify();
+            if (response) ResponseReceived?.Invoke();
+        }
+        private void Append(DiagnosticsRecord record)
+        {
+            try { History.Append(record); }
+            catch (Exception error) when (error is System.IO.IOException || error is UnauthorizedAccessException) { StorageError = "Session history storage failed: " + error.Message; }
+        }
+        /// <summary>Stores a direct response; responses remain readable while display is paused.</summary>
+        public void Response(string message, FORGE_AUDIENCE? audience = null, FORGE_SEVERITY severity = FORGE_SEVERITY.INFO, string details = "Command response")
+        {
+            Append(new DiagnosticsRecord { UtcTicks = DateTime.UtcNow.Ticks, Message = message, Details = details, Severity = severity,
+                Audience = audience ?? Preferences.LastTab, Topics = new[] { "QuantumConsole" }, Response = true }); Notify();
+            if ((audience ?? Preferences.LastTab) == FORGE_AUDIENCE.PLAYER || Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER) ResponseReceived?.Invoke();
+        }
+        /// <summary>Gets a page with current filters, retaining older records on disk.</summary>
+        public List<DiagnosticsRow> ReadPage(long before = long.MaxValue) => History.Read(Preferences.Filter, Preferences.LastTab, Preferences.LoadedHistoryLimit, before, _pausedAt, Preferences.GroupConsecutiveRepeats);
+        /// <summary>Persists independent filters and appearance through God.</summary>
+        public void Save()
+        {
+            Preferences.Validate();
+            try { _store.Save(DiagnosticsBrick.PackageId, Preferences); SettingsError = null; }
+            catch (Exception error) when (error is System.IO.IOException || error is UnauthorizedAccessException) { SettingsError = "Preferences could not be saved: " + error.Message; }
+            _dirty = false; Notify();
+        }
+        /// <summary>Switches freely between Player and Developer and saves the selection.</summary>
+        public void SelectTab(FORGE_AUDIENCE tab) { Preferences.LastTab = tab; Save(); }
+        /// <summary>Pauses display only; capture, commands and responses continue.</summary>
+        public void PauseDisplay(bool value) { _pausedAt = value ? History.Count : long.MaxValue; Notify(); }
+        /// <summary>Sets loaded capacity without changing retention; returns the required unlimited warning.</summary>
+        public string SetHistoryLimit(int value)
+        {
+            if (value == 0 || value < -1) throw new ArgumentOutOfRangeException(nameof(value), "Use a positive record count or -1 for unlimited.");
+            Preferences.LoadedHistoryLimit = value; Save();
+            return value == -1 ? "Unlimited loaded history can use substantial memory and reduce performance." : "Loaded history limit: " + value + ". Earlier records remain on disk.";
+        }
+        /// <summary>Returns one persisted readable topic colour across both tabs.</summary>
+        public Color TopicColour(string name) => Preferences.TopicColours.Find(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase))?.Colour ?? Color.gray;
+        private void SynchronizeTopics()
+        {
+            foreach (var topic in ForgeLog.Topics)
+            {
+                if (Preferences.TopicColours.Exists(x => string.Equals(x.Name, topic, StringComparison.OrdinalIgnoreCase))) continue;
+                var random = new System.Random(Guid.NewGuid().GetHashCode()); Color colour = Color.white;
+                for (int attempt = 0; attempt < 64; attempt++)
+                {
+                    colour = Color.HSVToRGB((float)random.NextDouble(), .45f + (float)random.NextDouble() * .25f, .9f + (float)random.NextDouble() * .1f);
+                    if (Preferences.TopicColours.All(x => Vector3.Distance(new Vector3(x.Colour.r, x.Colour.g, x.Colour.b), new Vector3(colour.r, colour.g, colour.b)) > .18f)) break;
+                }
+                Preferences.TopicColours.Add(new DiagnosticsTopic { Name = topic, Assigned = colour, Colour = colour }); _dirty = true;
+            }
+        }
+        /// <summary>Runs only explicitly requested checks, one check per yielded stage; gameplay-changing deep checks require cheat policy.</summary>
+        public System.Collections.IEnumerator RunChecks(string owner = null, bool deep = false)
+        {
+            if (Checking || _disposed) yield break;
+            Checking = true; CheckResults.Clear();
+            try
+            {
+                foreach (var check in ForgeDiagnostics.Checks.Where(x => owner == null || x.Owner == owner))
+                {
+                    if ((check.Deep || check.ChangesGameplay) && !deep) continue;
+                    Stage = check.Owner + " / " + check.Description; Notify(); yield return null;
+                    if (_disposed) yield break;
+                    ForgeCheckResult result;
+                    try { if (check.ChangesGameplay) Session.RequireCheat(); result = check.Run(); }
+                    catch (Exception error) { result = new ForgeCheckResult(check.Id, FORGE_CHECK_STATUS.FAIL, error.Message, "Resolve this condition in " + check.Owner + " and run the check again."); }
+                    CheckResults.Add(result); Notify();
+                }
+            }
+            finally { Checking = false; Stage = "Completed " + CheckResults.Count + " requested checks."; Notify(); }
+        }
+        private void Notify() { Revision++; Changed?.Invoke(); }
+        /// <summary>Stops subscriptions and drains captured records; history belongs to the application and survives disable/enable.</summary>
+        public void Dispose()
+        {
+            if (_disposed) return;
+            Application.logMessageReceivedThreaded -= UnityLog; _commandPolicy.Dispose(); _attachment.Dispose();
+            if (ReferenceEquals(Debug.unityLogger.logHandler, _handler)) Debug.unityLogger.logHandler = _handler.Previous;
+            _handler.Active = false;
+            lock (_captureGate) _accepting = false;
+            try { do { Tick(); } while (!_pending.IsEmpty); }
+            finally { _disposed = true; Changed = null; ResponseReceived = null; }
+        }
+        private sealed class ContextLogHandler : ILogHandler
+        {
+            [ThreadStatic] private static UnityEngine.Object _context;
+            public static UnityEngine.Object Context => _context;
+            public readonly ILogHandler Previous;
+            public bool Active = true;
+            public ContextLogHandler(ILogHandler previous) { Previous = previous; }
+            public void LogFormat(LogType type, UnityEngine.Object context, string format, params object[] args)
+            { var old = _context; if (Active) _context = context; try { Previous.LogFormat(type, context, format, args); } finally { _context = old; } }
+            public void LogException(Exception exception, UnityEngine.Object context)
+            { var old = _context; if (Active) _context = context; try { Previous.LogException(exception, context); } finally { _context = old; } }
+        }
+    }
+}

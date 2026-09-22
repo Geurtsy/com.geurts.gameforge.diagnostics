@@ -1,22 +1,30 @@
-# Geurts Diagnostics Command Reference
+# Diagnostics 0.3.0 command reference
 
-**Status:** Placeholder for Milestone 001 package skeleton.
+Prefix every Diagnostics command below with `GeurtsGameForge.Diagnostics.`. They use the real QC parser. Player commands work in either tab. Developer commands require switching tabs, including when manually typed; this is not authentication.
 
----
+| Name and arguments | Tab | Effect |
+|---|---|---|
+| `Help [name]` | Player | Permitted signatures, classifications and descriptions. |
+| `SelectTab PLAYER` or `DEVELOPER` | Player | Freely switch audience tab. |
+| `Listen topic [true]` | Player | Select/unselect a registered topic for this tab. |
+| `AlwaysShow INFO true` | Player | Set INFO, WARNING or ERROR override. |
+| `DisplayPause true` | Player | Freeze ordinary display; keep recording and responses. |
+| `HistoryLimit 1000` | Player | Set loaded count, never retention; -1 is unlimited. |
+| `GroupRepeats true` | Player | Group consecutive identical occurrences. |
+| `TopicColour topic #7BDFF2` | Player | Customize shared colour; use reset to restore assigned colour. |
+| `Inspect` | Player | Read registered values allowed in the tab. |
+| `EnableCheats` | Player | Enable sticky cheats subject to session/host policy. |
+| `Overlay FramesPerSecond true` | Player | Toggle one metric independently. |
+| `Health [owner]` | Developer | Ordinary checks, excluding deep/mutating checks. |
+| `DeepHealth [owner]` | Developer | Explicit deep checks; each mutation rechecks cheat/host permission. |
+| `TestingOverride true` | Developer | Editor/GGF_INTERNAL_TESTS only; never bypass host/server. |
+| `PauseGameplay true` | Developer + Cheat | Pause simulation separately from display; End releases owned pause. |
+| `TestLog` | Developer | Send configured test text through ForgeLog. |
 
-## Planned First-Slice Commands
+Overlay names: FramesPerSecond, ProcessMemory, SystemMemory, GpuUtilization, GraphicsMemory, Ping. Quote topics containing spaces. Topic matches are ANY; severity overrides never reveal Developer messages in Player.
 
-These are planned for the next implementation batch and are not implemented in this skeleton yet:
+`GeurtsGameForge.ListBricks` is God's inventory, the only allowed read-only fallback when Diagnostics stops.
 
-```text
-Diagnostics.Help
-Diagnostics.TestInfoLog
-Performance.ToggleStats
-Performance.SetPosition TopRight
-```
+The importable sample supplies `GeurtsGameForge.Sample.Begin [PLAYER_CHOICE|FORBIDDEN|REQUIRED]`, End, `Enter zone noCheats [simulateFailure]`, `AddCoins count` (Developer + Cheat), Save and Load. Save stores gameplay state/provenance, not diagnostics.
 
----
-
-## Scope Guard
-
-Do not add cloud logging, crash reporting, remote console, or advanced profiler commands during the package skeleton step.
+New commands need real QC [Command] and God [ForgeCommand] metadata. Unclassified commands, unapproved setter overloads, internal-dispatch spoofing and nested expressions are rejected. Ordinary QC logs stay Developer. Deferred work needs captured-audience `ForgeLog.CommandResponse` and permission rechecking immediately before mutation; native async/task/action forms require explicit adapters.

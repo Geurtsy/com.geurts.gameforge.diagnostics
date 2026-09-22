@@ -1,0 +1,190 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+using Geurts.GameForge.God;
+
+namespace Geurts.GameForge.Diagnostics
+{
+    public sealed class DiagnosticsPerformanceSnapshot
+    {
+        public double GpuPercent;
+        public ulong ProcessBytes, SystemUsedBytes, SystemTotalBytes, DedicatedBytes, SharedBytes;
+        public bool ProcessAvailable, SystemAvailable, GpuAvailable, GraphicsMemoryAvailable;
+        public bool RamAvailable => ProcessAvailable && SystemAvailable;
+        public string Error = "Sampling…";
+        public DateTime Utc;
+    }
+    /// <summary>Windows PDH and native RAM sampling. GPU counters describe PC-wide busiest engine and dedicated/shared adapter usage.</summary>
+    public sealed class DiagnosticsPerformance : IDisposable
+    {
+        private readonly ManualResetEvent _stop = new ManualResetEvent(false);
+        private Thread _worker;
+        private DiagnosticsPerformanceSnapshot _snapshot = new DiagnosticsPerformanceSnapshot();
+        private float _elapsed, _frames, _fps;
+        private bool _disposed;
+        public DiagnosticsPerformanceSnapshot Snapshot => Volatile.Read(ref _snapshot);
+        /// <summary>Starts one cancellable native sampler. No Unity API is called from its thread.</summary>
+        public void Start()
+        {
+            if (_disposed) throw new ObjectDisposedException(nameof(DiagnosticsPerformance));
+            if (_worker != null) return;
+#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN
+            _worker = new Thread(SampleLoop) { IsBackground = true, Name = "Geurts Diagnostics Windows metrics" }; _worker.Start();
+#else
+            _snapshot = new DiagnosticsPerformanceSnapshot { Error = "Windows PC metrics are unavailable on this platform." };
+#endif
+        }
+        /// <summary>Measures frames per real elapsed second on the main thread.</summary>
+        public void Tick(float unscaledDeltaTime) { _frames++; _elapsed += unscaledDeltaTime; if (_elapsed >= .5f) { _fps = _frames / _elapsed; _frames = 0; _elapsed = 0; } }
+        /// <summary>Formats only individually selected metrics, with truthful unavailable/stale labels.</summary>
+        public string Format(DiagnosticsPreferences p)
+        {
+            var s = Snapshot; var text = new StringBuilder(); bool stale = s.Utc != default && (DateTime.UtcNow - s.Utc).TotalSeconds > 4;
+            if (p.FramesPerSecond) text.AppendLine("FPS  " + _fps.ToString("0.0"));
+            if (p.ProcessMemory) text.AppendLine("Game RAM (working set)  " + (s.ProcessAvailable ? MiB(s.ProcessBytes) : "Unavailable"));
+            if (p.SystemMemory) text.AppendLine("PC RAM  " + (s.SystemAvailable ? MiB(s.SystemUsedBytes) + " / " + MiB(s.SystemTotalBytes) : "Unavailable"));
+            if (p.GpuUtilization) text.AppendLine("GPU (PC busiest engine)  " + (s.GpuAvailable ? s.GpuPercent.ToString("0.0") + "%" : s.Error));
+            if (p.GraphicsMemory) text.AppendLine("Graphics memory (PC)  " + (s.GraphicsMemoryAvailable ? MiB(s.DedicatedBytes) + " dedicated / " + MiB(s.SharedBytes) + " shared" : s.Error));
+            if (p.Ping)
+            {
+                try { var network = ForgeDiagnostics.Network; text.AppendLine("Ping  " + (network == null || !network.IsConnected ? "0 ms" : Math.Max(0, network.PingMilliseconds) + " ms")); }
+                catch (Exception error) { text.AppendLine("Ping unavailable: " + error.Message); }
+            }
+            if (stale && text.Length > 0) text.AppendLine("Windows metrics are stale.");
+            return text.ToString().TrimEnd();
+        }
+        private static string MiB(ulong bytes) => (bytes / 1048576d).ToString("0.0") + " MiB";
+        private void SampleLoop()
+        {
+            IntPtr query = IntPtr.Zero, engines = IntPtr.Zero, dedicated = IntPtr.Zero, shared = IntPtr.Zero;
+            uint setup = 1, gpuStatus = 1, memoryStatus = 1;
+            string gpuError = "Unavailable — Windows GPU counters/driver";
+            try
+            {
+                try
+                {
+                    setup = PdhOpenQueryW(null, UIntPtr.Zero, out query);
+                    gpuStatus = setup == 0 ? PdhAddEnglishCounterW(query, @"\GPU Engine(*)\Utilization Percentage", UIntPtr.Zero, out engines) : setup;
+                    memoryStatus = setup == 0 ? PdhAddEnglishCounterW(query, @"\GPU Adapter Memory(*)\Dedicated Usage", UIntPtr.Zero, out dedicated) : setup;
+                    if (memoryStatus == 0) memoryStatus = PdhAddEnglishCounterW(query, @"\GPU Adapter Memory(*)\Shared Usage", UIntPtr.Zero, out shared);
+                    if (setup == 0) PdhCollectQueryData(query);
+                    gpuError += " (query 0x" + setup.ToString("X") + ", GPU 0x" + gpuStatus.ToString("X") + ", memory 0x" + memoryStatus.ToString("X") + ")";
+                }
+                catch (Exception error) { setup = 1; gpuError = "GPU unavailable: " + error.Message; }
+                while (!_stop.WaitOne(1000))
+                {
+                    var s = new DiagnosticsPerformanceSnapshot { Utc = DateTime.UtcNow, Error = gpuError };
+                    // Independent calls: losing a graphics counter never disables healthy RAM metrics.
+                    try
+                    {
+                        var ram = new MemoryStatus { Length = (uint)Marshal.SizeOf<MemoryStatus>() };
+                        s.SystemAvailable = GlobalMemoryStatusEx(ref ram);
+                        if (s.SystemAvailable) { s.SystemTotalBytes = ram.TotalPhys; s.SystemUsedBytes = ram.TotalPhys - ram.AvailPhys; }
+                    }
+                    catch (Exception) { s.SystemAvailable = false; }
+                    try
+                    {
+                        var process = new ProcessMemory { Cb = (uint)Marshal.SizeOf<ProcessMemory>() };
+                        s.ProcessAvailable = GetProcessMemoryInfo(GetCurrentProcess(), ref process, process.Cb);
+                        if (s.ProcessAvailable) s.ProcessBytes = process.Working.ToUInt64();
+                    }
+                    catch (Exception) { s.ProcessAvailable = false; }
+                    try
+                    {
+                        uint collection = setup == 0 ? PdhCollectQueryData(query) : setup;
+                        if (setup == 0 && collection == 0)
+                        {
+                            if (gpuStatus == 0)
+                            {
+                                var groups = new Dictionary<string, double>();
+                                foreach (var item in ReadCounter(engines, 0x200))
+                                {
+                                    string engine = EngineIdentity(item.NameText);
+                                    if (engine == null || double.IsNaN(item.Value.Double) || double.IsInfinity(item.Value.Double)) continue;
+                                    groups.TryGetValue(engine, out double value); groups[engine] = value + Math.Max(0, item.Value.Double);
+                                }
+                                foreach (var value in groups.Values) s.GpuPercent = Math.Max(s.GpuPercent, Math.Min(100, value));
+                                s.GpuAvailable = groups.Count > 0;
+                            }
+                            if (memoryStatus == 0)
+                            {
+                                var dedicatedValues = ReadCounter(dedicated, 0x400); var sharedValues = ReadCounter(shared, 0x400);
+                                foreach (var item in dedicatedValues) s.DedicatedBytes += (ulong)Math.Max(0, item.Value.Large);
+                                foreach (var item in sharedValues) s.SharedBytes += (ulong)Math.Max(0, item.Value.Large);
+                                s.GraphicsMemoryAvailable = dedicatedValues.Count > 0 && sharedValues.Count > 0;
+                            }
+                        }
+                        else s.Error = gpuError + "; collect 0x" + collection.ToString("X");
+                    }
+                    catch (Exception error) { s.GpuAvailable = false; s.GraphicsMemoryAvailable = false; s.Error = "GPU unavailable: " + error.Message; }
+                    Volatile.Write(ref _snapshot, s);
+                }
+            }
+            finally
+            {
+                try { if (query != IntPtr.Zero) PdhCloseQuery(query); }
+                finally { _stop.Dispose(); }
+            }
+        }
+        /// <summary>Removes process identity while preserving physical adapter/engine identity for utilization aggregation.</summary>
+        public static string EngineIdentity(string name)
+        {
+            if (name == null || !name.StartsWith("pid_", StringComparison.Ordinal)) return null;
+            int luid = name.IndexOf("_luid_", StringComparison.Ordinal);
+            if (luid < 0 || name.IndexOf("_phys_", StringComparison.Ordinal) < 0 || name.IndexOf("_eng_", StringComparison.Ordinal) < 0) return null;
+            return name.Substring(luid + 1);
+        }
+        private static List<CounterValue> ReadCounter(IntPtr counter, uint format)
+        {
+            const uint MoreData = 0x800007D2;
+            for (int attempt = 0; attempt < 3; attempt++)
+            {
+                uint size = 0, count;
+                uint status = PdhGetFormattedCounterArrayW(counter, format, ref size, out count, IntPtr.Zero);
+                if (status != MoreData || size == 0) return new List<CounterValue>();
+                IntPtr buffer = Marshal.AllocHGlobal((int)size);
+                try
+                {
+                    status = PdhGetFormattedCounterArrayW(counter, format, ref size, out count, buffer);
+                    if (status == MoreData) continue;
+                    var values = new List<CounterValue>();
+                    if (status != 0) return values;
+                    for (int i = 0; i < count; i++)
+                    {
+                        var item = Marshal.PtrToStructure<PdhItem>(IntPtr.Add(buffer, i * Marshal.SizeOf<PdhItem>()));
+                        // Names reside inside the temporary buffer; copy before releasing it.
+                        if (item.Value.Status <= 1) values.Add(new CounterValue { NameText = Marshal.PtrToStringUni(item.Name), Value = item.Value });
+                    }
+                    return values;
+                }
+                finally { Marshal.FreeHGlobal(buffer); }
+            }
+            return new List<CounterValue>();
+        }
+        /// <summary>Stops and joins the owned worker before releasing its wait handle.</summary>
+        public void Dispose()
+        {
+            if (_disposed) return; _disposed = true;
+            try { _stop.Set(); } catch (ObjectDisposedException) { }
+            if (_worker == null) _stop.Dispose();
+            else _worker.Join(1500); // Worker owns its handle until native collection returns; never block Unity indefinitely.
+            _worker = null;
+        }
+        private struct CounterValue { public string NameText; public PdhValue Value; }
+        [StructLayout(LayoutKind.Explicit, Size = 16)] private struct PdhValue { [FieldOffset(0)] public uint Status; [FieldOffset(8)] public double Double; [FieldOffset(8)] public long Large; }
+        [StructLayout(LayoutKind.Sequential)] private struct PdhItem { public IntPtr Name; public PdhValue Value; }
+        [StructLayout(LayoutKind.Sequential)] private struct MemoryStatus { public uint Length, Load; public ulong TotalPhys, AvailPhys, TotalPage, AvailPage, TotalVirtual, AvailVirtual, AvailExtended; }
+        [StructLayout(LayoutKind.Sequential)] private struct ProcessMemory { public uint Cb, PageFaults; public UIntPtr PeakWorking, Working, PeakPaged, Paged, PeakNonPaged, NonPaged, PageFile, PeakPageFile, Private; }
+        [DllImport("pdh.dll", CharSet = CharSet.Unicode, ExactSpelling = true)] private static extern uint PdhOpenQueryW(string source, UIntPtr userData, out IntPtr query);
+        [DllImport("pdh.dll", CharSet = CharSet.Unicode, ExactSpelling = true)] private static extern uint PdhAddEnglishCounterW(IntPtr query, string path, UIntPtr userData, out IntPtr counter);
+        [DllImport("pdh.dll", ExactSpelling = true)] private static extern uint PdhCollectQueryData(IntPtr query);
+        [DllImport("pdh.dll", CharSet = CharSet.Unicode, ExactSpelling = true)] private static extern uint PdhGetFormattedCounterArrayW(IntPtr counter, uint format, ref uint size, out uint count, IntPtr buffer);
+        [DllImport("pdh.dll", ExactSpelling = true)] private static extern uint PdhCloseQuery(IntPtr query);
+        [DllImport("kernel32.dll", ExactSpelling = true)] private static extern IntPtr GetCurrentProcess();
+        [DllImport("kernel32.dll", ExactSpelling = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GlobalMemoryStatusEx(ref MemoryStatus status);
+        [DllImport("psapi.dll", ExactSpelling = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetProcessMemoryInfo(IntPtr process, ref ProcessMemory counters, uint size);
+    }
+}

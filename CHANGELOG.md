@@ -21,16 +21,18 @@
 ## [0.3.0] - 2026-09-22
 
 ### Added
-- Rebased the package on Geurts Game Forge God lifecycle and optional capability contracts.
-- Added a thread-safe Unity log capture service, project logging facade, Player/Developer classification, multi-topic OR filtering, independent severity overrides, consecutive repeat grouping and per-application temporary JSONL history.
-- Added persisted topic colour and display preferences, history load-limit controls, command hooks, health/inspection/session/network extension contracts and a `DisplayPause` command that continues recording.
+- Complete God-owned runtime service and Odin window; actual QC panel, parser, help, suggestions, command policy and explicit audience-preserving response routing.
+- Shared God ForgeLog capture/fallback, explicit Player classification, independent persisted topic/severity filters, colours, display pause and source/context detail expansion.
+- Full application-launch temporary history with sparse filtering indices, bounded loaded pages, unlimited warning, lossless repeat grouping and complete pending-queue shutdown drain.
+- On-demand system-owned health/read-only inspection; game-owned session, sticky cheat/save/zone hooks and an importable real sample. Editor/internal testing override never bypasses host/server authority.
+- Six independent Windows metrics: FPS, process RAM, PC RAM, native GPU utilization, dedicated/shared graphics memory and actual provider ping (zero disconnected).
+- Real QC contract tests, large/threaded history tests and repeated Play Mode tests with both domain-reload modes.
 
 ### Changed
-- Targets Unity 6000.3 and declares the God 0.4.2 dependency.
-- Removed the old reflection-based Quantum Console sink from the active service path. Quantum Console continues to receive Unity logs through its supported built-in interception.
-
-### Known integration boundary
-- This release deliberately does not alter vendor Quantum Console prefabs or sources. A project-specific Quantum Console panel renderer must consume `IDiagnosticsService`; the API exposes the full filtered history state without creating a parallel console.
+- Targets Unity 6000.3 and requires God 0.5.0 only as a brick dependency; licensed Odin/QC remain required external assets.
+- Old independent manager/logger/settings are inert compatibility surfaces. God owns shared APIs, startup, settings and fallback command restrictions.
+- Replaces provisional 0.3.0 foundation APIs before release. No IDiagnosticsService/DiagnosticsLog public contract is published; use God ForgeLog/ForgeDiagnostics/IForgeGameplaySession.
+- Runtime extends the installed QC UI without modifying vendor sources or introducing a second console. No diagnostic report export exists.
 
 All notable changes to this package should be documented in this file.
 

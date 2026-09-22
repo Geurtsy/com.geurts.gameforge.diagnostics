@@ -1,0 +1,5 @@
+{
+  "name": "Geurts.GameForge.Diagnostics.Sample",
+  "references": ["Geurts.GameForge.God", "QFSW.QC"],
+  "autoReferenced": true
+}

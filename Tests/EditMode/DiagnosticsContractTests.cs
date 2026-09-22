@@ -1,0 +1,214 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Geurts.GameForge.God;
+using NUnit.Framework;
+using QFSW.QC;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace Geurts.GameForge.Diagnostics.Tests
+{
+    public sealed class DiagnosticsContractTests
+    {
+        private string _directory;
+        private DiagnosticsHistory _history;
+        private DiagnosticsService _service;
+        [SetUp] public void Setup()
+        {
+            BrickHost.Shutdown();
+            _directory = Path.Combine(Path.GetTempPath(), "GGF-DiagnosticsTests-" + Guid.NewGuid().ToString("N"));
+            _history = new DiagnosticsHistory(_directory);
+        }
+        [TearDown] public void Teardown()
+        {
+            _service?.Dispose(); _service = null; DiagnosticsService.Current = null; _history.Dispose();
+            BrickHost.Shutdown(); DiagnosticsApplication.Close();
+            // Only this test's fresh GUID directory; no project settings or user saves are used.
+            Directory.Delete(_directory, true);
+        }
+        private DiagnosticsService Service() { _service = new DiagnosticsService(new BrickSettingsStore(_directory), _history); DiagnosticsService.Current = _service; return _service; }
+        private static DiagnosticsRecord Record(string message, FORGE_AUDIENCE audience = FORGE_AUDIENCE.DEVELOPER, FORGE_SEVERITY severity = FORGE_SEVERITY.INFO, params string[] topics)
+            => new DiagnosticsRecord { UtcTicks = DateTime.UtcNow.Ticks, Message = message, Details = "source", Audience = audience, Severity = severity, Topics = topics };
+        [Test] public void DefaultsAudienceOverridesAndOrTopics()
+        {
+            var preferences = new DiagnosticsPreferences(); var filter = preferences.Player;
+            Assert.That(preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.PLAYER)); Assert.That(filter.Topics, Is.Empty); Assert.That(preferences.LoadedHistoryLimit, Is.EqualTo(1000));
+            Assert.That(filter.Allows(Record("info", FORGE_AUDIENCE.PLAYER), FORGE_AUDIENCE.PLAYER), Is.False);
+            Assert.That(filter.Allows(Record("warning", FORGE_AUDIENCE.PLAYER, FORGE_SEVERITY.WARNING), FORGE_AUDIENCE.PLAYER), Is.True);
+            Assert.That(filter.Allows(Record("secret", FORGE_AUDIENCE.DEVELOPER, FORGE_SEVERITY.ERROR), FORGE_AUDIENCE.PLAYER), Is.False);
+            filter.Topics.Add("Inventory");
+            Assert.That(filter.Allows(Record("multi", FORGE_AUDIENCE.PLAYER, FORGE_SEVERITY.INFO, "Other", "inventory"), FORGE_AUDIENCE.PLAYER), Is.True);
+            var response = Record("response", FORGE_AUDIENCE.PLAYER); response.Response = true;
+            Assert.That(filter.Allows(response, FORGE_AUDIENCE.PLAYER), Is.True); response.Audience = FORGE_AUDIENCE.DEVELOPER;
+            Assert.That(filter.Allows(response, FORGE_AUDIENCE.PLAYER), Is.False); Assert.That(preferences.Developer.Topics, Is.Empty);
+        }
+        [Test] public void FullHistoryPagesGroupingAndPausedResponses()
+        {
+            var filter = new DiagnosticsFilter { Info = true };
+            for (int i = 0; i < 2200; i++) _history.Append(Record("repeat"));
+            Assert.That(_history.Count, Is.EqualTo(2200));
+            var latest = _history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 1000, group: true);
+            Assert.That(latest.Count, Is.EqualTo(1)); Assert.That(latest[0].Count, Is.EqualTo(1000)); Assert.That(latest[0].Record.Sequence, Is.EqualTo(1201));
+            var older = _history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 1000, 1201);
+            Assert.That(older[0].Record.Sequence, Is.EqualTo(201)); Assert.That(older.Last().Record.Sequence, Is.EqualTo(1200));
+            var response = Record("resume"); response.Response = true; _history.Append(response);
+            var paused = _history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 1000, pausedAt: 10);
+            Assert.That(paused.Count, Is.EqualTo(11)); Assert.That(paused.Last().Record.Response, Is.True);
+            Assert.That(_history.Read(filter, FORGE_AUDIENCE.DEVELOPER, -1).Count, Is.EqualTo(2201));
+        }
+        [Test] public void NonMatchingHundredThousandRecordsSkipDeserialization()
+        {
+            for (int i = 0; i < 100000; i++) _history.Append(Record("Developer workload " + i, topics: new[] { "Heavy" }));
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            for (int i = 0; i < 20; i++) Assert.That(_history.Read(new DiagnosticsFilter(), FORGE_AUDIENCE.PLAYER, 1000), Is.Empty);
+            timer.Stop(); TestContext.WriteLine("20 Player-default reads over 100000 nonmatching records: " + timer.ElapsedMilliseconds + " ms; history bytes: " + _history.Bytes);
+            Assert.That(timer.Elapsed.TotalSeconds, Is.LessThan(5), "No full JSON scan should occur for nonmatching blocks.");
+            _history.Append(Record("player", FORGE_AUDIENCE.PLAYER, FORGE_SEVERITY.INFO, "Visible"));
+            var filter = new DiagnosticsFilter(); filter.Topics.Add("Visible");
+            Assert.That(_history.Read(filter, FORGE_AUDIENCE.PLAYER, 1000).Single().Record.Message, Is.EqualTo("player"));
+        }
+        [Test] public void WorkerBurstLargerThanTickBudgetFullyDrainsOnDispose()
+        {
+            var service = Service();
+            Parallel.For(0, 10000, i => service.Capture(new ForgeLogMessage("worker " + i, FORGE_SEVERITY.INFO, FORGE_AUDIENCE.DEVELOPER, new[] { "Workers" })));
+            service.Dispose(); Assert.That(_history.Count, Is.EqualTo(10000)); Assert.That(ForgeLog.CaptureAvailable, Is.False);
+            service.Capture(new ForgeLogMessage("after stop", FORGE_SEVERITY.INFO, FORGE_AUDIENCE.DEVELOPER, null));
+            service.Tick(); Assert.That(_history.Count, Is.EqualTo(10000));
+        }
+        [Test] public void UnityOutputIsExactlyOnceAndExternalLogsAreCapturedOnce()
+        {
+            var service = Service();
+            LogAssert.Expect(LogType.Log, "shared-once"); ForgeLog.Info("shared-once", FORGE_AUDIENCE.PLAYER, null, "Route");
+            LogAssert.Expect(LogType.Log, "external-once"); Debug.Log("external-once"); service.Tick();
+            var all = _history.Read(new DiagnosticsFilter { Info = true }, FORGE_AUDIENCE.DEVELOPER, -1);
+            Assert.That(all.Count(x => x.Record.Message == "shared-once"), Is.EqualTo(1)); Assert.That(all.Count(x => x.Record.Message == "external-once"), Is.EqualTo(1));
+            Assert.That(all.Single(x => x.Record.Message == "external-once").Record.Audience, Is.EqualTo(FORGE_AUDIENCE.DEVELOPER));
+            service.Dispose(); LogAssert.Expect(LogType.Log, "fallback-once"); ForgeLog.Info("fallback-once");
+            Assert.That(_history.Count, Is.EqualTo(2));
+        }
+        [Test] public void PreferencesPersistTopicsBeforeLoggingAndIndependentTabs()
+        {
+            ForgeLog.RegisterTopics("RegisteredBeforeFirstLog", "registeredbeforefirstlog"); var service = Service();
+            var colour = service.Preferences.TopicColours.Single(x => x.Name == "RegisteredBeforeFirstLog").Assigned;
+            service.Preferences.Player.Topics.Add("RegisteredBeforeFirstLog"); service.SelectTab(FORGE_AUDIENCE.DEVELOPER);
+            service.Preferences.Developer.Info = true; service.Save(); service.Dispose();
+            _service = new DiagnosticsService(new BrickSettingsStore(_directory), _history);
+            Assert.That(_service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.DEVELOPER)); Assert.That(_service.Preferences.Player.Topics.Single(), Is.EqualTo("RegisteredBeforeFirstLog"));
+            Assert.That(_service.Preferences.Developer.Topics, Is.Empty); Assert.That(_service.Preferences.Developer.Info, Is.True);
+            Assert.That(_service.Preferences.TopicColours.Single(x => x.Name == "RegisteredBeforeFirstLog").Assigned, Is.EqualTo(colour));
+        }
+        [Test] public void MalformedNestedPreferencesRecoverWithoutLeakingProvider()
+        {
+            var preferences = new DiagnosticsPreferences { LastTab = (FORGE_AUDIENCE)77 }; preferences.TopicColours.Add(null); preferences.Player.Topics.Add(null);
+            new BrickSettingsStore(_directory).Save(DiagnosticsBrick.PackageId, preferences);
+            var service = Service(); Assert.That(service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.PLAYER)); Assert.That(service.Preferences.TopicColours.All(x => x != null), Is.True);
+            service.Dispose(); Assert.That(ForgeLog.CaptureAvailable, Is.False);
+        }
+        [Test] public void ExplicitDeferredResponseSurvivesDisplayPauseAndRespectsAudience()
+        {
+            var service = Service(); service.PauseDisplay(true);
+            Task.Run(() => ForgeLog.CommandResponse("player deferred", FORGE_AUDIENCE.PLAYER)).Wait();
+            ForgeLog.CommandResponse("developer deferred", FORGE_AUDIENCE.DEVELOPER); service.Tick();
+            Assert.That(service.ReadPage().Single().Record.Message, Is.EqualTo("player deferred"));
+        }
+        [Test] public void CheatFlagIsStickySavedAndScenePreflightDoesNotCommit()
+        {
+            var session = new DiagnosticsSession(); session.Begin("run", FORGE_CHEAT_POLICY.PLAYER_CHOICE);
+            session.CommitEntry("restricted", true); Assert.Throws<InvalidOperationException>(session.EnableCheats);
+            Assert.That(session.TryEnter("normal", false, out _), Is.True); Assert.That(session.InNoCheatsZone, Is.True);
+            Assert.Throws<InvalidOperationException>(session.EnableCheats); session.CommitEntry("normal", false); session.EnableCheats();
+            Assert.That(session.TryEnter("restricted", true, out _), Is.False); var flags = session.CaptureSave(); session.End();
+            session.Restore(flags, FORGE_CHEAT_POLICY.PLAYER_CHOICE); Assert.That(session.CheatsEnabled, Is.True);
+            session.End(); session.Begin("clean", FORGE_CHEAT_POLICY.FORBIDDEN); Assert.That(session.CheatsEnabled, Is.False); Assert.Throws<InvalidOperationException>(session.EnableCheats);
+        }
+        [Test] public void TestingOverrideNeverBypassesHostAuthority()
+        {
+            using var network = ForgeDiagnostics.RegisterNetwork(new Network { Host = false, Connected = true });
+            var session = new DiagnosticsSession(); session.SetTestingOverride(true); session.Begin("client", FORGE_CHEAT_POLICY.PLAYER_CHOICE, true);
+            Assert.Throws<InvalidOperationException>(session.EnableCheats); Assert.That(session.TryEnter("restricted", true, out _), Is.False);
+            session.End(); Assert.Throws<InvalidOperationException>(() => session.Begin("required-client", FORGE_CHEAT_POLICY.REQUIRED, true));
+        }
+        [Test] public void InvalidPoliciesFailClosed()
+        { var session = new DiagnosticsSession(); Assert.Throws<ArgumentOutOfRangeException>(() => session.Begin("bad", (FORGE_CHEAT_POLICY)88)); Assert.That(session.Active, Is.False); }
+        [Test] public void HealthChecksAreOnDemandAndGameplayChangesAreExplicit()
+        {
+            var service = Service(); int called = 0;
+            using var registration = ForgeDiagnostics.Register(new ForgeHealthCheck { Owner = "test", Id = "OnDemand", Description = "Only requested", Run = () => { called++; return new ForgeCheckResult("OnDemand", FORGE_CHECK_STATUS.PASS, "actual check"); } });
+            using var mutation = ForgeDiagnostics.Register(new ForgeHealthCheck { Owner = "test", Id = "Mutation", ChangesGameplay = true, Run = () => { called += 100; return new ForgeCheckResult("Mutation", FORGE_CHECK_STATUS.PASS, "mutated"); } });
+            Assert.That(called, Is.Zero); var checks = service.RunChecks("test"); while (checks.MoveNext()) { } Assert.That(called, Is.EqualTo(1));
+            checks = service.RunChecks("test", true); while (checks.MoveNext()) { } Assert.That(called, Is.EqualTo(2)); Assert.That(service.CheckResults.Last().Status, Is.EqualTo(FORGE_CHECK_STATUS.FAIL));
+        }
+        [Test] public void TemporaryHistoryDeletesOnlyItsOwnFile()
+        { string path = _history.Path; Assert.That(File.Exists(path), Is.True); _history.Dispose(); Assert.That(File.Exists(path), Is.False); }
+        [Test] public void StoppedServiceCannotAdvancePreviouslyYieldedHealthWork()
+        {
+            var service = Service(); int called = 0;
+            using var token = ForgeDiagnostics.Register(new ForgeHealthCheck { Owner = "stopped", Id = "pending", Run = () => { called++; return new ForgeCheckResult("pending", FORGE_CHECK_STATUS.PASS, "actual"); } });
+            var checks = service.RunChecks("stopped"); Assert.That(checks.MoveNext(), Is.True);
+            service.Dispose(); Assert.That(checks.MoveNext(), Is.False); Assert.That(called, Is.Zero); Assert.That(service.Checking, Is.False);
+        }
+        [Test] public void StoppedPolicyPreservesReadOnlyGodFallback()
+        {
+            var service = Service(); QuantumConsoleProcessor.GenerateCommandTable(); service.Dispose(); DiagnosticsService.Current = null;
+            Assert.That(ForgeDiagnostics.CommandPolicyAvailable, Is.False);
+            Assert.That(Assert.Throws<Exception>(() => QuantumConsoleProcessor.InvokeCommand("time-scale 0")).Message, Does.Contain("read-only"));
+            Assert.That(QuantumConsoleProcessor.InvokeCommand("GeurtsGameForge.ListBricks"), Is.TypeOf<string>());
+        }
+        [Test] public void RealQcExecutionAndHelpRespectPolicyAndRejectNestedCommands()
+        {
+            var service = Service(); QuantumConsoleProcessor.GenerateCommandTable(); _executions = 0;
+            Assert.That(DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.PlayerEcho hello"), Is.EqualTo("hello"));
+            Assert.That(Assert.Throws<Exception>(() => DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.DeveloperEcho secret")).Message, Does.Contain("Switch to the Developer tab"));
+            Assert.That(_executions, Is.EqualTo(1));
+            string playerHelp = (string)DiagnosticsCommandRouter.InvokeForResult("help");
+            Assert.That(playerHelp, Does.Contain("GGF.Tests.PlayerEcho")); Assert.That(playerHelp, Does.Not.Contain("GGF.Tests.DeveloperEcho"));
+            Assert.That(Assert.Throws<Exception>(() => DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.Unclassified")).Message, Does.Contain("no Game Forge policy"));
+            service.SelectTab(FORGE_AUDIENCE.DEVELOPER);
+            Assert.That(DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.DeveloperEcho permitted"), Is.EqualTo("permitted"));
+            Assert.That(Assert.Throws<Exception>(() => DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.DeveloperEcho {GeurtsGameForge.Diagnostics.SelectTab PLAYER}")).Message, Does.Contain("Nested command"));
+            Assert.That(service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.DEVELOPER));
+            Assert.That(Assert.Throws<Exception>(() => DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.Cheat")).Message, Does.Contain("No gameplay session"));
+            service.Session.Begin("test", FORGE_CHEAT_POLICY.PLAYER_CHOICE); service.Session.EnableCheats();
+            Assert.That(DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.Cheat"), Is.EqualTo("cheat"));
+            foreach (var command in QuantumConsoleProcessor.GetAllCommands().Where(x => x.CommandName == "time-scale"))
+                Assert.That(DiagnosticsCommandGate.Policy(command) != null, Is.EqualTo(command.ParamCount == 0));
+        }
+        private static int _executions;
+        [Test] public void ActualQcRouterCapturesResponsesAndErrorsWithExplicitAudience()
+        {
+            var service = Service(); QuantumConsoleProcessor.GenerateCommandTable(); service.PauseDisplay(true);
+            QuantumConsoleProcessor.InvokeCommand("GGF.Tests.PlayerEcho routed");
+            Assert.That(service.ReadPage().Last().Record.Message, Is.EqualTo("routed"));
+            QuantumConsoleProcessor.InvokeCommand("GGF.Tests.DeveloperEcho secret");
+            var error = service.ReadPage().Last().Record;
+            Assert.That(error.Message, Does.Contain("Switch to the Developer tab")); Assert.That(error.Severity, Is.EqualTo(FORGE_SEVERITY.ERROR)); Assert.That(error.Details, Is.Not.Empty);
+            QuantumConsoleProcessor.InvokeCommand("GeurtsGameForge.Diagnostics.InternalDispatch forged");
+            Assert.That(service.ReadPage().Last().Record.Message, Does.Contain("cannot be called directly"));
+            service.SelectTab(FORGE_AUDIENCE.DEVELOPER);
+            QuantumConsoleProcessor.InvokeCommand("GGF.Tests.DeveloperEcho ({GeurtsGameForge.Diagnostics.SelectTab PLAYER})");
+            Assert.That(service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.DEVELOPER));
+            Assert.That(service.ReadPage().Last().Record.Severity, Is.EqualTo(FORGE_SEVERITY.ERROR));
+        }
+        [Test] public void AttributedFieldCommandsUseSafeMetadata()
+        {
+            Service(); QuantumConsoleProcessor.GenerateCommandTable();
+            _field = 7; Assert.That(DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.Field"), Is.EqualTo(7));
+            DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.Field 9"); Assert.That(_field, Is.EqualTo(9));
+        }
+        [Command("GGF.Tests.Field"), ForgeCommand(FORGE_AUDIENCE.PLAYER)] private static int _field;
+        [Command("GGF.Tests.PlayerEcho"), ForgeCommand(FORGE_AUDIENCE.PLAYER)] private static string PlayerEcho(string text) { _executions++; return text; }
+        [Command("GGF.Tests.DeveloperEcho"), ForgeCommand(FORGE_AUDIENCE.DEVELOPER)] private static string DeveloperEcho(string text) { _executions++; return text; }
+        [Command("GGF.Tests.Unclassified")] private static string Unclassified() { _executions++; return "unsafe"; }
+        [Command("GGF.Tests.Cheat"), ForgeCommand(FORGE_AUDIENCE.DEVELOPER, Cheat = true)] private static string Cheat() { DiagnosticsService.Current.Session.RequireCheat(); return "cheat"; }
+        [Test] public void GpuEngineGroupingKeepsPhysicalEngineIdentity()
+        {
+            Assert.That(DiagnosticsPerformance.EngineIdentity("pid_1_luid_0x1_phys_0_eng_3_engtype_3D"), Is.EqualTo(DiagnosticsPerformance.EngineIdentity("pid_2_luid_0x1_phys_0_eng_3_engtype_3D")));
+            Assert.That(DiagnosticsPerformance.EngineIdentity("pid_1_luid_0x1_phys_0_eng_4_engtype_3D"), Is.Not.EqualTo(DiagnosticsPerformance.EngineIdentity("pid_1_luid_0x1_phys_0_eng_3_engtype_3D")));
+            Assert.That(DiagnosticsPerformance.EngineIdentity("_Total"), Is.Null);
+        }
+        private sealed class Network : IForgeNetworkContext { public bool Host, Connected; public bool IsConnected => Connected; public bool HasHostAuthority => Host; public int PingMilliseconds => 47; }
+    }
+}

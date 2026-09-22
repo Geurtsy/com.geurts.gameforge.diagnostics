@@ -1,76 +1,36 @@
 # Geurts Game Forge Diagnostics
 
-**Package Name:** `com.geurts.gameforge.diagnostics`  
-**Display Name:** `Geurts Game Forge Diagnostics`  
-**Current Version:** `0.3.0`
-**Status:** God-integrated runtime diagnostics foundation
+Version **0.3.0**, review candidate. Standalone package `com.geurts.gameforge.diagnostics`; God **0.5.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
-`Geurts Game Forge Diagnostics` is the foundational diagnostics brick for Geurts Game Forge Unity projects.
+Diagnostics extends the real Quantum Console with Player/Developer tabs, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its Odin Editor window shares the same God-owned service.
 
-It provides:
+## Start here
 
-- A central `DiagnosticsLog` facade that preserves Unity Console output and safely captures Unity, plug-in and generated logs through Unity's threaded callback.
-- Player/Developer classification, multi-topic records, OR topic filtering, severity overrides, repeated-row grouping and current-application temporary history.
-- `IDiagnosticsService`, health-check, read-only inspection, network metric and gameplay-session policy contracts for game-owned systems.
-- Quantum Console commands `GeurtsGameForge.Diagnostics.DisplayPause` and `GeurtsGameForge.Diagnostics.HistoryLimit`. The latter accepts `-1` for unlimited loaded history and reports the performance consequence.
+Import the licensed tools, install Documentation Companion, God, then this package using verified release sources or exact review commits. Enable Diagnostics in **Tools → Geurts Game Forge → Brick Manager**, then run **Build Forge**. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
 
-## Integration
+Read the [Setup guide](Documentation~/GeurtsDiagnostics_SetupGuide.md) and [Command reference](Documentation~/GeurtsDiagnostics_CommandReference.md). Generic integration contracts belong to the authoritative documentation repository's manifest-selected Diagnostics Technique.
 
-Install God first, then this package. God stays independent: when Diagnostics is absent, `GodLog` falls back to Unity logging. When Diagnostics is running, its optional `IGameForgeLogSink` captures those messages with the `GameForge` topic.
+## Shared integration
 
-Project scripts should use `DiagnosticsLog.Info`, `Warning` and `Error`, registering their topic names before their first messages. Only messages explicitly marked `DiagnosticsAudience.Player` can appear on the Player tab; Developer may display both. Player defaults show player warnings and errors without a selected topic.
+Project code calls `ForgeLog` in God, without a hard Diagnostics dependency:
 
-The temporary JSONL history belongs to one application launch, not a scene or gameplay session. It is deleted on clean service shutdown. A loaded-history limit affects rendering only; it never discards the full session history.
-
-## Extension contracts
-
-`IDiagnosticsHealthContributor` supplies on-demand checks; `IDiagnosticsInspectable` supplies read-only values. `IDiagnosticsGameplaySessionPolicy` keeps cheat, save and no-cheats-zone decisions in the owning game. `IDiagnosticsNetworkMetricsProvider` supplies actual ping without introducing a networking framework.
-
-The package does not export diagnostic reports and does not change vendor Quantum Console assets. A Quantum Console UI adapter must render `IDiagnosticsService` in the installed console window rather than duplicating the command system.
-
-## Required Dependencies
-
-Install these in the Unity project before implementing or compiling the runtime slice:
-
-1. Quantum Console.
-2. Odin Inspector.
-
-## Development Workflow
-
-This package is intended to be developed as a Unity Package Manager package.
-
-Recommended package folder:
-
-```text
-Packages/com.geurts.gameforge.diagnostics/
+```csharp
+ForgeLog.RegisterTopics("Inventory", "Rewards");
+ForgeLog.Info("Reward granted.", FORGE_AUDIENCE.PLAYER, item, "Inventory", "Rewards");
 ```
 
-Recommended Git repository name:
+Unity output is preserved once. External Unity/vendor output defaults to Developer; non-Unity loggers need an explicit supported capture adapter. Missing or stopped Diagnostics retains Unity/QC fallback. God's read-only fallback gate prevents disabling Diagnostics from exposing unchecked vendor mutations.
 
-```text
-com.geurts.gameforge.diagnostics
-```
+Player shows only explicitly Player-classified records; Developer shows both. Both tabs are freely switchable, not authentication boundaries. First launch selects Player with no topics, Info override off and Warning/Error on. Selected topics match ANY. Responses remain visible through filters and display pause and return runtime presentation to latest Logs.
 
-## Versioning Rule
+Register actual checks, read-only values and networking facts through `ForgeDiagnostics`, owning tokens with `BrickContext.Own`. Games use `IForgeGameplaySession` for explicit Begin/End, sticky cheats, pure zone preflight/commit and save provenance. The importable **Basic Diagnostics Setup** sample demonstrates real coin, zone and save state without adding frameworks.
 
-Every ChatGPT-generated package update should increment the package version in `package.json`.
+## Lifetime and performance
 
-This update sets the version to:
+Temporary on-disk history lasts for one application launch, across scenes, gameplay sessions and disable/enable. Stop drains all accepted messages; application-context exit removes only its owned file. The default loaded cap is 1,000 original records. Older sections remain available; unlimited warns about memory/performance. Grouping never deletes original occurrences.
 
-```text
-0.1.1
-```
+Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, actual GPU utilization, dedicated/shared graphics memory, and current-server ping (0 ms disconnected). Native Windows sampling runs away from the main thread; unavailable data is labelled honestly. No frame-time/error-count overlays or diagnostic export commands exist.
 
-## Current Update Notes
+Testing override is compiled only for Editor or `GGF_INTERNAL_TESTS`, visibly labelled, and never bypasses host/server authority. Developer tab alone grants no override. Ending gameplay releases Diagnostics' owned simulation pause without cleaning old saves.
 
-This update locks the human-facing display name as:
-
-```text
-Geurts Game Forge Diagnostics
-```
-
-The technical package name remains:
-
-```text
-com.geurts.gameforge.diagnostics
-```
+Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this unreleased update is 0.3.0.

@@ -8,9 +8,7 @@ namespace Geurts.GameForge.Diagnostics
     /// <summary>
     /// Runtime-safe ScriptableObject settings for the Milestone 001 Geurts diagnostics brick.
     /// </summary>
-    [CreateAssetMenu(
-        fileName = "GeurtsDiagnosticsSettings",
-        menuName = "Geurts Game Forge/Diagnostics/Diagnostics Settings")]
+    [System.Obsolete("Retained migration data only. Active preferences are DiagnosticsPreferences stored by God; this asset no longer controls runtime logging, export, overlay or history.")]
     public sealed class GeurtsDiagnosticsSettings : ScriptableObject
     {
         /// <summary>

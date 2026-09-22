@@ -1,5 +1,7 @@
 # Milestone 001: Project Skeleton + First Vertical Slice Plan
 
+> Historical plan, superseded by Diagnostics 0.3.0. The current God-owned service replaces independent startup; see the current README/setup/command guides.
+
 **Project:** Geurts Game Forge  
 **Brick:** Brick 001: GeurtsDiagnostics  
 **Milestone:** 001  
