@@ -27,6 +27,7 @@
 - On-demand system-owned health/read-only inspection; game-owned session, sticky cheat/save/zone hooks and an importable real sample. Editor/internal testing override never bypasses host/server authority.
 - Six independent Windows metrics: FPS, process RAM, PC RAM, native GPU utilization, dedicated/shared graphics memory and actual provider ping (zero disconnected).
 - Real QC contract tests, large/threaded history tests and repeated Play Mode tests with both domain-reload modes.
+- Native Odin visual validation, including content-sized multiline inspection values and wrapped owner labels at narrow window widths.
 
 ### Changed
 - Targets Unity 6000.3 and requires God 0.5.0 only as a brick dependency; licensed Odin/QC remain required external assets.

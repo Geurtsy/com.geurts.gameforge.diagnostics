@@ -20,7 +20,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private long _before = long.MaxValue;
         private int _revision = -1, _section;
         private Vector2 _scroll;
-        private GUIStyle _logStyle;
+        private GUIStyle _logStyle, _inspectionStyle, _inspectionTitleStyle;
         [MenuItem("Tools/Geurts Game Forge/Diagnostics", priority = 20)]
         private static void Open() { GetWindow<DiagnosticsWindow>("Forge Diagnostics").Show(); }
         protected override void OnEnable() { base.OnEnable(); UseScrollView = false; }
@@ -105,11 +105,18 @@ namespace Geurts.GameForge.Diagnostics.Editor
         }
         private void Inspect()
         {
+            _inspectionStyle = _inspectionStyle ?? new GUIStyle(EditorStyles.textArea) { wordWrap = true };
+            _inspectionTitleStyle = _inspectionTitleStyle ?? new GUIStyle(EditorStyles.boldLabel) { wordWrap = true };
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
             foreach (var value in ForgeDiagnostics.Values.Where(x => x.Audience == FORGE_AUDIENCE.PLAYER || _service.Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER))
-            { EditorGUILayout.LabelField(value.Owner + " / " + value.Label, EditorStyles.boldLabel); EditorGUILayout.SelectableLabel(DiagnosticsCommands.ReadValue(value), EditorStyles.textArea, GUILayout.MinHeight(40)); }
+            {
+                GUILayout.Label(value.Owner + " / " + value.Label, _inspectionTitleStyle);
+                string text = DiagnosticsCommands.ReadValue(value);
+                EditorGUILayout.SelectableLabel(text, _inspectionStyle, GUILayout.Height(InspectionHeight(text, _inspectionStyle, position.width - 24)));
+            }
             EditorGUILayout.EndScrollView();
         }
+        private static float InspectionHeight(string text, GUIStyle style, float width) => Mathf.Max(40, style.CalcHeight(new GUIContent(text), Mathf.Max(100, width)));
         private void Session()
         {
             var session = _service.Session;
