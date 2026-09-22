@@ -1,0 +1,44 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System.Collections;
+using System.Reflection;
+using Geurts.GameForge.Diagnostics.Editor;
+using Geurts.GameForge.God;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace Geurts.GameForge.Diagnostics.Tests
+{
+    public sealed class DiagnosticsEditorWindowTests
+    {
+        [UnityTest] public IEnumerator RealOdinWindowDrawsAllSectionsAtNarrowWidth()
+        {
+            BrickHost.Initialize(); Assert.That(DiagnosticsService.Current, Is.Not.Null);
+            var window = EditorWindow.GetWindow<DiagnosticsWindow>(); window.position = new Rect(40, 40, 580, 720); window.Show();
+            var section = typeof(DiagnosticsWindow).GetField("_section", BindingFlags.Instance | BindingFlags.NonPublic);
+            var preferences = typeof(DiagnosticsWindow).GetField("_preferences", BindingFlags.Instance | BindingFlags.NonPublic);
+            const string multiline = "Line 1\nLine 2\nLine 3\nLine 4\nLine 5\nLine 6: a long inspection value that must wrap at narrow width without clipping or hiding its final content.";
+            var registration = ForgeDiagnostics.Register(new ForgeInspection { Owner = "Native layout regression", Id = "Multiline", Label = "Long value", Audience = FORGE_AUDIENCE.DEVELOPER, Read = () => multiline });
+            try
+            {
+                DiagnosticsService.Current.SelectTab(FORGE_AUDIENCE.DEVELOPER);
+                for (int view = 0; view < 5; view++)
+                {
+                    section.SetValue(window, view);
+                    for (int frame = 0; frame < 8; frame++) { window.Repaint(); yield return null; }
+                    Assert.That(preferences.GetValue(window), Is.Not.Null, "The real Odin property tree must be drawn.");
+                    if (view == 3)
+                    {
+                        var style = (GUIStyle)typeof(DiagnosticsWindow).GetField("_inspectionStyle", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window);
+                        float height = (float)typeof(DiagnosticsWindow).GetMethod("InspectionHeight", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { multiline, style, 556f });
+                        Assert.That(style.wordWrap, Is.True);
+                        Assert.That(height, Is.GreaterThan(60), "Multiline inspection values must not be truncated to a fixed forty-pixel field.");
+                    }
+                    // The test runner still fails unexpected warnings/errors. Ordinary God startup logs are allowed.
+                }
+            }
+            finally { registration.Dispose(); window.Close(); }
+        }
+    }
+}

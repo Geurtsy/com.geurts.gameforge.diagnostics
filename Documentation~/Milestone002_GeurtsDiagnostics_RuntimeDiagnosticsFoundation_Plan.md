@@ -1,5 +1,7 @@
 # Milestone 002: Runtime Diagnostics Foundation Plan
 
+> Historical plan, superseded by the complete 0.3.0 integration and current README/setup/command guides. Do not use its earlier APIs or scope limits as current instructions.
+
 **Project:** Geurts Game Forge  
 **Brick:** Brick 001: GeurtsDiagnostics  
 **Milestone:** 002  

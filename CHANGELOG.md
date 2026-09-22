@@ -18,6 +18,23 @@
 
 # Changelog
 
+## [0.3.0] - 2026-09-22
+
+### Added
+- Complete God-owned runtime service and Odin window; actual QC panel, parser, help, suggestions, command policy and explicit audience-preserving response routing.
+- Shared God ForgeLog capture/fallback, explicit Player classification, independent persisted topic/severity filters, colours, display pause and source/context detail expansion.
+- Full application-launch temporary history with sparse filtering indices, bounded loaded pages, unlimited warning, lossless repeat grouping and complete pending-queue shutdown drain.
+- On-demand system-owned health/read-only inspection; game-owned session, sticky cheat/save/zone hooks and an importable real sample. Editor/internal testing override never bypasses host/server authority.
+- Six independent Windows metrics: FPS, process RAM, PC RAM, native GPU utilization, dedicated/shared graphics memory and actual provider ping (zero disconnected).
+- Real QC contract tests, large/threaded history tests and repeated Play Mode tests with both domain-reload modes.
+- Native Odin visual validation, including content-sized multiline inspection values and wrapped owner labels at narrow window widths.
+
+### Changed
+- Targets Unity 6000.3 and requires God 0.5.0 only as a brick dependency; licensed Odin/QC remain required external assets.
+- Old independent manager/logger/settings are inert compatibility surfaces. God owns shared APIs, startup, settings and fallback command restrictions.
+- Replaces provisional 0.3.0 foundation APIs before release. No IDiagnosticsService/DiagnosticsLog public contract is published; use God ForgeLog/ForgeDiagnostics/IForgeGameplaySession.
+- Runtime extends the installed QC UI without modifying vendor sources or introducing a second console. No diagnostic report export exists.
+
 All notable changes to this package should be documented in this file.
 
 ## [0.1.1] - 2026-05-29

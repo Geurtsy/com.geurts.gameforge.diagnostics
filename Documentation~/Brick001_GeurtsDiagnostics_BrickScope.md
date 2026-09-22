@@ -1,5 +1,7 @@
 # Brick 001: GeurtsDiagnostics - Scope Document
 
+> Historical planning record, superseded by the 0.3.0 README/setup/command guides and the authoritative manifest-selected Diagnostics Technique. This file does not direct current implementation or startup.
+
 **Project:** Geurts Game Forge  
 **Brick:** 001  
 **Brick Name:** GeurtsDiagnostics  

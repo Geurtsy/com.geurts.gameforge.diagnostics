@@ -1,27 +1,17 @@
-# Geurts Diagnostics Setup Guide
+# Diagnostics 0.3.0 setup
 
-**Status:** Placeholder for Milestone 001 package skeleton.
+Use Unity 6000.3 with licensed Odin Inspector and Quantum Console imported. Validation uses Unity 6000.3.24f1, Odin 4.0.2.4 and QC 2.6.7. Install Documentation Companion explicitly, God 0.5.0, then standalone Diagnostics 0.3.0. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions.
 
----
+Enable Diagnostics in God's Brick Manager. Build Forge requires managed documentation folder definition 0.11.0 or newer. Run **Tools → Geurts Game Forge → Build Forge**. It configures the installed QC prefab and Diagnostics panel without editing vendor sources. Save dirty target scenes first.
 
-## HUMAN STEPS
+Play from `SCN_BigBang`. Tilde/backquote toggles the single persistent console in all supported builds. Opening it suspends gameplay input maps, not simulation. Assign extra input assets on Developer Console Bridge for input not managed by PlayerInput. Do not add competing EventSystems to destination scenes.
 
-1. Install Quantum Console.
-2. Install Odin Inspector.
-3. Extract this package so it exists at:
+Runtime controls include Player/Developer, display pause, Logs, Topics, Health, Inspect, Overlay, History and gameplay-session controls. Select Topics and severity overrides separately. Use Older/Newer/Latest or scroll boundaries to fetch history. Click a record for source/context/exception details. Responses return to latest Logs from other views without resuming paused ordinary logs.
 
-```text
-Packages/com.geurts.gameforge.diagnostics/
-```
+**Tools → Geurts Game Forge → Diagnostics** opens the Odin window. Opening it never starts another service. Edit Mode checks inspect actual saved project setup read-only; runtime-only checks identify their Play Mode requirement.
 
-4. Open Unity.
-5. Let the project compile.
-6. Send any assembly definition or package import errors back for patching.
+Import **Basic Diagnostics Setup** through Package Manager. Start explicitly using `GeurtsGameForge.Sample.Begin PLAYER_CHOICE`, enable cheats if desired, then switch Developer for `GeurtsGameForge.Sample.AddCoins 5`. Inspect or Save, then End. A new FORBIDDEN session is clean; loading a cheat-marked save preserves its flag. `Sample.Enter Restricted true true` simulates a failed transition without changing current-zone policy.
 
----
+The matching Windows IL2CPP module, C++ tools and supported Windows SDK are needed for IL2CPP builds. Only Editor or explicit `GGF_INTERNAL_TESTS` builds grant testing override; a Development Build flag alone does not.
 
-## Notes
-
-This skeleton intentionally does not include runtime scripts yet.
-
-The next implementation batch should add the first vertical slice only.
+When Diagnostics is absent/stopped, Unity/QC fallback retains logs and only God's verified read-only inventory command is allowed. Storage and unavailable native-counter failures are shown explicitly. Register topics before logging; do not infer that no selected topic means capture failed.

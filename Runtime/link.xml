@@ -1,0 +1,17 @@
+<linker>
+  <!-- Reflection-discovered entry points for stripped players. -->
+  <assembly fullname="Geurts.GameForge.Diagnostics.Runtime">
+    <type fullname="Geurts.GameForge.Diagnostics.DiagnosticsBrick" preserve="all" />
+    <type fullname="Geurts.GameForge.Diagnostics.DiagnosticsCommandGate" preserve="all" />
+    <type fullname="Geurts.GameForge.Diagnostics.DiagnosticsCommandRouter" preserve="all" />
+    <type fullname="Geurts.GameForge.Diagnostics.DiagnosticsExpressionGate" preserve="all" />
+    <type fullname="Geurts.GameForge.Diagnostics.DiagnosticsCommands" preserve="all" />
+    <type fullname="Geurts.GameForge.Diagnostics.DiagnosticsPreferences" preserve="all" />
+    <type fullname="Geurts.GameForge.Diagnostics.DiagnosticsFilter" preserve="all" />
+    <type fullname="Geurts.GameForge.Diagnostics.DiagnosticsTopic" preserve="all" />
+    <type fullname="Geurts.GameForge.Diagnostics.DiagnosticsRecord" preserve="all" />
+  </assembly>
+  <assembly fullname="QFSW.QC">
+    <type fullname="QFSW.QC.QuantumConsole" preserve="all" />
+  </assembly>
+</linker>

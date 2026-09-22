@@ -1,5 +1,7 @@
 # Package Skeleton Notes
 
+> Historical skeleton notes, superseded by the implemented Diagnostics 0.3.0 package. See the current README and setup guide.
+
 ## Package Identity
 
 Technical package name:

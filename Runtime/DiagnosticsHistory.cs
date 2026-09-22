@@ -1,0 +1,100 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using Geurts.GameForge.God;
+using UnityEngine;
+
+namespace Geurts.GameForge.Diagnostics
+{
+    /// <summary>Append-only temporary session history. Sparse indexing keeps record bodies off the managed heap.</summary>
+    public sealed class DiagnosticsHistory : IDisposable
+    {
+        private const int BlockSize = 256;
+        private readonly FileStream _stream;
+        private readonly BinaryWriter _writer;
+        private readonly BinaryReader _reader;
+        private readonly List<Block> _blocks = new List<Block>();
+        private sealed class Block
+        {
+            public long Offset;
+            public readonly Summary Player = new Summary(), Developer = new Summary();
+        }
+        private sealed class Summary
+        {
+            public int Severities;
+            public bool Response;
+            public readonly HashSet<string> Topics = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            public bool Matches(DiagnosticsFilter filter)
+            {
+                if (Response || (filter.Info && (Severities & 1) != 0) || (filter.Warning && (Severities & 2) != 0) || (filter.Error && (Severities & 4) != 0)) return true;
+                foreach (string topic in filter.Topics) if (Topics.Contains(topic)) return true;
+                return false;
+            }
+        }
+        private bool _disposed;
+        public string Path { get; }
+        public long Count { get; private set; }
+        public long Bytes => _stream.Length;
+        /// <summary>Creates a new uniquely named history file; never reuses another launch's log.</summary>
+        public DiagnosticsHistory(string directory)
+        {
+            Directory.CreateDirectory(directory);
+            Path = System.IO.Path.Combine(directory, "GeurtsDiagnostics-" + Guid.NewGuid().ToString("N") + ".session");
+            _stream = new FileStream(Path, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.Read, 65536, FileOptions.DeleteOnClose);
+            _writer = new BinaryWriter(_stream, Encoding.UTF8, true); _reader = new BinaryReader(_stream, Encoding.UTF8, true);
+        }
+        /// <summary>Retains every original occurrence, including repetitions hidden by presentation grouping.</summary>
+        public void Append(DiagnosticsRecord record)
+        {
+            _stream.Position = _stream.Length;
+            if (Count % BlockSize == 0) _blocks.Add(new Block { Offset = _stream.Position });
+            record.Sequence = Count + 1;
+            _writer.Write(JsonUtility.ToJson(record));
+            var summary = record.Audience == FORGE_AUDIENCE.PLAYER ? _blocks[_blocks.Count - 1].Player : _blocks[_blocks.Count - 1].Developer;
+            summary.Severities |= 1 << (int)record.Severity; summary.Response |= record.Response;
+            foreach (string topic in record.Topics) summary.Topics.Add(topic);
+            Count++;
+        }
+        /// <summary>Reads a bounded page of matching records before an exclusive sequence, scanning disk blocks newest first.</summary>
+        public List<DiagnosticsRow> Read(DiagnosticsFilter filter, Geurts.GameForge.God.FORGE_AUDIENCE tab, int limit, long before = long.MaxValue, long pausedAt = long.MaxValue, bool group = false)
+        {
+            _writer.Flush();
+            long end = Math.Min(Count, before - 1);
+            var records = new List<DiagnosticsRecord>();
+            for (int block = (int)((end - 1) / BlockSize); end > 0 && block >= 0; block--)
+            {
+                var index = _blocks[block];
+                // Cheap in-memory block summaries avoid repeatedly deserializing a whole session with no matching logs.
+                if (!index.Player.Matches(filter) && (tab == FORGE_AUDIENCE.PLAYER || !index.Developer.Matches(filter))) continue;
+                _stream.Position = index.Offset;
+                var section = new List<DiagnosticsRecord>(BlockSize);
+                for (long i = (long)block * BlockSize; i < Math.Min(Count, ((long)block + 1) * BlockSize); i++)
+                {
+                    var record = JsonUtility.FromJson<DiagnosticsRecord>(_reader.ReadString());
+                    if (record.Sequence < before && (record.Sequence <= pausedAt || record.Response) && filter.Allows(record, tab)) section.Add(record);
+                }
+                for (int i = section.Count - 1; i >= 0; i--)
+                {
+                    records.Add(section[i]);
+                    if (limit > 0 && records.Count >= limit) break;
+                }
+                if (limit > 0 && records.Count >= limit) break;
+            }
+            records.Reverse();
+            var rows = new List<DiagnosticsRow>();
+            foreach (var record in records)
+            {
+                var previous = rows.Count == 0 ? null : rows[rows.Count - 1];
+                // Adjacent in stored sequence, not merely adjacent after filtering.
+                if (group && previous != null && previous.Record.Sequence + previous.Count == record.Sequence && Same(previous.Record, record)) previous.Count++;
+                else rows.Add(new DiagnosticsRow { Record = record });
+            }
+            return rows;
+        }
+        private static bool Same(DiagnosticsRecord a, DiagnosticsRecord b) => a.Message == b.Message && a.Details == b.Details && a.ContextName == b.ContextName && a.Severity == b.Severity && a.Audience == b.Audience && a.Response == b.Response && string.Join("\u001f", a.Topics) == string.Join("\u001f", b.Topics);
+        /// <summary>Closes and removes this exact temporary session file at application exit.</summary>
+        public void Dispose() { if (_disposed) return; _disposed = true; _writer.Dispose(); _reader.Dispose(); _stream.Dispose(); }
+    }
+}
