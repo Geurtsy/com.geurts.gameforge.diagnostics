@@ -1,6 +1,6 @@
 # Geurts Game Forge Diagnostics
 
-Version **0.4.0**, review candidate. Standalone package `com.geurts.gameforge.diagnostics`; God **0.5.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
+Version **0.4.1**, review candidate. Standalone package `com.geurts.gameforge.diagnostics`; God **0.5.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
 Diagnostics extends the real Quantum Console with Player/Developer tabs, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its Odin Editor window shares the same God-owned service.
 
@@ -33,4 +33,4 @@ Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, 
 
 Testing override is compiled only for Editor or `GGF_INTERNAL_TESTS`, visibly labelled, and never bypasses host/server authority. Developer tab alone grants no override. Ending gameplay releases Diagnostics' owned simulation pause without cleaning old saves.
 
-Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this unreleased update is 0.4.0.
+Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this unreleased update is 0.4.1.

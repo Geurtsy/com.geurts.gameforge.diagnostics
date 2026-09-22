@@ -18,6 +18,11 @@
 
 # Changelog
 
+## [0.4.1] - 2026-09-22
+
+### Fixed
+- Replaced the performance overlay's unsupported Unicode resize-grip glyph with a font-safe ASCII label, preventing repeated TextMesh Pro missing-glyph warnings with Quantum Console's bundled font.
+
 ## [0.4.0] - 2026-09-22
 
 ### Added
