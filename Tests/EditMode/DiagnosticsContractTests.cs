@@ -225,6 +225,11 @@ namespace Geurts.GameForge.Diagnostics.Tests
             preferences.OverlayPosition = new Vector2(float.NaN, 0); preferences.OverlaySize = new Vector2(10, float.PositiveInfinity); preferences.Validate();
             Assert.That(preferences.OverlayPosition, Is.EqualTo(new Vector2(-16, -16))); Assert.That(preferences.OverlaySize, Is.EqualTo(new Vector2(410, 210)));
         }
+        [Test] public void OverlayResizeGripUsesFontSafeBasicAscii()
+        {
+            Assert.That(DiagnosticsConsolePanel.ResizeGripLabel, Is.EqualTo("//"));
+            Assert.That(DiagnosticsConsolePanel.ResizeGripLabel.All(character => character >= ' ' && character <= '~'), Is.True);
+        }
         private sealed class Network : IForgeNetworkContext { public bool Host, Connected; public bool IsConnected => Connected; public bool HasHostAuthority => Host; public int PingMilliseconds => 47; }
     }
 }

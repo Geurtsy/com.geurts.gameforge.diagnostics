@@ -15,6 +15,7 @@ namespace Geurts.GameForge.Diagnostics
     /// <summary>Owned extension inside the existing Quantum Console canvas, scroll view and input. Never creates a second console.</summary>
     public sealed class DiagnosticsConsolePanel : MonoBehaviour
     {
+        internal const string ResizeGripLabel = "//";
         [SerializeField, Tooltip("The existing licensed Quantum Console configured by Build Forge.")] private QuantumConsole _console;
         [SerializeField, Tooltip("The existing console presentation container.")] private RectTransform _container;
         [SerializeField, Tooltip("The existing console scroll view used for paged history.")] private ScrollRect _scroll;
@@ -86,7 +87,7 @@ namespace Geurts.GameForge.Diagnostics
             AddOverlayHandle("Move performance overlay", _overlay, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -22), new Vector2(0, 0),
                 new Color(.12f, .35f, .43f, .72f), "Performance · drag", null, MoveOverlay);
             AddOverlayHandle("Resize performance overlay", _overlay, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(22, 22),
-                new Color(.35f, .48f, .54f, .9f), "↙", BeginResize, ResizeOverlay);
+                new Color(.35f, .48f, .54f, .9f), ResizeGripLabel, BeginResize, ResizeOverlay);
             ApplyOverlayLayout(true);
             _console.OnLog += CaptureConsole;
             _service.Changed += Changed; _service.ResponseReceived += ShowResponse; _dirty = true;
