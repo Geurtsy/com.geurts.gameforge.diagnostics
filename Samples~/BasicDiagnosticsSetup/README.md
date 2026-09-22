@@ -1,6 +1,6 @@
 # Basic Diagnostics Setup Sample
 
-Importable game-owned Diagnostics 0.4.1 integration sample. Its only brick dependency is God; session functionality requests the optional IForgeGameplaySession capability.
+Importable game-owned Diagnostics 0.4.2 integration sample. Its only brick dependency is God; session functionality requests the optional IForgeGameplaySession capability.
 
 Import through Package Manager, enable Diagnostics and the sample in Brick Manager, and run Build Forge. Start from BigBang. In QC use `GeurtsGameForge.Sample.Begin PLAYER_CHOICE`, `GeurtsGameForge.Diagnostics.EnableCheats`, switch Developer, then `GeurtsGameForge.Sample.AddCoins 5`. Inspect shows real coins and zone; Health runs the sample's actual invariant. DeepHealth requires cheats for its coin-grant check.
 

@@ -165,8 +165,29 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(_executions, Is.EqualTo(1));
             string playerHelp = (string)DiagnosticsCommandRouter.InvokeForResult("help");
             Assert.That(playerHelp, Does.Contain("GGF.Tests.PlayerEcho")); Assert.That(playerHelp, Does.Not.Contain("GGF.Tests.DeveloperEcho"));
+            string[] playerHelpLines = playerHelp.Split('\n').Select(line => line.TrimEnd('\r')).ToArray();
+            Assert.That(playerHelpLines[0], Is.EqualTo("Commands:"));
+            Assert.That(playerHelpLines, Does.Contain("GGF.Tests.PlayerEcho"));
+            Assert.That(playerHelpLines.Any(line => line.StartsWith("GGF.Tests.PlayerEcho ", StringComparison.Ordinal)), Is.False,
+                "Each Help command name must occupy its own line; signatures and descriptions belong on indented lines below it.");
+            int playerCommandLine = Array.IndexOf(playerHelpLines, "GGF.Tests.PlayerEcho");
+            Assert.That(playerCommandLine, Is.GreaterThanOrEqualTo(0));
+            Assert.That(playerHelpLines[playerCommandLine + 1], Does.StartWith("  "));
             Assert.That(Assert.Throws<Exception>(() => DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.Unclassified")).Message, Does.Contain("no Game Forge policy"));
             service.SelectTab(FORGE_AUDIENCE.DEVELOPER);
+            string developerHelp = (string)DiagnosticsCommandRouter.InvokeForResult("help GGF.Tests");
+            string[] developerHelpLines = developerHelp.Split('\n').Select(line => line.TrimEnd('\r')).ToArray();
+            Assert.That(developerHelpLines, Does.Contain("GGF.Tests.PlayerEcho"));
+            Assert.That(developerHelpLines, Does.Contain("GGF.Tests.DeveloperEcho"));
+            Assert.That(developerHelpLines.Where(line => line.StartsWith("GGF.Tests.", StringComparison.Ordinal)).Distinct().Count(),
+                Is.EqualTo(developerHelpLines.Count(line => line.StartsWith("GGF.Tests.", StringComparison.Ordinal))));
+            string filteredHelp = (string)DiagnosticsCommandRouter.InvokeForResult("help GGF.Tests.PlayerEcho");
+            string[] filteredHelpLines = filteredHelp.Split('\n').Select(line => line.TrimEnd('\r')).ToArray();
+            int filteredCommandLine = Array.IndexOf(filteredHelpLines, "GGF.Tests.PlayerEcho");
+            Assert.That(filteredHelpLines[0], Is.EqualTo("Commands:"));
+            Assert.That(filteredCommandLine, Is.GreaterThan(0));
+            Assert.That(filteredHelpLines[filteredCommandLine + 1], Does.StartWith("  Parameters: text [PLAYER]"));
+            Assert.That((string)DiagnosticsCommandRouter.InvokeForResult("help GGF.Tests.DoesNotExist"), Does.StartWith("No permitted commands match"));
             Assert.That(DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.DeveloperEcho permitted"), Is.EqualTo("permitted"));
             Assert.That(Assert.Throws<Exception>(() => DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.DeveloperEcho {GeurtsGameForge.Diagnostics.SelectTab PLAYER}")).Message, Does.Contain("Nested command"));
             Assert.That(service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.DEVELOPER));
