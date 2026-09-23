@@ -18,6 +18,12 @@
 
 # Changelog
 
+## [0.4.3] - 2026-09-23
+
+### Changed
+- Restyled the Forge Diagnostics Editor window with dark panels, green accents and sci-fi dashboard presentation.
+- Preserved the existing Odin preferences, God-owned service, audience filters, history, health and read-only inspection workflows.
+
 ## [0.4.2] - 2026-09-22
 
 ### Changed

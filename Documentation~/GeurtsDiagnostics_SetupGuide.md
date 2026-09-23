@@ -1,6 +1,6 @@
-# Diagnostics 0.4.2 setup
+# Diagnostics 0.4.3 setup
 
-Use Unity 6000.3 with licensed Odin Inspector and Quantum Console imported. Validation uses Unity 6000.3.24f1, Odin 4.0.2.4 and QC 2.6.7. Install Documentation Companion explicitly, God 0.5.0, then standalone Diagnostics 0.4.2. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions.
+Use Unity 6000.3 with licensed Odin Inspector and Quantum Console imported. Validation uses Unity 6000.3.24f1, Odin 4.0.2.4 and QC 2.6.7. Install Documentation Companion explicitly, God 0.5.0, then standalone Diagnostics 0.4.3. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions.
 
 The performance overlay fits enabled metric content automatically. Drag its top bar to reposition it or drag the bottom-left grip to choose a manual size. Manual layout persists; use the Overlay view's auto-fit toggle or reset action to return to content-sized defaults.
 
@@ -10,7 +10,7 @@ Play from `SCN_BigBang`. Tilde/backquote toggles the single persistent console i
 
 Runtime controls include Player/Developer, display pause, Logs, Topics, Health, Inspect, Overlay, History and gameplay-session controls. Select Topics and severity overrides separately. Use Older/Newer/Latest or scroll boundaries to fetch history. Click a record for source/context/exception details. Responses return to latest Logs from other views without resuming paused ordinary logs.
 
-**Tools → Geurts Game Forge → Diagnostics** opens the Odin window. Opening it never starts another service. Edit Mode checks inspect actual saved project setup read-only; runtime-only checks identify their Play Mode requirement.
+**Tools → Geurts Game Forge → Diagnostics** opens the dark sci-fi Odin window with green accents. Its Logs, Preferences, Health, Inspect and Session sections share the existing Diagnostics service and settings. Opening it never starts another service. Edit Mode checks inspect actual saved project setup read-only; runtime-only checks identify their Play Mode requirement.
 
 Import **Basic Diagnostics Setup** through Package Manager. Start explicitly using `GeurtsGameForge.Sample.Begin PLAYER_CHOICE`, enable cheats if desired, then switch Developer for `GeurtsGameForge.Sample.AddCoins 5`. Inspect or Save, then End. A new FORBIDDEN session is clean; loading a cheat-marked save preserves its flag. `Sample.Enter Restricted true true` simulates a failed transition without changing current-zone policy.
 
