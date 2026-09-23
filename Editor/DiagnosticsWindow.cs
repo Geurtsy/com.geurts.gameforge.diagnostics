@@ -6,6 +6,7 @@ using Geurts.GameForge.God;
 using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEngine;
+using DiagnosticsEditorTheme = Geurts.GameForge.God.Editor.ForgeEditorTheme;
 
 namespace Geurts.GameForge.Diagnostics.Editor
 {
@@ -41,14 +42,15 @@ namespace Geurts.GameForge.Diagnostics.Editor
             EditorGUI.DrawRect(new Rect(0, 0, position.width, position.height), DiagnosticsEditorTheme.Background);
             var current = DiagnosticsService.Current;
             if (_service != current) { _preferences?.Dispose(); _service = current; _preferences = current == null ? null : PropertyTree.Create(current.Preferences); _revision = -1; }
+            using (_theme.Scope())
             using (new EditorGUILayout.VerticalScope(_theme.Window))
             {
                 Header();
                 if (_service == null)
                 {
                     _theme.Heading("00", "Awaiting Diagnostics", "The shared service is currently offline.");
-                    _theme.Notice("Enable Diagnostics", "Open God's Brick Manager and enable Geurts Game Forge Diagnostics. This window uses the existing God-owned service.", DiagnosticsEditorTheme.Green);
-                    if (GUILayout.Button("Open Brick Manager", _theme.Button)) EditorApplication.ExecuteMenuItem("Tools/Geurts Game Forge/Brick Manager");
+                    _theme.Notice("Enable Diagnostics", "Open Game Forge God and enable Geurts Game Forge Diagnostics. This window uses the existing God-owned service.", DiagnosticsEditorTheme.Green);
+                    if (GUILayout.Button("Open Game Forge God", _theme.Button)) EditorApplication.ExecuteMenuItem("Tools/Geurts Game Forge/Game Forge God");
                     return;
                 }
                 Channels();
@@ -165,7 +167,9 @@ namespace Geurts.GameForge.Diagnostics.Editor
                     var rect = new Rect(0, top, width, heights[i]);
                     bool expanded = _expanded.Contains(_rows[i].Record.Sequence);
                     EditorGUI.DrawRect(rect, expanded || rect.Contains(Event.current.mousePosition) ? DiagnosticsEditorTheme.Raised : i % 2 == 0 ? DiagnosticsEditorTheme.Panel : DiagnosticsEditorTheme.Background);
-                    EditorGUI.DrawRect(new Rect(0, top + 6, 2, heights[i] - 12), DiagnosticsEditorTheme.Severity(_rows[i].Record.Severity));
+                    var severity = _rows[i].Record.Severity;
+                    Color accent = severity == FORGE_SEVERITY.ERROR ? DiagnosticsEditorTheme.Error : severity == FORGE_SEVERITY.WARNING ? DiagnosticsEditorTheme.Warning : Color.white;
+                    EditorGUI.DrawRect(new Rect(0, top + 6, 2, heights[i] - 12), accent);
                     if (GUI.Button(rect, text[i], _logStyle)) { long id = _rows[i].Record.Sequence; if (!_expanded.Add(id)) _expanded.Remove(id); Repaint(); }
                 }
                 top += heights[i] + 2;

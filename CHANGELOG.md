@@ -18,11 +18,14 @@
 
 # Changelog
 
-## [0.4.3] - 2026-09-23
+## [0.5.0] - 2026-09-23
 
 ### Changed
 - Restyled the Forge Diagnostics Editor window with dark panels, green accents and sci-fi dashboard presentation.
 - Preserved the existing Odin preferences, God-owned service, audience filters, history, health and read-only inspection workflows.
+- Incorporated the unpublished 0.4.3 Editor restyle into this release and replaced its private theme with God's shared public `ForgeEditorTheme` API and styles.
+- Applied God's `ForgeThemedEditor` base to Forge-owned Diagnostics inspectors while retaining Odin configuration and validation. Runtime/player and game-authored UI are unchanged by the Editor theme.
+- Raised the only brick dependency to God 0.9.0, which introduces the shared Editor APIs. Package, runtime brick and importable sample report Diagnostics 0.5.0.
 
 ## [0.4.2] - 2026-09-22
 

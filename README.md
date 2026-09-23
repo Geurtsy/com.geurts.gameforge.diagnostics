@@ -1,12 +1,12 @@
 # Geurts Game Forge Diagnostics
 
-Version **0.4.3**, review candidate. Standalone package `com.geurts.gameforge.diagnostics`; God **0.5.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
+Version **0.5.0**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.9.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
-Diagnostics extends the real Quantum Console with Player/Developer tabs, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its Odin Editor window shares the same God-owned service and uses a dark sci-fi interface with green accents.
+Diagnostics extends the real Quantum Console with Player/Developer tabs, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its Odin Editor window shares the same God-owned service and uses the shared dark sci-fi interface with green accents. Editor windows reuse God's public `ForgeEditorTheme`; Forge-owned inspectors use its `ForgeThemedEditor` base, preserving Odin configuration and validation. This Editor theme does not redesign runtime or game-authored UI.
 
 ## Start here
 
-Import the licensed tools, install Documentation Companion, God, then this package using verified release sources or exact review commits. Enable Diagnostics in **Tools → Geurts Game Forge → Brick Manager**, then run **Build Forge**. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
+Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God from `https://github.com/Geurtsy/com.geurts.gameforge.god.git#main`, followed by Diagnostics from `https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#main`. Use the authoritative catalogue's immutable source when selecting a specific release. Enable Diagnostics in **Tools → Geurts Game Forge → Game Forge God**. For **Build Forge** setup, install the optional Documentation Companion and acquire the documentation snapshot through Game Forge God's separate package/content actions. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
 
 Read the [Setup guide](Documentation~/GeurtsDiagnostics_SetupGuide.md) and [Command reference](Documentation~/GeurtsDiagnostics_CommandReference.md). Generic integration contracts belong to the authoritative documentation repository's manifest-selected Diagnostics Technique.
 
@@ -33,4 +33,4 @@ Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, 
 
 Testing override is compiled only for Editor or `GGF_INTERNAL_TESTS`, visibly labelled, and never bypasses host/server authority. Developer tab alone grants no override. Ending gameplay releases Diagnostics' owned simulation pause without cleaning old saves.
 
-Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this unreleased update is 0.4.3.
+Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this version is 0.5.0.
