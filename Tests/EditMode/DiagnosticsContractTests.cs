@@ -251,6 +251,63 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(DiagnosticsConsolePanel.ResizeGripLabel, Is.EqualTo("//"));
             Assert.That(DiagnosticsConsolePanel.ResizeGripLabel.All(character => character >= ' ' && character <= '~'), Is.True);
         }
+        /// <summary>Loading pre-slider settings retains the former overlay opacity and all saved layout choices.</summary>
+        [TestCase(false)]
+        [TestCase(true)]
+        public void LegacyOverlaySettingsKeepDefaultTransparencyThroughGodStore(bool exportedDefaults)
+        {
+            var record = new BrickSettingsRecord
+            {
+                id = DiagnosticsBrick.PackageId, enabled = false,
+                json = "{\"FramesPerSecond\":true,\"OverlayAutoSize\":false,\"OverlayPosition\":{\"x\":-120,\"y\":-80},\"OverlaySize\":{\"x\":360,\"y\":140}}"
+            };
+            string path = Path.Combine(_directory, DiagnosticsBrick.PackageId + ".json");
+            string legacy = JsonUtility.ToJson(record);
+            if (!exportedDefaults) File.WriteAllText(path, legacy);
+            var store = new BrickSettingsStore(_directory, new BrickSettingsBundle { bricks = exportedDefaults ? new[] { record } : Array.Empty<BrickSettingsRecord>() });
+
+            var preferences = store.Load<DiagnosticsPreferences>(DiagnosticsBrick.PackageId);
+            Assert.That(preferences.OverlayBackgroundTransparency, Is.EqualTo(12), "God's load must retain the new field initializer when old JSON omits it.");
+            preferences.Validate();
+
+            Assert.That(preferences.OverlayBackgroundTransparency, Is.EqualTo(12));
+            Assert.That(preferences.FramesPerSecond, Is.True); Assert.That(preferences.OverlayAutoSize, Is.False);
+            Assert.That(preferences.OverlayPosition, Is.EqualTo(new Vector2(-120, -80))); Assert.That(preferences.OverlaySize, Is.EqualTo(new Vector2(360, 140)));
+            Assert.That(store.Read(DiagnosticsBrick.PackageId).enabled, Is.False);
+            if (exportedDefaults) Assert.That(File.Exists(path), Is.False, "Reading exported defaults must not create an override.");
+            else Assert.That(File.ReadAllText(path), Is.EqualTo(legacy), "Loading an older record must not rewrite it.");
+        }
+        /// <summary>The shared store preserves deliberate transparency endpoints and fractional Editor choices.</summary>
+        [TestCase(0f)]
+        [TestCase(37.5f)]
+        [TestCase(100f)]
+        public void OverlayTransparencyPersistsThroughFreshGodStore(float value)
+        {
+            var store = new BrickSettingsStore(_directory);
+            var preferences = store.Load<DiagnosticsPreferences>(DiagnosticsBrick.PackageId);
+            Assert.That(preferences.OverlayBackgroundTransparency, Is.EqualTo(12));
+            store.SetEnabled(DiagnosticsBrick.PackageId, false);
+            preferences.OverlayBackgroundTransparency = value;
+            store.Save(DiagnosticsBrick.PackageId, preferences);
+
+            var reloaded = new BrickSettingsStore(_directory).Load<DiagnosticsPreferences>(DiagnosticsBrick.PackageId);
+            reloaded.Validate();
+
+            Assert.That(reloaded.OverlayBackgroundTransparency, Is.EqualTo(value));
+            Assert.That(store.Read(DiagnosticsBrick.PackageId).enabled, Is.False, "An appearance preference must not enable its brick.");
+        }
+        /// <summary>Malformed transparency values cannot create invalid UI alpha values.</summary>
+        [TestCase(-10f, 0f)]
+        [TestCase(110f, 100f)]
+        [TestCase(float.NaN, 12f)]
+        [TestCase(float.PositiveInfinity, 12f)]
+        [TestCase(float.NegativeInfinity, 12f)]
+        public void OverlayTransparencyRepairsInvalidValues(float value, float expected)
+        {
+            var preferences = new DiagnosticsPreferences { OverlayBackgroundTransparency = value };
+            preferences.Validate();
+            Assert.That(preferences.OverlayBackgroundTransparency, Is.EqualTo(expected));
+        }
         private sealed class Network : IForgeNetworkContext { public bool Host, Connected; public bool IsConnected => Connected; public bool HasHostAuthority => Host; public int PingMilliseconds => 47; }
     }
 }
