@@ -18,6 +18,14 @@
 
 # Changelog
 
+## [0.5.1] - 2026-09-24
+
+### Changed
+- Grouped Player/Developer under Channel, separated content Views from Logs actions, and added contextual explanations and distinct green selected states on a dark runtime toolbar.
+- Renamed the visible Topics and Overlay views to Filters and Metrics, and made display pause and log paging states explicit.
+- Added a console-scoped Fullscreen/Restore button with native zoom support, display-resize handling and restoration of window geometry and native drag controls.
+- Kept the native resize grip, command permissions, ongoing log capture, severity colours and vendor assets intact. Diagnostics styling and geometry are released when its panel detaches.
+
 ## [0.5.0] - 2026-09-23
 
 ### Changed

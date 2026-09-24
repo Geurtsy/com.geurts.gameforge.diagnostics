@@ -17,7 +17,7 @@ namespace Geurts.GameForge.Diagnostics.Sample
         private string _zone = "Menu";
         public string Id => "com.geurts.gameforge.diagnosticssample";
         public string DisplayName => "Geurts Game Forge Diagnostics integration sample";
-        public string Version => "0.5.0";
+        public string Version => "0.5.1";
         public string[] Dependencies => new[] { BrickHost.GodId };
         private static IForgeGameplaySession Session
         {

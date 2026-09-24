@@ -1,0 +1,8 @@
+{
+  "name": "Geurts.GameForge.Diagnostics.PlayModeTests",
+  "references": ["Geurts.GameForge.Diagnostics.Runtime", "Geurts.GameForge.God", "QFSW.QC", "QFSW.QC.UI", "Unity.ugui", "Unity.TextMeshPro", "Unity.InputSystem"],
+  "includePlatforms": [],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
