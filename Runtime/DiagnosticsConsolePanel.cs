@@ -13,7 +13,7 @@ using UnityEngine.UI;
 namespace Geurts.GameForge.Diagnostics
 {
     /// <summary>Owned extension inside the existing Quantum Console canvas, scroll view and input. Never creates a second console.</summary>
-    public sealed class DiagnosticsConsolePanel : MonoBehaviour
+    public sealed partial class DiagnosticsConsolePanel : MonoBehaviour
     {
         internal const string ResizeGripLabel = "//";
         [SerializeField, Tooltip("The existing licensed Quantum Console configured by Build Forge.")] private QuantumConsole _console;
@@ -56,20 +56,7 @@ namespace Geurts.GameForge.Diagnostics
             _oldContent = _scroll.content; _oldContentActive = _oldContent.gameObject.activeSelf;
             _viewportFrame = (RectTransform)_scroll.viewport.parent; _oldOffsetMin = _viewportFrame.offsetMin; _oldOffsetMax = _viewportFrame.offsetMax;
             // QC owns the container's VerticalLayoutGroup and input bar. Reserve only its inner viewport.
-            _header = Rect("Diagnostics controls", _scroll.transform); _header.anchorMin = new Vector2(0, 1); _header.anchorMax = Vector2.one;
-            _header.pivot = new Vector2(.5f, 1); _header.offsetMin = new Vector2(12, -126); _header.offsetMax = new Vector2(-40, -12);
-            Background(_header, new Color(.055f, .065f, .08f, .98f));
-            var top = Horizontal(_header, 0, 32);
-            AddButton(top, "Player", () => Switch(FORGE_AUDIENCE.PLAYER)); AddButton(top, "Developer", () => Switch(FORGE_AUDIENCE.DEVELOPER));
-            AddButton(top, "Pause/resume", () => { _service.PauseDisplay(!_service.DisplayPaused); });
-            AddButton(top, "Session", () => Show("Session"));
-            var views = Horizontal(_header, 34, 30);
-            foreach (string name in new[] { "Logs", "Topics", "Health", "Inspect", "Overlay", "History" }) { string view = name; AddButton(views, view, () => Show(view)); }
-            var controls = Horizontal(_header, 66, 26);
-            AddButton(controls, "Older", Older); AddButton(controls, "Newer", Newer); AddButton(controls, "Latest", Latest);
-            AddButton(controls, "Help", () => _console.InvokeCommand("GeurtsGameForge.Diagnostics.Help"));
-            _status = Label(_header, ""); var statusRect = (RectTransform)_status.transform; statusRect.anchorMin = new Vector2(0, 0); statusRect.anchorMax = new Vector2(1, 0); statusRect.pivot = Vector2.zero; statusRect.sizeDelta = new Vector2(0, 20); _status.fontSize = 12;
-            _viewportFrame.offsetMax = new Vector2(_oldOffsetMax.x, Mathf.Min(_oldOffsetMax.y, -138));
+            BuildToolbar();
             _oldContent.gameObject.SetActive(false);
             _content = Rect("Diagnostics virtual history", _scroll.viewport); _content.anchorMin = new Vector2(0, 1); _content.anchorMax = Vector2.one; _content.pivot = new Vector2(.5f, 1); _content.sizeDelta = Vector2.zero;
             _scroll.content = _content; _scroll.onValueChanged.AddListener(Scrolled);
@@ -85,9 +72,9 @@ namespace Geurts.GameForge.Diagnostics
             _overlay.SetAsLastSibling();
             var overlayRect = (RectTransform)_overlayText.transform; overlayRect.offsetMin = new Vector2(10, 8); overlayRect.offsetMax = new Vector2(-10, -25);
             AddOverlayHandle("Move performance overlay", _overlay, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -22), new Vector2(0, 0),
-                new Color(.12f, .35f, .43f, .72f), "Performance · drag", null, MoveOverlay);
+                new Color(.16f, .34f, .25f, .95f), "Performance · drag", null, MoveOverlay);
             AddOverlayHandle("Resize performance overlay", _overlay, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(22, 22),
-                new Color(.35f, .48f, .54f, .9f), ResizeGripLabel, BeginResize, ResizeOverlay);
+                Accent, ResizeGripLabel, BeginResize, ResizeOverlay);
             ApplyOverlayLayout(true);
             _console.OnLog += CaptureConsole;
             _service.Changed += Changed; _service.ResponseReceived += ShowResponse; _dirty = true;
@@ -98,6 +85,7 @@ namespace Geurts.GameForge.Diagnostics
             if (_service == null) return;
             _service.Changed -= Changed; _service.ResponseReceived -= ShowResponse; _console.OnLog -= CaptureConsole; _scroll.onValueChanged.RemoveListener(Scrolled);
             if (_oldContent) { _scroll.content = _oldContent; _oldContent.gameObject.SetActive(_oldContentActive); }
+            ReleaseToolbar();
             _viewportFrame.offsetMin = _oldOffsetMin; _viewportFrame.offsetMax = _oldOffsetMax;
             if (_content) Destroy(_content.gameObject); if (_header) Destroy(_header.gameObject); if (_overlay) Destroy(_overlay.gameObject);
             _pool.Clear(); _controls.Clear(); _entries.Clear(); _newer.Clear(); _expanded.Clear(); _before = long.MaxValue;
@@ -127,6 +115,7 @@ namespace Geurts.GameForge.Diagnostics
             _overlay.gameObject.SetActive(overlay.Length > 0); _overlayText.text = overlay;
             if (overlay.Length > 0) ApplyOverlayLayout(overlay != _overlayLayoutText);
             if (!_console.IsActive) return;
+            RefreshToolbarLayout();
             if (Mathf.Abs(_lastWidth - _scroll.viewport.rect.width) > .5f) { _lastWidth = _scroll.viewport.rect.width; _dirty = true; }
             if (_revision != _service.Revision || _dirty || _view == "Inspect" || (_view == "Health" && _service.Checking)) Rebuild();
         }
@@ -150,19 +139,12 @@ namespace Geurts.GameForge.Diagnostics
             bool atLatest = _scroll.verticalNormalizedPosition < .03f;
             _entries.Clear(); _dirty = false; _revision = _service.Revision;
             var p = _service.Preferences; var filter = p.Filter;
-            foreach (var control in _controls)
-            {
-                bool selected = control.Key == _view || string.Equals(control.Key, p.LastTab.ToString(), StringComparison.OrdinalIgnoreCase);
-                control.Value.GetComponent<Image>().color = selected ? new Color(.12f, .35f, .43f, 1) : new Color(.11f, .13f, .16f, .95f);
-            }
-            _controls["Pause/resume"].GetComponentInChildren<TextMeshProUGUI>().text = _service.DisplayPaused ? "Resume logs" : "Pause logs";
-            _status.text = p.LastTab + " · " + (_service.DisplayPaused ? "DISPLAY PAUSED — still recording" : "Live capture") + " · " + _service.History.Count + " retained · " + (p.LoadedHistoryLimit < 0 ? "UNLIMITED loaded — performance warning" : "loaded cap " + p.LoadedHistoryLimit) + (_service.StorageError == null ? "" : " · STORAGE FAILED");
             if (_service.StorageError != null) EntryText(_service.StorageError);
             if (_service.SettingsError != null) EntryText(_service.SettingsError);
             if (_view == "Logs")
             {
                 var rows = _service.ReadPage(_before); _first = rows.Count == 0 ? 0 : rows[0].Record.Sequence;
-                if (rows.Count == 0) EntryText("No matching records. Choose Topics or severity overrides. Player shows only explicitly Player-classified messages; command responses stay visible.");
+                if (rows.Count == 0) EntryText("No matching records. Open Filters to choose topics or severity overrides. Player shows only explicitly Player-classified messages; command responses stay visible.");
                 foreach (var row in rows)
                 {
                     var record = row.Record; bool expanded = _expanded.Contains(record.Sequence);
@@ -244,6 +226,7 @@ namespace Geurts.GameForge.Diagnostics
             if (_view != "Logs" && _resetScroll) { _scroll.verticalNormalizedPosition = 1; _resetScroll = false; }
             else if (_movingPage) { _scroll.verticalNormalizedPosition = .5f; _movingPage = false; }
             else if (atLatest && _before == long.MaxValue) _scroll.verticalNormalizedPosition = 0;
+            UpdateToolbarState();
             DrawVisible();
         }
         private void Try(Action action) { try { action(); } catch (Exception error) { _service.Response(error.Message); } _dirty = true; }
@@ -291,18 +274,14 @@ namespace Geurts.GameForge.Diagnostics
         private TextMeshProUGUI Label(RectTransform parent, string text)
         {
             var rect = Rect("Label", parent); rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = new Vector2(6, 3); rect.offsetMax = new Vector2(-6, -3);
-            var label = rect.gameObject.AddComponent<TextMeshProUGUI>(); label.font = _nativeText.font; label.fontSize = 15; label.text = text; label.color = Color.white; label.richText = true; label.raycastTarget = false; label.alignment = TextAlignmentOptions.MidlineLeft; return label;
-        }
-        private RectTransform Horizontal(RectTransform parent, float top, float height)
-        {
-            var rect = Rect("Controls", parent); rect.anchorMin = new Vector2(0, 1); rect.anchorMax = Vector2.one; rect.pivot = new Vector2(.5f, 1); rect.anchoredPosition = new Vector2(0, -top); rect.sizeDelta = new Vector2(0, height);
-            var layout = rect.gameObject.AddComponent<HorizontalLayoutGroup>(); layout.childForceExpandWidth = true; layout.childControlWidth = true; layout.childControlHeight = true; layout.spacing = 4; return rect;
+            var label = rect.gameObject.AddComponent<TextMeshProUGUI>(); label.font = _nativeText.font; label.fontSize = 15; label.text = text; label.color = Text; label.richText = true; label.raycastTarget = false; label.isOrthographic = true; label.textWrappingMode = TextWrappingModes.Normal; label.alignment = TextAlignmentOptions.MidlineLeft; return label;
         }
         private Button AddButton(RectTransform parent, string title, Action action)
         {
-            var rect = Rect(title.Length == 0 ? "Virtual row" : title, parent); Background(rect, new Color(.11f, .13f, .16f, .95f)); var button = rect.gameObject.AddComponent<Button>();
+            var rect = Rect(title.Length == 0 ? "Virtual row" : title, parent); Background(rect, Color.white); var button = rect.gameObject.AddComponent<Button>();
+            button.colors = ButtonColours(false);
             var label = Label(rect, title); label.alignment = TextAlignmentOptions.MidlineLeft;
-            if (title.Length > 0) { _controls[title] = button; label.enableAutoSizing = true; label.fontSizeMin = 12; label.fontSizeMax = 15; }
+            if (title.Length > 0) { _controls[title] = button; label.enableAutoSizing = true; label.fontSizeMin = 12; label.fontSizeMax = 16; label.alignment = TextAlignmentOptions.Center; }
             if (action != null) button.onClick.AddListener(() => Try(action)); return button;
         }
         private void AddOverlayHandle(string name, RectTransform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax,
