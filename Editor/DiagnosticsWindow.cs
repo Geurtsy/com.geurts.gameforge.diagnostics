@@ -21,8 +21,17 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private long _before = long.MaxValue;
         private int _revision = -1, _section;
         private Vector2 _scroll;
-        private GUIStyle _logStyle, _inspectionStyle, _inspectionTitleStyle;
+        private GUIStyle _logStyle, _inspectionStyle, _inspectionTitleStyle, _selectionStyle;
+        private string _selectionText;
+        private DiagnosticsConsoleText.SelectionScope _selectionScope;
+        private DiagnosticsService _selectionOwner;
+        private long _selectionBefore;
+        private Vector2 _selectionScroll;
+        private bool _focusSelection;
+        private float _selectionWidth = -1, _selectionHeight;
+        private GUIContent _selectionContent;
         private DiagnosticsEditorTheme _theme;
+        private const string SelectionControlName = "ForgeDiagnosticsTextSelection";
         private static readonly string[] Sections = { "Logs", "Preferences", "Health", "Inspect", "Session" };
         [MenuItem("Tools/Geurts Game Forge/Diagnostics", priority = 20)]
         private static void Open() { GetWindow<DiagnosticsWindow>("Forge Diagnostics").Show(); }
@@ -30,7 +39,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
         protected override void OnDisable()
         {
             _preferences?.Dispose(); _preferences = null; _service = null;
-            _theme?.Dispose(); _theme = null; _logStyle = _inspectionStyle = _inspectionTitleStyle = null;
+            EndTextSelection();
+            _theme?.Dispose(); _theme = null; _logStyle = _inspectionStyle = _inspectionTitleStyle = _selectionStyle = null;
             base.OnDisable();
         }
         private void OnInspectorUpdate() { if (_service != DiagnosticsService.Current || (_service != null && (_service.Revision != _revision || _section == 3 || _service.Checking))) Repaint(); }
@@ -41,7 +51,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
             _logStyle = _theme.Log; _inspectionStyle = _theme.Inspection; _inspectionTitleStyle = _theme.Section;
             EditorGUI.DrawRect(new Rect(0, 0, position.width, position.height), DiagnosticsEditorTheme.Background);
             var current = DiagnosticsService.Current;
-            if (_service != current) { _preferences?.Dispose(); _service = current; _preferences = current == null ? null : PropertyTree.Create(current.Preferences); _revision = -1; }
+            if (_service != current) { EndTextSelection(); _preferences?.Dispose(); _service = current; _preferences = current == null ? null : PropertyTree.Create(current.Preferences); _revision = -1; }
+            ValidateTextSelection();
             using (_theme.Scope())
             using (new EditorGUILayout.VerticalScope(_theme.Window))
             {
@@ -100,6 +111,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
                     bool selected = (int)_service.Preferences.LastTab == i;
                     if (GUILayout.Button(i == 0 ? "Player" : "Developer", selected ? _theme.SelectedButton : _theme.Button, GUILayout.Height(30), GUILayout.Width(90)) && !selected)
                     {
+                        EndTextSelection();
                         _service.SelectTab((FORGE_AUDIENCE)i); _before = long.MaxValue; _newer.Clear(); _revision = -1; _scroll = Vector2.zero;
                     }
                 }
@@ -116,7 +128,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 for (int i = 0; i < Sections.Length; i++)
                     if (GUILayout.Button(Sections[i], _section == i ? _theme.SelectedButton : _theme.Button, GUILayout.Height(34)))
                     {
-                        if (_section != i) _scroll = Vector2.zero;
+                        if (_section != i) { EndTextSelection(); _scroll = Vector2.zero; }
                         _section = i;
                     }
             }
@@ -137,16 +149,22 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private void Logs()
         {
             _theme.Heading("01", "Event stream", "Select a record to expand its source, context and details.");
-            if (_revision != _service.Revision) { _rows = _service.ReadPage(_before); _revision = _service.Revision; }
+            if (_selectionText == null && _revision != _service.Revision) { _rows = _service.ReadPage(_before); _revision = _service.Revision; }
             using (new EditorGUILayout.HorizontalScope())
             {
                 using (new EditorGUI.DisabledScope(_rows.Count == 0 || _rows[0].Record.Sequence <= 1))
-                    if (GUILayout.Button(new GUIContent("<  Older", _rows.Count == 0 || _rows[0].Record.Sequence <= 1 ? "No earlier records are available from this section." : "Load the previous section of retained history."), _theme.Button)) { _newer.Push(_before); _before = _rows[0].Record.Sequence; _revision = -1; _scroll.y = 0; }
+                    if (GUILayout.Button(new GUIContent("<  Older", _rows.Count == 0 || _rows[0].Record.Sequence <= 1 ? "No earlier records are available from this section." : "Load the previous section of retained history."), _theme.Button)) { EndTextSelection(); _newer.Push(_before); _before = _rows[0].Record.Sequence; _revision = -1; _scroll.y = 0; }
                 using (new EditorGUI.DisabledScope(_newer.Count == 0))
-                    if (GUILayout.Button(new GUIContent("Newer  >", _newer.Count == 0 ? "No newer visited section. Use Latest to return to current records." : "Return to the next visited history section."), _theme.Button)) { _before = _newer.Pop(); _revision = -1; _scroll.y = 0; }
-                if (GUILayout.Button("Latest", _before == long.MaxValue ? _theme.SelectedButton : _theme.Button)) { _before = long.MaxValue; _newer.Clear(); _revision = -1; _scroll.y = float.MaxValue; }
+                    if (GUILayout.Button(new GUIContent("Newer  >", _newer.Count == 0 ? "No newer visited section. Use Latest to return to current records." : "Return to the next visited history section."), _theme.Button)) { EndTextSelection(); _before = _newer.Pop(); _revision = -1; _scroll.y = 0; }
+                if (GUILayout.Button("Latest", _before == long.MaxValue ? _theme.SelectedButton : _theme.Button)) { EndTextSelection(); _before = long.MaxValue; _newer.Clear(); _revision = -1; _scroll.y = float.MaxValue; }
+                using (new EditorGUI.DisabledScope(_rows.Count == 0))
+                    if (GUILayout.Button(_selectionText == null ? "Select text" : "Exit selection", _selectionText == null ? _theme.Button : _theme.SelectedButton))
+                    {
+                        if (_selectionText == null) BeginTextSelection(); else EndTextSelection();
+                    }
             }
             GUILayout.Space(6);
+            if (_selectionText != null) { DrawTextSelection(); return; }
             if (_rows.Count == 0)
             {
                 _theme.Notice("No matching records", "Choose topics or severity overrides in Preferences. Player only includes explicitly Player-classified messages.", DiagnosticsEditorTheme.Green);
@@ -178,6 +196,72 @@ namespace Geurts.GameForge.Diagnostics.Editor
             GUILayout.Space(6);
             GUILayout.Label((_before == long.MaxValue ? "LATEST SECTION" : "HISTORY SECTION") + "  /  " + _rows.Count.ToString("N0") + " visible rows  /  " + (_service.DisplayPaused ? "VIEW PAUSED - CAPTURE CONTINUES" : "LIVE CAPTURE"), _theme.Small);
         }
+
+        private void BeginTextSelection()
+        {
+            EndTextSelection();
+            // Capture only the loaded filtered page. New records never replace a selection in progress.
+            _selectionText = DiagnosticsConsoleText.Build(_rows, _expanded);
+            _selectionContent = new GUIContent(_selectionText);
+            _selectionScope = new DiagnosticsConsoleText.SelectionScope(_service.Preferences);
+            _selectionOwner = _service; _selectionBefore = _before;
+            _selectionOwner.ResponseReceived += SelectionResponseReceived;
+            _selectionScroll = Vector2.zero; _selectionWidth = -1; _focusSelection = true;
+        }
+
+        private void EndTextSelection()
+        {
+            if (_selectionText == null) return;
+            if (_selectionOwner != null) _selectionOwner.ResponseReceived -= SelectionResponseReceived;
+            _selectionText = null; _selectionContent = null; _selectionScope = null; _selectionOwner = null; _focusSelection = false;
+            _revision = -1;
+            // The read-only field is disappearing; do not leave its old text editor focused.
+            if (Event.current != null) GUIUtility.keyboardControl = 0;
+        }
+
+        private void SelectionResponseReceived()
+        {
+            // The service raises this event only for responses visible to the active audience.
+            var owner = _selectionOwner;
+            EndTextSelection();
+            if (!ReferenceEquals(owner, _service) || !ReferenceEquals(owner, DiagnosticsService.Current)) return;
+            _section = 0; _before = long.MaxValue; _newer.Clear(); _scroll.y = float.MaxValue;
+            Repaint();
+        }
+
+        private void ValidateTextSelection()
+        {
+            if (_selectionText != null && (_section != 0 || !ReferenceEquals(_selectionOwner, _service) || _service == null || _service.IsDisposed ||
+                _before != _selectionBefore || !_selectionScope.Matches(_service.Preferences))) EndTextSelection();
+        }
+
+        private void DrawTextSelection()
+        {
+            GUILayout.Label("Read-only snapshot. Drag to select; Ctrl+A selects all and Ctrl+C copies. Paste into an editable field with Ctrl+V. Capture continues.", _theme.Body);
+            GUILayout.Space(6);
+            _selectionStyle = _selectionStyle ?? new GUIStyle(_theme.Log) { richText = false, wordWrap = true, padding = new RectOffset(10, 10, 8, 8) };
+            Rect viewport = GUILayoutUtility.GetRect(0, 10000, 0, 10000, GUILayout.ExpandHeight(true), GUILayout.ExpandWidth(true));
+            EditorGUI.DrawRect(viewport, DiagnosticsEditorTheme.Panel);
+            float width = Mathf.Max(100, viewport.width - 20);
+            if (Mathf.Abs(width - _selectionWidth) > .5f)
+            {
+                _selectionWidth = width;
+                _selectionHeight = Mathf.Max(40, _selectionStyle.CalcHeight(_selectionContent, width));
+            }
+            float height = Mathf.Max(_selectionHeight, viewport.height - 4);
+            _selectionScroll = GUI.BeginScrollView(viewport, _selectionScroll, new Rect(0, 0, width, height));
+            GUI.SetNextControlName(SelectionControlName);
+            EditorGUI.SelectableLabel(new Rect(0, 0, width, height), _selectionText, _selectionStyle);
+            if (_focusSelection && Event.current.type == EventType.Repaint)
+            {
+                GUI.FocusControl(SelectionControlName);
+                _focusSelection = false;
+            }
+            GUI.EndScrollView();
+            GUILayout.Space(6);
+            GUILayout.Label(_rows.Count.ToString("N0") + " rows in snapshot  /  Exit selection to return to the current log display", _theme.Small);
+        }
+
         private void Health()
         {
             _theme.Heading("03", "System health", "Run registered checks on demand. Results come from each system's owner.");

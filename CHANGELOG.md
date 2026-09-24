@@ -18,6 +18,13 @@
 
 # Changelog
 
+## [0.6.0] - 2026-09-24
+
+### Added
+- Select text / Exit selection controls in the runtime Quantum Console and Forge Diagnostics Editor Logs. Each holds a stable, plain, read-only snapshot of the loaded filtered page with native text selection and Ctrl+A/C; capture continues.
+- Ctrl+V remains available in editable inputs. While runtime output owns keyboard focus, Diagnostics temporarily suspends conflicting QC command, suggestion, history, drag and cancellation shortcuts, then restores the original configuration exactly.
+- Selection ends when its visible scope changes or an allowed response arrives. Expanded details and literal markup copy faithfully, and oversized runtime selection meshes receive actionable guidance instead of truncation.
+
 ## [0.5.2] - 2026-09-24
 
 ### Added
