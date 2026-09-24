@@ -12,6 +12,7 @@ using QFSW.QC;
 using QFSW.QC.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>Opt-in standalone acceptance probe for the real configured console; no Editor, NUnit or private vendor APIs.</summary>
@@ -256,9 +257,201 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         yield return new WaitForEndOfFrame();
         ScreenCapture.CaptureScreenshot(transparencyScreenshot);
         _report.screenshots.Add(transparencyScreenshot);
+        var selection = VerifyTextSelection();
+        try { while (selection.MoveNext()) yield return selection.Current; }
+        finally { (selection as IDisposable)?.Dispose(); }
         deadline = Time.realtimeSinceStartupAsDouble + 10;
         while (_report.screenshots.Any(path => !File.Exists(path)) && Time.realtimeSinceStartupAsDouble < deadline) yield return null;
         Check(_report.screenshots.All(File.Exists), "Actual player screenshots were written.");
+    }
+
+    private IEnumerator VerifyTextSelection()
+    {
+        string clipboard = GUIUtility.systemCopyBuffer;
+        int invocations = 0;
+        Action<string> invoked = _ => invocations++;
+        _console.OnInvoke += invoked;
+        try
+        {
+            Click("Player");
+            Click("Logs");
+            _service.PauseDisplay(false);
+            _service.SetHistoryLimit(2);
+            var filter = _service.Preferences.Player;
+            filter.Topics.Clear(); filter.Topics.Add("SelectionAcceptance");
+            filter.Info = filter.Warning = filter.Error = false;
+            _service.Save();
+            _service.Capture(new ForgeLogMessage("drag-copy <b>literal tags</b>\nSecond source line", FORGE_SEVERITY.WARNING,
+                FORGE_AUDIENCE.PLAYER, new[] { "SelectionAcceptance" }));
+            _service.Capture(new ForgeLogMessage("Second record\n" + new string('x', 20000) + "\nLast source line", FORGE_SEVERITY.WARNING,
+                FORGE_AUDIENCE.PLAYER, new[] { "SelectionAcceptance" }));
+            _service.Tick();
+            yield return new WaitForSecondsRealtime(.3f);
+            _console.OverrideConsoleInput("unsubmitted command draft", false);
+            var originalKeys = _console.KeyConfig;
+            Click("Select text");
+            yield return new WaitForSecondsRealtime(.4f);
+            Canvas.ForceUpdateCanvases();
+            var output = SelectionInput();
+            string snapshot = output.text;
+            Check(output.isFocused && output.readOnly && !output.richText && !output.textComponent.richText,
+                "Selection uses the actual focused read-only TMP input with literal source text.");
+            Check(snapshot.Length > 16383 && snapshot.Contains("<b>literal tags</b>\nSecond source line") && snapshot.Contains("Second record\n") && snapshot.EndsWith("Last source line"),
+                "Selection preserves literal tags and newlines across records beyond the first TMP glyph mesh.");
+            CheckSelectionKeys(originalKeys);
+            Check(!_scroll.enabled && !_scroll.content.gameObject.activeSelf, "Selection suspends only the ordinary history scroller and rows.");
+            DragSelection(output, snapshot.IndexOf("drag-copy", StringComparison.Ordinal), "drag-copy".Length);
+            output.ProcessEvent(Event.KeyboardEvent("^c"));
+            Check(GUIUtility.systemCopyBuffer == "drag-copy", "Pointer dragging copies exactly the selected source substring.");
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            var caret = output.GetComponentInChildren<TMP_SelectionCaret>(true);
+            Check(caret && caret.canvasRenderer.GetMesh() && caret.canvasRenderer.GetMesh().vertexCount > 0,
+                "First-use text selection has a real visible highlight mesh.");
+            output.ProcessEvent(Event.KeyboardEvent("^a"));
+            output.ProcessEvent(Event.KeyboardEvent("^c"));
+            Check(GUIUtility.systemCopyBuffer == snapshot, "Native TMP Ctrl+A and Ctrl+C copy the entire loaded snapshot without truncation.");
+            foreach (string key in new[] { "x", "backspace", "delete", "^v", "^x", "up", "down", "tab", "return" })
+                output.ProcessEvent(Event.KeyboardEvent(key));
+            yield return new WaitForSecondsRealtime(.3f);
+            Check(output.text == snapshot && _input.text == "unsubmitted command draft" && invocations == 0,
+                "Typing, deletion, cut, paste and navigation leave output read-only and the native draft unexecuted.");
+            CheckSelectionKeys(originalKeys);
+
+            _console.FocusConsoleInput();
+            yield return new WaitForSecondsRealtime(.3f);
+            Check(_console.KeyConfig == originalKeys, "Focusing native command input restores the exact prior key asset.");
+            GUIUtility.systemCopyBuffer = "GeurtsGameForge.Diagnostics.Help";
+            _input.ProcessEvent(Event.KeyboardEvent("^a"));
+            _input.ProcessEvent(Event.KeyboardEvent("^v"));
+            yield return new WaitForSecondsRealtime(.3f);
+            Check(_input.text == "GeurtsGameForge.Diagnostics.Help" && invocations == 0,
+                "Pasting into Quantum Console's existing input prepares a draft without executing it.");
+            output.Select(); output.ActivateInputField();
+            yield return new WaitForSecondsRealtime(.3f);
+            CheckSelectionKeys(originalKeys);
+            _service.Capture(new ForgeLogMessage("Captured during selection", FORGE_SEVERITY.WARNING,
+                FORGE_AUDIENCE.PLAYER, new[] { "SelectionAcceptance" }));
+            _service.Tick();
+            yield return new WaitForSecondsRealtime(.3f);
+            Check(output.text == snapshot && _service.ReadPage().Any(row => row.Record.Message == "Captured during selection"),
+                "Incoming records remain captured while the selected snapshot stays stable.");
+            _service.PauseDisplay(true);
+            _service.Response("Hidden selection response", FORGE_AUDIENCE.DEVELOPER);
+            yield return new WaitForSecondsRealtime(.3f);
+            Check(output.gameObject.activeSelf && output.text == snapshot && _service.DisplayPaused,
+                "Display pause and hidden Developer responses preserve Player's selection.");
+            _service.Response("Visible selection response", FORGE_AUDIENCE.PLAYER);
+            yield return new WaitForSecondsRealtime(.3f);
+            CheckSelectionEnded(originalKeys, "Allowed Player response");
+            Check(_service.DisplayPaused && _service.ReadPage().Any(row => row.Record.Message == "Visible selection response"),
+                "Allowed responses exit selection and remain visible without resuming ordinary logs.");
+
+            Click("Select text");
+            yield return new WaitForSecondsRealtime(.3f);
+            filter.Info = true; _service.Save();
+            yield return new WaitForSecondsRealtime(.3f);
+            CheckSelectionEnded(originalKeys, "Changed visible filter");
+            filter.Info = false; _service.Save();
+            Click("Select text");
+            yield return new WaitForSecondsRealtime(.3f);
+            Click("Developer");
+            yield return new WaitForSecondsRealtime(.3f);
+            CheckSelectionEnded(originalKeys, "Changed channel");
+            Click("Player");
+            Click("Select text");
+            yield return new WaitForSecondsRealtime(.3f);
+            _console.Deactivate();
+            yield return null;
+            Check(!output.gameObject.activeSelf && _console.KeyConfig == originalKeys, "Closing QC releases selection and restores native keys.");
+            _console.Activate(false);
+            yield return new WaitForSecondsRealtime(.3f);
+            CheckSelectionEnded(originalKeys, "Reopened console");
+            Click("Select text");
+            yield return new WaitForSecondsRealtime(.3f);
+            _panel.Detach();
+            yield return null;
+            Check(!output && _console.KeyConfig == originalKeys && _scroll.enabled, "Detach destroys owned selectable output and restores native key/scroller ownership.");
+            _panel.Attach(_service);
+            yield return new WaitForSecondsRealtime(.3f);
+            RefreshOwnedReferences();
+            Click("Logs");
+            _service.PauseDisplay(false);
+            _service.Capture(new ForgeLogMessage("Selected text stays readable with a green highlight.\nLiteral source: <b>tags</b>", FORGE_SEVERITY.WARNING,
+                FORGE_AUDIENCE.PLAYER, new[] { "SelectionAcceptance" }));
+            _service.Capture(new ForgeLogMessage("Copy with Ctrl+C, then paste into the command input.\nPasting never runs a command automatically.", FORGE_SEVERITY.WARNING,
+                FORGE_AUDIENCE.PLAYER, new[] { "SelectionAcceptance" }));
+            _service.Tick();
+            Click("Latest");
+            yield return new WaitForSecondsRealtime(.3f);
+            Click("Select text");
+            yield return new WaitForSecondsRealtime(.3f);
+            Check(_console.GetComponentsInChildren<TMP_InputField>(true).Count(item => item.name == "Diagnostics selectable output") == 1,
+                "Reattachment creates exactly one selectable output field.");
+            output = SelectionInput();
+            output.ProcessEvent(Event.KeyboardEvent("^a"));
+            // ProcessEvent bypasses OnUpdateSelected's normal keyboard redraw; request that redraw explicitly.
+            output.ForceLabelUpdate();
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            Check(output.isFocused && Mathf.Abs(output.selectionStringAnchorPosition - output.selectionStringFocusPosition) == output.text.Length,
+                "The screenshot holds actual keyboard focus and the complete selected source range.");
+            var selectedCaret = output.GetComponentInChildren<TMP_SelectionCaret>(true);
+            Check(selectedCaret && selectedCaret.canvasRenderer.GetMesh() && selectedCaret.canvasRenderer.GetMesh().vertexCount > 4,
+                "The screenshot includes a generated multiline selection highlight after the keyboard redraw.");
+            VerifyLayout("Selected output after reattachment");
+            string selectionScreenshot = ScreenshotPath("selection");
+            yield return new WaitForEndOfFrame();
+            ScreenCapture.CaptureScreenshot(selectionScreenshot);
+            _report.screenshots.Add(selectionScreenshot);
+        }
+        finally
+        {
+            GUIUtility.systemCopyBuffer = clipboard;
+            _console.OnInvoke -= invoked;
+        }
+    }
+
+    private TMP_InputField SelectionInput() => _console.GetComponentsInChildren<TMP_InputField>(true).Single(item => item.name == "Diagnostics selectable output");
+    private void CheckSelectionEnded(QuantumKeyConfig originalKeys, string cause)
+    {
+        Check(!SelectionInput().gameObject.activeSelf && _console.KeyConfig == originalKeys && _scroll.enabled && _scroll.content.gameObject.activeSelf,
+            cause + " exits selection and restores the original command keys and history rows.");
+    }
+    private void CheckSelectionKeys(QuantumKeyConfig originalKeys)
+    {
+        var keys = _console.KeyConfig;
+        Check(keys && keys != originalKeys && keys.SubmitCommandKey == KeyCode.None && keys.NextCommandKey == KeyCode.None && keys.PreviousCommandKey == KeyCode.None &&
+            keys.SelectNextSuggestionKey.Key == KeyCode.None && keys.SelectPreviousSuggestionKey.Key == KeyCode.None && keys.DeleteWordBeforeCursorKey.Key == KeyCode.None && keys.CancelActionsKey.Key == KeyCode.None,
+            "Output focus masks native submit/history/autocomplete/deletion and Ctrl+C action cancellation.");
+        Check(keys.ShowConsoleKey.Equals(originalKeys.ShowConsoleKey) && keys.HideConsoleKey.Equals(originalKeys.HideConsoleKey) &&
+            keys.ToggleConsoleVisibilityKey.Equals(originalKeys.ToggleConsoleVisibilityKey) && keys.ZoomInKey.Equals(originalKeys.ZoomInKey) && keys.ZoomOutKey.Equals(originalKeys.ZoomOutKey),
+            "Selection preserves the existing console visibility and zoom shortcuts.");
+    }
+    private void DragSelection(TMP_InputField output, int startIndex, int length)
+    {
+        var text = output.textComponent;
+        text.ForceMeshUpdate();
+        var first = text.textInfo.characterInfo.First(item => item.index == startIndex);
+        var last = text.textInfo.characterInfo.First(item => item.index == startIndex + length - 1);
+        var raycaster = output.GetComponentInParent<GraphicRaycaster>();
+        Vector2 start = RectTransformUtility.WorldToScreenPoint(raycaster.eventCamera, text.transform.TransformPoint(
+            new Vector3(Mathf.Lerp(first.origin, first.xAdvance, .1f), (first.ascender + first.descender) * .5f, 0)));
+        Vector2 end = RectTransformUtility.WorldToScreenPoint(raycaster.eventCamera, text.transform.TransformPoint(
+            new Vector3(Mathf.Lerp(last.origin, last.xAdvance, .9f), (last.ascender + last.descender) * .5f, 0)));
+        var pointer = new PointerEventData(EventSystem.current)
+        {
+            button = PointerEventData.InputButton.Left, position = start,
+            pointerPressRaycast = new RaycastResult { gameObject = output.gameObject, module = raycaster, screenPosition = start },
+            pointerCurrentRaycast = new RaycastResult { gameObject = output.gameObject, module = raycaster, screenPosition = start }
+        };
+        Check(ExecuteEvents.ExecuteHierarchy(text.gameObject, pointer, ExecuteEvents.pointerDownHandler) == output.gameObject &&
+            ExecuteEvents.GetEventHandler<IDragHandler>(text.gameObject) == output.gameObject, "The pointer selects TMP text without dragging the parent history or console.");
+        ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.beginDragHandler);
+        pointer.delta = end - start; pointer.position = end;
+        ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.dragHandler);
+        ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.endDragHandler);
+        ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.pointerUpHandler);
     }
 
     private void RefreshOwnedReferences()
@@ -285,7 +478,7 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         CheckGroup("Channel", "Player", "Developer");
         CheckGroup("Window controls", "Fullscreen");
         CheckGroup("Views", "Logs", "Topics", "Health", "Inspect", "Overlay", "History", "Session");
-        CheckGroup("Log actions", "Pause/resume", "Older", "Newer", "Latest", "Help");
+        CheckGroup("Log actions", "Pause/resume", "Older", "Newer", "Latest", "Select text", "Help");
         Check(Control("Player").transform.parent.GetComponentsInChildren<Button>(true).Length == 2, "Channel contains only Player and Developer.");
     }
     private void CheckGroup(string group, params string[] controls)

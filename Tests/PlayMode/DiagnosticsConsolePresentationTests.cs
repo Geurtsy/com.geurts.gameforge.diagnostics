@@ -141,7 +141,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(Control("Player").transform.parent.GetComponentsInChildren<Button>().Length, Is.EqualTo(2),
                 "The channel group contains only the two audience choices.");
             AssertGroup("Views", "Logs", "Topics", "Health", "Inspect", "Overlay", "History", "Session");
-            AssertGroup("Log actions", "Pause/resume", "Older", "Newer", "Latest", "Help");
+            AssertGroup("Log actions", "Pause/resume", "Older", "Newer", "Latest", "Select text", "Help");
             Assert.That(Control("Older").interactable, Is.False, "Older must not promise a previous page when no page exists.");
             Assert.That(Control("Newer").interactable, Is.False);
             Assert.That(Control("Topics").GetComponentInChildren<TextMeshProUGUI>().text, Does.Contain("Filters"));
@@ -327,6 +327,312 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 MoveTransparency(slider, MoveDirection.Left);
                 Assert.That(slider.value, Is.EqualTo(63));
             }
+        }
+
+        /// <summary>Uses TMP's actual pointer and keyboard paths to copy literal output and paste into the existing command input.</summary>
+        [UnityTest]
+        public IEnumerator TextSelectionCopiesLiteralOutputWithoutEditingOrExecutingCommands()
+        {
+            string clipboard = GUIUtility.systemCopyBuffer;
+            int invocations = 0;
+            Action<string> invoked = _ => invocations++;
+            _console.OnInvoke += invoked;
+            try
+            {
+                string message = "drag-copy\n<b>literal tags</b>\n" + new string('x', 20000) + "\nlast line";
+                _service.Capture(new ForgeLogMessage(message, FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Selection" }));
+                _service.Capture(new ForgeLogMessage("hidden developer record", FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.DEVELOPER, new[] { "Selection" }));
+                _service.Tick();
+                yield return Settle();
+                _console.OverrideConsoleInput("existing command draft", false);
+                var originalKeys = _console.KeyConfig;
+                Control("Select text").onClick.Invoke();
+                yield return Settle();
+                var output = SelectionInput();
+                string snapshot = output.text;
+                Assert.That(snapshot, Does.Contain(message));
+                Assert.That(snapshot, Does.Not.Contain("hidden developer record"));
+                Assert.That(snapshot.Length, Is.GreaterThan(16383), "The fixture crosses TMP's first glyph submesh boundary.");
+                Assert.That(output.readOnly && !output.richText && !output.textComponent.richText, Is.True);
+                Assert.That(output.isFocused, Is.True);
+                Assert.That(output.GetComponentInChildren<TMP_SelectionCaret>(true), Is.Not.Null,
+                    "First use must initialize the real selection renderer before text is highlighted.");
+                AssertSelectionKeysMasked(originalKeys);
+                Assert.That(_scroll.enabled, Is.False);
+                Assert.That(Field<RectTransform>("_content").gameObject.activeSelf, Is.False);
+
+                DragSelection(output, snapshot.IndexOf("drag-copy", StringComparison.Ordinal), "drag-copy".Length);
+                output.ProcessEvent(Event.KeyboardEvent("^c"));
+                Assert.That(GUIUtility.systemCopyBuffer, Is.EqualTo("drag-copy"), "Pointer dragging must select the intended source substring.");
+                yield return null;
+                Canvas.ForceUpdateCanvases();
+                var highlightMesh = output.GetComponentInChildren<TMP_SelectionCaret>(true).canvasRenderer.GetMesh();
+                Assert.That(highlightMesh, Is.Not.Null);
+                Assert.That(highlightMesh.vertexCount, Is.GreaterThan(0), "A copied range must also have a visible selection highlight.");
+
+                // Scrollbar pointer input must leave TMP selected; otherwise Ctrl+C becomes QC's cancel shortcut.
+                var bar = output.verticalScrollbar;
+                var raycaster = bar.GetComponentInParent<GraphicRaycaster>();
+                Vector2 barStart = RectTransformUtility.WorldToScreenPoint(raycaster.eventCamera, bar.handleRect.TransformPoint(bar.handleRect.rect.center));
+                var barPointer = new PointerEventData(_eventSystem.GetComponent<EventSystem>())
+                {
+                    button = PointerEventData.InputButton.Left, position = barStart,
+                    pointerPressRaycast = new RaycastResult { gameObject = bar.gameObject, module = raycaster, screenPosition = barStart }
+                };
+                ExecuteEvents.Execute(bar.gameObject, barPointer, ExecuteEvents.pointerDownHandler);
+                ExecuteEvents.Execute(bar.gameObject, barPointer, ExecuteEvents.initializePotentialDrag);
+                ExecuteEvents.Execute(bar.gameObject, barPointer, ExecuteEvents.beginDragHandler);
+                barPointer.position += Vector2.down * 30;
+                ExecuteEvents.Execute(bar.gameObject, barPointer, ExecuteEvents.dragHandler);
+                ExecuteEvents.Execute(bar.gameObject, barPointer, ExecuteEvents.endDragHandler);
+                ExecuteEvents.Execute(bar.gameObject, barPointer, ExecuteEvents.pointerUpHandler);
+                yield return Settle();
+                Assert.That(_eventSystem.GetComponent<EventSystem>().currentSelectedGameObject, Is.SameAs(output.gameObject));
+                Assert.That(output.isFocused, Is.True);
+                AssertSelectionKeysMasked(originalKeys);
+                GUIUtility.systemCopyBuffer = "scrollbar must preserve the selected range";
+                output.ProcessEvent(Event.KeyboardEvent("^c"));
+                Assert.That(GUIUtility.systemCopyBuffer, Is.EqualTo("drag-copy"));
+
+                output.ProcessEvent(Event.KeyboardEvent("^a"));
+                output.ProcessEvent(Event.KeyboardEvent("^c"));
+                Assert.That(GUIUtility.systemCopyBuffer, Is.EqualTo(snapshot));
+                foreach (string key in new[] { "x", "backspace", "delete", "^v", "^x", "up", "down", "tab", "return" })
+                    output.ProcessEvent(Event.KeyboardEvent(key));
+                yield return Settle();
+                Assert.That(output.text, Is.EqualTo(snapshot), "Typing, cut, paste, deletion and navigation cannot edit read-only output.");
+                Assert.That(_input.text, Is.EqualTo("existing command draft"));
+                Assert.That(invocations, Is.Zero);
+                AssertSelectionKeysMasked(originalKeys);
+
+                _console.FocusConsoleInput();
+                yield return Settle();
+                Assert.That(_console.KeyConfig, Is.SameAs(originalKeys), "Returning to the native input restores its exact key configuration.");
+                GUIUtility.systemCopyBuffer = "GeurtsGameForge.Diagnostics.Help";
+                _input.ProcessEvent(Event.KeyboardEvent("^a"));
+                _input.ProcessEvent(Event.KeyboardEvent("^v"));
+                yield return Settle();
+                Assert.That(_input.text, Is.EqualTo(GUIUtility.systemCopyBuffer));
+                Assert.That(invocations, Is.Zero, "Pasting a command must leave it as an unsubmitted native draft.");
+                Assert.That(output.text, Is.EqualTo(snapshot));
+                Control("Select text").onClick.Invoke();
+                yield return Settle();
+                AssertSelectionEnded(originalKeys);
+                Assert.That(_input.text, Is.EqualTo("GeurtsGameForge.Diagnostics.Help"));
+            }
+            finally
+            {
+                GUIUtility.systemCopyBuffer = clipboard;
+                _console.OnInvoke -= invoked;
+            }
+        }
+
+        /// <summary>New capture and pause preserve a stable snapshot; only visible scope changes or allowed responses dismiss it.</summary>
+        [UnityTest]
+        public IEnumerator TextSelectionSnapshotTracksVisibleScopeWithoutFreezingCapture()
+        {
+            _service.Capture(new ForgeLogMessage("snapshot original", FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Selection" }));
+            _service.Tick();
+            yield return Settle();
+            var originalKeys = _console.KeyConfig;
+            Control("Select text").onClick.Invoke();
+            yield return Settle();
+            var output = SelectionInput();
+            string snapshot = output.text;
+            _service.Capture(new ForgeLogMessage("captured while selecting", FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Selection" }));
+            _service.Tick();
+            yield return Settle();
+            Assert.That(output.text, Is.EqualTo(snapshot));
+            Assert.That(_service.ReadPage().Any(row => row.Record.Message == "captured while selecting"), Is.True);
+            _service.PauseDisplay(true);
+            _service.Response("hidden developer response", FORGE_AUDIENCE.DEVELOPER);
+            yield return Settle();
+            Assert.That(Field<bool>("_selectingText"), Is.True);
+            Assert.That(output.text, Is.EqualTo(snapshot));
+            Assert.That(_service.DisplayPaused, Is.True);
+            _service.Response("allowed player response", FORGE_AUDIENCE.PLAYER);
+            yield return Settle();
+            AssertSelectionEnded(originalKeys);
+            Assert.That(_service.DisplayPaused, Is.True, "Showing an allowed response must not resume ordinary log display.");
+            Assert.That(_service.ReadPage().Any(row => row.Record.Message == "allowed player response"), Is.True);
+
+            Control("Select text").onClick.Invoke();
+            yield return Settle();
+            _service.Preferences.Player.Warning = false;
+            _service.Save();
+            yield return Settle();
+            AssertSelectionEnded(originalKeys);
+            Control("Select text").onClick.Invoke();
+            yield return Settle();
+            Control("Developer").onClick.Invoke();
+            yield return Settle();
+            AssertSelectionEnded(originalKeys);
+            Assert.That(_service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.DEVELOPER));
+        }
+
+        /// <summary>Paging, close and teardown release selection ownership without duplicating input fields or retaining key overrides.</summary>
+        [UnityTest]
+        public IEnumerator TextSelectionPagingCloseAndDetachRestoreNativeOwnership()
+        {
+            _service.SetHistoryLimit(1);
+            foreach (string message in new[] { "older selection page", "newer selection page" })
+                _service.Capture(new ForgeLogMessage(message, FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Selection" }));
+            _service.Tick();
+            yield return Settle();
+            var originalKeys = _console.KeyConfig;
+            Control("Select text").onClick.Invoke();
+            yield return Settle();
+            Assert.That(SelectionInput().text, Does.Contain("newer selection page"));
+            Control("Older").onClick.Invoke();
+            yield return Settle();
+            AssertSelectionEnded(originalKeys);
+            Control("Select text").onClick.Invoke();
+            yield return Settle();
+            Assert.That(SelectionInput().text, Does.Contain("older selection page"));
+            Control("Latest").onClick.Invoke();
+            yield return Settle();
+            AssertSelectionEnded(originalKeys);
+
+            Control("Select text").onClick.Invoke();
+            yield return Settle();
+            _console.Deactivate();
+            yield return null;
+            Assert.That(_console.KeyConfig, Is.SameAs(originalKeys));
+            Assert.That(Field<bool>("_selectingText"), Is.False);
+            _console.Activate(false);
+            yield return Settle();
+            AssertSelectionEnded(originalKeys);
+            for (int cycle = 0; cycle < 2; cycle++)
+            {
+                Control("Select text").onClick.Invoke();
+                yield return Settle();
+                var oldOutput = SelectionInput();
+                AssertSelectionKeysMasked(originalKeys);
+                _panel.Detach();
+                yield return null;
+                Assert.That(_console.KeyConfig, Is.SameAs(originalKeys));
+                Assert.That(oldOutput == null, Is.True, "The owned snapshot input must be destroyed on detach.");
+                Assert.That(_scroll.enabled, Is.True);
+                Assert.That(_scroll.content, Is.SameAs(_nativeContent));
+                _panel.Attach(_service);
+                yield return Settle();
+                Control("Select text").onClick.Invoke();
+                yield return Settle();
+                Assert.That(_panel.GetComponentsInChildren<TMP_InputField>(true).Count(item => item.name == "Diagnostics selectable output"), Is.EqualTo(1));
+                Control("Select text").onClick.Invoke();
+                yield return Settle();
+                AssertSelectionEnded(originalKeys);
+            }
+        }
+
+        /// <summary>Rejects a TMP highlight mesh beyond its safe capacity with visible recovery guidance instead of truncated text.</summary>
+        [UnityTest]
+        public IEnumerator OversizedSelectionExplainsRecoveryAndRestoresHistory()
+        {
+            _service.SetHistoryLimit(1);
+            string message = string.Concat(Enumerable.Repeat("selection line\n", 12001));
+            _service.Capture(new ForgeLogMessage(message, FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Selection" }));
+            _service.Tick();
+            yield return Settle();
+            var originalKeys = _console.KeyConfig;
+            Control("Select text").onClick.Invoke();
+            yield return Settle();
+            AssertSelectionEnded(originalKeys);
+            Assert.That(Field<TextMeshProUGUI>("_viewHint").text, Does.Contain("lower the loaded log limit"));
+            Assert.That(_service.ReadPage().Single().Record.Message, Is.EqualTo(message), "The selection guard must never truncate retained output.");
+            _service.Capture(new ForgeLogMessage("smaller page", FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Selection" }));
+            _service.Tick();
+            yield return Settle();
+            Control("Select text").onClick.Invoke();
+            yield return Settle();
+            Assert.That(Field<bool>("_selectingText"), Is.True, "The user can retry with a smaller page.");
+            Assert.That(SelectionInput().text, Does.Contain("smaller page"));
+        }
+
+        /// <summary>Wrapping after a narrower window must recheck the highlight-mesh capacity before selection renders.</summary>
+        [UnityTest]
+        public IEnumerator NarrowingSelectedOutputRechecksRenderedLineCapacity()
+        {
+            _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 1100);
+            _service.SetHistoryLimit(1);
+            string message = string.Concat(Enumerable.Repeat(new string('m', 45) + "\n", 6500));
+            _service.Capture(new ForgeLogMessage(message, FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Selection" }));
+            _service.Tick();
+            yield return Settle();
+            var originalKeys = _console.KeyConfig;
+            Control("Select text").onClick.Invoke();
+            yield return Settle();
+            Assert.That(Field<bool>("_selectingText"), Is.True, "The wide snapshot must begin below the rendered-line limit.");
+            SelectionInput().ProcessEvent(Event.KeyboardEvent("^a"));
+            SelectionInput().ForceLabelUpdate();
+            yield return null;
+            _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 520);
+            yield return null;
+            yield return Settle();
+            Assert.That(Field<bool>("_selectingText"), Is.True, "Height-only resizing keeps the valid selected page without scrollbar rebuild errors.");
+            _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 480);
+            // Allow normal LateUpdate capacity handling before forcing any canvas render.
+            yield return null;
+            yield return Settle();
+            AssertSelectionEnded(originalKeys);
+            Assert.That(Field<TextMeshProUGUI>("_viewHint").text, Does.Contain("lower the loaded log limit"));
+            Assert.That(_service.ReadPage().Single().Record.Message, Is.EqualTo(message));
+        }
+
+        private TMP_InputField SelectionInput() => _panel.GetComponentsInChildren<TMP_InputField>(true).Single(item => item.name == "Diagnostics selectable output");
+
+        private void AssertSelectionEnded(QuantumKeyConfig originalKeys)
+        {
+            Assert.That(Field<bool>("_selectingText"), Is.False);
+            Assert.That(SelectionInput().gameObject.activeSelf, Is.False);
+            Assert.That(_console.KeyConfig, Is.SameAs(originalKeys));
+            Assert.That(_scroll.enabled, Is.True);
+            Assert.That(Field<RectTransform>("_content").gameObject.activeSelf, Is.True);
+        }
+
+        private void AssertSelectionKeysMasked(QuantumKeyConfig originalKeys)
+        {
+            var keys = _console.KeyConfig;
+            Assert.That(keys, Is.Not.SameAs(originalKeys));
+            Assert.That(keys.SubmitCommandKey, Is.EqualTo(KeyCode.None));
+            Assert.That(keys.NextCommandKey, Is.EqualTo(KeyCode.None));
+            Assert.That(keys.PreviousCommandKey, Is.EqualTo(KeyCode.None));
+            Assert.That(keys.SelectNextSuggestionKey.Key, Is.EqualTo(KeyCode.None));
+            Assert.That(keys.SelectPreviousSuggestionKey.Key, Is.EqualTo(KeyCode.None));
+            Assert.That(keys.DeleteWordBeforeCursorKey.Key, Is.EqualTo(KeyCode.None));
+            Assert.That(keys.CancelActionsKey.Key, Is.EqualTo(KeyCode.None), "Ctrl+C must copy without cancelling native command actions.");
+            Assert.That(keys.ShowConsoleKey, Is.EqualTo(originalKeys.ShowConsoleKey));
+            Assert.That(keys.HideConsoleKey, Is.EqualTo(originalKeys.HideConsoleKey));
+            Assert.That(keys.ToggleConsoleVisibilityKey, Is.EqualTo(originalKeys.ToggleConsoleVisibilityKey));
+            Assert.That(keys.ZoomInKey, Is.EqualTo(originalKeys.ZoomInKey));
+            Assert.That(keys.ZoomOutKey, Is.EqualTo(originalKeys.ZoomOutKey));
+        }
+
+        private void DragSelection(TMP_InputField output, int startIndex, int length)
+        {
+            var text = output.textComponent;
+            text.ForceMeshUpdate();
+            var first = text.textInfo.characterInfo.First(item => item.index == startIndex);
+            var last = text.textInfo.characterInfo.First(item => item.index == startIndex + length - 1);
+            var raycaster = output.GetComponentInParent<GraphicRaycaster>();
+            Vector2 start = RectTransformUtility.WorldToScreenPoint(raycaster.eventCamera, text.transform.TransformPoint(
+                new Vector3(Mathf.Lerp(first.origin, first.xAdvance, .1f), (first.ascender + first.descender) * .5f, 0)));
+            Vector2 end = RectTransformUtility.WorldToScreenPoint(raycaster.eventCamera, text.transform.TransformPoint(
+                new Vector3(Mathf.Lerp(last.origin, last.xAdvance, .9f), (last.ascender + last.descender) * .5f, 0)));
+            var pointer = new PointerEventData(_eventSystem.GetComponent<EventSystem>())
+            {
+                button = PointerEventData.InputButton.Left, position = start,
+                pointerPressRaycast = new RaycastResult { gameObject = output.gameObject, module = raycaster, screenPosition = start },
+                pointerCurrentRaycast = new RaycastResult { gameObject = output.gameObject, module = raycaster, screenPosition = start }
+            };
+            Assert.That(ExecuteEvents.ExecuteHierarchy(text.gameObject, pointer, ExecuteEvents.pointerDownHandler), Is.SameAs(output.gameObject));
+            Assert.That(ExecuteEvents.GetEventHandler<IDragHandler>(text.gameObject), Is.SameAs(output.gameObject),
+                "Text dragging must reach TMP instead of the native parent ScrollRect.");
+            ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.beginDragHandler);
+            pointer.delta = end - start; pointer.position = end;
+            Assert.That(ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.dragHandler), Is.True);
+            ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.endDragHandler);
+            ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.pointerUpHandler);
         }
 
         private Slider TransparencySlider() => _panel.GetComponentsInChildren<Slider>(true).Single(item => item.name == "Background transparency");

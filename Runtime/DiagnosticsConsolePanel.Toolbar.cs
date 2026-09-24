@@ -19,7 +19,7 @@ namespace Geurts.GameForge.Diagnostics
         private static readonly Color Muted = new Color32(143, 168, 161, 255);
         private static readonly string[] ChannelControls = { "Player", "Developer" };
         private static readonly string[] ViewControls = { "Logs", "Topics", "Health", "Inspect", "Overlay", "History", "Session" };
-        private static readonly string[] LogControls = { "Pause/resume", "Older", "Newer", "Latest", "Help" };
+        private static readonly string[] LogControls = { "Pause/resume", "Older", "Newer", "Latest", "Select text", "Help" };
         private readonly Dictionary<string, GameObject> _selectionMarks = new Dictionary<string, GameObject>();
         private RectTransform _channelGroup, _windowGroup, _viewGroup, _logGroup;
         private TextMeshProUGUI _channelHint, _viewHint;
@@ -61,6 +61,7 @@ namespace Geurts.GameForge.Diagnostics
             ToolbarButton(_logGroup, "Older", "Older", Older);
             ToolbarButton(_logGroup, "Newer", "Newer", Newer);
             ToolbarButton(_logGroup, "Latest", "Latest", () => { Show("Logs"); Latest(); });
+            ToolbarButton(_logGroup, "Select text", "Select text", ToggleTextSelection);
             ToolbarButton(_logGroup, "Help", "Help", () => _console.InvokeCommand("GeurtsGameForge.Diagnostics.Help"));
             _viewHint = Label(_header, ""); _viewHint.name = "View explanation"; _viewHint.fontSize = 13; _viewHint.color = Text;
             _status = Label(_header, ""); _status.name = "Capture status"; _status.fontSize = 12; _status.color = Muted;
@@ -104,7 +105,7 @@ namespace Geurts.GameForge.Diagnostics
             {
                 bool selected = control.Key == _view || (_view == "Colour" && control.Key == "Topics") ||
                     string.Equals(control.Key, preferences.LastTab.ToString(), StringComparison.OrdinalIgnoreCase) ||
-                    (control.Key == "Fullscreen" && _fullscreen.IsFullscreen);
+                    (control.Key == "Fullscreen" && _fullscreen.IsFullscreen) || (control.Key == "Select text" && _selectingText);
                 control.Value.colors = ButtonColours(selected);
                 var label = control.Value.GetComponentInChildren<TextMeshProUGUI>(); label.color = selected ? Accent : Text;
                 label.fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
@@ -112,14 +113,15 @@ namespace Geurts.GameForge.Diagnostics
             }
             _controls["Fullscreen"].GetComponentInChildren<TextMeshProUGUI>().text = _fullscreen.IsFullscreen ? "Restore" : "Fullscreen";
             _controls["Pause/resume"].GetComponentInChildren<TextMeshProUGUI>().text = _service.DisplayPaused ? "Resume logs" : "Pause logs";
+            _controls["Select text"].GetComponentInChildren<TextMeshProUGUI>().text = _selectingText ? "Exit selection" : "Select text";
             _controls["Older"].interactable = _view == "Logs" && _first > 1;
             _controls["Newer"].interactable = _view == "Logs" && _newer.Count > 0;
             _channelHint.text = preferences.LastTab == FORGE_AUDIENCE.PLAYER
                 ? "Player channel: player messages and commands."
                 : "Developer channel: all messages and developer commands.";
-            _viewHint.text = ViewDescription(_view);
+            _viewHint.text = _selectingText ? "Select text: drag to highlight; Ctrl+A/C to select all/copy. Paste with Ctrl+V in the command input." : _selectionNotice ?? ViewDescription(_view);
             _status.text = (_service.DisplayPaused ? "Logs paused; still recording" : "Live capture") + " · " + _service.History.Count + " retained" +
-                (_view != "Logs" ? " · Paging is available in Logs" : _first == 0 ? " · No matching log pages" : _newer.Count == 0 ? " · Latest page" : " · Older page") +
+                (_selectingText ? " · Selection snapshot; output is read-only" : _view != "Logs" ? " · Paging is available in Logs" : _first == 0 ? " · No matching log pages" : _newer.Count == 0 ? " · Latest page" : " · Older page") +
                 (preferences.LoadedHistoryLimit < 0 ? " · UNLIMITED: memory warning" : "") + (_service.StorageError == null ? "" : " · STORAGE FAILED");
             _status.color = _service.StorageError != null ? new Color32(255, 107, 107, 255) :
                 _service.DisplayPaused || preferences.LoadedHistoryLimit < 0 ? new Color32(255, 230, 109, 255) : Muted;
@@ -163,7 +165,7 @@ namespace Geurts.GameForge.Diagnostics
             float channelHeight = Mathf.Max(20, _channelHint.GetPreferredValues(_channelHint.text, width - 12, 1000).y + 4);
             Place((RectTransform)_channelHint.transform, 0, top, width, channelHeight); top += channelHeight + 2;
             top = ArrangeGroup(_viewGroup, ViewControls, width >= 760 ? 7 : width >= 360 ? 4 : 3, width, top);
-            top = ArrangeGroup(_logGroup, LogControls, width >= 460 ? 5 : 3, width, top);
+            top = ArrangeGroup(_logGroup, LogControls, width >= 760 ? 6 : 3, width, top);
             float hintHeight = Mathf.Max(20, _viewHint.GetPreferredValues(_viewHint.text, width - 12, 1000).y + 4);
             Place((RectTransform)_viewHint.transform, 0, top, width, hintHeight); top += hintHeight;
             float statusHeight = Mathf.Max(18, _status.GetPreferredValues(_status.text, width - 12, 1000).y + 4);
@@ -209,6 +211,7 @@ namespace Geurts.GameForge.Diagnostics
             if (_service == null || !_console.IsActive) return;
             RefreshToolbarLayout();
             EnsureHistoryRoom();
+            if (_selectingText && !ValidateSelectionSize()) UpdateToolbarState();
         }
 
         private void EnsureHistoryRoom()

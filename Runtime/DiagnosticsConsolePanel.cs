@@ -79,17 +79,22 @@ namespace Geurts.GameForge.Diagnostics
                 Accent, ResizeGripLabel, BeginResize, ResizeOverlay);
             ApplyOverlayLayout(true);
             _console.OnLog += CaptureConsole;
+            _console.OnDeactivate += ConsoleDeactivated;
             _service.Changed += Changed; _service.ResponseReceived += ShowResponse; _dirty = true;
         }
         /// <summary>Restores the native fallback display, removes callbacks and releases all owned UI.</summary>
         public void Detach()
         {
             if (_service == null) return;
+            EndTextSelection(false);
+            _console.OnDeactivate -= ConsoleDeactivated;
             _service.Changed -= Changed; _service.ResponseReceived -= ShowResponse; _console.OnLog -= CaptureConsole; _scroll.onValueChanged.RemoveListener(Scrolled);
             if (_oldContent) { _scroll.content = _oldContent; _oldContent.gameObject.SetActive(_oldContentActive); }
             ReleaseToolbar();
             _viewportFrame.offsetMin = _oldOffsetMin; _viewportFrame.offsetMax = _oldOffsetMax;
             if (_content) Destroy(_content.gameObject); if (_header) Destroy(_header.gameObject); if (_overlay) Destroy(_overlay.gameObject);
+            if (_selectionRoot) Destroy(_selectionRoot.gameObject);
+            _selectionRoot = null; _selectionInput = null;
             _pool.Clear(); _controls.Clear(); _entries.Clear(); _newer.Clear(); _expanded.Clear(); _before = long.MaxValue;
             while (_incoming.TryDequeue(out var item)) StoreConsole(item);
             _service = null; _content = null; _header = null; _overlay = null;
@@ -119,19 +124,25 @@ namespace Geurts.GameForge.Diagnostics
             ApplyOverlayTransparency();
             if (overlay.Length > 0) ApplyOverlayLayout(overlay != _overlayLayoutText);
             if (!_console.IsActive) return;
+            if (_selectingText)
+            {
+                if (!_selectionScope.Matches(_service.Preferences)) EndTextSelection(false);
+                else { if (_dirty || _revision != _service.Revision) { _dirty = false; _revision = _service.Revision; UpdateToolbarState(); } return; }
+            }
             RefreshToolbarLayout();
             if (Mathf.Abs(_lastWidth - _scroll.viewport.rect.width) > .5f) { _lastWidth = _scroll.viewport.rect.width; _dirty = true; }
             if (_revision != _service.Revision || _dirty || _view == "Inspect" || (_view == "Health" && _service.Checking)) Rebuild();
         }
-        private void Changed() { _dirty = true; }
+        private void Changed() { if (_selectingText && !_selectionScope.Matches(_service.Preferences)) EndTextSelection(false); _dirty = true; }
         private void ShowResponse() { Show("Logs"); Latest(); _scroll.verticalNormalizedPosition = 0; }
-        private void Switch(FORGE_AUDIENCE tab) { _service.SelectTab(tab); _console.OverrideConsoleInput(""); if (_view == "Health") _view = "Logs"; Latest(); }
-        private void Show(string view) { _view = view; _colourTopic = null; _dirty = true; _resetScroll = true; }
-        private void Latest() { _before = long.MaxValue; _newer.Clear(); _movingPage = false; _dirty = true; }
-        private void Older() { if (_view != "Logs" || _first <= 1) return; _newer.Push(_before); _before = _first; _dirty = true; _movingPage = true; }
-        private void Newer() { if (_newer.Count == 0) { Latest(); return; } _before = _newer.Pop(); _dirty = true; _movingPage = true; }
+        private void Switch(FORGE_AUDIENCE tab) { EndTextSelection(false); _service.SelectTab(tab); _console.OverrideConsoleInput(""); if (_view == "Health") _view = "Logs"; Latest(); }
+        private void Show(string view) { EndTextSelection(false); _selectionNotice = null; _view = view; _colourTopic = null; _dirty = true; _resetScroll = true; }
+        private void Latest() { EndTextSelection(false); _before = long.MaxValue; _newer.Clear(); _movingPage = false; _dirty = true; }
+        private void Older() { if (_view != "Logs" || _first <= 1) return; EndTextSelection(false); _newer.Push(_before); _before = _first; _dirty = true; _movingPage = true; }
+        private void Newer() { EndTextSelection(false); if (_newer.Count == 0) { Latest(); return; } _before = _newer.Pop(); _dirty = true; _movingPage = true; }
         private void Scrolled(Vector2 value)
         {
+            if (_selectingText) return;
             DrawVisible();
             // Reaching a boundary with the wheel fetches the neighboring section, without retaining both pages.
             float wheel = UnityEngine.InputSystem.Mouse.current?.scroll.ReadValue().y ?? 0;
@@ -246,7 +257,7 @@ namespace Geurts.GameForge.Diagnostics
         }
         private void DrawVisible()
         {
-            if (!_content) return;
+            if (!_content || _selectingText) return;
             float top = Mathf.Max(0, _content.anchoredPosition.y), bottom = top + _scroll.viewport.rect.height;
             int low = 0, high = _entries.Count;
             while (low < high) { int mid = (low + high) / 2; if (_entries[mid].Top + _entries[mid].Height < top) low = mid + 1; else high = mid; }
