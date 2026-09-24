@@ -18,6 +18,12 @@
 
 # Changelog
 
+## [0.5.2] - 2026-09-24
+
+### Added
+- A green Background transparency slider in Metrics, from 0% solid to 100% clear, with immediate preview and persistent God-owned preferences.
+- The same bounded percentage in Odin's Performance overlay preferences. Fresh and existing settings default to 12%, preserving the former background opacity; text, move/resize handles and layout reset behavior remain readable and intact.
+
 ## [0.5.1] - 2026-09-24
 
 ### Changed

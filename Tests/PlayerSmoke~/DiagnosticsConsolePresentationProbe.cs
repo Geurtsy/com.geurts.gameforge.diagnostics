@@ -221,6 +221,41 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         RefreshOwnedReferences();
         Check(_console.GetComponentsInChildren<Transform>(true).Count(item => item.name == "Diagnostics controls") == 1, "Reattachment creates exactly one owned header.");
         VerifyLayout("Reattached console");
+        // The real release-player slider must work with pointer/keyboard UI and survive reattachment.
+        _service.Preferences.FramesPerSecond = true;
+        _service.Preferences.OverlayAutoSize = true;
+        _service.Save();
+        Click("Overlay");
+        _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 640);
+        _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 650);
+        yield return new WaitForSecondsRealtime(.4f);
+        var slider = _console.GetComponentsInChildren<Slider>(true).Single(item => item.name == "Background transparency");
+        var overlayImage = _console.GetComponentsInChildren<RectTransform>(true).Single(item => item.name == "Diagnostics performance overlay").GetComponent<Image>();
+        var metricText = overlayImage.GetComponentInChildren<TextMeshProUGUI>();
+        Color textColour = metricText.color;
+        Check(slider.gameObject.activeInHierarchy && Inside((RectTransform)slider.transform, _scroll.viewport), "Metrics exposes its labelled transparency slider in the scroll viewport.");
+        foreach (int transparency in new[] { 0, 100, 65 })
+        {
+            slider.value = transparency;
+            Check(Mathf.Abs(overlayImage.color.a - (1 - transparency / 100f)) < .001f && metricText.color == textColour,
+                "Transparency " + transparency + "% previews immediately without fading metric text.");
+            Check(_service.Preferences.OverlayBackgroundTransparency == transparency, "Slider saves " + transparency + "% to shared preferences.");
+        }
+        slider.OnMove(new UnityEngine.EventSystems.AxisEventData(UnityEngine.EventSystems.EventSystem.current) { moveDir = UnityEngine.EventSystems.MoveDirection.Right });
+        Check(slider.value == 66 && _service.Preferences.OverlayBackgroundTransparency == 66, "A keyboard arrow adjusts and saves the slider.");
+        _panel.Detach();
+        yield return null;
+        _panel.Attach(_service);
+        yield return new WaitForSecondsRealtime(.3f);
+        RefreshOwnedReferences();
+        Click("Overlay");
+        yield return new WaitForSecondsRealtime(.3f);
+        slider = _console.GetComponentsInChildren<Slider>(true).Single(item => item.name == "Background transparency");
+        Check(slider.value == 66, "Reattachment restores exactly one slider with the saved transparency.");
+        string transparencyScreenshot = ScreenshotPath("transparency");
+        yield return new WaitForEndOfFrame();
+        ScreenCapture.CaptureScreenshot(transparencyScreenshot);
+        _report.screenshots.Add(transparencyScreenshot);
         deadline = Time.realtimeSinceStartupAsDouble + 10;
         while (_report.screenshots.Any(path => !File.Exists(path)) && Time.realtimeSinceStartupAsDouble < deadline) yield return null;
         Check(_report.screenshots.All(File.Exists), "Actual player screenshots were written.");

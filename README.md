@@ -1,6 +1,6 @@
 # Geurts Game Forge Diagnostics
 
-Version **0.5.1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.9.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
+Version **0.5.2**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.9.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
 Diagnostics extends the real Quantum Console with grouped Player/Developer channels, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its runtime console uses dark panels and green active states, with labelled Channel, Views and Logs groups, short explanations, and an explicit Fullscreen/Restore button. Fullscreen expands the console inside its existing canvas and restores its previous window without changing the game's screen mode. The diagonal native grip remains a resize handle.
 
@@ -31,8 +31,8 @@ Register actual checks, read-only values and networking facts through `ForgeDiag
 
 Temporary on-disk history lasts for one application launch, across scenes, gameplay sessions and disable/enable. Stop drains all accepted messages; application-context exit removes only its owned file. The default loaded cap is 1,000 original records. Older sections remain available; unlimited warns about memory/performance. Grouping never deletes original occurrences.
 
-Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, actual GPU utilization, dedicated/shared graphics memory, and current-server ping (0 ms disconnected). The overlay automatically fits enabled content, can be dragged and resized at runtime, and persists its manual layout. Native Windows sampling runs away from the main thread; unavailable data is labelled honestly. No frame-time/error-count overlays or diagnostic export commands exist.
+Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, actual GPU utilization, dedicated/shared graphics memory, and current-server ping (0 ms disconnected). The overlay automatically fits enabled content, can be dragged and resized at runtime, and persists its manual layout. In **Metrics**, the **Background transparency** slider ranges from **0% solid** to **100% clear**, previews immediately and saves between launches. Its default is 12%, preserving the previous appearance. Metric text and drag/resize handles stay readable. The same preference is available in the Editor's Performance overlay settings; resetting size and position leaves transparency unchanged. Native Windows sampling runs away from the main thread; unavailable data is labelled honestly. No frame-time/error-count overlays or diagnostic export commands exist.
 
 Testing override is compiled only for Editor or `GGF_INTERNAL_TESTS`, visibly labelled, and never bypasses host/server authority. Developer tab alone grants no override. Ending gameplay releases Diagnostics' owned simulation pause without cleaning old saves.
 
-Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this version is 0.5.1.
+Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this version is 0.5.2.

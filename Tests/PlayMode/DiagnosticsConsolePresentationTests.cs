@@ -246,6 +246,128 @@ namespace Geurts.GameForge.Diagnostics.Tests
             }
         }
 
+        /// <summary>The real uGUI slider supports pointer dragging and keyboard navigation without fading metric text or handles.</summary>
+        [UnityTest]
+        public IEnumerator MetricsTransparencySliderChangesOnlyBackgroundWithPointerAndKeyboard()
+        {
+            Control("Overlay").onClick.Invoke();
+            yield return Settle();
+            var slider = TransparencySlider();
+            var row = (RectTransform)slider.transform.parent;
+            Assert.That(row.name, Is.EqualTo("Overlay transparency controls"));
+            Assert.That(row.parent, Is.SameAs(Field<RectTransform>("_content")));
+            Assert.That(row.anchoredPosition.y, Is.EqualTo(0).Within(.01f), "The slider is the first Metrics entry.");
+            Assert.That(slider.minValue, Is.EqualTo(0)); Assert.That(slider.maxValue, Is.EqualTo(100)); Assert.That(slider.wholeNumbers, Is.True);
+            Assert.That(slider.gameObject.activeInHierarchy && slider.interactable, Is.True);
+            var overlay = Field<RectTransform>("_overlay");
+            var colours = overlay.GetComponentsInChildren<Graphic>(true).Where(graphic => graphic.transform != overlay).ToDictionary(graphic => graphic, graphic => graphic.color);
+            Assert.That(colours.Keys.OfType<TextMeshProUGUI>(), Is.Not.Empty, "The preservation assertion must include actual metric text.");
+            Assert.That(colours.Keys.OfType<Image>().Count(), Is.GreaterThanOrEqualTo(2), "Both overlay handles must be included.");
+            Assert.That(overlay.GetComponent<Image>().color.a, Is.EqualTo(.88f).Within(.0001f));
+
+            DragTransparency(slider, 1);
+            AssertTransparency(100, colours);
+            DragTransparency(slider, 0);
+            AssertTransparency(0, colours);
+            DragTransparency(slider, .75f);
+            AssertTransparency(75, colours);
+            int revision = _service.Revision;
+            MoveTransparency(slider, MoveDirection.Left);
+            AssertTransparency(74, colours);
+            Assert.That(_service.Revision, Is.EqualTo(revision + 1), "One keyboard step saves once through the existing service.");
+
+            Control("Logs").onClick.Invoke();
+            yield return Settle();
+            Assert.That(slider.gameObject.activeInHierarchy, Is.False, "The Metrics slider must not overlay another view.");
+            Control("Overlay").onClick.Invoke();
+            yield return Settle();
+            Assert.That(TransparencySlider(), Is.SameAs(slider));
+            Assert.That(slider.gameObject.activeInHierarchy, Is.True);
+            AssertTransparency(74, colours);
+
+            _service.Preferences.OverlayAutoSize = false;
+            _service.Preferences.OverlayPosition = new Vector2(-120, -80);
+            _service.Save();
+            yield return Settle();
+            _scroll.verticalNormalizedPosition = 0;
+            yield return Settle();
+            var reset = _panel.GetComponentsInChildren<Button>().Single(button =>
+                button.GetComponentInChildren<TextMeshProUGUI>()?.text == "Reset performance box size and position");
+            reset.onClick.Invoke();
+            Assert.That(_service.Preferences.OverlayAutoSize, Is.True);
+            AssertTransparency(74, colours);
+        }
+
+        /// <summary>Repeated ownership changes recreate one slider, retain saved transparency and release its old UI.</summary>
+        [UnityTest]
+        public IEnumerator TransparencySurvivesDetachAndReattachWithoutDuplicateControls()
+        {
+            Control("Overlay").onClick.Invoke();
+            yield return Settle();
+            DragTransparency(TransparencySlider(), .63f);
+            for (int cycle = 0; cycle < 2; cycle++)
+            {
+                var oldSlider = TransparencySlider();
+                _panel.Detach();
+                yield return null;
+                Assert.That(oldSlider == null, Is.True, "Detaching destroys the owned slider.");
+                Assert.That(_panel.GetComponentsInChildren<Slider>(true).Any(item => item.name == "Background transparency"), Is.False);
+                Assert.That(new BrickSettingsStore(_directory).Load<DiagnosticsPreferences>(DiagnosticsBrick.PackageId).OverlayBackgroundTransparency, Is.EqualTo(63));
+                _panel.Attach(_service);
+                Control("Overlay").onClick.Invoke();
+                yield return Settle();
+                var slider = TransparencySlider();
+                Assert.That(slider.value, Is.EqualTo(63));
+                Assert.That(Field<RectTransform>("_overlay").GetComponent<Image>().color.a, Is.EqualTo(.37f).Within(.0001f));
+                Assert.That(_panel.GetComponentsInChildren<Transform>(true).Count(item => item.name == "Overlay transparency controls"), Is.EqualTo(1));
+                int revision = _service.Revision;
+                MoveTransparency(slider, MoveDirection.Right);
+                Assert.That(slider.value, Is.EqualTo(64));
+                Assert.That(_service.Revision, Is.EqualTo(revision + 1), "Reattachment must not duplicate the save listener.");
+                MoveTransparency(slider, MoveDirection.Left);
+                Assert.That(slider.value, Is.EqualTo(63));
+            }
+        }
+
+        private Slider TransparencySlider() => _panel.GetComponentsInChildren<Slider>(true).Single(item => item.name == "Background transparency");
+
+        private void AssertTransparency(float value, Dictionary<Graphic, Color> colours)
+        {
+            Assert.That(_service.Preferences.OverlayBackgroundTransparency, Is.EqualTo(value));
+            Assert.That(Field<RectTransform>("_overlay").GetComponent<Image>().color.a, Is.EqualTo(1 - value / 100).Within(.0001f), "Background alpha changes immediately, without waiting for a refresh frame.");
+            foreach (var colour in colours) Assert.That(colour.Key.color, Is.EqualTo(colour.Value), colour.Key.name + " must retain its text/handle colour.");
+            Assert.That(new BrickSettingsStore(_directory).Load<DiagnosticsPreferences>(DiagnosticsBrick.PackageId).OverlayBackgroundTransparency, Is.EqualTo(value), "The slider must persist through the shared settings store.");
+            Assert.That(TransparencySlider().transform.parent.GetComponentsInChildren<TextMeshProUGUI>(true).Any(label => label.text.Contains(value.ToString("0") + "%")), Is.True);
+        }
+
+        private void DragTransparency(Slider slider, float fraction)
+        {
+            var track = (RectTransform)slider.handleRect.parent;
+            var raycaster = slider.GetComponentInParent<GraphicRaycaster>();
+            var camera = raycaster.eventCamera;
+            Vector2 start = RectTransformUtility.WorldToScreenPoint(camera, slider.handleRect.TransformPoint(slider.handleRect.rect.center));
+            Vector2 end = RectTransformUtility.WorldToScreenPoint(camera, track.TransformPoint(new Vector3(Mathf.Lerp(track.rect.xMin, track.rect.xMax, fraction), track.rect.center.y, 0)));
+            var pointer = new PointerEventData(_eventSystem.GetComponent<EventSystem>())
+            {
+                button = PointerEventData.InputButton.Left, position = start,
+                pointerPressRaycast = new RaycastResult { gameObject = slider.gameObject, module = raycaster, screenPosition = start },
+                pointerCurrentRaycast = new RaycastResult { gameObject = slider.gameObject, module = raycaster, screenPosition = start }
+            };
+            Assert.That(ExecuteEvents.Execute(slider.gameObject, pointer, ExecuteEvents.pointerDownHandler), Is.True);
+            ExecuteEvents.Execute(slider.gameObject, pointer, ExecuteEvents.initializePotentialDrag);
+            pointer.delta = end - start; pointer.position = end;
+            Assert.That(ExecuteEvents.Execute(slider.gameObject, pointer, ExecuteEvents.dragHandler), Is.True);
+            ExecuteEvents.Execute(slider.gameObject, pointer, ExecuteEvents.pointerUpHandler);
+        }
+
+        private void MoveTransparency(Slider slider, MoveDirection direction)
+        {
+            var system = _eventSystem.GetComponent<EventSystem>();
+            system.SetSelectedGameObject(slider.gameObject);
+            var move = new AxisEventData(system) { moveDir = direction, moveVector = direction == MoveDirection.Left ? Vector2.left : Vector2.right };
+            Assert.That(ExecuteEvents.Execute(system.currentSelectedGameObject, move, ExecuteEvents.moveHandler), Is.True);
+        }
+
         private static IEnumerator Settle()
         {
             yield return null;

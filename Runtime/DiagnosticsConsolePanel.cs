@@ -40,7 +40,7 @@ namespace Geurts.GameForge.Diagnostics
         private bool _dirty = true, _movingPage, _resetScroll;
         private float _lastWidth;
         private string _view = "Logs", _colourTopic;
-        private sealed class Entry { public string Text; public float Top, Height; public Action Click; }
+        private sealed class Entry { public string Text; public float Top, Height; public Action Click; public bool Transparency; }
         private struct ConsoleRecord { public string Text; public LogType Type; public bool Response; public FORGE_AUDIENCE Audience; }
         public bool Configured => _console && _container && _scroll && _nativeText;
         public bool Connected => _service != null && _content;
@@ -66,7 +66,9 @@ namespace Geurts.GameForge.Diagnostics
             _measure.isOrthographic = true; _measure.textWrappingMode = TextWrappingModes.Normal; _measure.gameObject.SetActive(false);
             // Sibling of the console container: visible when the console is closed, but still part of its existing canvas.
             _overlay = Rect("Diagnostics performance overlay", _container.parent); _overlay.anchorMin = Vector2.one; _overlay.anchorMax = Vector2.one; _overlay.pivot = Vector2.one;
-            var overlayBackground = Background(_overlay, new Color(.02f, .025f, .035f, .88f)); overlayBackground.raycastTarget = false;
+            _overlayBackground = Background(_overlay, new Color(.02f, .025f, .035f, .88f)); _overlayBackground.raycastTarget = false;
+            BuildTransparencyControl();
+            ApplyOverlayTransparency();
             _overlayText = Label(_overlay, ""); _overlayText.fontSize = 15; _overlayText.raycastTarget = false;
             // Keep the small interactive overlay above the console canvas so its handles remain raycastable.
             _overlay.SetAsLastSibling();
@@ -91,6 +93,7 @@ namespace Geurts.GameForge.Diagnostics
             _pool.Clear(); _controls.Clear(); _entries.Clear(); _newer.Clear(); _expanded.Clear(); _before = long.MaxValue;
             while (_incoming.TryDequeue(out var item)) StoreConsole(item);
             _service = null; _content = null; _header = null; _overlay = null;
+            _transparencyRow = null; _transparencySlider = null; _transparencyLabel = null; _overlayBackground = null;
         }
         private void OnDestroy() { Detach(); }
         private void CaptureConsole(ILog log)
@@ -113,6 +116,7 @@ namespace Geurts.GameForge.Diagnostics
             string overlay = DiagnosticsRuntime.Instance?.Performance?.Format(_service.Preferences) ?? "";
             if (_service.Session.TestingOverride) overlay = "TESTING OVERRIDE ACTIVE\nHost/server rules still apply\n" + overlay;
             _overlay.gameObject.SetActive(overlay.Length > 0); _overlayText.text = overlay;
+            ApplyOverlayTransparency();
             if (overlay.Length > 0) ApplyOverlayLayout(overlay != _overlayLayoutText);
             if (!_console.IsActive) return;
             RefreshToolbarLayout();
@@ -203,6 +207,8 @@ namespace Geurts.GameForge.Diagnostics
             }
             else if (_view == "Overlay")
             {
+                float top = _entries.Count == 0 ? 0 : _entries[_entries.Count - 1].Top + _entries[_entries.Count - 1].Height;
+                _entries.Add(new Entry { Top = top, Height = 90, Transparency = true });
                 Option("FPS", p.FramesPerSecond, () => p.FramesPerSecond = !p.FramesPerSecond);
                 Option("Game RAM — process working set", p.ProcessMemory, () => p.ProcessMemory = !p.ProcessMemory);
                 Option("PC RAM — used / total", p.SystemMemory, () => p.SystemMemory = !p.SystemMemory);
@@ -245,15 +251,25 @@ namespace Geurts.GameForge.Diagnostics
             int low = 0, high = _entries.Count;
             while (low < high) { int mid = (low + high) / 2; if (_entries[mid].Top + _entries[mid].Height < top) low = mid + 1; else high = mid; }
             int used = 0;
+            bool transparencyVisible = false;
             for (int index = low; index < _entries.Count && _entries[index].Top < bottom + 30; index++)
             {
+                var entry = _entries[index];
+                if (entry.Transparency)
+                {
+                    transparencyVisible = true;
+                    _transparencyRow.anchoredPosition = new Vector2(0, -entry.Top);
+                    SyncTransparencyControl();
+                    continue;
+                }
                 if (used == _pool.Count) _pool.Add(AddButton(_content, "", null));
-                var button = _pool[used++]; var entry = _entries[index]; button.gameObject.SetActive(true);
+                var button = _pool[used++]; button.gameObject.SetActive(true);
                 var rect = (RectTransform)button.transform; rect.anchorMin = new Vector2(0, 1); rect.anchorMax = Vector2.one; rect.pivot = new Vector2(.5f, 1); rect.anchoredPosition = new Vector2(0, -entry.Top); rect.sizeDelta = new Vector2(-4, entry.Height - 2);
                 var label = button.GetComponentInChildren<TextMeshProUGUI>(); label.text = entry.Text; label.alignment = TextAlignmentOptions.TopLeft; label.fontSize = 18;
                 button.onClick.RemoveAllListeners(); if (entry.Click != null) button.onClick.AddListener(() => Try(entry.Click));
             }
             for (int i = used; i < _pool.Count; i++) _pool[i].gameObject.SetActive(false);
+            _transparencyRow.gameObject.SetActive(transparencyVisible);
         }
         /// <summary>Formats a record using persisted topic colours; raw source text remains unchanged in storage.</summary>
         public static string FormatRow(DiagnosticsRow row, DiagnosticsService service, bool expanded)

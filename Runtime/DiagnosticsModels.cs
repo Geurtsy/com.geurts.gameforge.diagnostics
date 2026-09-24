@@ -63,6 +63,8 @@ namespace Geurts.GameForge.Diagnostics
         public Vector2 OverlayPosition = new Vector2(-16, -16);
         [BoxGroup("Performance overlay"), Tooltip("Saved manual overlay size used when automatic fitting is disabled.")]
         public Vector2 OverlaySize = new Vector2(410, 210);
+        [BoxGroup("Performance overlay"), Range(0, 100), LabelText("Background transparency (%)"), Tooltip("0% is solid; 100% is clear. Metric text and drag/resize handles stay readable.")]
+        public float OverlayBackgroundTransparency = 12;
         [BoxGroup("Compatibility"), Tooltip("Retained from Diagnostics 0.2.0.")] public string TestMessage = "Hello from Geurts Game Forge Diagnostics";
         public DiagnosticsFilter Filter => LastTab == FORGE_AUDIENCE.PLAYER ? Player : Developer;
         /// <summary>Restores missing collections without deleting existing settings.</summary>
@@ -79,6 +81,8 @@ namespace Geurts.GameForge.Diagnostics
             if (LoadedHistoryLimit == 0 || LoadedHistoryLimit < -1) LoadedHistoryLimit = 1000;
             if (!Finite(OverlayPosition)) OverlayPosition = new Vector2(-16, -16);
             if (!Finite(OverlaySize) || OverlaySize.x < 220 || OverlaySize.y < 60) OverlaySize = new Vector2(410, 210);
+            OverlayBackgroundTransparency = float.IsNaN(OverlayBackgroundTransparency) || float.IsInfinity(OverlayBackgroundTransparency)
+                ? 12 : Mathf.Clamp(OverlayBackgroundTransparency, 0, 100);
         }
         private static bool Finite(Vector2 value) => !float.IsNaN(value.x) && !float.IsInfinity(value.x) && !float.IsNaN(value.y) && !float.IsInfinity(value.y);
     }
