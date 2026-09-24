@@ -549,6 +549,36 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(SelectionInput().text, Does.Contain("smaller page"));
         }
 
+        /// <summary>Wrapping after a narrower window must recheck the highlight-mesh capacity before selection renders.</summary>
+        [UnityTest]
+        public IEnumerator NarrowingSelectedOutputRechecksRenderedLineCapacity()
+        {
+            _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 1100);
+            _service.SetHistoryLimit(1);
+            string message = string.Concat(Enumerable.Repeat(new string('m', 45) + "\n", 6500));
+            _service.Capture(new ForgeLogMessage(message, FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Selection" }));
+            _service.Tick();
+            yield return Settle();
+            var originalKeys = _console.KeyConfig;
+            Control("Select text").onClick.Invoke();
+            yield return Settle();
+            Assert.That(Field<bool>("_selectingText"), Is.True, "The wide snapshot must begin below the rendered-line limit.");
+            SelectionInput().ProcessEvent(Event.KeyboardEvent("^a"));
+            SelectionInput().ForceLabelUpdate();
+            yield return null;
+            _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 520);
+            yield return null;
+            yield return Settle();
+            Assert.That(Field<bool>("_selectingText"), Is.True, "Height-only resizing keeps the valid selected page without scrollbar rebuild errors.");
+            _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 480);
+            // Allow normal LateUpdate capacity handling before forcing any canvas render.
+            yield return null;
+            yield return Settle();
+            AssertSelectionEnded(originalKeys);
+            Assert.That(Field<TextMeshProUGUI>("_viewHint").text, Does.Contain("lower the loaded log limit"));
+            Assert.That(_service.ReadPage().Single().Record.Message, Is.EqualTo(message));
+        }
+
         private TMP_InputField SelectionInput() => _panel.GetComponentsInChildren<TMP_InputField>(true).Single(item => item.name == "Diagnostics selectable output");
 
         private void AssertSelectionEnded(QuantumKeyConfig originalKeys)

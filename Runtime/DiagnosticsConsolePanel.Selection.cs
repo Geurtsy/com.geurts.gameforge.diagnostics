@@ -14,7 +14,7 @@ namespace Geurts.GameForge.Diagnostics
         private bool _selectingText, _scrollWasEnabled, _scrollbarWasActive;
         private Vector2 _historyScrollPosition;
         private string _selectionNotice;
-        private float _selectionWidth;
+        private Vector2 _selectionViewportSize, _selectionContainerSize;
         internal const int MaximumSelectionLines = 12000;
 
         private void ToggleTextSelection()
@@ -35,7 +35,7 @@ namespace Geurts.GameForge.Diagnostics
             _selectionRoot.gameObject.SetActive(true);
             _selectionInput.SetTextWithoutNotify(DiagnosticsConsoleText.Build(rows, _expanded));
             _selectingText = true;
-            _selectionWidth = -1;
+            _selectionViewportSize = _selectionContainerSize = -Vector2.one;
             if (!ValidateSelectionSize()) { UpdateToolbarState(); return; }
             _selectionInput.Select(); _selectionInput.ActivateInputField();
             _selectionInput.stringPosition = 0;
@@ -105,9 +105,18 @@ namespace Geurts.GameForge.Diagnostics
         private bool ValidateSelectionSize()
         {
             if (!_selectingText) return false;
-            float width = _selectionInput.textViewport.rect.width;
-            if (Mathf.Abs(width - _selectionWidth) < .5f) return true;
-            _selectionWidth = width;
+            // QC's native layout group drives viewport dimensions during the canvas layout pass.
+            // Resolve a resized container now so TMP never renders a stale-capacity highlight
+            // or resizes its scrollbar from inside the later graphic rebuild loop.
+            Vector2 containerSize = _container.rect.size;
+            if (!containerSize.Equals(_selectionContainerSize))
+            {
+                _selectionContainerSize = containerSize;
+                LayoutRebuilder.ForceRebuildLayoutImmediate(_container);
+            }
+            Vector2 viewportSize = _selectionInput.textViewport.rect.size;
+            if (viewportSize.Equals(_selectionViewportSize)) return true;
+            _selectionViewportSize = viewportSize;
             _selectionInput.ForceLabelUpdate();
             _selectionInput.textComponent.ForceMeshUpdate();
             // TMP selection uses four vertices per visual line in one 16-bit highlight mesh.
