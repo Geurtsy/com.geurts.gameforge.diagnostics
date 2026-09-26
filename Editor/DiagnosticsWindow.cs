@@ -34,7 +34,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private const string SelectionControlName = "ForgeDiagnosticsTextSelection";
         private static readonly string[] Sections = { "Logs", "Preferences", "Health", "Inspect", "Session" };
         [MenuItem("Tools/Geurts Game Forge/Diagnostics", priority = 20)]
-        private static void Open() { GetWindow<DiagnosticsWindow>("Forge Diagnostics").Show(); }
+        private static void Open() { DiagnosticsEditorTheme.OpenWindow<DiagnosticsWindow>(new Vector2(480, 440), "Forge Diagnostics").Show(); }
         protected override void OnEnable() { base.OnEnable(); UseScrollView = false; minSize = new Vector2(480, 440); wantsMouseMove = true; }
         protected override void OnDisable()
         {

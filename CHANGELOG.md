@@ -18,6 +18,11 @@
 
 # Changelog
 
+## [0.6.1] - 2026-09-26
+
+- Open new Diagnostics Editor windows at a larger shared size, fitted to the main Unity Editor where the 480 × 440 minimum permits; retain existing windows and docking.
+- Require God 0.14.0 for its shared Editor window opener. Runtime diagnostics and console behavior are unchanged.
+
 ## [0.6.0] - 2026-09-24
 
 ### Added
