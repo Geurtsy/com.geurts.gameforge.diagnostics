@@ -49,7 +49,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
 #else
             BrickHost.Shutdown();
             yield return null;
-            Assert.That(Object.FindObjectsByType<QuantumConsole>(FindObjectsInactive.Include, FindObjectsSortMode.None), Is.Empty,
+            Assert.That(Object.FindObjectsByType<QuantumConsole>(FindObjectsInactive.Include), Is.Empty,
                 "Run this fixture in the test runner's empty scene, not a user bootstrap scene.");
             string path = AssetDatabase.FindAssets("t:Prefab")
                 .Select(AssetDatabase.GUIDToAssetPath)

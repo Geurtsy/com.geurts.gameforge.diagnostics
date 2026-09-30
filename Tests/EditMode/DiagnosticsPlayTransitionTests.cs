@@ -26,7 +26,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
                     yield return new EnterPlayMode(); yield return null;
                     Assert.That(DiagnosticsService.Current, Is.Not.Null);
                     Assert.That(ForgeDiagnostics.CommandPolicyAvailable, Is.True);
-                    Assert.That(Object.FindObjectsByType<DiagnosticsRuntime>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
+                    Assert.That(Object.FindObjectsByType<DiagnosticsRuntime>().Length, Is.EqualTo(1));
                     var history = DiagnosticsService.Current.History; string path = history.Path;
                     ForgeLog.CaptureExternal(new ForgeLogMessage("play transition", FORGE_SEVERITY.INFO, FORGE_AUDIENCE.PLAYER, new[] { "Tests" }));
                     DiagnosticsService.Current.Tick(); Assert.That(history.Count, Is.GreaterThan(0));

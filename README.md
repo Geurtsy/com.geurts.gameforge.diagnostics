@@ -1,6 +1,6 @@
 # Geurts Game Forge Diagnostics
 
-Version **0.6.1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.14.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
+Version **0.7.0** targets Unity **6000.6.3f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.14.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
 Diagnostics extends the real Quantum Console with grouped Player/Developer channels, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its runtime console uses dark panels and green active states, with labelled Channel, Views and Logs groups, short explanations, and an explicit Fullscreen/Restore button. Fullscreen expands the console inside its existing canvas and restores its previous window without changing the game's screen mode. The diagonal native grip remains a resize handle.
 

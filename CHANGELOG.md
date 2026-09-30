@@ -1,4 +1,8 @@
-﻿## [0.1.4] - 2026-06-06
+﻿## 0.7.0
+
+- Target Unity 6000.6.3f1 and replace deprecated object search overloads in validation probes and tests.
+
+## [0.1.4] - 2026-06-06
 
 ### Fixed
 - Delayed the Milestone 001 startup log until Quantum Console has finished processor startup.

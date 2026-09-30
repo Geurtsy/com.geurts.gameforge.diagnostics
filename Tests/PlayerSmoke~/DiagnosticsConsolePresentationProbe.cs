@@ -79,7 +79,7 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         while ((!_panel || !_panel.Connected) && Time.realtimeSinceStartupAsDouble < deadline) yield return null;
         _service = DiagnosticsService.Current;
         Check(_panel && _panel.Connected && _service != null, "God started one connected Diagnostics panel.");
-        Check(UnityEngine.Object.FindObjectsByType<QuantumConsole>(FindObjectsSortMode.None).Length == 1, "Exactly one Quantum Console is present.");
+        Check(UnityEngine.Object.FindObjectsByType<QuantumConsole>().Length == 1, "Exactly one Quantum Console is present.");
         _scroll = _console.GetComponentInChildren<ScrollRect>(true);
         _input = _console.GetComponentInChildren<TMP_InputField>(true);
         _canvas = (RectTransform)_console.GetComponentInChildren<Canvas>(true).transform;
