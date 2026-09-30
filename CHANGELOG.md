@@ -1,6 +1,7 @@
 ﻿## 0.7.0
 
 - Target Unity 6000.6.3f1 and replace deprecated object search overloads in validation probes and tests.
+- Require God 0.22.0 as the Unity 6000.6.3f1-compatible shared brick.
 
 ## [0.1.4] - 2026-06-06
 
