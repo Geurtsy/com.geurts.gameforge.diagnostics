@@ -1,5 +1,9 @@
 ﻿## 0.7.0
 
+## [0.7.1] - 2026-10-01
+
+- Adopt Commandments guidance names and canonical links; preserve package/API identities, Unity metadata GUIDs and existing consumer content.
+
 - Target Unity 6000.6.3f1 and replace deprecated object search overloads in validation probes and tests.
 - Require God 0.22.0 as the Unity 6000.6.3f1-compatible shared brick.
 
