@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0
+
+- Adopt God0.33.0 cached read-only preference rules, native selected-object inspector findings, boxed collapsible sections and inactive workflow severity/evidence summaries. Health remains explicitly requested; log capture does not invalidate preference caches.
+- Keep operational results and navigation reachable, preserve existing runtime normalization and saved preference contracts, and dispose Editor caches/Odin trees on close, reload and quit without late recreation.
+- Preserve ignored legacy migration data without automatic OnValidate repair; retain the explicit Reset API with Undo and dirty recording. Existing authored asset/component identities are preserved.
+- Reconcile current setup and immutable installation guidance. Scoped validation and unverified native appearance/device acceptance are recorded separately.
+
 ## 0.8.0
 
 - Own the runtime pump in the ordinary retained bootstrap scene through God 0.31.0; preserve authored console/panel identities and cleanup on Stop.

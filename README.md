@@ -1,10 +1,14 @@
 # Geurts Game Forge Diagnostics
 
-Version **0.8.0** targets Unity **6000.6.3f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.31.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
+Version **0.9.0** targets Unity **6000.6.3f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.33.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
 Diagnostics extends the real Quantum Console with grouped Player/Developer channels, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its runtime console uses dark panels and green active states, with labelled Channel, Views and Logs groups, short explanations, and an explicit Fullscreen/Restore button. Fullscreen expands the console inside its existing canvas and restores its previous window without changing the game's screen mode. The diagonal native grip remains a resize handle.
 
 Its Odin Editor window shares the same God-owned service and uses the shared dark sci-fi interface with green accents. Editor windows reuse God's public `ForgeEditorTheme`; Forge-owned inspectors use its `ForgeThemedEditor` base, preserving Odin configuration and validation. Runtime styling stays local to the Diagnostics extension and adds no Editor dependency or game-authored UI theme requirement.
+
+The Editor window and current/migration inspectors use boxed collapsible sections. Visible tab summaries and closed headers show severity text and distinct icons; preferences use cached read-only rules against actual values. God uses the same optional owner-provided settings rules. Ordinary invalid values explain corrections inline without Console spam. Runtime preference normalization and explicit saves retain their supported behavior; validation itself does not normalize or write data. Health summaries show the last requested results and never start checks automatically. Retained legacy assets explain their migration scope and no longer silently repair ignored data on validation; their explicit Reset action supports Undo.
+
+Owner windows dispose their caches and Odin property trees on close, reload and quit, and avoid recreating resources during late drawing. See [Authoring Validation](Documentation~/AuthoringValidation.md) for scoped evidence and remaining native appearance/physical acceptance.
 
 New Diagnostics windows prefer 1000 × 760, reduced to fit the main Unity Editor where space permits, subject to the existing 480 × 440 minimum. An already-open window keeps its size and docking; windows remain resizable.
 
@@ -14,7 +18,7 @@ Diagnostics runtime hosts now belong to the ordinary retained bootstrap scene. T
 
 ## Start here
 
-Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God from `https://github.com/Geurtsy/com.geurts.gameforge.god.git#v0.31.0`, followed by Diagnostics from `https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#v0.8.0`. Use the authoritative catalogue's immutable source when selecting a specific release. Enable Diagnostics in **Tools → Geurts Game Forge → Game Forge God**. For **Build Forge** setup, acquire the Commandments snapshot through the God-owned content action. The passive Companion adapter is optional. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
+Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God from `https://github.com/Geurtsy/com.geurts.gameforge.god.git#v0.33.0`, followed by Diagnostics from `https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#v0.9.0`. Use the authoritative catalogue's immutable source when selecting a specific release. Enable Diagnostics in **Tools → Geurts Game Forge → Game Forge God**. For **Build Forge** setup, acquire the Commandments snapshot through the God-owned content action. The passive Companion adapter is optional. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
 
 Read the [Setup guide](Documentation~/GeurtsDiagnostics_SetupGuide.md) and [Command reference](Documentation~/GeurtsDiagnostics_CommandReference.md). Generic integration contracts belong to the authoritative documentation repository's manifest-selected Diagnostics Technique.
 
@@ -41,4 +45,4 @@ Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, 
 
 Testing override is compiled only for Editor or `GGF_INTERNAL_TESTS`, visibly labelled, and never bypasses host/server authority. Developer tab alone grants no override. Ending gameplay releases Diagnostics' owned simulation pause without cleaning old saves.
 
-Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this version is 0.6.1.
+Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this version is 0.9.0. Users install published updates manually; catalogue publication does not update their installed project packages.
