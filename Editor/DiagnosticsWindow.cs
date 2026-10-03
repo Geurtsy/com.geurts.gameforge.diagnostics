@@ -35,6 +35,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private ForgeAuthoringValidation _authoring;
         private GUIStyle _sectionHeader;
         private bool _resourcesReleased;
+        private bool _seenCheats, _seenTesting, _seenSession;
         private const string SelectionControlName = "ForgeDiagnosticsTextSelection";
         private static readonly string[] Sections = { "Logs", "Preferences", "Health", "Inspect", "Session" };
         [MenuItem("Tools/Geurts Game Forge/Diagnostics", priority = 20)]
@@ -56,7 +57,15 @@ namespace Geurts.GameForge.Diagnostics.Editor
             EndTextSelection();
             _theme?.Dispose(); _theme = null; _logStyle = _inspectionStyle = _inspectionTitleStyle = _selectionStyle = _sectionHeader = null;
         }
-        private void OnInspectorUpdate() { if (_service != DiagnosticsService.Current || (_service != null && (_service.Revision != _revision || _section == 3 || _service.Checking))) Repaint(); }
+        private void OnInspectorUpdate()
+        {
+            if (_resourcesReleased) return;
+            var session = _service?.Session;
+            bool cheats = session?.CheatsEnabled ?? false, testing = session?.TestingOverride ?? false, active = session?.Active ?? false;
+            bool sessionChanged = cheats != _seenCheats || testing != _seenTesting || active != _seenSession;
+            _seenCheats = cheats; _seenTesting = testing; _seenSession = active;
+            if (_service != DiagnosticsService.Current || sessionChanged || (_service != null && (_service.Revision != _revision || _section == 3 || _section == 4 || _service.Checking))) Repaint();
+        }
         /// <summary>Draws the shared service while keeping gameplay/session controls distinct from audience tabs.</summary>
         protected override void DrawEditors()
         {
@@ -80,7 +89,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 }
                 Channels();
                 if (_service.StorageError != null) _theme.Notice("History storage error", _service.StorageError, DiagnosticsEditorTheme.Error);
-                if (_service.SettingsError != null) _theme.Notice("Settings need attention", _service.SettingsError, DiagnosticsEditorTheme.Warning);
+                if (_service.SettingsError != null) _theme.Notice("Preferences save failed", _service.SettingsError, DiagnosticsEditorTheme.Error);
                 if (_service.Session.TestingOverride) _theme.Notice("TESTING OVERRIDE ACTIVE", "Multiplayer host/server authority still applies.", DiagnosticsEditorTheme.Warning);
                 Navigation();
                 switch (_section)
@@ -116,6 +125,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             else if (index == 1)
             {
                 var summary = _authoring?.Summary(); severity = summary?.Severity ?? severity; text = summary?.Text ?? "Not checked";
+                if (_service.SettingsError != null) { severity = FORGE_AUTHORING_SEVERITY.ERROR; text = "Error · preferences save; " + text; }
             }
             else if (index == 0 && _service.StorageError != null) { severity = FORGE_AUTHORING_SEVERITY.ERROR; text = "Error · history storage"; }
             else if (index == 2)
@@ -126,7 +136,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 else if (_service.CheckResults.Count > 0) text = "Checked · last requested results";
                 if (_service.Checking) text += " · running";
             }
-            else if (index == 4 && _service.Session.TestingOverride) { severity = FORGE_AUTHORING_SEVERITY.WARNING; text = "Warning · testing override"; }
+            else if (index == 4 && (_service.Session.TestingOverride || _service.Session.CheatsEnabled))
+            { severity = FORGE_AUTHORING_SEVERITY.WARNING; text = _service.Session.TestingOverride ? "Warning · testing override" : "Warning · cheats enabled"; }
             return new GUIContent(text, ForgeAuthoringPresentation.Icon(severity));
         }
         private sealed class ContentSection : IDisposable

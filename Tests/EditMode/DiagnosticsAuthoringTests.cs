@@ -64,6 +64,9 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(Summary(2).text, Does.Contain("Error")); Assert.That(Summary(2).image, Is.Not.Null);
             Assert.That(_service.Checking, Is.False, "Reading inactive summaries must not start health work.");
             _service.CheckResults.Clear(); Assert.That(Summary(2).text, Does.Contain("Not checked"));
+            _service.Session.Begin("authoring_session", FORGE_CHEAT_POLICY.PLAYER_CHOICE); _service.Session.EnableCheats();
+            Assert.That(Summary(4).text, Does.Contain("Warning")); Assert.That(Summary(4).text, Does.Contain("cheats enabled"));
+            _service.Session.End(); Assert.That(Summary(4).text, Does.Contain("Not checked"));
             LogAssert.NoUnexpectedReceived();
         }
         [Test] public void ActualPreferenceSaveInvalidatesWindowAndRegistryWhileLogCaptureDoesNot()
