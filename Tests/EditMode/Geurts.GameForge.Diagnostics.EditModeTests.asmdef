@@ -1,6 +1,6 @@
 {
   "name": "Geurts.GameForge.Diagnostics.EditModeTests",
-  "references": ["Geurts.GameForge.Diagnostics.Runtime", "Geurts.GameForge.Diagnostics.Editor", "Geurts.GameForge.God", "QFSW.QC", "QFSW.QC.UI", "QFSW.QC.Suggestors", "Unity.ugui", "Unity.TextMeshPro"],
+  "references": ["Geurts.GameForge.Diagnostics.Runtime", "Geurts.GameForge.Diagnostics.Editor", "Geurts.GameForge.God", "Geurts.GameForge.God.Editor", "QFSW.QC", "QFSW.QC.UI", "QFSW.QC.Suggestors", "Unity.ugui", "Unity.TextMeshPro"],
   "includePlatforms": ["Editor"],
   "overrideReferences": true,
   "precompiledReferences": ["Sirenix.OdinInspector.Attributes.dll", "Sirenix.OdinInspector.Editor.dll", "Sirenix.Utilities.dll", "Sirenix.Utilities.Editor.dll", "Sirenix.Serialization.dll", "nunit.framework.dll"],

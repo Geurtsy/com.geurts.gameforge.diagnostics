@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Geurts.GameForge.God;
+using Geurts.GameForge.God.Editor;
 using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEngine;
@@ -31,6 +32,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private float _selectionWidth = -1, _selectionHeight;
         private GUIContent _selectionContent;
         private DiagnosticsEditorTheme _theme;
+        private ForgeAuthoringValidation _authoring;
+        private GUIStyle _sectionHeader;
         private const string SelectionControlName = "ForgeDiagnosticsTextSelection";
         private static readonly string[] Sections = { "Logs", "Preferences", "Health", "Inspect", "Session" };
         [MenuItem("Tools/Geurts Game Forge/Diagnostics", priority = 20)]
@@ -38,9 +41,9 @@ namespace Geurts.GameForge.Diagnostics.Editor
         protected override void OnEnable() { base.OnEnable(); UseScrollView = false; minSize = new Vector2(480, 440); wantsMouseMove = true; }
         protected override void OnDisable()
         {
-            _preferences?.Dispose(); _preferences = null; _service = null;
+            BindService(null);
             EndTextSelection();
-            _theme?.Dispose(); _theme = null; _logStyle = _inspectionStyle = _inspectionTitleStyle = _selectionStyle = null;
+            _theme?.Dispose(); _theme = null; _logStyle = _inspectionStyle = _inspectionTitleStyle = _selectionStyle = _sectionHeader = null;
             base.OnDisable();
         }
         private void OnInspectorUpdate() { if (_service != DiagnosticsService.Current || (_service != null && (_service.Revision != _revision || _section == 3 || _service.Checking))) Repaint(); }
@@ -51,7 +54,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             _logStyle = _theme.Log; _inspectionStyle = _theme.Inspection; _inspectionTitleStyle = _theme.Section;
             EditorGUI.DrawRect(new Rect(0, 0, position.width, position.height), DiagnosticsEditorTheme.Background);
             var current = DiagnosticsService.Current;
-            if (_service != current) { EndTextSelection(); _preferences?.Dispose(); _service = current; _preferences = current == null ? null : PropertyTree.Create(current.Preferences); _revision = -1; }
+            if (_service != current) BindService(current);
             ValidateTextSelection();
             using (_theme.Scope())
             using (new EditorGUILayout.VerticalScope(_theme.Window))
@@ -78,6 +81,58 @@ namespace Geurts.GameForge.Diagnostics.Editor
                     case 4: Session(); break;
                 }
             }
+        }
+
+        private void BindService(DiagnosticsService current)
+        {
+            EndTextSelection();
+            if (_service != null) _service.PreferencesChanged -= PreferencesChanged;
+            _preferences?.Dispose(); _preferences = null; _authoring?.Dispose(); _authoring = null;
+            _service = current; _revision = -1;
+            if (current == null) return;
+            _preferences = PropertyTree.Create(current.Preferences);
+            _authoring = new ForgeAuthoringValidation(() => new[] { DiagnosticsAuthoringRules.Preferences(_service?.Preferences) });
+            _authoring.Invalidated += Repaint; current.PreferencesChanged += PreferencesChanged;
+        }
+        private void PreferencesChanged() { _authoring?.Invalidate(); Repaint(); }
+
+        // Adjacent summaries stay visible for every workflow; on-demand health never runs merely to draw its badge.
+        private GUIContent TabSummary(int index)
+        {
+            var severity = FORGE_AUTHORING_SEVERITY.INFORMATION; string text = "Not checked";
+            if (_service == null) text = "Unavailable · enable Diagnostics";
+            else if (index == 1)
+            {
+                var summary = _authoring?.Summary(); severity = summary?.Severity ?? severity; text = summary?.Text ?? "Not checked";
+            }
+            else if (index == 0 && _service.StorageError != null) { severity = FORGE_AUTHORING_SEVERITY.ERROR; text = "Error · history storage"; }
+            else if (index == 2)
+            {
+                if (_service.CheckResults.Any(result => result.Status == FORGE_CHECK_STATUS.FAIL)) { severity = FORGE_AUTHORING_SEVERITY.ERROR; text = "Error · health result"; }
+                else if (_service.CheckResults.Any(result => result.Status == FORGE_CHECK_STATUS.WARNING)) { severity = FORGE_AUTHORING_SEVERITY.WARNING; text = "Warning · health result"; }
+                else if (_service.CheckResults.Any(result => result.Status == FORGE_CHECK_STATUS.SKIPPED)) text = "Unavailable · skipped check(s)";
+                else if (_service.CheckResults.Count > 0) text = "Checked · last requested results";
+                if (_service.Checking) text += " · running";
+            }
+            else if (index == 4 && _service.Session.TestingOverride) { severity = FORGE_AUTHORING_SEVERITY.WARNING; text = "Warning · testing override"; }
+            return new GUIContent(text, ForgeAuthoringPresentation.Icon(severity));
+        }
+        private sealed class ContentSection : IDisposable
+        {
+            private readonly EditorGUILayout.VerticalScope _box;
+            public bool Expanded { get; }
+            public ContentSection(DiagnosticsWindow owner, string key, string title, GUIContent summary)
+            {
+                _box = new EditorGUILayout.VerticalScope(owner._theme.Card);
+                owner._sectionHeader = owner._sectionHeader ?? new GUIStyle(owner._theme.Foldout) { wordWrap = true, fixedHeight = 0 };
+                string state = "Geurts.Diagnostics.Section." + key;
+                var heading = new GUIContent(title + " — " + summary.text, summary.image);
+                var rect = GUILayoutUtility.GetRect(heading, owner._sectionHeader, GUILayout.ExpandWidth(true));
+                bool prior = SessionState.GetBool(state, true);
+                Expanded = EditorGUI.Foldout(rect, prior, heading, true, owner._sectionHeader);
+                if (Expanded != prior) SessionState.SetBool(state, Expanded);
+            }
+            public void Dispose() => _box.Dispose();
         }
 
         private void Header()
@@ -126,11 +181,15 @@ namespace Geurts.GameForge.Diagnostics.Editor
             using (new EditorGUILayout.HorizontalScope())
             {
                 for (int i = 0; i < Sections.Length; i++)
+                using (new EditorGUILayout.VerticalScope(GUILayout.ExpandWidth(true)))
+                {
                     if (GUILayout.Button(Sections[i], _section == i ? _theme.SelectedButton : _theme.Button, GUILayout.Height(34)))
                     {
                         if (_section != i) { EndTextSelection(); _scroll = Vector2.zero; }
                         _section = i;
                     }
+                    GUILayout.Label(TabSummary(i), _theme.Small, GUILayout.MinHeight(36));
+                }
             }
         }
 
@@ -138,11 +197,13 @@ namespace Geurts.GameForge.Diagnostics.Editor
         {
             _theme.Heading("02", "Console preferences", "Independent channel filters. Shared topic colours. Loaded limits never delete retained history.");
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
-            if (_service.Preferences.LoadedHistoryLimit == -1) _theme.Notice("Unlimited loaded history", "Loading every record can use substantial memory and reduce performance.", DiagnosticsEditorTheme.Warning);
-            using (new EditorGUILayout.VerticalScope(_theme.Card))
+            using (var section = new ContentSection(this, "Preferences", "Console preferences", TabSummary(1)))
             {
-                EditorGUI.BeginChangeCheck(); _preferences.Draw(false);
-                if (EditorGUI.EndChangeCheck()) { _service.Save(); _revision = -1; }
+                if (section.Expanded) using (ForgeAuthoringPresentation.Scope(_authoring, _theme))
+                {
+                    EditorGUI.BeginChangeCheck(); _preferences.Draw(false);
+                    if (EditorGUI.EndChangeCheck()) { _authoring.Invalidate(); _service.Save(); _revision = -1; }
+                }
             }
             EditorGUILayout.EndScrollView();
         }
@@ -164,6 +225,9 @@ namespace Geurts.GameForge.Diagnostics.Editor
                     }
             }
             GUILayout.Space(6);
+            using (var section = new ContentSection(this, "Logs", "Event stream", TabSummary(0)))
+            {
+            if (!section.Expanded) return;
             if (_selectionText != null) { DrawTextSelection(); return; }
             if (_rows.Count == 0)
             {
@@ -195,6 +259,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             GUI.EndScrollView();
             GUILayout.Space(6);
             GUILayout.Label((_before == long.MaxValue ? "LATEST SECTION" : "HISTORY SECTION") + "  /  " + _rows.Count.ToString("N0") + " visible rows  /  " + (_service.DisplayPaused ? "VIEW PAUSED - CAPTURE CONTINUES" : "LIVE CAPTURE"), _theme.Small);
+            }
         }
 
         private void BeginTextSelection()
@@ -267,7 +332,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
             _theme.Heading("03", "System health", "Run registered checks on demand. Results come from each system's owner.");
             if (_service.Preferences.LastTab != FORGE_AUDIENCE.DEVELOPER) { _theme.Notice("Developer channel required", "Select Developer above to run and inspect system health checks.", DiagnosticsEditorTheme.Green); return; }
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
-            using (new EditorGUI.DisabledScope(_service.Checking))
+            using (var operations = new ContentSection(this, "Health operations", "Health check controls", TabSummary(2)))
+            if (operations.Expanded) using (new EditorGUI.DisabledScope(_service.Checking))
             {
                 if (GUILayout.Button("Run overall health checks", _theme.SelectedButton, GUILayout.MinHeight(34))) DiagnosticsSetup.StartChecks();
                 foreach (var owner in ForgeDiagnostics.Checks.Select(x => x.Owner).Distinct()) if (GUILayout.Button("Run " + owner, _theme.Button)) DiagnosticsSetup.StartChecks(owner);
@@ -275,9 +341,14 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 GUILayout.Label("Gameplay-changing deep checks require enabled cheats.", _theme.Small);
             }
             GUILayout.Space(8);
-            if (!string.IsNullOrEmpty(_service.Stage)) GUILayout.Label(_service.Stage, _theme.Body);
+            if (!string.IsNullOrEmpty(_service.Stage)) _theme.Notice("Check status", _service.Stage, DiagnosticsEditorTheme.Muted);
+            using (var results = new ContentSection(this, "Health results", "Last requested results", TabSummary(2)))
+            if (results.Expanded)
+            {
+            if (_service.CheckResults.Count == 0) _theme.Notice("Not checked", "No health results are available. Run the desired checks explicitly; opening this section does not run them.", DiagnosticsEditorTheme.Muted);
             foreach (var result in _service.CheckResults)
                 _theme.Notice(result.Status + "  /  " + result.Id, result.Details + (string.IsNullOrEmpty(result.NextStep) ? "" : "\nNext: " + result.NextStep), result.Status == FORGE_CHECK_STATUS.FAIL ? DiagnosticsEditorTheme.Error : result.Status == FORGE_CHECK_STATUS.WARNING ? DiagnosticsEditorTheme.Warning : result.Status == FORGE_CHECK_STATUS.PASS ? DiagnosticsEditorTheme.Green : DiagnosticsEditorTheme.Muted);
+            }
             EditorGUILayout.EndScrollView();
         }
         private void Inspect()
@@ -288,8 +359,9 @@ namespace Geurts.GameForge.Diagnostics.Editor
             foreach (var value in ForgeDiagnostics.Values.Where(x => x.Audience == FORGE_AUDIENCE.PLAYER || _service.Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER))
             {
                 any = true;
-                using (new EditorGUILayout.VerticalScope(_theme.Card))
+                using (var section = new ContentSection(this, "Inspect." + value.Owner + "." + value.Id, value.Label, TabSummary(3)))
                 {
+                    if (!section.Expanded) continue;
                     GUILayout.Label(value.Owner, _theme.Small);
                     GUILayout.Label(value.Label, _inspectionTitleStyle);
                     GUILayout.Space(6);
@@ -306,7 +378,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
             _theme.Heading("05", "Gameplay session", "Session boundaries and permissions are owned by the game.");
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
             var session = _service.Session;
-            _theme.Notice(session.Active ? "Active gameplay session" : "No active gameplay session", session.Active ? "Session: " + session.SessionId + "\nPolicy: " + session.Policy + "\nCheats: " + session.CheatsEnabled : "The game begins and ends its session. Scene loading and opening Diagnostics do not start one.", session.CheatsEnabled ? DiagnosticsEditorTheme.Warning : DiagnosticsEditorTheme.Green);
+            using (var details = new ContentSection(this, "Session", "Gameplay session information", TabSummary(4)))
+            if (details.Expanded) _theme.Notice(session.Active ? "Active gameplay session" : "No active gameplay session", session.Active ? "Session: " + session.SessionId + "\nPolicy: " + session.Policy + "\nCheats: " + session.CheatsEnabled : "The game begins and ends its session. Scene loading and opening Diagnostics do not start one.", session.CheatsEnabled ? DiagnosticsEditorTheme.Warning : DiagnosticsEditorTheme.Green);
             if (GUILayout.Button("Enable cheats until this gameplay session ends", _theme.Button)) Try(session.EnableCheats);
             if (DiagnosticsSession.TestingAvailable && _service.Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER)
             {

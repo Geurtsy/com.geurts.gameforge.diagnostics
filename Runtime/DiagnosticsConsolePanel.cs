@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Geurts.GameForge.God;
+using Sirenix.OdinInspector;
 using QFSW.QC;
 using TMPro;
 using UnityEngine;
@@ -16,10 +17,10 @@ namespace Geurts.GameForge.Diagnostics
     public sealed partial class DiagnosticsConsolePanel : MonoBehaviour
     {
         internal const string ResizeGripLabel = "//";
-        [SerializeField, Tooltip("The existing licensed Quantum Console configured by Build Forge.")] private QuantumConsole _console;
-        [SerializeField, Tooltip("The existing console presentation container.")] private RectTransform _container;
-        [SerializeField, Tooltip("The existing console scroll view used for paged history.")] private ScrollRect _scroll;
-        [SerializeField, Tooltip("The native console text restored when Diagnostics stops.")] private TextMeshProUGUI _nativeText;
+        [ForgeSection("Console connection"), BoxGroup("Console connection/Values", false), SerializeField, Tooltip("The existing licensed Quantum Console configured by Build Forge.")] private QuantumConsole _console;
+        [ForgeSection("Console connection"), BoxGroup("Console connection/Values", false), SerializeField, Tooltip("The existing console presentation container.")] private RectTransform _container;
+        [ForgeSection("Console connection"), BoxGroup("Console connection/Values", false), SerializeField, Tooltip("The existing console scroll view used for paged history.")] private ScrollRect _scroll;
+        [ForgeSection("Console connection"), BoxGroup("Console connection/Values", false), SerializeField, Tooltip("The native console text restored when Diagnostics stops.")] private TextMeshProUGUI _nativeText;
         private DiagnosticsService _service;
         private RectTransform _header, _content, _oldContent, _overlay, _viewportFrame;
         private Vector2 _oldOffsetMin, _oldOffsetMax;

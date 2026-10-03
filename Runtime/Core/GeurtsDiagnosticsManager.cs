@@ -1,5 +1,7 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
+using Geurts.GameForge.God;
+using Sirenix.OdinInspector;
 using UnityEngine;
 namespace Geurts.GameForge.Diagnostics
 {
@@ -7,7 +9,7 @@ namespace Geurts.GameForge.Diagnostics
     [Obsolete("Remove this legacy scene component after migration. Enable Diagnostics through God's Brick Manager.")]
     public sealed class GeurtsDiagnosticsManager : MonoBehaviour
     {
-        [SerializeField] private GeurtsDiagnosticsSettings _settings;
+        [ForgeSection("Migration data"), BoxGroup("Migration data/Values", false), SerializeField] private GeurtsDiagnosticsSettings _settings;
         public static GeurtsDiagnosticsManager Instance { get; private set; }
         public bool IsInitialised => DiagnosticsService.Current != null;
         public bool HasQueuedInitialisationMessage => false;

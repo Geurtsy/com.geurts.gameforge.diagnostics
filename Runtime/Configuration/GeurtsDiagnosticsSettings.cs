@@ -1,5 +1,6 @@
-// IMPORTANT: This script must comply with Docs/GeurtsTechnicalGuidelines.md and folder placement rules in Docs/GeurtsFolderStructureGuidelines.md.
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System.Collections.Generic;
+using Geurts.GameForge.God;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -51,107 +52,107 @@ namespace Geurts.GameForge.Diagnostics
         /// </summary>
         public const string DEFAULT_OVERLAY_POSITION_NAME = "TopLeft";
 
-        [BoxGroup("Runtime Mode Defaults")]
+        [ForgeSection("Runtime Mode Defaults"), BoxGroup("Runtime Mode Defaults/Values", false)]
         [SerializeField, Tooltip("When enabled, diagnostics boot into developer-facing defaults. Disable for player-facing defaults.")]
         private bool _startInDeveloperMode = true;
 
-        [BoxGroup("Logging Severity")]
+        [ForgeSection("Logging Severity"), BoxGroup("Logging Severity/Values", false)]
         [SerializeField, Tooltip("The minimum severity shown when developer diagnostics defaults are active.")]
         private GEURTS_LOG_SEVERITY _developerMinimumSeverity = GEURTS_LOG_SEVERITY.INFO;
 
-        [BoxGroup("Logging Severity")]
+        [ForgeSection("Logging Severity"), BoxGroup("Logging Severity/Values", false)]
         [SerializeField, Tooltip("The minimum severity shown when player diagnostics defaults are active.")]
         private GEURTS_LOG_SEVERITY _playerMinimumSeverity = GEURTS_LOG_SEVERITY.INFO;
 
-        [BoxGroup("Logging Severity")]
+        [ForgeSection("Logging Severity"), BoxGroup("Logging Severity/Values", false)]
         [SerializeField, Tooltip("When enabled, player-facing filters can display error logs even when the source category is disabled.")]
         private bool _alwaysShowErrorsInPlayerMode = true;
 
-        [BoxGroup("Logging Categories")]
+        [ForgeSection("Logging Categories"), BoxGroup("Logging Categories/Values", false)]
         [SerializeField, Tooltip("Log categories enabled by default while developer diagnostics defaults are active.")]
         private List<GEURTS_LOG_CATEGORY> _developerVisibleCategories = CreateDeveloperDefaultCategories();
 
-        [BoxGroup("Logging Categories")]
+        [ForgeSection("Logging Categories"), BoxGroup("Logging Categories/Values", false)]
         [SerializeField, Tooltip("Log categories enabled by default while player diagnostics defaults are active.")]
         private List<GEURTS_LOG_CATEGORY> _playerVisibleCategories = CreatePlayerDefaultCategories();
 
-        [BoxGroup("Logging Buffer")]
+        [ForgeSection("Logging Buffer"), BoxGroup("Logging Buffer/Values", false)]
         [MinValue(MIN_LOG_BUFFER_CAPACITY)]
         [MaxValue(MAX_LOG_BUFFER_CAPACITY)]
         [SerializeField, Tooltip("Maximum number of log entries stored in memory before the oldest entries are overwritten.")]
         private int _logBufferCapacity = DEFAULT_LOG_BUFFER_CAPACITY;
 
-        [FoldoutGroup("Logging Stack Traces")]
+        [ForgeSection("Logging Stack Traces"), BoxGroup("Logging Stack Traces/Values", false)]
         [SerializeField, Tooltip("Include stack traces for info logs when entries are captured.")]
         private bool _includeInfoStackTraces;
 
-        [FoldoutGroup("Logging Stack Traces")]
+        [ForgeSection("Logging Stack Traces"), BoxGroup("Logging Stack Traces/Values", false)]
         [SerializeField, Tooltip("Include stack traces for warning logs when entries are captured.")]
         private bool _includeWarningStackTraces;
 
-        [FoldoutGroup("Logging Stack Traces")]
+        [ForgeSection("Logging Stack Traces"), BoxGroup("Logging Stack Traces/Values", false)]
         [SerializeField, Tooltip("Include stack traces for error logs when entries are captured.")]
         private bool _includeErrorStackTraces = true;
 
-        [FoldoutGroup("Logging Export")]
+        [ForgeSection("Logging Export"), BoxGroup("Logging Export/Values", false)]
         [SerializeField, Tooltip("Export the latest performance snapshot alongside local log exports when supported.")]
         private bool _includePerformanceSnapshotInExports = true;
 
-        [FoldoutGroup("Logging Export")]
+        [ForgeSection("Logging Export"), BoxGroup("Logging Export/Values", false)]
         [SerializeField, Tooltip("Relative folder name under Application.persistentDataPath used for local diagnostics exports.")]
         private string _exportFolderName = DEFAULT_EXPORT_FOLDER_NAME;
 
-        [BoxGroup("Quantum Console Commands")]
+        [ForgeSection("Quantum Console Commands"), BoxGroup("Quantum Console Commands/Values", false)]
         [SerializeField, Tooltip("Register diagnostics and performance commands with Quantum Console during startup.")]
         private bool _registerQuantumConsoleCommandsOnStartup = true;
 
-        [BoxGroup("Quantum Console Commands")]
+        [ForgeSection("Quantum Console Commands"), BoxGroup("Quantum Console Commands/Values", false)]
         [SerializeField, Tooltip("Hide commands marked as sensitive when the brick is running in player-facing mode.")]
         private bool _hideSensitiveCommandsInPlayerMode = true;
 
-        [BoxGroup("Quantum Console Help")]
+        [ForgeSection("Quantum Console Help"), BoxGroup("Quantum Console Help/Values", false)]
         [SerializeField, Tooltip("Show command flag labels such as Sensitive and Cheat in developer help output.")]
         private bool _showCommandFlagsInHelp = true;
 
-        [BoxGroup("Performance Overlay Visibility")]
+        [ForgeSection("Performance Overlay Visibility"), BoxGroup("Performance Overlay Visibility/Values", false)]
         [SerializeField, Tooltip("Display the performance overlay when diagnostics starts.")]
         private bool _overlayEnabledByDefault = true;
 
-        [BoxGroup("Performance Overlay Position")]
+        [ForgeSection("Performance Overlay Position"), BoxGroup("Performance Overlay Position/Values", false)]
         [SerializeField, Tooltip("Anchor position used by the runtime performance overlay. Stored as text until the overlay position enum is added in a later slice.")]
         private string _overlayPositionName = DEFAULT_OVERLAY_POSITION_NAME;
 
-        [BoxGroup("Performance Overlay Metric Toggles")]
+        [ForgeSection("Performance Overlay Metric Toggles"), BoxGroup("Performance Overlay Metric Toggles/Values", false)]
         [SerializeField, Tooltip("Display frames per second in the performance overlay.")]
         private bool _showFramesPerSecond = true;
 
-        [BoxGroup("Performance Overlay Metric Toggles")]
+        [ForgeSection("Performance Overlay Metric Toggles"), BoxGroup("Performance Overlay Metric Toggles/Values", false)]
         [SerializeField, Tooltip("Display runtime memory usage in the performance overlay.")]
         private bool _showMemoryUsage = true;
 
-        [BoxGroup("Performance Overlay Metric Toggles")]
+        [ForgeSection("Performance Overlay Metric Toggles"), BoxGroup("Performance Overlay Metric Toggles/Values", false)]
         [SerializeField, Tooltip("Display network ping in the performance overlay.")]
         private bool _showNetworkPing = true;
 
-        [BoxGroup("Performance Overlay Metric Toggles")]
+        [ForgeSection("Performance Overlay Metric Toggles"), BoxGroup("Performance Overlay Metric Toggles/Values", false)]
         [SerializeField, Tooltip("Display network packet loss in the performance overlay.")]
         private bool _showPacketLoss = true;
 
-        [BoxGroup("Performance Overlay Metric Toggles")]
+        [ForgeSection("Performance Overlay Metric Toggles"), BoxGroup("Performance Overlay Metric Toggles/Values", false)]
         [SerializeField, Tooltip("Display network upload rate in the performance overlay.")]
         private bool _showUploadRate = true;
 
-        [BoxGroup("Performance Overlay Metric Toggles")]
+        [ForgeSection("Performance Overlay Metric Toggles"), BoxGroup("Performance Overlay Metric Toggles/Values", false)]
         [SerializeField, Tooltip("Display network download rate in the performance overlay.")]
         private bool _showDownloadRate = true;
 
-        [BoxGroup("Performance Overlay Sampling")]
+        [ForgeSection("Performance Overlay Sampling"), BoxGroup("Performance Overlay Sampling/Values", false)]
         [MinValue(MIN_SAMPLE_INTERVAL_SECONDS)]
         [MaxValue(MAX_SAMPLE_INTERVAL_SECONDS)]
         [SerializeField, Tooltip("Seconds between performance metric samples.")]
         private float _performanceSampleIntervalSeconds = DEFAULT_SAMPLE_INTERVAL_SECONDS;
 
-        [BoxGroup("Performance Overlay Sampling")]
+        [ForgeSection("Performance Overlay Sampling"), BoxGroup("Performance Overlay Sampling/Values", false)]
         [MinValue(MIN_SAMPLE_INTERVAL_SECONDS)]
         [MaxValue(MAX_SAMPLE_INTERVAL_SECONDS)]
         [SerializeField, Tooltip("Seconds between overlay text refreshes.")]
@@ -326,10 +327,13 @@ namespace Geurts.GameForge.Diagnostics
         /// <summary>
         /// Restores the settings asset to the Milestone 001 default diagnostics values.
         /// </summary>
-        [BoxGroup("Validation And Defaults")]
+        [ForgeSection("Validation And Defaults"), BoxGroup("Validation And Defaults/Values", false)]
         [Button(ButtonSizes.Medium)]
         public void ResetToMilestone001Defaults()
         {
+#if UNITY_EDITOR
+            UnityEditor.Undo.RecordObject(this, "Reset legacy Diagnostics migration defaults");
+#endif
             _startInDeveloperMode = true;
             _developerMinimumSeverity = GEURTS_LOG_SEVERITY.INFO;
             _playerMinimumSeverity = GEURTS_LOG_SEVERITY.INFO;
@@ -355,41 +359,12 @@ namespace Geurts.GameForge.Diagnostics
             _showDownloadRate = true;
             _performanceSampleIntervalSeconds = DEFAULT_SAMPLE_INTERVAL_SECONDS;
             _overlayRefreshIntervalSeconds = DEFAULT_SAMPLE_INTERVAL_SECONDS;
+#if UNITY_EDITOR
+            UnityEditor.EditorUtility.SetDirty(this);
+#endif
         }
 
-        private void OnValidate()
-        {
-            _logBufferCapacity = Mathf.Clamp(_logBufferCapacity, MIN_LOG_BUFFER_CAPACITY, MAX_LOG_BUFFER_CAPACITY);
-            _performanceSampleIntervalSeconds = Mathf.Clamp(
-                _performanceSampleIntervalSeconds,
-                MIN_SAMPLE_INTERVAL_SECONDS,
-                MAX_SAMPLE_INTERVAL_SECONDS);
-            _overlayRefreshIntervalSeconds = Mathf.Clamp(
-                _overlayRefreshIntervalSeconds,
-                MIN_SAMPLE_INTERVAL_SECONDS,
-                MAX_SAMPLE_INTERVAL_SECONDS);
-
-            _exportFolderName = string.IsNullOrWhiteSpace(_exportFolderName)
-                ? DEFAULT_EXPORT_FOLDER_NAME
-                : _exportFolderName.Trim();
-
-            _overlayPositionName = string.IsNullOrWhiteSpace(_overlayPositionName)
-                ? DEFAULT_OVERLAY_POSITION_NAME
-                : _overlayPositionName.Trim();
-
-            if (_developerVisibleCategories == null || _developerVisibleCategories.Count == 0)
-            {
-                _developerVisibleCategories = CreateDeveloperDefaultCategories();
-            }
-
-            if (_playerVisibleCategories == null || _playerVisibleCategories.Count == 0)
-            {
-                _playerVisibleCategories = CreatePlayerDefaultCategories();
-            }
-
-            RemoveDuplicateCategories(_developerVisibleCategories);
-            RemoveDuplicateCategories(_playerVisibleCategories);
-        }
+        // Retained migration assets are inspected without automatic normalization or save side effects.
 
         private static bool ContainsCategory(IReadOnlyList<GEURTS_LOG_CATEGORY> categories, GEURTS_LOG_CATEGORY category)
         {

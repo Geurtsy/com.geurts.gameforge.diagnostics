@@ -34,6 +34,8 @@ namespace Geurts.GameForge.Diagnostics
         public bool DisplayPaused => _pausedAt != long.MaxValue;
         public bool IsDisposed => _disposed;
         public event Action Changed;
+        /// <summary>Signals a completed explicit preference save/normalization independently of incoming log records.</summary>
+        public event Action PreferencesChanged;
         public event Action ResponseReceived;
         /// <summary>Starts capture using God's settings and an application-owned history.</summary>
         public DiagnosticsService(BrickSettingsStore store, DiagnosticsHistory history)
@@ -100,7 +102,7 @@ namespace Geurts.GameForge.Diagnostics
             Preferences.Validate();
             try { _store.Save(DiagnosticsBrick.PackageId, Preferences); SettingsError = null; }
             catch (Exception error) when (error is System.IO.IOException || error is UnauthorizedAccessException) { SettingsError = "Preferences could not be saved: " + error.Message; }
-            _dirty = false; Notify();
+            _dirty = false; Notify(); PreferencesChanged?.Invoke();
         }
         /// <summary>Switches freely between Player and Developer and saves the selection.</summary>
         public void SelectTab(FORGE_AUDIENCE tab) { Preferences.LastTab = tab; Save(); }
@@ -109,7 +111,7 @@ namespace Geurts.GameForge.Diagnostics
         /// <summary>Sets loaded capacity without changing retention; returns the required unlimited warning.</summary>
         public string SetHistoryLimit(int value)
         {
-            if (value == 0 || value < -1) throw new ArgumentOutOfRangeException(nameof(value), "Use a positive record count or -1 for unlimited.");
+            if (!DiagnosticsPreferenceRules.ValidHistoryLimit(value)) throw new ArgumentOutOfRangeException(nameof(value), "Use a positive record count or -1 for unlimited.");
             Preferences.LoadedHistoryLimit = value; Save();
             return value == -1 ? "Unlimited loaded history can use substantial memory and reduce performance." : "Loaded history limit: " + value + ". Earlier records remain on disk.";
         }
@@ -159,7 +161,7 @@ namespace Geurts.GameForge.Diagnostics
             _handler.Active = false;
             lock (_captureGate) _accepting = false;
             try { do { Tick(); } while (!_pending.IsEmpty); }
-            finally { _disposed = true; Changed = null; ResponseReceived = null; }
+            finally { _disposed = true; Changed = null; ResponseReceived = null; PreferencesChanged = null; }
         }
         private sealed class ContextLogHandler : ILogHandler
         {
