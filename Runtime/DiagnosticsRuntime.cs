@@ -29,7 +29,7 @@ namespace Geurts.GameForge.Diagnostics
             _nextRefresh = Time.unscaledTime + .2f;
             if (!_panel)
             {
-                var console = QuantumConsole.Instance;
+                var console = DeveloperConsoleBridge.CurrentConsole;
                 if (console) { _panel = console.GetComponent<DiagnosticsConsolePanel>(); if (_panel) _panel.Attach(_service); }
             }
         }

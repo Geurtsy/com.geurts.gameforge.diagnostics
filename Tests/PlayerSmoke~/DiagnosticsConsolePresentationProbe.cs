@@ -71,9 +71,9 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
     private IEnumerator Run()
     {
         double deadline = Time.realtimeSinceStartupAsDouble + 30;
-        while ((!QuantumConsole.Instance || !QuantumConsoleProcessor.TableGenerated || DiagnosticsService.Current == null) && Time.realtimeSinceStartupAsDouble < deadline)
+        while ((!DeveloperConsoleBridge.CurrentConsole || !QuantumConsoleProcessor.TableGenerated || DiagnosticsService.Current == null) && Time.realtimeSinceStartupAsDouble < deadline)
             yield return null;
-        _console = QuantumConsole.Instance;
+        _console = DeveloperConsoleBridge.CurrentConsole;
         Check(_console && QuantumConsoleProcessor.TableGenerated, "The real Quantum Console and command table loaded.");
         _panel = _console.GetComponent<DiagnosticsConsolePanel>();
         while ((!_panel || !_panel.Connected) && Time.realtimeSinceStartupAsDouble < deadline) yield return null;

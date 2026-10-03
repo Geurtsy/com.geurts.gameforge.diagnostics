@@ -1,3 +1,11 @@
+# Changelog
+
+## 0.8.0 (candidate)
+
+- Own the runtime pump in the ordinary retained bootstrap scene through God 0.31.0; preserve authored console/panel identities and cleanup on Stop.
+- Resolve the configured scene-owned console through DeveloperConsoleBridge.CurrentConsole in runtime, health and legacy logging APIs. Existing projects retain the explicit God setup migration.
+- Align current prerequisite/install guidance and declare the owning repository CRLF policy. Native validation and publication remain pending.
+
 ## 0.7.0
 
 ## 0.7.2 - 2026-10-01

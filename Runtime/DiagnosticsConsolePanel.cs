@@ -384,7 +384,7 @@ namespace Geurts.GameForge.Diagnostics
         public static ForgeCheckResult CheckConnection()
         {
             if (!Application.isPlaying) return new ForgeCheckResult("QuantumConsole", FORGE_CHECK_STATUS.SKIPPED, "Runtime connection requires Play Mode; use God project-setup checks for saved scene validation.");
-            var console = QuantumConsole.Instance; var panel = console ? console.GetComponent<DiagnosticsConsolePanel>() : null;
+            var console = DeveloperConsoleBridge.CurrentConsole; var panel = console ? console.GetComponent<DiagnosticsConsolePanel>() : null;
             bool ready = panel && panel.Connected;
             return new ForgeCheckResult("QuantumConsole", ready ? FORGE_CHECK_STATUS.PASS : FORGE_CHECK_STATUS.FAIL, ready ? "Actual Quantum Console is connected to the Diagnostics service." : "Quantum Console or its configured Diagnostics panel is missing.", ready ? "" : "Run God > Build Forge setup with Diagnostics enabled, then restart the bootstrap scene.");
         }

@@ -1,11 +1,12 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using QFSW.QC;
+using Geurts.GameForge.God;
 namespace Geurts.GameForge.Diagnostics
 {
     /// <summary>Legacy adapter; no reflection, competing queues or independent startup.</summary>
     public sealed class GeurtsQuantumConsoleLogSink
     {
-        public bool IsQuantumConsoleAvailable => QuantumConsole.Instance != null;
+        public bool IsQuantumConsoleAvailable => DeveloperConsoleBridge.CurrentConsole != null;
         public bool IsQuantumConsoleProcessorReady => QuantumConsoleProcessor.TableGenerated;
         public bool HasPendingMessages => false;
         public int PendingMessageCount => 0;

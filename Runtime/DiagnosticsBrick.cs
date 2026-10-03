@@ -13,9 +13,10 @@ namespace Geurts.GameForge.Diagnostics
         public const string PackageId = "com.geurts.gameforge.diagnostics";
         private DiagnosticsService _service;
         private DiagnosticsRuntime _runner;
+        private GameObject _owner;
         public string Id => PackageId;
         public string DisplayName => "Geurts Game Forge Diagnostics";
-        public string Version => "0.7.2";
+        public string Version => "0.8.0";
         public string[] Dependencies => new[] { BrickHost.GodId };
         public object Settings => _service?.Preferences;
         /// <summary>Acquires the optional capability and capture hooks; creates a persistent pump only in a running game.</summary>
@@ -33,14 +34,16 @@ namespace Geurts.GameForge.Diagnostics
                 Read = () => DiagnosticsApplication.Session.Active ? DiagnosticsApplication.Session.SessionId + (DiagnosticsApplication.Session.CheatsEnabled ? " — cheats enabled" : " — cheats off") : "Menu / no gameplay session" }));
             if (Application.isPlaying)
             {
-                var host = new GameObject("Geurts Diagnostics"); UnityEngine.Object.DontDestroyOnLoad(host);
-                _runner = host.AddComponent<DiagnosticsRuntime>(); _runner.Initialize(_service);
+                _owner = ForgeBootstrap.CreateRuntimeHost("CTRL_Diagnostics_Runtime");
+                _runner = _owner.AddComponent<DiagnosticsRuntime>(); _runner.Initialize(_service);
             }
         }
         /// <summary>Stops all brick-owned work. Application history and gameplay-session flags survive re-enabling.</summary>
         public void Stop()
         {
-            if (_runner) { _runner.Shutdown(); UnityEngine.Object.Destroy(_runner.gameObject); _runner = null; }
+            if (_runner) _runner.Shutdown();
+            if (_owner) UnityEngine.Object.Destroy(_owner);
+            _runner = null; _owner = null;
             _service?.Dispose(); if (ReferenceEquals(DiagnosticsService.Current, _service)) DiagnosticsService.Current = null; _service = null;
         }
         /// <summary>Saves the brick's settings through God.</summary>
