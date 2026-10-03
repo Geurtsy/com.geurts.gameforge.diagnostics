@@ -89,6 +89,17 @@ namespace Geurts.GameForge.Diagnostics.Tests
             var cache = Cache; cache.Refresh(); Object.DestroyImmediate(_window); _window = null;
             _service.Save(); Assert.Throws<ObjectDisposedException>(() => cache.Refresh()); LogAssert.NoUnexpectedReceived();
         }
+        [Test] public void ReloadAndQuitReleasePreventsLateNativeDrawFromRecreatingAnOdinTree()
+        {
+            var cache = Cache; cache.Refresh();
+            var release = typeof(DiagnosticsWindow).GetMethod("ReleaseResources", BindingFlags.Instance | BindingFlags.NonPublic);
+            release.Invoke(_window, null);
+            typeof(DiagnosticsWindow).GetMethod("DrawEditors", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_window, null);
+            typeof(DiagnosticsWindow).GetMethod("BindService", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_window, new object[] { _service });
+            Assert.That(typeof(DiagnosticsWindow).GetField("_preferences", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(_window), Is.Null);
+            Assert.That(Cache, Is.Null); Assert.Throws<ObjectDisposedException>(() => cache.Refresh());
+            _service.Save(); LogAssert.NoUnexpectedReceived();
+        }
 #pragma warning disable CS0618
         [Test] public void RetainedLegacyAssetIsReadOnlyAndExplicitResetSupportsUndo()
         {

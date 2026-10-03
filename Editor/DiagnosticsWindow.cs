@@ -34,22 +34,33 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private DiagnosticsEditorTheme _theme;
         private ForgeAuthoringValidation _authoring;
         private GUIStyle _sectionHeader;
+        private bool _resourcesReleased;
         private const string SelectionControlName = "ForgeDiagnosticsTextSelection";
         private static readonly string[] Sections = { "Logs", "Preferences", "Health", "Inspect", "Session" };
         [MenuItem("Tools/Geurts Game Forge/Diagnostics", priority = 20)]
         private static void Open() { DiagnosticsEditorTheme.OpenWindow<DiagnosticsWindow>(new Vector2(480, 440), "Forge Diagnostics").Show(); }
-        protected override void OnEnable() { base.OnEnable(); UseScrollView = false; minSize = new Vector2(480, 440); wantsMouseMove = true; }
+        protected override void OnEnable()
+        {
+            base.OnEnable(); _resourcesReleased = false; UseScrollView = false; minSize = new Vector2(480, 440); wantsMouseMove = true;
+            EditorApplication.quitting += ReleaseResources; AssemblyReloadEvents.beforeAssemblyReload += ReleaseResources;
+        }
         protected override void OnDisable()
         {
+            EditorApplication.quitting -= ReleaseResources; AssemblyReloadEvents.beforeAssemblyReload -= ReleaseResources;
+            ReleaseResources(); base.OnDisable();
+        }
+        private void ReleaseResources()
+        {
+            _resourcesReleased = true;
             BindService(null);
             EndTextSelection();
             _theme?.Dispose(); _theme = null; _logStyle = _inspectionStyle = _inspectionTitleStyle = _selectionStyle = _sectionHeader = null;
-            base.OnDisable();
         }
         private void OnInspectorUpdate() { if (_service != DiagnosticsService.Current || (_service != null && (_service.Revision != _revision || _section == 3 || _service.Checking))) Repaint(); }
         /// <summary>Draws the shared service while keeping gameplay/session controls distinct from audience tabs.</summary>
         protected override void DrawEditors()
         {
+            if (_resourcesReleased) return;
             _theme = _theme ?? new DiagnosticsEditorTheme();
             _logStyle = _theme.Log; _inspectionStyle = _theme.Inspection; _inspectionTitleStyle = _theme.Section;
             EditorGUI.DrawRect(new Rect(0, 0, position.width, position.height), DiagnosticsEditorTheme.Background);
@@ -85,6 +96,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
 
         private void BindService(DiagnosticsService current)
         {
+            if (_resourcesReleased && current != null) return;
             EndTextSelection();
             if (_service != null) _service.PreferencesChanged -= PreferencesChanged;
             _preferences?.Dispose(); _preferences = null; _authoring?.Dispose(); _authoring = null;
