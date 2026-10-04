@@ -121,6 +121,9 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         Check(_service.Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER && _service.ReadPage().Any(row => row.Record.Message == "Presentation developer record"), "Developer control reveals both audiences.");
         Check(IsGreen(Control("Developer").GetComponentInChildren<TextMeshProUGUI>().color), "The selected Developer channel has a green accent.");
         Click("Player");
+        var ownedNames = _console.GetComponentsInChildren<Transform>(true).Where(item => item.name.StartsWith("UI_Diagnostics_", StringComparison.Ordinal)).ToArray();
+        Check(ownedNames.All(item => System.Text.RegularExpressions.Regex.IsMatch(item.name, "^UI_Diagnostics_[A-Z][A-Za-z0-9]*$")), "New owned hierarchy names retain their UI role and three-segment structure.");
+        Check(ownedNames.GroupBy(item => item.parent).All(group => group.Select(item => item.name).Distinct().Count() == group.Count()), "New owned siblings remain distinguishable while vendor names are preserved.");
         Click("Pause/resume");
         Click("Overlay");
         yield return new WaitForSecondsRealtime(.3f);

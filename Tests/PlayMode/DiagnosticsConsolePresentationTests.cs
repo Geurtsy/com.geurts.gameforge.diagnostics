@@ -131,6 +131,12 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(rows.Length, Is.GreaterThanOrEqualTo(2));
             Assert.That(rows.Select(item => item.name), Does.Contain("UI_Diagnostics_VirtualRow01"));
             Assert.That(rows.Select(item => item.name), Does.Contain("UI_Diagnostics_VirtualRow02"));
+            var pool = Field<List<Button>>("_pool"); var first = pool[0];
+            var create = typeof(DiagnosticsConsolePanel).GetMethod("CreateVirtualRow", BindingFlags.Instance | BindingFlags.NonPublic);
+            while (pool.Count < 100) pool.Add((Button)create.Invoke(_panel, null));
+            Assert.That(first.name, Is.EqualTo("UI_Diagnostics_VirtualRow001"));
+            Assert.That(pool[99].name, Is.EqualTo("UI_Diagnostics_VirtualRow100"));
+            Assert.That(pool[0], Is.SameAs(first));
             AssertOwnedSiblingNames();
         }
 
