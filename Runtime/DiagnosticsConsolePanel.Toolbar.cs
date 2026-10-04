@@ -48,7 +48,7 @@ namespace Geurts.GameForge.Diagnostics
             ToolbarButton(_channelGroup, "Developer", "Developer", () => Switch(FORGE_AUDIENCE.DEVELOPER));
             _windowGroup = Rect("Window controls", _header);
             ToolbarButton(_windowGroup, "Fullscreen", "Fullscreen", () => { _fullscreen.Toggle(); _dirty = true; UpdateToolbarState(); });
-            _channelHint = Label(_header, ""); _channelHint.name = "Channel explanation"; _channelHint.fontSize = 13; _channelHint.color = Muted;
+            _channelHint = Label(_header, ""); _channelHint.name = ObjectName("Channel explanation"); _channelHint.fontSize = 13; _channelHint.color = Muted;
 
             _viewGroup = ToolbarGroup("Views");
             foreach (string id in ViewControls)
@@ -63,8 +63,8 @@ namespace Geurts.GameForge.Diagnostics
             ToolbarButton(_logGroup, "Latest", "Latest", () => { Show("Logs"); Latest(); });
             ToolbarButton(_logGroup, "Select text", "Select text", ToggleTextSelection);
             ToolbarButton(_logGroup, "Help", "Help", () => _console.InvokeCommand("GeurtsGameForge.Diagnostics.Help"));
-            _viewHint = Label(_header, ""); _viewHint.name = "View explanation"; _viewHint.fontSize = 13; _viewHint.color = Text;
-            _status = Label(_header, ""); _status.name = "Capture status"; _status.fontSize = 12; _status.color = Muted;
+            _viewHint = Label(_header, ""); _viewHint.name = ObjectName("View explanation"); _viewHint.fontSize = 13; _viewHint.color = Text;
+            _status = Label(_header, ""); _status.name = ObjectName("Capture status"); _status.fontSize = 12; _status.color = Muted;
             RefreshToolbarLayout(true);
         }
 
@@ -72,7 +72,7 @@ namespace Geurts.GameForge.Diagnostics
         {
             var group = Rect(name, _header); Background(group, Panel).raycastTarget = false;
             var heading = Label(group, name == "Log actions" ? "LOGS" : name.ToUpperInvariant());
-            heading.name = name + " heading"; heading.fontSize = 12; heading.color = Muted; heading.fontStyle = FontStyles.Bold;
+            heading.name = ObjectName(name + " heading"); heading.fontSize = 12; heading.color = Muted; heading.fontStyle = FontStyles.Bold;
             Place((RectTransform)heading.transform, 6, 0, 64, 30);
             return group;
         }

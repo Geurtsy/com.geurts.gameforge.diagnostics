@@ -107,6 +107,9 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 .Where(item => item).Distinct().ToDictionary(item => item, item => item.color);
             _panel.Attach(_service);
             yield return Settle();
+            foreach (string field in new[] { "_header", "_content", "_overlay" })
+                foreach (var item in Field<RectTransform>(field).GetComponentsInChildren<Transform>(true))
+                    Assert.That(item.name, Does.Match("^UI_Diagnostics_[A-Z][A-Za-z0-9]*$"), "Every newly owned hierarchy child uses its UI role; native vendor children are preserved.");
 #endif
         }
 
@@ -238,11 +241,11 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 foreach (var surface in _nativeSurfaceColours) Assert.That(surface.Key.color, Is.EqualTo(surface.Value), "Detach restores the native shell colour.");
                 geometry.AssertRestored(_container);
                 foreach (var item in controls) Assert.That(item.Key.enabled, Is.EqualTo(item.Value));
-                Assert.That(_console.GetComponentsInChildren<Transform>(true).Any(item => item.name == "Diagnostics controls" || item.name == "Diagnostics virtual history"), Is.False);
+                Assert.That(_console.GetComponentsInChildren<Transform>(true).Any(item => item.name == "UI_Diagnostics_DiagnosticsControls" || item.name == "UI_Diagnostics_DiagnosticsVirtualHistory"), Is.False);
                 _panel.Attach(_service);
                 yield return Settle();
                 Assert.That(_panel.Connected, Is.True);
-                Assert.That(_console.GetComponentsInChildren<Transform>(true).Count(item => item.name == "Diagnostics controls"), Is.EqualTo(1));
+                Assert.That(_console.GetComponentsInChildren<Transform>(true).Count(item => item.name == "UI_Diagnostics_DiagnosticsControls"), Is.EqualTo(1));
             }
         }
 
@@ -254,7 +257,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             yield return Settle();
             var slider = TransparencySlider();
             var row = (RectTransform)slider.transform.parent;
-            Assert.That(row.name, Is.EqualTo("Overlay transparency controls"));
+            Assert.That(row.name, Is.EqualTo("UI_Diagnostics_OverlayTransparencyControls"));
             Assert.That(row.parent, Is.SameAs(Field<RectTransform>("_content")));
             Assert.That(row.anchoredPosition.y, Is.EqualTo(0).Within(.01f), "The slider is the first Metrics entry.");
             Assert.That(slider.minValue, Is.EqualTo(0)); Assert.That(slider.maxValue, Is.EqualTo(100)); Assert.That(slider.wholeNumbers, Is.True);
@@ -311,7 +314,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 _panel.Detach();
                 yield return null;
                 Assert.That(oldSlider == null, Is.True, "Detaching destroys the owned slider.");
-                Assert.That(_panel.GetComponentsInChildren<Slider>(true).Any(item => item.name == "Background transparency"), Is.False);
+                Assert.That(_panel.GetComponentsInChildren<Slider>(true).Any(item => item.name == "UI_Diagnostics_BackgroundTransparency"), Is.False);
                 Assert.That(new BrickSettingsStore(_directory).Load<DiagnosticsPreferences>(DiagnosticsBrick.PackageId).OverlayBackgroundTransparency, Is.EqualTo(63));
                 _panel.Attach(_service);
                 Control("Overlay").onClick.Invoke();
@@ -319,7 +322,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 var slider = TransparencySlider();
                 Assert.That(slider.value, Is.EqualTo(63));
                 Assert.That(Field<RectTransform>("_overlay").GetComponent<Image>().color.a, Is.EqualTo(.37f).Within(.0001f));
-                Assert.That(_panel.GetComponentsInChildren<Transform>(true).Count(item => item.name == "Overlay transparency controls"), Is.EqualTo(1));
+                Assert.That(_panel.GetComponentsInChildren<Transform>(true).Count(item => item.name == "UI_Diagnostics_OverlayTransparencyControls"), Is.EqualTo(1));
                 int revision = _service.Revision;
                 MoveTransparency(slider, MoveDirection.Right);
                 Assert.That(slider.value, Is.EqualTo(64));
@@ -518,7 +521,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 yield return Settle();
                 Control("Select text").onClick.Invoke();
                 yield return Settle();
-                Assert.That(_panel.GetComponentsInChildren<TMP_InputField>(true).Count(item => item.name == "Diagnostics selectable output"), Is.EqualTo(1));
+                Assert.That(_panel.GetComponentsInChildren<TMP_InputField>(true).Count(item => item.name == "UI_Diagnostics_DiagnosticsSelectableOutput"), Is.EqualTo(1));
                 Control("Select text").onClick.Invoke();
                 yield return Settle();
                 AssertSelectionEnded(originalKeys);
@@ -579,7 +582,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(_service.ReadPage().Single().Record.Message, Is.EqualTo(message));
         }
 
-        private TMP_InputField SelectionInput() => _panel.GetComponentsInChildren<TMP_InputField>(true).Single(item => item.name == "Diagnostics selectable output");
+        private TMP_InputField SelectionInput() => _panel.GetComponentsInChildren<TMP_InputField>(true).Single(item => item.name == "UI_Diagnostics_DiagnosticsSelectableOutput");
 
         private void AssertSelectionEnded(QuantumKeyConfig originalKeys)
         {
@@ -635,7 +638,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.pointerUpHandler);
         }
 
-        private Slider TransparencySlider() => _panel.GetComponentsInChildren<Slider>(true).Single(item => item.name == "Background transparency");
+        private Slider TransparencySlider() => _panel.GetComponentsInChildren<Slider>(true).Single(item => item.name == "UI_Diagnostics_BackgroundTransparency");
 
         private void AssertTransparency(float value, Dictionary<Graphic, Color> colours)
         {
@@ -696,7 +699,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         private void AssertGroup(string group, params string[] keys)
         {
             foreach (string key in keys)
-                Assert.That(Control(key).GetComponentsInParent<RectTransform>(true).Any(item => item.name == group), Is.True, key + " belongs under " + group);
+                Assert.That(Control(key).GetComponentsInParent<RectTransform>(true).Any(item => item.name == "UI_Diagnostics_" + string.Concat(System.Text.RegularExpressions.Regex.Split(group, "[^A-Za-z0-9]+").Where(word => word.Length > 0).Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1)))), Is.True, key + " belongs under " + group);
         }
         private static void AssertGreenSelection(Button button)
         {

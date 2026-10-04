@@ -297,7 +297,13 @@ namespace Geurts.GameForge.Diagnostics
         }
         /// <summary>Prevents caller-supplied TMP tags from changing the surrounding record's formatting.</summary>
         public static string Escape(string text) => (text ?? "").Replace("<", "<\u200b");
-        private static RectTransform Rect(string name, Transform parent) { var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>(); rect.SetParent(parent, false); return rect; }
+        private static string ObjectName(string name)
+        {
+            string description = string.Concat(System.Text.RegularExpressions.Regex.Split(name ?? "", "[^A-Za-z0-9]+")
+                .Where(word => word.Length > 0).Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1)));
+            return "UI_Diagnostics_" + (description.Length == 0 ? "Element" : description);
+        }
+        private static RectTransform Rect(string name, Transform parent) { var rect = new GameObject(ObjectName(name), typeof(RectTransform)).GetComponent<RectTransform>(); rect.SetParent(parent, false); return rect; }
         private static Image Background(RectTransform rect, Color colour) { var image = rect.gameObject.AddComponent<Image>(); image.color = colour; return image; }
         private TextMeshProUGUI Label(RectTransform parent, string text)
         {

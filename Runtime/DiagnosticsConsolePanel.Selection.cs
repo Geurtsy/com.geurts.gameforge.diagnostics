@@ -55,7 +55,7 @@ namespace Geurts.GameForge.Diagnostics
             viewport.anchorMin = Vector2.zero; viewport.anchorMax = Vector2.one;
             viewport.offsetMin = new Vector2(8, 4); viewport.offsetMax = new Vector2(-24, -4);
             viewport.gameObject.AddComponent<RectMask2D>();
-            var text = Label(viewport, ""); text.name = "Selectable log text"; text.fontSize = 18; text.richText = false;
+            var text = Label(viewport, ""); text.name = ObjectName("Selectable log text"); text.fontSize = 18; text.richText = false;
             text.alignment = TextAlignmentOptions.TopLeft; text.overflowMode = TextOverflowModes.Overflow;
             var textRect = (RectTransform)text.transform; textRect.offsetMin = textRect.offsetMax = Vector2.zero;
             _selectionInput = _selectionRoot.gameObject.AddComponent<TMP_InputField>();

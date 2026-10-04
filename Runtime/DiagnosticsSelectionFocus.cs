@@ -17,7 +17,7 @@ namespace Geurts.GameForge.Diagnostics
         {
             if (!_console || _owned || !_console.KeyConfig) return;
             _original = _console.KeyConfig;
-            _owned = Instantiate(_original); _owned.name = "Diagnostics text selection keys"; _owned.hideFlags = HideFlags.HideAndDontSave;
+            _owned = Instantiate(_original); _owned.name = "DATA_Diagnostics_TextSelectionKeys"; _owned.hideFlags = HideFlags.HideAndDontSave;
             _owned.SubmitCommandKey = _owned.NextCommandKey = _owned.PreviousCommandKey = KeyCode.None;
             _owned.SelectNextSuggestionKey = _owned.SelectPreviousSuggestionKey = _owned.DeleteWordBeforeCursorKey = KeyCode.None;
             _owned.CancelActionsKey = KeyCode.None;

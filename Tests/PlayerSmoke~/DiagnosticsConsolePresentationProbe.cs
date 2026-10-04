@@ -216,11 +216,11 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
             "Detach restores QC's original content, visibility and viewport offsets.");
         Check(nativeGeometry.Matches(_container) && interactionStates.All(item => item.Key.enabled == item.Value), "Detach restores exact native geometry and control enabled states.");
         Check(nativeColours.All(item => item.Key.color == item.Value), "Detach restores native shell colours.");
-        Check(!_console.GetComponentsInChildren<Transform>(true).Any(item => item.name == "Diagnostics controls"), "Detach removes the owned header.");
+        Check(!_console.GetComponentsInChildren<Transform>(true).Any(item => item.name == "UI_Diagnostics_DiagnosticsControls"), "Detach removes the owned header.");
         _panel.Attach(_service);
         yield return new WaitForSecondsRealtime(.3f);
         RefreshOwnedReferences();
-        Check(_console.GetComponentsInChildren<Transform>(true).Count(item => item.name == "Diagnostics controls") == 1, "Reattachment creates exactly one owned header.");
+        Check(_console.GetComponentsInChildren<Transform>(true).Count(item => item.name == "UI_Diagnostics_DiagnosticsControls") == 1, "Reattachment creates exactly one owned header.");
         VerifyLayout("Reattached console");
         // The real release-player slider must work with pointer/keyboard UI and survive reattachment.
         _service.Preferences.FramesPerSecond = true;
@@ -230,8 +230,8 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, 640);
         _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 650);
         yield return new WaitForSecondsRealtime(.4f);
-        var slider = _console.GetComponentsInChildren<Slider>(true).Single(item => item.name == "Background transparency");
-        var overlayImage = _console.GetComponentsInChildren<RectTransform>(true).Single(item => item.name == "Diagnostics performance overlay").GetComponent<Image>();
+        var slider = _console.GetComponentsInChildren<Slider>(true).Single(item => item.name == "UI_Diagnostics_BackgroundTransparency");
+        var overlayImage = _console.GetComponentsInChildren<RectTransform>(true).Single(item => item.name == "UI_Diagnostics_DiagnosticsPerformanceOverlay").GetComponent<Image>();
         var metricText = overlayImage.GetComponentInChildren<TextMeshProUGUI>();
         Color textColour = metricText.color;
         Check(slider.gameObject.activeInHierarchy && Inside((RectTransform)slider.transform, _scroll.viewport), "Metrics exposes its labelled transparency slider in the scroll viewport.");
@@ -251,7 +251,7 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         RefreshOwnedReferences();
         Click("Overlay");
         yield return new WaitForSecondsRealtime(.3f);
-        slider = _console.GetComponentsInChildren<Slider>(true).Single(item => item.name == "Background transparency");
+        slider = _console.GetComponentsInChildren<Slider>(true).Single(item => item.name == "UI_Diagnostics_BackgroundTransparency");
         Check(slider.value == 66, "Reattachment restores exactly one slider with the saved transparency.");
         string transparencyScreenshot = ScreenshotPath("transparency");
         yield return new WaitForEndOfFrame();
@@ -386,7 +386,7 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
             yield return new WaitForSecondsRealtime(.3f);
             Click("Select text");
             yield return new WaitForSecondsRealtime(.3f);
-            Check(_console.GetComponentsInChildren<TMP_InputField>(true).Count(item => item.name == "Diagnostics selectable output") == 1,
+            Check(_console.GetComponentsInChildren<TMP_InputField>(true).Count(item => item.name == "UI_Diagnostics_DiagnosticsSelectableOutput") == 1,
                 "Reattachment creates exactly one selectable output field.");
             output = SelectionInput();
             output.ProcessEvent(Event.KeyboardEvent("^a"));
@@ -412,7 +412,7 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         }
     }
 
-    private TMP_InputField SelectionInput() => _console.GetComponentsInChildren<TMP_InputField>(true).Single(item => item.name == "Diagnostics selectable output");
+    private TMP_InputField SelectionInput() => _console.GetComponentsInChildren<TMP_InputField>(true).Single(item => item.name == "UI_Diagnostics_DiagnosticsSelectableOutput");
     private void CheckSelectionEnded(QuantumKeyConfig originalKeys, string cause)
     {
         Check(!SelectionInput().gameObject.activeSelf && _console.KeyConfig == originalKeys && _scroll.enabled && _scroll.content.gameObject.activeSelf,
@@ -456,13 +456,13 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
 
     private void RefreshOwnedReferences()
     {
-        _header = _console.GetComponentsInChildren<RectTransform>(true).Single(item => item.name == "Diagnostics controls");
+        _header = _console.GetComponentsInChildren<RectTransform>(true).Single(item => item.name == "UI_Diagnostics_DiagnosticsControls");
         _container = (RectTransform)_scroll.transform.parent;
     }
-    private Button Control(string key) => _header.GetComponentsInChildren<Button>(true).Single(item => item.name == key);
+    private Button Control(string key) => _header.GetComponentsInChildren<Button>(true).Single(item => item.name == "UI_Diagnostics_" + string.Concat(System.Text.RegularExpressions.Regex.Split(key, "[^A-Za-z0-9]+").Where(word => word.Length > 0).Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1))));
     private void CheckOverlayLayer(bool behind, string description)
     {
-        var overlay = _console.GetComponentsInChildren<RectTransform>(true).Single(item => item.name == "Diagnostics performance overlay");
+        var overlay = _console.GetComponentsInChildren<RectTransform>(true).Single(item => item.name == "UI_Diagnostics_DiagnosticsPerformanceOverlay");
         Check(overlay.parent == _container.parent && (overlay.GetSiblingIndex() < _container.GetSiblingIndex()) == behind,
             description + (behind ? ": the performance overlay is behind QC so it cannot cover fullscreen controls."
                 : ": the performance overlay and its handles are above the closed or windowed container."));
@@ -483,7 +483,7 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
     }
     private void CheckGroup(string group, params string[] controls)
     {
-        Check(controls.All(id => Control(id).GetComponentsInParent<Transform>(true).Any(item => item.name == group)), group + " has the correct controls.");
+        Check(controls.All(id => Control(id).GetComponentsInParent<Transform>(true).Any(item => item.name == "UI_Diagnostics_" + string.Concat(System.Text.RegularExpressions.Regex.Split(group, "[^A-Za-z0-9]+").Where(word => word.Length > 0).Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1))))), group + " has the correct controls.");
     }
     private void VerifyLayout(string description)
     {
