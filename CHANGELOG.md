@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1
+
+- Apply the current naming structure only to newly controlled objects. Preserve all existing assets/scene names/GUIDs, public interfaces and visible workflow labels; keep historical validation evidence at its actual revisions.
+- Verified 74 native Editor checks, 10 console Play checks and integrated Editor/Windows Mono/IL2CPP workflows. Each Windows console probe passes 140 scripted native checks; rendered pixels and physical input remain unverified. See the naming validation record for exact scope. Users install updates manually.
+
 ## 0.9.0
 
 - Adopt God0.33.0 cached read-only preference rules, native selected-object inspector findings, boxed collapsible sections and inactive workflow severity/evidence summaries. Health remains explicitly requested; log capture does not invalidate preference caches.
@@ -140,6 +145,3 @@ All notable changes to this package should be documented in this file.
 - Added `CHANGELOG.md`.
 - Added Runtime and Editor assembly definition placeholders.
 - Added documentation, samples, and tests folders.
-
-
-
