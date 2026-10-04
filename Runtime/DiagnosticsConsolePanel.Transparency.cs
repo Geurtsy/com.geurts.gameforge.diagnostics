@@ -19,6 +19,7 @@ namespace Geurts.GameForge.Diagnostics
             _transparencyRow.pivot = new Vector2(.5f, 1); _transparencyRow.sizeDelta = new Vector2(-4, 88);
             Background(_transparencyRow, Panel);
             _transparencyLabel = Label(_transparencyRow, "");
+            _transparencyLabel.name = ObjectName("Transparency percentage");
             var title = (RectTransform)_transparencyLabel.transform;
             title.anchorMin = new Vector2(0, 1); title.offsetMin = new Vector2(10, -29); title.offsetMax = new Vector2(-10, -3);
 
@@ -43,6 +44,7 @@ namespace Geurts.GameForge.Diagnostics
             _transparencySlider.onValueChanged.AddListener(SetOverlayTransparency);
 
             var explanation = Label(_transparencyRow, "0% solid · 100% clear · text stays readable");
+            explanation.name = ObjectName("Transparency explanation");
             explanation.fontSize = 13; explanation.color = Muted;
             var caption = (RectTransform)explanation.transform;
             caption.anchorMax = new Vector2(1, 0); caption.offsetMin = new Vector2(10, 4); caption.offsetMax = new Vector2(-10, 25);

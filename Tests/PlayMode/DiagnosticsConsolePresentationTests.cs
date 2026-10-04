@@ -110,7 +110,28 @@ namespace Geurts.GameForge.Diagnostics.Tests
             foreach (string field in new[] { "_header", "_content", "_overlay" })
                 foreach (var item in Field<RectTransform>(field).GetComponentsInChildren<Transform>(true))
                     Assert.That(item.name, Does.Match("^UI_Diagnostics_[A-Z][A-Za-z0-9]*$"), "Every newly owned hierarchy child uses its UI role; native vendor children are preserved.");
+            AssertOwnedSiblingNames();
 #endif
+        }
+
+        private void AssertOwnedSiblingNames()
+        {
+            var owned = _console.GetComponentsInChildren<Transform>(true).Where(item => item.name.StartsWith("UI_Diagnostics_", StringComparison.Ordinal));
+            foreach (var group in owned.GroupBy(item => item.parent))
+                Assert.That(group.Select(item => item.name).Distinct().Count(), Is.EqualTo(group.Count()), "New owned siblings have distinguishable names; vendor identities remain intact.");
+        }
+
+        /// <summary>Multiple actual captured records allocate distinct owned virtual rows without changing display text.</summary>
+        [UnityTest] public IEnumerator GeneratedVirtualRowsHaveDistinctNumericNames()
+        {
+            _service.Capture(new ForgeLogMessage("first naming record", FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Naming" }));
+            _service.Capture(new ForgeLogMessage("second naming record", FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Naming" }));
+            yield return Settle();
+            var rows = Field<RectTransform>("_content").GetComponentsInChildren<Button>(true).Where(item => item.name.StartsWith("UI_Diagnostics_VirtualRow", StringComparison.Ordinal)).ToArray();
+            Assert.That(rows.Length, Is.GreaterThanOrEqualTo(2));
+            Assert.That(rows.Select(item => item.name), Does.Contain("UI_Diagnostics_VirtualRow01"));
+            Assert.That(rows.Select(item => item.name), Does.Contain("UI_Diagnostics_VirtualRow02"));
+            AssertOwnedSiblingNames();
         }
 
         /// <summary>Releases only test-owned objects and its fresh temporary settings/history directory.</summary>

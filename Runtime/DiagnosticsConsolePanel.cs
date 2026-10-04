@@ -27,6 +27,7 @@ namespace Geurts.GameForge.Diagnostics
         private bool _oldContentActive;
         private readonly List<Entry> _entries = new List<Entry>();
         private readonly List<Button> _pool = new List<Button>();
+        private int _virtualRowNameWidth = 2;
         private readonly Dictionary<string, Button> _controls = new Dictionary<string, Button>();
         private readonly HashSet<long> _expanded = new HashSet<long>();
         private readonly Stack<long> _newer = new Stack<long>();
@@ -274,7 +275,7 @@ namespace Geurts.GameForge.Diagnostics
                     SyncTransparencyControl();
                     continue;
                 }
-                if (used == _pool.Count) _pool.Add(AddButton(_content, "", null));
+                if (used == _pool.Count) _pool.Add(CreateVirtualRow());
                 var button = _pool[used++]; button.gameObject.SetActive(true);
                 var rect = (RectTransform)button.transform; rect.anchorMin = new Vector2(0, 1); rect.anchorMax = Vector2.one; rect.pivot = new Vector2(.5f, 1); rect.anchoredPosition = new Vector2(0, -entry.Top); rect.sizeDelta = new Vector2(-4, entry.Height - 2);
                 var label = button.GetComponentInChildren<TextMeshProUGUI>(); label.text = entry.Text; label.alignment = TextAlignmentOptions.TopLeft; label.fontSize = 18;
@@ -318,6 +319,18 @@ namespace Geurts.GameForge.Diagnostics
             if (title.Length > 0) { _controls[title] = button; label.enableAutoSizing = true; label.fontSizeMin = 12; label.fontSizeMax = 16; label.alignment = TextAlignmentOptions.Center; }
             if (action != null) button.onClick.AddListener(() => Try(action)); return button;
         }
+        private Button CreateVirtualRow()
+        {
+            int number = _pool.Count + 1;
+            int width = Math.Max(2, number.ToString(System.Globalization.CultureInfo.InvariantCulture).Length);
+            if (width > _virtualRowNameWidth)
+            {
+                _virtualRowNameWidth = width;
+                for (int i = 0; i < _pool.Count; i++) _pool[i].name = VirtualRowName(i + 1);
+            }
+            var button = AddButton(_content, "", null); button.name = VirtualRowName(number); return button;
+        }
+        private string VirtualRowName(int number) => ObjectName("VirtualRow" + number.ToString("D" + _virtualRowNameWidth, System.Globalization.CultureInfo.InvariantCulture));
         private void AddOverlayHandle(string name, RectTransform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax,
             Color colour, string label, Action begin, Action<Vector2> drag)
         {
