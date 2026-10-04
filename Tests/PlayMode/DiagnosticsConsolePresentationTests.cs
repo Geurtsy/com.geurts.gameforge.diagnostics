@@ -126,6 +126,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         {
             _service.Capture(new ForgeLogMessage("first naming record", FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Naming" }));
             _service.Capture(new ForgeLogMessage("second naming record", FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Naming" }));
+            _service.Tick();
             yield return Settle();
             var rows = Field<RectTransform>("_content").GetComponentsInChildren<Button>(true).Where(item => item.name.StartsWith("UI_Diagnostics_VirtualRow", StringComparison.Ordinal)).ToArray();
             Assert.That(rows.Length, Is.GreaterThanOrEqualTo(2));
