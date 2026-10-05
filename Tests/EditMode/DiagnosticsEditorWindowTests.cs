@@ -37,8 +37,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
                         var tree = (PropertyTree)preferences.GetValue(window);
                         var limit = tree.EnumerateTree(true).Single(property => property.Name == "LoadedHistoryLimit").LastDrawnValueRect;
                         var repeat = tree.EnumerateTree(true).Single(property => property.Name == "GroupConsecutiveRepeats").LastDrawnValueRect;
-                        Assert.That(limit.width, Is.GreaterThan(100), "Preferences retain usable field width.");
-                        Assert.That(limit.xMin, Is.GreaterThan(190), "Long preference labels have room at minimum width.");
+                        Assert.That(limit.width, Is.GreaterThan(350), "Preference control rows retain usable width.");
                         Assert.That(repeat.yMin, Is.GreaterThanOrEqualTo(limit.yMax - 1), "History fields must not overlap.");
                         Assert.That(limit.xMax, Is.LessThanOrEqualTo(width), "Preference fields remain inside the owner.");
                     }
