@@ -52,3 +52,5 @@ New controlled creation follows the current Naming registry; existing assets, sc
 Diagnostics0.9.2 makes newly owned sibling names distinguishable, retaining original record text/controls/vendor identities. Native74/74, consolePlay11/11 and fresh Windows peer34/console142 checks pass; see [current owned naming validation](Documentation~/OwnedNamingValidation.md).
 
 Diagnostics 0.9.3 removes the redundant outer preferences card and adapts Odin field labels to the available width. God 0.33.4 provides the shared compact, wrapping section headers. Preferences and validation continue to use the existing God-owned service.
+
+See [preferences layout validation](Documentation~/PreferencesLayoutValidation.md) for current Editor geometry and embedded checks, exact sources and remaining rendered/physical limits.
