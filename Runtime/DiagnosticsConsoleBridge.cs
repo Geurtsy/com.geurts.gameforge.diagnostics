@@ -30,7 +30,7 @@ namespace Geurts.GameForge.Diagnostics
         private void OnEnable() => BindingsChanged?.Invoke();
         private void OnDisable() => BindingsChanged?.Invoke();
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() { BindingsChanged = null; }
+        private static void ResetExecutionContext() { BindingsChanged = null; }
     }
 
     /// <summary>One service-owned input focus binding. It owns no logging interceptor, time scale or scene persistence.</summary>

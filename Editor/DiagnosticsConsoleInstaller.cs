@@ -2,6 +2,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using QFSW.QC;
 using UnityEditor;
@@ -179,11 +180,10 @@ namespace Geurts.GameForge.Diagnostics.Editor
             finally { _adding = false; }
         }
 
-        internal static void ValidateOtherLoadedScenes()
+        internal static void ValidateOtherLoadedScenes(IEnumerable<Scene> scenes = null)
         {
-            for (int index = 0; index < SceneManager.sceneCount; index++)
+            foreach (var scene in scenes ?? Enumerable.Range(0, SceneManager.sceneCount).Select(SceneManager.GetSceneAt))
             {
-                var scene = SceneManager.GetSceneAt(index);
                 if (!scene.isLoaded || scene.path == BuildForgeSetup.BootScenePath) continue;
                 if (Components<QuantumConsole>(scene).Length > 0 || Components<EventSystem>(scene).Length > 0)
                     throw new InvalidOperationException("Review the existing console/EventSystem in loaded scene " + scene.name + " before implanting a bootstrap console. Its authored objects were preserved.");

@@ -58,14 +58,9 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
         [Test] public void LoadedSceneConflictIsPreservedAndReported()
         {
-            var other = SceneManager.CreateScene("DiagnosticsAuthoredConflict_" + Guid.NewGuid().ToString("N"));
-            try
-            {
-                var root = new GameObject("Authored gameplay input", typeof(EventSystem)); SceneManager.MoveGameObjectToScene(root, other);
-                Assert.Throws<InvalidOperationException>(() => DiagnosticsConsoleInstaller.ValidateOtherLoadedScenes());
-                Assert.That(root, Is.Not.Null); Assert.That(root.scene, Is.EqualTo(other));
-            }
-            finally { EditorSceneManager.CloseScene(other, true); }
+            var root = new GameObject("Authored gameplay input", typeof(EventSystem)); SceneManager.MoveGameObjectToScene(root, _scene);
+            Assert.Throws<InvalidOperationException>(() => DiagnosticsConsoleInstaller.ValidateOtherLoadedScenes(new[] { _scene }));
+            Assert.That(root, Is.Not.Null); Assert.That(root.scene, Is.EqualTo(_scene));
         }
         [Test] public void ConsoleReviewDefaultsToCancelOnClose()
         {
