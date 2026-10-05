@@ -1,4 +1,4 @@
-// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using Geurts.GameForge.God;
 using UnityEngine;
@@ -41,10 +41,14 @@ namespace Geurts.GameForge.Diagnostics
         /// <summary>Stops all brick-owned work. Application history and gameplay-session flags survive re-enabling.</summary>
         public void Stop()
         {
-            if (_runner) _runner.Shutdown();
-            if (_owner) UnityEngine.Object.Destroy(_owner);
-            _runner = null; _owner = null;
-            _service?.Dispose(); if (ReferenceEquals(DiagnosticsService.Current, _service)) DiagnosticsService.Current = null; _service = null;
+            try { if (_runner) _runner.Shutdown(); }
+            finally
+            {
+                if (_owner) UnityEngine.Object.Destroy(_owner);
+                _runner = null; _owner = null;
+                try { _service?.Dispose(); }
+                finally { if (ReferenceEquals(DiagnosticsService.Current, _service)) DiagnosticsService.Current = null; _service = null; }
+            }
         }
         /// <summary>Saves the brick's settings through God.</summary>
         public void Save() => _service?.Save();

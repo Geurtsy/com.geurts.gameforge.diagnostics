@@ -15,9 +15,11 @@ namespace Geurts.GameForge.Diagnostics
     [DisallowMultipleComponent]
     public sealed class DiagnosticsConsoleBridge : MonoBehaviour
     {
-        [Required, ForgeSection("Developer console"), BoxGroup("Developer console/Values", false), SerializeField]
+        [FoldoutGroup("Help"), ShowInInspector, MultiLineProperty, ReadOnly]
+        private string Help => "Enable Diagnostics and use Diagnostics Console Setup to implant into saved SCN_BigBang after God's bootstrap. Assign its Quantum Console and optional gameplay InputActionAssets here. In Play, backquote opens the console; its separate input lease suspends only the previously enabled maps, then restores them on close or Diagnostics shutdown. Example: list your gameplay action asset to keep movement inactive while typing. Keep bridge and console in the retained ordinary bootstrap. Missing or conflicting bindings appear in Diagnostics status; no automatic scene repair occurs.";
+        [Tooltip("The scene-owned console in the retained SCN_BigBang. Diagnostics acquires its input and presentation connection when enabled."), Required, ForgeSection("Developer console"), BoxGroup("Developer console/Values", false), SerializeField]
         private QuantumConsole _console;
-        [ForgeSection("Gameplay input"), BoxGroup("Gameplay input/Values", false), SerializeField]
+        [Tooltip("Optional gameplay action assets whose enabled maps are suspended while the console is open."), ForgeSection("Gameplay input"), BoxGroup("Gameplay input/Values", false), SerializeField]
         private InputActionAsset[] _gameplayInput = Array.Empty<InputActionAsset>();
         public QuantumConsole Console => _console;
         public InputActionAsset[] GameplayInput => (InputActionAsset[])(_gameplayInput ?? Array.Empty<InputActionAsset>()).Clone();
@@ -67,8 +69,8 @@ namespace Geurts.GameForge.Diagnostics
         {
             if (_disposed) return;
             _disposed = true; SceneManager.sceneLoaded -= SceneLoaded;
-            if (Console) { Console.OnActivate -= PauseInput; Console.OnDeactivate -= ResumeInput; if (Console.IsActive) Console.Deactivate(); }
-            ResumeInput();
+            try { if (Console) { Console.OnActivate -= PauseInput; Console.OnDeactivate -= ResumeInput; if (Console.IsActive) Console.Deactivate(); } }
+            finally { ResumeInput(); }
         }
     }
 
@@ -114,14 +116,19 @@ namespace Geurts.GameForge.Diagnostics
             }
             catch (Exception error) { ReleaseBinding(); _service.SetConsoleError("Console binding unavailable: " + error.Message); }
         }
-        private void ReleaseBinding() { _connection?.Dispose(); _connection = null; _inputs = Array.Empty<InputActionAsset>(); }
+        private void ReleaseBinding()
+        {
+            var previous = _connection; _connection = null; _inputs = Array.Empty<InputActionAsset>();
+            try { previous?.Dispose(); }
+            catch (Exception error) { _service.SetConsoleError("Console cleanup failed: " + error.Message); }
+        }
         public void Dispose()
         {
             if (_disposed) return;
             _disposed = true;
             DeveloperConsoleBridge.BindingsChanged -= Rebind; DiagnosticsConsoleBridge.BindingsChanged -= Rebind;
             SceneManager.sceneLoaded -= SceneLoaded; SceneManager.sceneUnloaded -= SceneUnloaded;
-            ReleaseBinding(); _accessor?.Dispose(); _accessor = null;
+            try { ReleaseBinding(); } finally { _accessor?.Dispose(); _accessor = null; }
         }
     }
 }

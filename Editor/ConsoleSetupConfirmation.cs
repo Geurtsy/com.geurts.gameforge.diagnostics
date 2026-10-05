@@ -12,12 +12,13 @@ namespace Geurts.GameForge.Diagnostics.Editor
     {
         private string _message;
         private bool _confirmed;
+        private string _action = "Configure Console";
         internal static Action<ConsoleSetupConfirmation> OpenedForTests;
 
-        internal static bool Confirm(string message)
+        internal static bool Confirm(string message, string action = "Configure Console")
         {
             ConsoleSetupConfirmation window = CreateInstance<ConsoleSetupConfirmation>();
-            window._message = message;
+            window._message = message; window._action = action;
             window.titleContent = new GUIContent("Review Diagnostics Console Setup");
             window.minSize = new Vector2(580f, 280f);
             ForgeEditorTheme.SetInitialSize(window, window.minSize);
@@ -31,7 +32,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             ForgeEditorTheme.ApplyToolkit(root);
             root.style.paddingTop = root.style.paddingBottom = 12f;
             root.style.paddingLeft = root.style.paddingRight = 12f;
-            var heading = new Label("Implant console in SCN_BigBang");
+            var heading = new Label("Review Diagnostics setup");
             heading.AddToClassList("forge-header");
             root.Add(heading);
             // Long user-selected paths can scroll while the confirmation buttons remain visible.
@@ -52,7 +53,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             {
                 _confirmed = true;
                 root.schedule.Execute(Close);
-            }) { text = "Configure Console", name = "confirm-install" };
+            }) { text = _action, name = "confirm-install" };
             install.AddToClassList("forge-danger");
             cancel.style.minWidth = 100f;
             install.style.minWidth = 170f;

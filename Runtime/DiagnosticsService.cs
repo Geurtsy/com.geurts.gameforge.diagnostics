@@ -30,6 +30,7 @@ namespace Geurts.GameForge.Diagnostics
         public string Stage { get; private set; } = "Checks run only when requested.";
         public string StorageError { get; private set; }
         public string SettingsError { get; private set; }
+        public string ObserverError { get; private set; }
         /// <summary>Logging-provider failure retained independently of the failed logging route.</summary>
         public string CaptureError => ForgeLog.CaptureFailure;
         public string ConsoleError { get; private set; }
@@ -86,7 +87,7 @@ namespace Geurts.GameForge.Diagnostics
             SynchronizeTopics();
             if (_dirty) Save();
             if (changed && (!DisplayPaused || response)) Notify();
-            if (response) ResponseReceived?.Invoke();
+            if (response) NotifyObservers(ResponseReceived);
         }
         private void Append(DiagnosticsRecord record)
         {
@@ -98,7 +99,7 @@ namespace Geurts.GameForge.Diagnostics
         {
             Append(new DiagnosticsRecord { UtcTicks = DateTime.UtcNow.Ticks, Message = message, Details = details, Severity = severity,
                 Audience = audience ?? Preferences.LastTab, Topics = new[] { "QuantumConsole" }, Response = true }); Notify();
-            if ((audience ?? Preferences.LastTab) == FORGE_AUDIENCE.PLAYER || Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER) ResponseReceived?.Invoke();
+            if ((audience ?? Preferences.LastTab) == FORGE_AUDIENCE.PLAYER || Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER) NotifyObservers(ResponseReceived);
         }
         /// <summary>Gets a page with current filters, retaining older records on disk.</summary>
         public List<DiagnosticsRow> ReadPage(long before = long.MaxValue) => History.Read(Preferences.Filter, Preferences.LastTab, Preferences.LoadedHistoryLimit, before, _pausedAt, Preferences.GroupConsecutiveRepeats);
@@ -108,7 +109,7 @@ namespace Geurts.GameForge.Diagnostics
             Preferences.Validate();
             try { _store.Save(DiagnosticsBrick.PackageId, Preferences); SettingsError = null; }
             catch (Exception error) when (error is System.IO.IOException || error is UnauthorizedAccessException) { SettingsError = "Preferences could not be saved: " + error.Message; }
-            _dirty = false; Notify(); PreferencesChanged?.Invoke();
+            _dirty = false; Notify(); NotifyObservers(PreferencesChanged);
         }
         /// <summary>Switches freely between Player and Developer and saves the selection.</summary>
         public void SelectTab(FORGE_AUDIENCE tab) { Preferences.LastTab = tab; Save(); }
@@ -157,7 +158,13 @@ namespace Geurts.GameForge.Diagnostics
             }
             finally { Checking = false; Stage = "Completed " + CheckResults.Count + " requested checks."; Notify(); }
         }
-        private void Notify() { Revision++; Changed?.Invoke(); }
+        private void Notify() { Revision++; NotifyObservers(Changed); }
+        private void NotifyObservers(Action observers)
+        {
+            if (observers == null) return;
+            foreach (Action observer in observers.GetInvocationList())
+                try { observer(); } catch (Exception error) { ObserverError = "Diagnostics observer failed: " + error.Message; }
+        }
         /// <summary>Stops subscriptions and drains captured records; history belongs to the application and survives disable/enable.</summary>
         public void Dispose()
         {

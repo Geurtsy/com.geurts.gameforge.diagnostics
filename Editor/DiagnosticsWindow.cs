@@ -1,4 +1,4 @@
-// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -93,6 +93,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 if (_service.StorageError != null) _theme.Notice("History storage error", _service.StorageError, DiagnosticsEditorTheme.Error);
                 if (_service.SettingsError != null) _theme.Notice("Preferences save failed", _service.SettingsError, DiagnosticsEditorTheme.Error);
                 if (_service.CaptureError != null) _theme.Notice("Capture stopped", _service.CaptureError, DiagnosticsEditorTheme.Error);
+            if (_service.ObserverError != null) EditorGUILayout.HelpBox(_service.ObserverError, MessageType.Error);
                 if (_service.Session.TestingOverride) _theme.Notice("TESTING OVERRIDE ACTIVE", "Multiplayer host/server authority still applies.", DiagnosticsEditorTheme.Warning);
                 Navigation();
                 switch (_section)

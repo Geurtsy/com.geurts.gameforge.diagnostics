@@ -9,6 +9,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
     {
         public string OwnerPackageId => DiagnosticsBrick.PackageId;
         public int ContractVersion => 1;
+        public string InspectConfiguration(QFSW.QC.QuantumConsole console) => DiagnosticsConsoleAuthoring.Configuration(console);
         public bool Busy => DiagnosticsConsoleInstaller.IsBusy;
         /// <summary>Offers console setup only after the God-owned bootstrap exists.</summary>
         public IEnumerable<ForgeSetupStep> GetSteps()
