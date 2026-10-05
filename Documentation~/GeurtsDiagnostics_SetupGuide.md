@@ -29,4 +29,7 @@ The matching Windows IL2CPP module, C++ tools and supported Windows SDK are need
 When Diagnostics is absent, stopped or faulted, ordinary Forge logs are dropped without Unity/QC fallback or mirroring. Guard expensive message formatting with ForgeLog.CaptureAvailable. Native Unity/vendor output retains its own route. God's verified read-only inventory command remains allowed through the separate command-policy gate. Storage and unavailable native-counter failures are shown explicitly. Register topics before logging; do not infer that no selected topic means capture failed.
 
 Current sibling/numeric naming scope and fresh native/Windows checks: [Owned Naming Validation](OwnedNamingValidation.md). Earlier authoring records retain their actual revisions.
-\n## Help\n\nFor example, complete God bootstrap, acquire compatible Commandments, then import missing TMP resources separately and implant one Diagnostics console. Play from BigBang and use backquote. Resolve inactive or competing authored console/input objects manually; setup never deletes them. Read capture, console and observer failures in Diagnostics status even when capture is unavailable. See IntegratedSetup.md for current evidence and manual migration.\n
+
+## Help
+
+For example, complete God bootstrap, acquire compatible Commandments, then import missing TMP resources separately and implant one Diagnostics console. Play from BigBang and use backquote. Resolve inactive or competing authored console/input objects manually; setup never deletes them. Read capture, console and observer failures in Diagnostics status even when capture is unavailable. See IntegratedSetup.md for current evidence and manual migration.

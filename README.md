@@ -51,7 +51,10 @@ New controlled creation follows the current Naming registry; existing assets, sc
 
 Diagnostics0.9.2 makes newly owned sibling names distinguishable, retaining original record text/controls/vendor identities. Native74/74, consolePlay11/11 and fresh Windows peer34/console142 checks pass; see [current owned naming validation](Documentation~/OwnedNamingValidation.md).
 
-Diagnostics 0.10.0 removes the redundant outer preferences card and adapts Odin field labels to the available width. God 0.34.0 provides the shared compact, wrapping section headers and optional capture contract. Preferences and validation continue to use the existing God-owned service.
+Diagnostics 0.10.0 owns explicit saved-bootstrap console installation, configuration, input cooperation and capture-only logging. God 0.34.0 provides shared lifecycle, neutral capture contracts and authoring presentation. Install the compatible pair manually; existing preferences, console references and scene contents are preserved.
 
-See [preferences layout validation](Documentation~/PreferencesLayoutValidation.md) for current Editor geometry and embedded checks, exact sources and remaining rendered/physical limits.
-\n## Help for console setup and migration\n\nUse the standalone Diagnostics Console Setup window for scene implantation, resource prerequisites and conflict explanations. The bridge inspector explains gameplay-input bindings. No console, resources or scene changes occur merely by opening a window or enabling Diagnostics. The runtime owner releases its callbacks, presentation accessor and input lease when stopped. See [integrated setup](Documentation~/IntegratedSetup.md) for current evidence and manual upgrade instructions.\n
+See [historical preferences layout validation](Documentation~/PreferencesLayoutValidation.md) for its original geometry checks, and [integrated setup](Documentation~/IntegratedSetup.md) for this release.
+
+## Help for console setup and migration
+
+Use the standalone Diagnostics Console Setup window for scene implantation, resource prerequisites and conflict explanations. The bridge inspector explains gameplay-input bindings. No console, resources or scene changes occur merely by opening a window or enabling Diagnostics. The runtime owner releases its callbacks, presentation accessor and input lease when stopped. See [integrated setup](Documentation~/IntegratedSetup.md) for current evidence and manual upgrade instructions.
