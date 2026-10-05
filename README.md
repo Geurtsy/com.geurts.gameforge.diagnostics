@@ -1,6 +1,6 @@
 # Geurts Game Forge Diagnostics
 
-Version **0.9.2** targets Unity **6000.6.3f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.33.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
+Version **0.9.3** targets Unity **6000.6.3f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.33.4** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
 Diagnostics extends the real Quantum Console with grouped Player/Developer channels, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its runtime console uses dark panels and green active states, with labelled Channel, Views and Logs groups, short explanations, and an explicit Fullscreen/Restore button. Fullscreen expands the console inside its existing canvas and restores its previous window without changing the game's screen mode. The diagonal native grip remains a resize handle.
 
@@ -18,7 +18,7 @@ Diagnostics runtime hosts now belong to the ordinary retained bootstrap scene. T
 
 ## Start here
 
-Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God from `https://github.com/Geurtsy/com.geurts.gameforge.god.git#v0.33.3`, followed by Diagnostics from `https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#v0.9.2`. Use the authoritative catalogue's immutable source when selecting a specific release. Enable Diagnostics in **Tools → Geurts Game Forge → Game Forge God**. For **Build Forge** setup, acquire the Commandments snapshot through the God-owned content action. The passive Companion adapter is optional. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
+Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God from `https://github.com/Geurtsy/com.geurts.gameforge.god.git#v0.33.4`, followed by Diagnostics from `https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#v0.9.3`. Use the authoritative catalogue's immutable source when selecting a specific release. Enable Diagnostics in **Tools → Geurts Game Forge → Game Forge God**. For **Build Forge** setup, acquire the Commandments snapshot through the God-owned content action. The passive Companion adapter is optional. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
 
 Read the [Setup guide](Documentation~/GeurtsDiagnostics_SetupGuide.md) and [Command reference](Documentation~/GeurtsDiagnostics_CommandReference.md). Generic integration contracts belong to the authoritative documentation repository's manifest-selected Diagnostics Technique.
 
@@ -45,8 +45,10 @@ Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, 
 
 Testing override is compiled only for Editor or `GGF_INTERNAL_TESTS`, visibly labelled, and never bypasses host/server authority. Developer tab alone grants no override. Ending gameplay releases Diagnostics' owned simulation pause without cleaning old saves.
 
-Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this version is 0.9.2. Users install published updates manually; catalogue publication does not update their installed project packages.
+Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this version is 0.9.3. Users install published updates manually; catalogue publication does not update their installed project packages.
 
 New controlled creation follows the current Naming registry; existing assets, scene objects, prefab identities and displayed labels stay preserved. See [historical0.9.1 naming acceptance](Documentation~/NamingPreservationValidation.md) for exact source, native workflow and Windows evidence. Historical authoring records retain their originally tested revisions.
 
 Diagnostics0.9.2 makes newly owned sibling names distinguishable, retaining original record text/controls/vendor identities. Native74/74, consolePlay11/11 and fresh Windows peer34/console142 checks pass; see [current owned naming validation](Documentation~/OwnedNamingValidation.md).
+
+Diagnostics 0.9.3 removes the redundant outer preferences card and adapts Odin field labels to the available width. God 0.33.4 provides the shared compact, wrapping section headers. Preferences and validation continue to use the existing God-owned service.
