@@ -2,7 +2,14 @@
   "name": "Geurts.GameForge.Diagnostics.Editor",
   "rootNamespace": "Geurts.GameForge.Diagnostics.Editor",
   "references": [
-    "Geurts.GameForge.Diagnostics.Runtime", "Geurts.GameForge.God", "Geurts.GameForge.God.Editor", "QFSW.QC", "QFSW.QC.UI", "Unity.ugui", "Unity.TextMeshPro"
+    "Geurts.GameForge.Diagnostics.Runtime",
+    "Geurts.GameForge.God",
+    "Geurts.GameForge.God.Editor",
+    "QFSW.QC",
+    "QFSW.QC.UI",
+    "Unity.ugui",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem"
   ],
   "includePlatforms": [
     "Editor"
@@ -10,7 +17,13 @@
   "excludePlatforms": [],
   "allowUnsafeCode": false,
   "overrideReferences": true,
-  "precompiledReferences": ["Sirenix.OdinInspector.Attributes.dll", "Sirenix.OdinInspector.Editor.dll", "Sirenix.Utilities.dll", "Sirenix.Utilities.Editor.dll", "Sirenix.Serialization.dll"],
+  "precompiledReferences": [
+    "Sirenix.OdinInspector.Attributes.dll",
+    "Sirenix.OdinInspector.Editor.dll",
+    "Sirenix.Utilities.dll",
+    "Sirenix.Utilities.Editor.dll",
+    "Sirenix.Serialization.dll"
+  ],
   "autoReferenced": true,
   "defineConstraints": [],
   "versionDefines": [],

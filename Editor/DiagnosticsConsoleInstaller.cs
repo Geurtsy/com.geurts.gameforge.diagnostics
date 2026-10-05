@@ -24,7 +24,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
         public static string LastResult { get; private set; } = "Console setup runs only when explicitly requested.";
         public static bool Failed { get; private set; }
         public static bool IsBusy => _adding;
-        private static bool CanAdd() => !_adding && !BuildForgeSetup.Busy && !EditorApplication.isPlayingOrWillChangePlaymode &&
+        private static bool CanAdd() => !_adding && ForgeEditorOperations.UnavailableReason == null && !BuildForgeSetup.Busy && !EditorApplication.isPlayingOrWillChangePlaymode &&
             !EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorUtility.scriptCompilationFailed &&
             !BuildPipeline.isBuildingPlayer && !CommandmentsIntegration.IsBusy &&
             BrickHost.Current?.Find(DiagnosticsBrick.PackageId)?.Status == BRICK_STATUS.RUNNING;
@@ -41,7 +41,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 if (bootstrap.Status != FORGE_SETUP_STATUS.READY) throw new InvalidOperationException(bootstrap.Detail + " Complete God's bootstrap step first.");
                 FindPrefab(); ValidateResources();
                 if (!ConsoleSetupConfirmation.Confirm("Configure the developer console in:\n" + BuildForgeSetup.BootScenePath +
-                    "\n\nThis creates or repairs its Quantum Console instance, Diagnostics panel/input bridge, scene-owned Input System EventSystem, generated console key asset and missing TMP Essential Resources. Existing authored gameplay-input references are retained. The active scene is preserved. Partial failures are reported for review; no automatic rollback is performed."))
+                    "\n\nThis creates or repairs its Quantum Console instance, Diagnostics panel/input bridge, scene-owned Input System EventSystem, generated console key asset (Assets/_Generated/GeurtsGameForge/DATA_Diagnostics_ConsoleKeys.asset, or the retained ForgeConsoleKeys.asset) and missing TMP Essential Resources. Existing authored gameplay-input references are retained. The active scene is preserved. Partial failures are reported for review; no automatic rollback is performed."))
                 { LastResult = "Console setup cancelled; no changes made."; Failed = false; return; }
                 LastResult = await ImplantAsync(); Failed = false;
             }
@@ -55,6 +55,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             string path = ForgeProjectPaths.RequireRegularTarget(root, BuildForgeSetup.BootScenePath, false);
             if (!AssetDatabase.LoadAssetAtPath<SceneAsset>(BuildForgeSetup.BootScenePath)) throw new InvalidOperationException("Create the saved bootstrap through God first.");
             byte[] expected = File.ReadAllBytes(path);
+            var keySnapshots = KeyPaths.Select(key => Snapshot(root, key)).ToArray();
             var boot = SceneManager.GetSceneByPath(BuildForgeSetup.BootScenePath);
             if (boot.isLoaded && boot.isDirty) throw new InvalidOperationException("Save your SCN_BigBang edits before console setup.");
             var active = SceneManager.GetActiveScene(); var selection = Selection.objects;
@@ -68,6 +69,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || !boot.isLoaded || boot.isDirty ||
                     !File.ReadAllBytes(ForgeProjectPaths.SafePath(root, BuildForgeSetup.BootScenePath)).SequenceEqual(expected))
                     throw new InvalidOperationException("The bootstrap or Editor state changed during resource setup. Existing edits were preserved.");
+                for (int index = 0; index < KeyPaths.Length; index++)
+                    if (!SameSnapshot(keySnapshots[index], Snapshot(root, KeyPaths[index]))) throw new IOException("Console key bytes changed during resource setup. Review again: " + KeyPaths[index]);
                 ValidateScene(boot);
                 if (!AssetDatabase.IsOpenForEdit(BuildForgeSetup.BootScenePath) || (File.GetAttributes(path) & FileAttributes.ReadOnly) != 0)
                     throw new IOException("Make SCN_BigBang writable before console setup.");
@@ -161,9 +164,21 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 AssetDatabase.importPackageCancelled -= Cancelled;
             }
             if (!Resources.Load<TMPro.TMP_Settings>("TMP Settings"))
-                throw new InvalidOperationException("TMP Essential Resources did not import successfully. Check Unity's import messages, then run Build Forge again.");
+                throw new InvalidOperationException("TMP Essential Resources did not import successfully. Check Unity's import messages, then run Diagnostics console setup again.");
         }
 
+        private static readonly string[] KeyPaths = { "Assets/_Generated/GeurtsGameForge/ForgeConsoleKeys.asset", "Assets/_Generated/GeurtsGameForge/DATA_Diagnostics_ConsoleKeys.asset" };
+        private static byte[][] Snapshot(string root, string key)
+        {
+            var result = new byte[2][];
+            for (int index = 0; index < 2; index++)
+            {
+                string path = ForgeProjectPaths.RequireRegularTarget(root, key + (index == 0 ? "" : ".meta"), false);
+                if (File.Exists(path)) { if (new FileInfo(path).Length > 4 * 1024 * 1024) throw new IOException("Console key target exceeds 4 MiB: " + key); result[index] = File.ReadAllBytes(path); }
+            }
+            return result;
+        }
+        private static bool SameSnapshot(byte[][] left, byte[][] right) => Enumerable.Range(0, 2).All(index => left[index] == null ? right[index] == null : right[index] != null && left[index].SequenceEqual(right[index]));
         internal static T[] Components<T>(Scene scene) where T : Component => scene.GetRootGameObjects()
             .SelectMany(root => root.GetComponentsInChildren<T>(true)).ToArray();
 
@@ -189,7 +204,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 console = instance.GetComponentInChildren<QuantumConsole>(true);
                 var serialized = new SerializedObject(console);
                 serialized.FindProperty("_supportedState").intValue = (int)SupportedState.Always;
-                serialized.FindProperty("_interceptDebugLogger").boolValue = true;
+                serialized.FindProperty("_interceptDebugLogger").boolValue = false;
                 serialized.FindProperty("_interceptWhilstInactive").boolValue = true;
                 serialized.ApplyModifiedProperties();
                 PrefabUtility.RecordPrefabInstancePropertyModifications(console);
@@ -226,6 +241,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
                     keys.name = "DATA_Diagnostics_ConsoleKeys";
                     AssetDatabase.CreateAsset(keys, keyPath);
                 }
+                if (!AssetDatabase.IsOpenForEdit(keyPath) || (File.GetAttributes(keyPath) & FileAttributes.ReadOnly) != 0 ||
+                    (keys.name != "ForgeConsoleKeys" && keys.name != "DATA_Diagnostics_ConsoleKeys")) throw new IOException("The reserved key asset is read-only or belongs to unrelated content: " + keyPath);
                 keys.ToggleConsoleVisibilityKey = KeyCode.BackQuote; keys.ShowConsoleKey = KeyCode.None; keys.HideConsoleKey = KeyCode.None;
                 EditorUtility.SetDirty(keys);
                 Undo.RecordObject(console, "Assign Forge console keys"); console.KeyConfig = keys; changed = true;
