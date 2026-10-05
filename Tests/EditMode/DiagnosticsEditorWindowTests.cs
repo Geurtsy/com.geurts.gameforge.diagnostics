@@ -1,6 +1,7 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System.Collections;
 using System.Reflection;
+using System.Linq;
 using Geurts.GameForge.Diagnostics.Editor;
 using Geurts.GameForge.God;
 using NUnit.Framework;
@@ -34,8 +35,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
                     if (view == 1)
                     {
                         var tree = (PropertyTree)preferences.GetValue(window);
-                        var limit = tree.GetPropertyAtPath("LoadedHistoryLimit").LastDrawnValueRect;
-                        var repeat = tree.GetPropertyAtPath("GroupConsecutiveRepeats").LastDrawnValueRect;
+                        var limit = tree.EnumerateTree(true).Single(property => property.Name == "LoadedHistoryLimit").LastDrawnValueRect;
+                        var repeat = tree.EnumerateTree(true).Single(property => property.Name == "GroupConsecutiveRepeats").LastDrawnValueRect;
                         Assert.That(limit.width, Is.GreaterThan(100), "Preferences retain usable field width.");
                         Assert.That(limit.xMin, Is.GreaterThan(190), "Long preference labels have room at minimum width.");
                         Assert.That(repeat.yMin, Is.GreaterThanOrEqualTo(limit.yMax - 1), "History fields must not overlap.");
