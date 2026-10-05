@@ -1,9 +1,12 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
 using System.Collections;
+using System.Linq;
 using System.IO;
 using Geurts.GameForge.God;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -15,6 +18,13 @@ namespace Geurts.GameForge.Diagnostics.Tests
         [UnityTest] public IEnumerator RepeatedPlayWithoutDomainReload() => Run(true);
         private static IEnumerator Run(bool disableReload)
         {
+            SessionState.SetString("diagnostics_reload.scenes", JsonUtility.ToJson(new SceneState { Scenes = EditorSceneManager.GetSceneManagerSetup() }));
+            SessionState.SetString("diagnostics_reload.override", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
+            EditorSceneManager.playModeStartScene = null;
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var bootstrap = new GameObject("CTRL_Diagnostics_TestBootstrap").AddComponent<ForgeBootstrap>();
+            using (var serialized = new SerializedObject(bootstrap))
+            { serialized.FindProperty("_loadOnStart").boolValue = false; serialized.ApplyModifiedPropertiesWithoutUndo(); }
             bool enabled = EditorSettings.enterPlayModeOptionsEnabled;
             var options = EditorSettings.enterPlayModeOptions;
             EditorSettings.enterPlayModeOptionsEnabled = disableReload;
@@ -37,6 +47,17 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 }
             }
             finally { EditorSettings.enterPlayModeOptions = options; EditorSettings.enterPlayModeOptionsEnabled = enabled; }
+        }
+        [Serializable] private sealed class SceneState { public SceneSetup[] Scenes; }
+        /// <summary>Restores the test runner scene/override after successful or failed Play transitions.</summary>
+        [UnityTearDown] public IEnumerator RestoreFixture()
+        {
+            if (EditorApplication.isPlaying) yield return new ExitPlayMode();
+            var scenes = JsonUtility.FromJson<SceneState>(SessionState.GetString("diagnostics_reload.scenes", "{}"))?.Scenes;
+            if (scenes != null && scenes.Any(scene => scene.isActive && scene.isLoaded && !string.IsNullOrEmpty(scene.path))) EditorSceneManager.RestoreSceneManagerSetup(scenes);
+            else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(SessionState.GetString("diagnostics_reload.override", ""));
+            SessionState.EraseString("diagnostics_reload.scenes"); SessionState.EraseString("diagnostics_reload.override");
         }
     }
 }
