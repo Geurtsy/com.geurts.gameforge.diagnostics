@@ -12,13 +12,14 @@ namespace Geurts.GameForge.Diagnostics
         private DiagnosticsService _service;
         private DiagnosticsConsolePanel _panel;
         private DiagnosticsPerformance _performance;
+        private DiagnosticsConsoleOwner _consoleOwner;
         private IEnumerator _checks;
         private float _nextRefresh, _previousScale = 1;
         private bool _pausedGameplay;
         public static DiagnosticsRuntime Instance { get; private set; }
         public DiagnosticsPerformance Performance => _performance;
         /// <summary>Acquires the runtime presentation and Windows sampler after God starts this brick.</summary>
-        public void Initialize(DiagnosticsService service) { Instance = this; _service = service; _service.Session.Ended += ReleaseSessionPause; _performance = new DiagnosticsPerformance(); _performance.Start(); }
+        public void Initialize(DiagnosticsService service) { Instance = this; _service = service; _service.Session.Ended += ReleaseSessionPause; _consoleOwner = new DiagnosticsConsoleOwner(service); _performance = new DiagnosticsPerformance(); _performance.Start(); }
         private void ReleaseSessionPause() { if (_pausedGameplay) { Time.timeScale = _previousScale; _pausedGameplay = false; } }
         private void Update()
         {
@@ -27,9 +28,11 @@ namespace Geurts.GameForge.Diagnostics
             if (_checks != null && !_checks.MoveNext()) { _checks = null; _service.Response(_service.Stage, FORGE_AUDIENCE.DEVELOPER); }
             if (Time.unscaledTime < _nextRefresh) return;
             _nextRefresh = Time.unscaledTime + .2f;
+            var selectedConsole = DeveloperConsoleBridge.CurrentConsole;
+            if (_panel && (!selectedConsole || _panel.gameObject != selectedConsole.gameObject)) { _panel.Detach(); _panel = null; }
             if (!_panel)
             {
-                var console = DeveloperConsoleBridge.CurrentConsole;
+                var console = selectedConsole;
                 if (console) { _panel = console.GetComponent<DiagnosticsConsolePanel>(); if (_panel) _panel.Attach(_service); }
             }
         }
@@ -53,6 +56,7 @@ namespace Geurts.GameForge.Diagnostics
         {
             if (_service == null) return;
             ReleaseSessionPause(); _service.Session.Ended -= ReleaseSessionPause;
+            _consoleOwner?.Dispose(); _consoleOwner = null;
             (_checks as System.IDisposable)?.Dispose(); _checks = null;
             if (_panel) _panel.Detach(); _performance?.Dispose(); _service = null;
             if (Instance == this) Instance = null;

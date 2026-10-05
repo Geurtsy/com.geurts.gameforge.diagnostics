@@ -1,0 +1,127 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Geurts.GameForge.God;
+using QFSW.QC;
+using Sirenix.OdinInspector;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+namespace Geurts.GameForge.Diagnostics
+{
+    /// <summary>Diagnostics-authored bootstrap console references. Runtime behavior is acquired only by the enabled Diagnostics brick.</summary>
+    [DisallowMultipleComponent]
+    public sealed class DiagnosticsConsoleBridge : MonoBehaviour
+    {
+        [Required, ForgeSection("Developer console"), BoxGroup("Developer console/Values", false), SerializeField]
+        private QuantumConsole _console;
+        [ForgeSection("Gameplay input"), BoxGroup("Gameplay input/Values", false), SerializeField]
+        private InputActionAsset[] _gameplayInput = Array.Empty<InputActionAsset>();
+        public QuantumConsole Console => _console;
+        public InputActionAsset[] GameplayInput => (InputActionAsset[])(_gameplayInput ?? Array.Empty<InputActionAsset>()).Clone();
+        public static event Action BindingsChanged;
+        /// <summary>Configures the selected authored instance during explicit Diagnostics setup.</summary>
+        public void Configure(QuantumConsole console, InputActionAsset[] gameplayInput)
+        { _console = console; _gameplayInput = (InputActionAsset[])(gameplayInput ?? Array.Empty<InputActionAsset>()).Clone(); BindingsChanged?.Invoke(); }
+        private void OnEnable() => BindingsChanged?.Invoke();
+        private void OnDisable() => BindingsChanged?.Invoke();
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Reset() { BindingsChanged = null; }
+    }
+
+    /// <summary>One service-owned input focus binding. It owns no logging interceptor, time scale or scene persistence.</summary>
+    public sealed class DiagnosticsConsoleConnection : IDisposable
+    {
+        private readonly InputActionAsset[] _assets;
+        private ForgeInputSuspensionLease _lease;
+        private bool _disposed;
+        public QuantumConsole Console { get; }
+        /// <summary>Binds an existing bootstrap console to gameplay action maps until Diagnostics stops.</summary>
+        public DiagnosticsConsoleConnection(QuantumConsole console, InputActionAsset[] assets)
+        {
+            Console = console; _assets = assets ?? Array.Empty<InputActionAsset>();
+            if (!console) throw new ArgumentException("An authored console is required.");
+            console.OnActivate += PauseInput; console.OnDeactivate += ResumeInput;
+            SceneManager.sceneLoaded += SceneLoaded;
+            if (console.IsActive) PauseInput();
+        }
+        private void SceneLoaded(Scene scene, LoadSceneMode mode) { if (Console && Console.IsActive) PauseInput(); }
+        /// <summary>Acquires a separate lease so a concurrent scene transition cannot restore input while the console is open.</summary>
+        public void PauseInput()
+        {
+            if (_disposed) return;
+            if (_lease == null || _lease.IsDisposed) _lease = ForgeInputSuspension.Acquire(Maps());
+            else _lease.Add(Maps());
+        }
+        private IEnumerable<InputActionMap> Maps()
+        {
+            foreach (var player in PlayerInput.all) yield return player.currentActionMap;
+            foreach (var asset in _assets) if (asset) foreach (var map in asset.actionMaps) yield return map;
+        }
+        /// <summary>Releases exactly the maps suspended by this binding.</summary>
+        public void ResumeInput() { try { _lease?.Dispose(); } finally { _lease = null; } }
+        /// <summary>Closes presentation and releases all callbacks and input, including during a partial startup.</summary>
+        public void Dispose()
+        {
+            if (_disposed) return;
+            _disposed = true; SceneManager.sceneLoaded -= SceneLoaded;
+            if (Console) { Console.OnActivate -= PauseInput; Console.OnDeactivate -= ResumeInput; if (Console.IsActive) Console.Deactivate(); }
+            ResumeInput();
+        }
+    }
+
+    /// <summary>Diagnostics runtime owner. Old God components remain passive records and are consumed without serialized writes.</summary>
+    internal sealed class DiagnosticsConsoleOwner : IDisposable
+    {
+        private DiagnosticsConsoleConnection _connection;
+        private InputActionAsset[] _inputs = Array.Empty<InputActionAsset>();
+        private IDisposable _accessor;
+        private readonly DiagnosticsService _service;
+        private bool _disposed;
+        internal DiagnosticsConsoleOwner(DiagnosticsService service)
+        {
+            _service = service;
+            _accessor = DeveloperConsoleBridge.RegisterPresentation(() => _connection?.Console);
+            DeveloperConsoleBridge.BindingsChanged += Rebind; DiagnosticsConsoleBridge.BindingsChanged += Rebind;
+            SceneManager.sceneLoaded += SceneLoaded; SceneManager.sceneUnloaded += SceneUnloaded;
+            Rebind();
+        }
+        private void SceneLoaded(Scene scene, LoadSceneMode mode) => Rebind();
+        private void SceneUnloaded(Scene scene) => Rebind();
+        private void Rebind()
+        {
+            if (_disposed) return;
+            try
+            {
+                Scene scene = ForgeBootstrap.RequireOwnershipScene();
+                var roots = scene.GetRootGameObjects();
+                var authored = roots.SelectMany(root => root.GetComponentsInChildren<DiagnosticsConsoleBridge>(true)).Where(item => item.isActiveAndEnabled).ToArray();
+                var legacy = roots.SelectMany(root => root.GetComponentsInChildren<DeveloperConsoleBridge>(true)).Where(item => item.isActiveAndEnabled).ToArray();
+                if (roots.SelectMany(root => root.GetComponentsInChildren<QuantumConsole>(true)).Count() > 1) throw new InvalidOperationException("Resolve duplicate Quantum Consoles in SCN_BigBang before binding Diagnostics.");
+                if (authored.Length > 1 || (authored.Length == 0 && legacy.Length > 1)) throw new InvalidOperationException("Resolve duplicate console bridges in SCN_BigBang through Diagnostics.");
+                QuantumConsole console = authored.Length == 1 ? authored[0].Console : legacy.Length == 1 ? legacy[0].ConfiguredConsole : null;
+                if (!console) { ReleaseBinding(); _service.SetConsoleError("No authored bootstrap console. Use Diagnostics > Console setup when you need one."); return; }
+                if (console.gameObject.scene != scene) throw new InvalidOperationException("The configured console must belong to the retained bootstrap scene.");
+                var inputs = authored.Length == 1 ? authored[0].GameplayInput : legacy[0].GameplayInput;
+                if (_connection?.Console != console || !_inputs.SequenceEqual(inputs))
+                {
+                    ReleaseBinding(); _inputs = inputs;
+                    _connection = new DiagnosticsConsoleConnection(console, inputs);
+                }
+                _service.SetConsoleError(null);
+            }
+            catch (Exception error) { ReleaseBinding(); _service.SetConsoleError("Console binding unavailable: " + error.Message); }
+        }
+        private void ReleaseBinding() { _connection?.Dispose(); _connection = null; _inputs = Array.Empty<InputActionAsset>(); }
+        public void Dispose()
+        {
+            if (_disposed) return;
+            _disposed = true;
+            DeveloperConsoleBridge.BindingsChanged -= Rebind; DiagnosticsConsoleBridge.BindingsChanged -= Rebind;
+            SceneManager.sceneLoaded -= SceneLoaded; SceneManager.sceneUnloaded -= SceneUnloaded;
+            ReleaseBinding(); _accessor?.Dispose(); _accessor = null;
+        }
+    }
+}

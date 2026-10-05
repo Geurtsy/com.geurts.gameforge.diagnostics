@@ -3,9 +3,17 @@ using Geurts.GameForge.God;
 using UnityEngine;
 namespace Geurts.GameForge.Diagnostics
 {
-    /// <summary>Source-compatible facade using God; preserves Unity output before startup and after shutdown.</summary>
+    /// <summary>Source-compatible facade using God; captures only through the optional Diagnostics provider.</summary>
     public static class GeurtsLogger
     {
+        private static readonly System.Collections.Generic.Dictionary<GEURTS_LOG_CATEGORY, string[]> Topics = BuildTopics();
+        private static string[] BuildTopic(GEURTS_LOG_CATEGORY category) => new[] { category.ToString() };
+        private static System.Collections.Generic.Dictionary<GEURTS_LOG_CATEGORY, string[]> BuildTopics()
+        {
+            var result = new System.Collections.Generic.Dictionary<GEURTS_LOG_CATEGORY, string[]>();
+            foreach (GEURTS_LOG_CATEGORY category in System.Enum.GetValues(typeof(GEURTS_LOG_CATEGORY))) result[category] = BuildTopic(category);
+            return result;
+        }
         public static bool IsConfigured => ForgeLog.CaptureAvailable;
         /// <summary>Compatibility no-op: logging no longer requires a scene-owned sink.</summary>
         [System.Obsolete("Use ForgeLog; God owns the capture provider.")]
@@ -22,7 +30,8 @@ namespace Geurts.GameForge.Diagnostics
         /// <summary>Maps the old category to a topic without main-thread-only calls.</summary>
         public static void Log(string message, GEURTS_LOG_SEVERITY severity, GEURTS_LOG_CATEGORY category, Object context = null)
         {
-            string topic = category.ToString(); ForgeLog.RegisterTopics(topic);
+            if (!ForgeLog.CaptureAvailable || ForgeLog.IsForwarding) return;
+            if (!Topics.TryGetValue(category, out var topic)) topic = Topics[GEURTS_LOG_CATEGORY.DIAGNOSTICS];
             if (severity == GEURTS_LOG_SEVERITY.ERROR) ForgeLog.Error(message, FORGE_AUDIENCE.DEVELOPER, context, topic);
             else if (severity == GEURTS_LOG_SEVERITY.WARNING) ForgeLog.Warning(message, FORGE_AUDIENCE.DEVELOPER, context, topic);
             else ForgeLog.Info(message, FORGE_AUDIENCE.DEVELOPER, context, topic);

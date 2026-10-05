@@ -78,15 +78,15 @@ namespace Geurts.GameForge.Diagnostics.Tests
             service.Capture(new ForgeLogMessage("after stop", FORGE_SEVERITY.INFO, FORGE_AUDIENCE.DEVELOPER, null));
             service.Tick(); Assert.That(_history.Count, Is.EqualTo(10000));
         }
-        [Test] public void UnityOutputIsExactlyOnceAndExternalLogsAreCapturedOnce()
+        [Test] public void ForgeDoesNotMirrorAndExternalUnityLogsAreCapturedOnce()
         {
             var service = Service();
-            LogAssert.Expect(LogType.Log, "shared-once"); ForgeLog.Info("shared-once", FORGE_AUDIENCE.PLAYER, null, "Route");
+            ForgeLog.Info("shared-once", FORGE_AUDIENCE.PLAYER, null, "Route");
             LogAssert.Expect(LogType.Log, "external-once"); Debug.Log("external-once"); service.Tick();
             var all = _history.Read(new DiagnosticsFilter { Info = true }, FORGE_AUDIENCE.DEVELOPER, -1);
             Assert.That(all.Count(x => x.Record.Message == "shared-once"), Is.EqualTo(1)); Assert.That(all.Count(x => x.Record.Message == "external-once"), Is.EqualTo(1));
             Assert.That(all.Single(x => x.Record.Message == "external-once").Record.Audience, Is.EqualTo(FORGE_AUDIENCE.DEVELOPER));
-            service.Dispose(); LogAssert.Expect(LogType.Log, "fallback-once"); ForgeLog.Info("fallback-once");
+            service.Dispose(); ForgeLog.Info("discarded-without-provider");
             Assert.That(_history.Count, Is.EqualTo(2));
         }
         [Test] public void PreferencesPersistTopicsBeforeLoggingAndIndependentTabs()

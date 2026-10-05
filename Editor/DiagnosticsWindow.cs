@@ -81,6 +81,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             using (new EditorGUILayout.VerticalScope(_theme.Window))
             {
                 Header();
+                if (GUILayout.Button("Console setup · SCN_BigBang", _theme.Button)) DiagnosticsConsoleSetupWindow.Open();
                 if (_service == null)
                 {
                     _theme.Heading("00", "Awaiting Diagnostics", "The shared service is currently offline.");
@@ -91,6 +92,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 Channels();
                 if (_service.StorageError != null) _theme.Notice("History storage error", _service.StorageError, DiagnosticsEditorTheme.Error);
                 if (_service.SettingsError != null) _theme.Notice("Preferences save failed", _service.SettingsError, DiagnosticsEditorTheme.Error);
+                if (_service.CaptureError != null) _theme.Notice("Capture stopped", _service.CaptureError, DiagnosticsEditorTheme.Error);
                 if (_service.Session.TestingOverride) _theme.Notice("TESTING OVERRIDE ACTIVE", "Multiplayer host/server authority still applies.", DiagnosticsEditorTheme.Warning);
                 Navigation();
                 switch (_section)

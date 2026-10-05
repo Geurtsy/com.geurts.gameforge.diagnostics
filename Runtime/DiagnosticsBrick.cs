@@ -16,7 +16,7 @@ namespace Geurts.GameForge.Diagnostics
         private GameObject _owner;
         public string Id => PackageId;
         public string DisplayName => "Geurts Game Forge Diagnostics";
-        public string Version => "0.9.3";
+        public string Version => "0.10.0";
         public string[] Dependencies => new[] { BrickHost.GodId };
         public object Settings => _service?.Preferences;
         /// <summary>Acquires the optional capability and capture hooks; creates a persistent pump only in a running game.</summary>
@@ -27,8 +27,8 @@ namespace Geurts.GameForge.Diagnostics
             context.Provide<IForgeLogCapture>(_service);
             context.Provide<IForgeGameplaySession>(DiagnosticsApplication.Session);
             context.Own(ForgeDiagnostics.Register(new ForgeHealthCheck { Owner = Id, Id = "Logging", Description = "Diagnostics capture and session storage", Run = () =>
-                new ForgeCheckResult("Logging", _service.StorageError == null ? FORGE_CHECK_STATUS.PASS : FORGE_CHECK_STATUS.FAIL,
-                    _service.StorageError ?? ("Capture active; " + _service.History.Count + " original records retained; " + _service.History.Bytes + " bytes on disk."), "Use GeurtsGameForge.Diagnostics.TestLog to exercise the complete route.") }));
+                new ForgeCheckResult("Logging", _service.StorageError == null && _service.CaptureError == null && ForgeLog.CaptureAvailable ? FORGE_CHECK_STATUS.PASS : FORGE_CHECK_STATUS.FAIL,
+                    _service.CaptureError ?? _service.StorageError ?? ("Capture available: " + ForgeLog.CaptureAvailable + "; " + _service.History.Count + " original records retained; " + _service.History.Bytes + " bytes on disk."), "Review capture/storage status in Diagnostics. Restart the provider after correcting a failure.") }));
             context.Own(ForgeDiagnostics.Register(new ForgeHealthCheck { Owner = Id, Id = "QuantumConsole", Description = "Runtime Quantum Console and Diagnostics panel connection", Run = DiagnosticsConsolePanel.CheckConnection }));
             context.Own(ForgeDiagnostics.Register(new ForgeInspection { Owner = Id, Id = "Session", Label = "Gameplay session", Audience = FORGE_AUDIENCE.PLAYER,
                 Read = () => DiagnosticsApplication.Session.Active ? DiagnosticsApplication.Session.SessionId + (DiagnosticsApplication.Session.CheatsEnabled ? " — cheats enabled" : " — cheats off") : "Menu / no gameplay session" }));

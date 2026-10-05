@@ -158,6 +158,7 @@ namespace Geurts.GameForge.Diagnostics
             var p = _service.Preferences; var filter = p.Filter;
             if (_service.StorageError != null) EntryText(_service.StorageError);
             if (_service.SettingsError != null) EntryText(_service.SettingsError);
+            if (_service.CaptureError != null) EntryText(_service.CaptureError);
             if (_view == "Logs")
             {
                 var rows = _service.ReadPage(_before); _first = rows.Count == 0 ? 0 : rows[0].Record.Sequence;

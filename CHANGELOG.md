@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0
+
+- Integrate separate foundation readiness and package-owned setup workflows.
+- See the owning package guide for migration, logging and preservation boundaries.
+
+
 ## 0.9.3
 
 - Fix crowded Editor preferences with compact shared section headers, one set of preference cards and responsive label widths. Preserve Odin controls, actual validation findings and preference saving.

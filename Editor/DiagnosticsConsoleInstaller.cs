@@ -1,0 +1,265 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using QFSW.QC;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using Geurts.GameForge.God;
+using Geurts.GameForge.God.Editor;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+
+namespace Geurts.GameForge.Diagnostics.Editor
+{
+    /// <summary>Explicitly instantiates the installed commercial prefab; no vendor assets are bundled with God.</summary>
+    public static class DiagnosticsConsoleInstaller
+    {
+        private static bool _adding;
+        internal static bool Busy => _adding;
+        public static string LastResult { get; private set; } = "Console setup runs only when explicitly requested.";
+        public static bool Failed { get; private set; }
+        public static bool IsBusy => _adding;
+        private static bool CanAdd() => !_adding && !BuildForgeSetup.Busy && !EditorApplication.isPlayingOrWillChangePlaymode &&
+            !EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorUtility.scriptCompilationFailed &&
+            !BuildPipeline.isBuildingPlayer && !CommandmentsIntegration.IsBusy &&
+            BrickHost.Current?.Find(DiagnosticsBrick.PackageId)?.Status == BRICK_STATUS.RUNNING;
+
+        /// <summary>Offers one cancel-default review before configuring the saved SCN_BigBang scene and owned console resources.</summary>
+        public static async void Implant()
+        {
+            if (!CanAdd()) { LastResult = "Enable Diagnostics and wait for Unity and Forge operations to finish, then exit Play Mode."; Failed = true; return; }
+            try
+            {
+                var foundation = CommandmentsIntegration.InspectLocalFoundation();
+                if (!foundation.Ready) throw new InvalidOperationException(foundation.Reason);
+                var bootstrap = BuildForgeSetup.InspectBootstrap();
+                if (bootstrap.Status != FORGE_SETUP_STATUS.READY) throw new InvalidOperationException(bootstrap.Detail + " Complete God's bootstrap step first.");
+                FindPrefab(); ValidateResources();
+                if (!ConsoleSetupConfirmation.Confirm("Configure the developer console in:\n" + BuildForgeSetup.BootScenePath +
+                    "\n\nThis creates or repairs its Quantum Console instance, Diagnostics panel/input bridge, scene-owned Input System EventSystem, generated console key asset and missing TMP Essential Resources. Existing authored gameplay-input references are retained. The active scene is preserved. Partial failures are reported for review; no automatic rollback is performed."))
+                { LastResult = "Console setup cancelled; no changes made."; Failed = false; return; }
+                LastResult = await ImplantAsync(); Failed = false;
+            }
+            catch (Exception error) { Failed = true; LastResult = "Console setup stopped: " + error.Message + " Review any reported scene/resource changes before retrying."; }
+        }
+
+        internal static async Task<string> ImplantAsync()
+        {
+            if (!CanAdd()) throw new InvalidOperationException("Diagnostics console setup is currently unavailable.");
+            string root = Path.GetDirectoryName(Application.dataPath);
+            string path = ForgeProjectPaths.RequireRegularTarget(root, BuildForgeSetup.BootScenePath, false);
+            if (!AssetDatabase.LoadAssetAtPath<SceneAsset>(BuildForgeSetup.BootScenePath)) throw new InvalidOperationException("Create the saved bootstrap through God first.");
+            byte[] expected = File.ReadAllBytes(path);
+            var boot = SceneManager.GetSceneByPath(BuildForgeSetup.BootScenePath);
+            if (boot.isLoaded && boot.isDirty) throw new InvalidOperationException("Save your SCN_BigBang edits before console setup.");
+            var active = SceneManager.GetActiveScene(); var selection = Selection.objects;
+            bool wasLoaded = boot.isLoaded, wasPresent = boot.IsValid();
+            _adding = true;
+            try
+            {
+                if (!wasLoaded) boot = EditorSceneManager.OpenScene(BuildForgeSetup.BootScenePath, OpenSceneMode.Additive);
+                ValidateScene(boot); var prefab = FindPrefab(); ValidateResources();
+                await EnsureResources();
+                if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || !boot.isLoaded || boot.isDirty ||
+                    !File.ReadAllBytes(ForgeProjectPaths.SafePath(root, BuildForgeSetup.BootScenePath)).SequenceEqual(expected))
+                    throw new InvalidOperationException("The bootstrap or Editor state changed during resource setup. Existing edits were preserved.");
+                ValidateScene(boot);
+                if (!AssetDatabase.IsOpenForEdit(BuildForgeSetup.BootScenePath) || (File.GetAttributes(path) & FileAttributes.ReadOnly) != 0)
+                    throw new IOException("Make SCN_BigBang writable before console setup.");
+                SceneManager.SetActiveScene(boot);
+                bool changed = EnsureInScene(boot, prefab);
+                if (changed && !EditorSceneManager.SaveScene(boot, BuildForgeSetup.BootScenePath)) throw new IOException("Unity could not save console changes; SCN_BigBang remains open for review.");
+                return changed ? "Diagnostics console configured and saved in SCN_BigBang. Original active scene and selection preserved." : "SCN_BigBang console already configured; no scene change.";
+            }
+            finally
+            {
+                _adding = false;
+                if (!wasLoaded && boot.isLoaded && !boot.isDirty) EditorSceneManager.CloseScene(boot, !wasPresent);
+                if (active.isLoaded) SceneManager.SetActiveScene(active);
+                Selection.objects = selection;
+            }
+        }
+
+        /// <summary>Checks the saved target in an isolated preview without writing or opening a project scene.</summary>
+        public static ForgeSetupAssessment Inspect()
+        {
+            Scene preview = default;
+            try
+            {
+                if (!AssetDatabase.LoadAssetAtPath<SceneAsset>(BuildForgeSetup.BootScenePath)) return new ForgeSetupAssessment(FORGE_SETUP_STATUS.BLOCKED, "Complete God's BigBang bootstrap first.");
+                var loaded = SceneManager.GetSceneByPath(BuildForgeSetup.BootScenePath);
+                if (loaded.isLoaded && loaded.isDirty) return new ForgeSetupAssessment(FORGE_SETUP_STATUS.BLOCKED, "Save SCN_BigBang before checking its console.");
+                preview = EditorSceneManager.OpenPreviewScene(BuildForgeSetup.BootScenePath); ValidateScene(preview);
+                var console = Components<QuantumConsole>(preview).SingleOrDefault();
+                var bridge = Components<DiagnosticsConsoleBridge>(preview).SingleOrDefault();
+                var panel = console ? console.GetComponent<DiagnosticsConsolePanel>() : null;
+                var events = Components<EventSystem>(preview).SingleOrDefault();
+                if (!console || !bridge || bridge.Console != console || !bridge.isActiveAndEnabled || !panel || !panel.Configured ||
+                    !console.isActiveAndEnabled || !events || !events.isActiveAndEnabled || !events.GetComponent<InputSystemUIInputModule>() ||
+                    !events.GetComponent<ForgeEventSystemLifetime>() || !Resources.Load<TMPro.TMP_Settings>("TMP Settings"))
+                    return new ForgeSetupAssessment(FORGE_SETUP_STATUS.NEEDS_ACTION, "Implant or repair the optional Diagnostics console in SCN_BigBang. Existing God bridge references are migrated by the explicit action.");
+                var data = new SerializedObject(console);
+                if (data.FindProperty("_singletonMode").boolValue || data.FindProperty("_interceptDebugLogger").boolValue ||
+                    data.FindProperty("_activateOnStartup").boolValue || !data.FindProperty("_initialiseOnStartup").boolValue ||
+                    data.FindProperty("_supportedState").intValue != (int)SupportedState.Always || !console.KeyConfig || console.KeyConfig.ToggleConsoleVisibilityKey.Key != KeyCode.BackQuote)
+                    return new ForgeSetupAssessment(FORGE_SETUP_STATUS.NEEDS_ACTION, "Review the scene-owned console configuration through Diagnostics.");
+                return new ForgeSetupAssessment(FORGE_SETUP_STATUS.READY, "Saved SCN_BigBang console, Diagnostics panel and Input System connections verified. Runtime and rendered behavior are checked separately.");
+            }
+            catch (Exception error) { return new ForgeSetupAssessment(FORGE_SETUP_STATUS.FAILED, error.Message); }
+            finally { if (preview.IsValid()) EditorSceneManager.ClosePreviewScene(preview); }
+        }
+
+        internal static GameObject FindPrefab()
+        {
+            bool srp = GraphicsSettings.currentRenderPipeline != null;
+            string expected = srp ? "Quantum Console (SRP).prefab" : "Quantum Console.prefab";
+            var paths = AssetDatabase.FindAssets("Quantum Console t:Prefab").Select(AssetDatabase.GUIDToAssetPath)
+                .Where(item => item.EndsWith("/" + expected, StringComparison.Ordinal)).ToArray();
+            if (paths.Length != 1) throw new InvalidOperationException("Expected exactly one installed " + expected + ". Import Quantum Console through your licensed distribution, or resolve duplicate prefabs.");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(paths[0]);
+            if (!prefab || prefab.GetComponentsInChildren<QuantumConsole>(true).Length != 1)
+                throw new InvalidOperationException("The installed Quantum Console prefab is incomplete: " + paths[0]);
+            return prefab;
+        }
+
+        private static string ResourcesPackage => Path.Combine(
+            UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(TMPro.TMP_Settings).Assembly).resolvedPath,
+            "Package Resources/TMP Essential Resources.unitypackage");
+
+        internal static void ValidateResources()
+        {
+            if (Resources.Load<TMPro.TMP_Settings>("TMP Settings")) return;
+            if (Directory.Exists("Assets/TextMesh Pro") || File.Exists("Assets/TextMesh Pro"))
+                throw new InvalidOperationException("TextMesh Pro resources are incomplete. Use Window > TextMeshPro > Import TMP Essential Resources to review and repair the existing assets before Build Forge.");
+            if (!File.Exists(ResourcesPackage)) throw new InvalidOperationException("The installed Unity UI package is missing TMP Essential Resources. Repair that package before Build Forge.");
+        }
+
+        internal static async Task EnsureResources()
+        {
+            if (Resources.Load<TMPro.TMP_Settings>("TMP Settings")) return;
+            var completion = new TaskCompletionSource<bool>();
+            void Completed(string name) { if (name == "TMP Essential Resources") completion.TrySetResult(true); }
+            void Failed(string name, string error) { if (name == "TMP Essential Resources") completion.TrySetException(new InvalidOperationException("TMP resource import failed: " + error)); }
+            void Cancelled(string name) { if (name == "TMP Essential Resources") completion.TrySetException(new InvalidOperationException("TMP resource import was cancelled. Run Build Forge again when ready.")); }
+            AssetDatabase.importPackageCompleted += Completed;
+            AssetDatabase.importPackageFailed += Failed;
+            AssetDatabase.importPackageCancelled += Cancelled;
+            try
+            {
+                AssetDatabase.ImportPackage(ResourcesPackage, false);
+                await completion.Task;
+            }
+            finally
+            {
+                AssetDatabase.importPackageCompleted -= Completed;
+                AssetDatabase.importPackageFailed -= Failed;
+                AssetDatabase.importPackageCancelled -= Cancelled;
+            }
+            if (!Resources.Load<TMPro.TMP_Settings>("TMP Settings"))
+                throw new InvalidOperationException("TMP Essential Resources did not import successfully. Check Unity's import messages, then run Build Forge again.");
+        }
+
+        internal static T[] Components<T>(Scene scene) where T : Component => scene.GetRootGameObjects()
+            .SelectMany(root => root.GetComponentsInChildren<T>(true)).ToArray();
+
+        internal static void ValidateScene(Scene scene)
+        {
+            if (Components<QuantumConsole>(scene).Length > 1 || Components<EventSystem>(scene).Length > 1)
+                throw new InvalidOperationException("Resolve duplicate Quantum Consoles or EventSystems in " + scene.name + " before setup.");
+            if (Components<DeveloperConsoleBridge>(scene).Length > 1 || Components<DiagnosticsConsoleBridge>(scene).Length > 1)
+                throw new InvalidOperationException("Resolve duplicate Developer Console Bridges in " + scene.name + " before setup.");
+            var events = Components<EventSystem>(scene).FirstOrDefault();
+            if (events && events.GetComponents<BaseInputModule>().Any(module => !(module is InputSystemUIInputModule)))
+                throw new InvalidOperationException("The EventSystem in " + scene.name + " uses another input module. Configure it with InputSystemUIInputModule before setup.");
+        }
+
+        internal static bool EnsureInScene(Scene scene, GameObject prefab)
+        {
+            bool changed = false;
+            var console = Components<QuantumConsole>(scene).FirstOrDefault();
+            if (!console)
+            {
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+                Undo.RegisterCreatedObjectUndo(instance, "Add Geurts developer console");
+                console = instance.GetComponentInChildren<QuantumConsole>(true);
+                var serialized = new SerializedObject(console);
+                serialized.FindProperty("_supportedState").intValue = (int)SupportedState.Always;
+                serialized.FindProperty("_interceptDebugLogger").boolValue = true;
+                serialized.FindProperty("_interceptWhilstInactive").boolValue = true;
+                serialized.ApplyModifiedProperties();
+                PrefabUtility.RecordPrefabInstancePropertyModifications(console);
+                changed = true;
+            }
+            Undo.RecordObject(console, "Configure Diagnostics console");
+            var configuration = new SerializedObject(console);
+            if (configuration.FindProperty("_interceptDebugLogger").boolValue)
+            { configuration.FindProperty("_interceptDebugLogger").boolValue = false; configuration.ApplyModifiedProperties(); changed = true; }
+            if (configuration.FindProperty("_supportedState").intValue != (int)SupportedState.Always ||
+                configuration.FindProperty("_singletonMode").boolValue || configuration.FindProperty("_activateOnStartup").boolValue || !configuration.FindProperty("_initialiseOnStartup").boolValue)
+            {
+                Undo.RecordObject(console, "Configure bootstrap-owned Forge console");
+                configuration.FindProperty("_supportedState").intValue = (int)SupportedState.Always;
+                configuration.FindProperty("_singletonMode").boolValue = false;
+                configuration.FindProperty("_activateOnStartup").boolValue = false;
+                configuration.FindProperty("_initialiseOnStartup").boolValue = true;
+                configuration.ApplyModifiedProperties(); changed = true;
+            }
+            if (console.KeyConfig == null || console.KeyConfig.ToggleConsoleVisibilityKey.Key != KeyCode.BackQuote)
+            {
+                const string legacyKeyPath = "Assets/_Generated/GeurtsGameForge/ForgeConsoleKeys.asset";
+                string keyPath = File.Exists(legacyKeyPath) || File.Exists(legacyKeyPath + ".meta") || !string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(legacyKeyPath))
+                    ? legacyKeyPath : "Assets/_Generated/GeurtsGameForge/DATA_Diagnostics_ConsoleKeys.asset";
+                ForgeProjectPaths.RequireRegularTarget(Path.GetDirectoryName(Application.dataPath), "Assets/_Generated/GeurtsGameForge", true);
+                ForgeProjectPaths.RequireRegularTarget(Path.GetDirectoryName(Application.dataPath), keyPath, false);
+                Directory.CreateDirectory("Assets/_Generated/GeurtsGameForge"); AssetDatabase.Refresh();
+                var keys = AssetDatabase.LoadAssetAtPath<QuantumKeyConfig>(keyPath);
+                if (!keys)
+                {
+                    if (File.Exists(keyPath) || File.Exists(keyPath + ".meta") || AssetDatabase.LoadMainAssetAtPath(keyPath))
+                        throw new InvalidOperationException("The generated console key destination is occupied by unrelated content: " + keyPath);
+                    keys = console.KeyConfig ? UnityEngine.Object.Instantiate(console.KeyConfig) : ScriptableObject.CreateInstance<QuantumKeyConfig>();
+                    keys.name = "DATA_Diagnostics_ConsoleKeys";
+                    AssetDatabase.CreateAsset(keys, keyPath);
+                }
+                keys.ToggleConsoleVisibilityKey = KeyCode.BackQuote; keys.ShowConsoleKey = KeyCode.None; keys.HideConsoleKey = KeyCode.None;
+                EditorUtility.SetDirty(keys);
+                Undo.RecordObject(console, "Assign Forge console keys"); console.KeyConfig = keys; changed = true;
+            }
+            var legacy = Components<DeveloperConsoleBridge>(scene).SingleOrDefault();
+            var bridge = Components<DiagnosticsConsoleBridge>(scene).SingleOrDefault();
+            if (!bridge) { bridge = Undo.AddComponent<DiagnosticsConsoleBridge>(console.gameObject); changed = true; }
+            if (bridge.Console != console)
+            {
+                Undo.RecordObject(bridge, "Connect Diagnostics console bridge");
+                bridge.Configure(console, legacy ? legacy.GameplayInput : bridge.GameplayInput);
+                EditorUtility.SetDirty(bridge);
+                if (PrefabUtility.IsPartOfPrefabInstance(bridge)) PrefabUtility.RecordPrefabInstancePropertyModifications(bridge);
+                changed = true;
+            }
+            var events = Components<EventSystem>(scene).FirstOrDefault();
+            if (!events)
+            {
+                var instance = new GameObject("UI_Diagnostics_ConsoleInput", typeof(EventSystem), typeof(InputSystemUIInputModule));
+                SceneManager.MoveGameObjectToScene(instance, scene);
+                Undo.RegisterCreatedObjectUndo(instance, "Add developer console EventSystem");
+                changed = true;
+            }
+            else if (!events.GetComponent<InputSystemUIInputModule>())
+            {
+                Undo.AddComponent<InputSystemUIInputModule>(events.gameObject);
+                changed = true;
+            }
+            events = Components<EventSystem>(scene).FirstOrDefault();
+            if (events && !events.GetComponent<ForgeEventSystemLifetime>()) { Undo.AddComponent<ForgeEventSystemLifetime>(events.gameObject); changed = true; }
+            changed |= DiagnosticsSetup.Configure(console);
+            changed |= DeveloperConsoleSetup.ApplyLegacyExtensions(console);
+            if (changed) { EditorUtility.SetDirty(console); PrefabUtility.RecordPrefabInstancePropertyModifications(console); }
+            return changed;
+        }
+    }
+}

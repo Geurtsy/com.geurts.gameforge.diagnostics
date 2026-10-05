@@ -16,7 +16,6 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private static DiagnosticsService _checkOwner;
         static DiagnosticsSetup()
         {
-            DeveloperConsoleSetup.ConfigureConsole += Configure;
             EditorApplication.update += Pump;
             AssemblyReloadEvents.beforeAssemblyReload += Close;
             EditorApplication.quitting += Close;

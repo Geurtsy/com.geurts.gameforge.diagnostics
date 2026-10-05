@@ -1,8 +1,30 @@
 {
   "name": "Geurts.GameForge.Diagnostics.EditModeTests",
-  "references": ["Geurts.GameForge.Diagnostics.Runtime", "Geurts.GameForge.Diagnostics.Editor", "Geurts.GameForge.God", "Geurts.GameForge.God.Editor", "QFSW.QC", "QFSW.QC.UI", "QFSW.QC.Suggestors", "Unity.ugui", "Unity.TextMeshPro"],
-  "includePlatforms": ["Editor"],
+  "references": [
+    "Geurts.GameForge.Diagnostics.Runtime",
+    "Geurts.GameForge.Diagnostics.Editor",
+    "Geurts.GameForge.God",
+    "Geurts.GameForge.God.Editor",
+    "QFSW.QC",
+    "QFSW.QC.UI",
+    "QFSW.QC.Suggestors",
+    "Unity.ugui",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
   "overrideReferences": true,
-  "precompiledReferences": ["Sirenix.OdinInspector.Attributes.dll", "Sirenix.OdinInspector.Editor.dll", "Sirenix.Utilities.dll", "Sirenix.Utilities.Editor.dll", "Sirenix.Serialization.dll", "nunit.framework.dll"],
-  "optionalUnityReferences": ["TestAssemblies"]
+  "precompiledReferences": [
+    "Sirenix.OdinInspector.Attributes.dll",
+    "Sirenix.OdinInspector.Editor.dll",
+    "Sirenix.Utilities.dll",
+    "Sirenix.Utilities.Editor.dll",
+    "Sirenix.Serialization.dll",
+    "nunit.framework.dll"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
 }

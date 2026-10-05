@@ -12,6 +12,7 @@ namespace Geurts.GameForge.Diagnostics
     public sealed class DiagnosticsService : IForgeLogCapture, IDisposable
     {
         private readonly ConcurrentQueue<ForgeLogMessage> _pending = new ConcurrentQueue<ForgeLogMessage>();
+        private static readonly string[] _unityTopics = { "Unity" };
         private readonly object _captureGate = new object();
         private bool _accepting = true;
         private readonly BrickSettingsStore _store;
@@ -29,6 +30,10 @@ namespace Geurts.GameForge.Diagnostics
         public string Stage { get; private set; } = "Checks run only when requested.";
         public string StorageError { get; private set; }
         public string SettingsError { get; private set; }
+        /// <summary>Logging-provider failure retained independently of the failed logging route.</summary>
+        public string CaptureError => ForgeLog.CaptureFailure;
+        public string ConsoleError { get; private set; }
+        internal void SetConsoleError(string reason) { if (ConsoleError == reason) return; ConsoleError = reason; Notify(); }
         public int Revision { get; private set; }
         public int ContractVersion => 1;
         public bool DisplayPaused => _pausedAt != long.MaxValue;
@@ -61,8 +66,9 @@ namespace Geurts.GameForge.Diagnostics
         public void Capture(ForgeLogMessage message) { lock (_captureGate) if (_accepting) _pending.Enqueue(message); }
         private void UnityLog(string message, string trace, LogType type)
         {
+            if (!ForgeLog.CaptureAvailable || ForgeLog.IsForwarding) return;
             ForgeLog.CaptureExternal(new ForgeLogMessage(message, type == LogType.Warning ? FORGE_SEVERITY.WARNING : type == LogType.Log ? FORGE_SEVERITY.INFO : FORGE_SEVERITY.ERROR,
-                FORGE_AUDIENCE.DEVELOPER, new[] { "Unity" }, trace, ContextLogHandler.Context));
+                FORGE_AUDIENCE.DEVELOPER, _unityTopics, trace, ContextLogHandler.Context));
         }
         /// <summary>Drains a bounded batch and updates registered topics. Called by the owning runtime or Editor pump.</summary>
         public void Tick()
