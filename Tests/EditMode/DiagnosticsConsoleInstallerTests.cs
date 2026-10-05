@@ -30,7 +30,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
             ConsoleSetupConfirmation.OpenedForTests = null;
             if (_scene.IsValid() && _scene.isLoaded) EditorSceneManager.CloseScene(_scene, true);
             if (!_generatedExisted) AssetDatabase.DeleteAsset("Assets/_Generated/GeurtsGameForge");
-            if (_setup != null) EditorSceneManager.RestoreSceneManagerSetup(_setup);
+            if (_setup != null && _setup.Any(scene => scene.isActive && scene.isLoaded && !string.IsNullOrEmpty(scene.path))) EditorSceneManager.RestoreSceneManagerSetup(_setup);
+            else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         }
         [Test] public void InstallerIsIdempotentAndRetainsPassiveLegacyReferences()
         {
