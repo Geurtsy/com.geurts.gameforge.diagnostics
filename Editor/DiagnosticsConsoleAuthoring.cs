@@ -8,6 +8,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
 {
     public static class DiagnosticsConsoleAuthoring
     {
+        /// <summary>Returns a read-only explanation of the selected vendor console configuration.</summary>
         public static string Configuration(QuantumConsole console)
         {
             if (!console) return "Assign the licensed Quantum Console instance from the retained bootstrap.";

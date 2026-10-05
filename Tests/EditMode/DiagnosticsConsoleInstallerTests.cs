@@ -23,15 +23,14 @@ namespace Geurts.GameForge.Diagnostics.Tests
         {
             _setup = EditorSceneManager.GetSceneManagerSetup();
             _generatedExisted = Directory.Exists("Assets/_Generated/GeurtsGameForge");
-            _scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            _scene = EditorSceneManager.NewPreviewScene();
         }
         [TearDown] public void Cleanup()
         {
             ConsoleSetupConfirmation.OpenedForTests = null;
-            if (_scene.IsValid() && _scene.isLoaded) EditorSceneManager.CloseScene(_scene, true);
+            if (_scene.IsValid() && _scene.isLoaded) EditorSceneManager.ClosePreviewScene(_scene);
             if (!_generatedExisted) AssetDatabase.DeleteAsset("Assets/_Generated/GeurtsGameForge");
-            if (_setup != null && _setup.Any(scene => scene.isActive && scene.isLoaded && !string.IsNullOrEmpty(scene.path))) EditorSceneManager.RestoreSceneManagerSetup(_setup);
-            else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
         }
         [Test] public void InstallerIsIdempotentAndRetainsPassiveLegacyReferences()
         {
@@ -59,9 +58,14 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
         [Test] public void LoadedSceneConflictIsPreservedAndReported()
         {
-            var root = new GameObject("Authored gameplay input", typeof(EventSystem)); SceneManager.MoveGameObjectToScene(root, _scene);
-            Assert.Throws<InvalidOperationException>(() => DiagnosticsConsoleInstaller.ValidateOtherLoadedScenes());
-            Assert.That(root, Is.Not.Null); Assert.That(root.scene, Is.EqualTo(_scene));
+            var other = SceneManager.CreateScene("DiagnosticsAuthoredConflict_" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                var root = new GameObject("Authored gameplay input", typeof(EventSystem)); SceneManager.MoveGameObjectToScene(root, other);
+                Assert.Throws<InvalidOperationException>(() => DiagnosticsConsoleInstaller.ValidateOtherLoadedScenes());
+                Assert.That(root, Is.Not.Null); Assert.That(root.scene, Is.EqualTo(other));
+            }
+            finally { EditorSceneManager.CloseScene(other, true); }
         }
         [Test] public void ConsoleReviewDefaultsToCancelOnClose()
         {

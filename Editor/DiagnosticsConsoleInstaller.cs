@@ -44,16 +44,17 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 FindPrefab(); RequireResources();
                 ValidateOtherLoadedScenes();
                 byte[] reviewedScene = File.ReadAllBytes(ForgeProjectPaths.RequireRegularTarget(Path.GetDirectoryName(Application.dataPath), BuildForgeSetup.BootScenePath, false));
+                byte[] reviewedMeta = File.ReadAllBytes(ForgeProjectPaths.RequireRegularTarget(Path.GetDirectoryName(Application.dataPath), BuildForgeSetup.BootScenePath + ".meta", false));
                 var reviewedKeys = KeyPaths.Select(key => Snapshot(Path.GetDirectoryName(Application.dataPath), key)).ToArray();
                 if (!ConsoleSetupConfirmation.Confirm("Configure the developer console in:\n" + BuildForgeSetup.BootScenePath +
                     "\n\nThis creates or repairs its Quantum Console instance, Diagnostics panel/input bridge, scene-owned Input System EventSystem, generated console key asset (Assets/_Generated/GeurtsGameForge/DATA_Diagnostics_ConsoleKeys.asset, or the retained ForgeConsoleKeys.asset). Existing authored gameplay-input references are retained. The active scene is preserved. Partial failures are reported for review; no automatic rollback is performed."))
                 { LastResult = "Console setup cancelled; no changes made."; Failed = false; return; }
-                LastResult = await ImplantAsync(reviewedScene, reviewedKeys); Failed = false;
+                LastResult = await ImplantAsync(reviewedScene, reviewedKeys, reviewedMeta); Failed = false;
             }
             catch (Exception error) { Failed = true; LastResult = "Console setup stopped: " + error.Message + " Review any reported scene/resource changes before retrying."; }
         }
 
-        internal static Task<string> ImplantAsync(byte[] reviewedScene = null, byte[][][] reviewedKeys = null)
+        internal static Task<string> ImplantAsync(byte[] reviewedScene = null, byte[][][] reviewedKeys = null, byte[] reviewedMeta = null)
         {
             if (!CanAdd()) throw new InvalidOperationException("Diagnostics console setup is currently unavailable.");
             string root = Path.GetDirectoryName(Application.dataPath);
@@ -61,6 +62,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             if (!AssetDatabase.LoadAssetAtPath<SceneAsset>(BuildForgeSetup.BootScenePath)) throw new InvalidOperationException("Create the saved bootstrap through God first.");
             byte[] expected = File.ReadAllBytes(path);
             if (reviewedScene != null && !expected.SequenceEqual(reviewedScene)) throw new IOException("SCN_BigBang changed after review. Recheck before implanting; existing bytes were preserved.");
+            if (reviewedMeta != null && !File.ReadAllBytes(ForgeProjectPaths.RequireRegularTarget(root, BuildForgeSetup.BootScenePath + ".meta", false)).SequenceEqual(reviewedMeta)) throw new IOException("SCN_BigBang metadata changed after review; its identity was preserved.");
             RequireResources(); ValidateOtherLoadedScenes();
             var keySnapshots = KeyPaths.Select(key => Snapshot(root, key)).ToArray();
             if (reviewedKeys != null && Enumerable.Range(0, KeyPaths.Length).Any(index => !SameSnapshot(reviewedKeys[index], keySnapshots[index]))) throw new IOException("Console keys changed after review. Recheck before implanting; existing bytes were preserved.");
@@ -234,7 +236,12 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 throw new InvalidOperationException("Resolve duplicate Quantum Consoles or EventSystems in " + scene.name + " before setup.");
             if (Components<DeveloperConsoleBridge>(scene).Length > 1 || Components<DiagnosticsConsoleBridge>(scene).Length > 1)
                 throw new InvalidOperationException("Resolve duplicate Developer Console Bridges in " + scene.name + " before setup.");
+            if (Components<QuantumConsole>(scene).Any(item => !item.isActiveAndEnabled) ||
+                Components<DiagnosticsConsoleBridge>(scene).Any(item => !item.isActiveAndEnabled))
+                throw new InvalidOperationException("Enable the existing authored console/Diagnostics bridge in " + scene.name + " before implanting; its disabled state was preserved.");
             var events = Components<EventSystem>(scene).FirstOrDefault();
+            if (events && (!events.isActiveAndEnabled || events.GetComponents<InputSystemUIInputModule>().Any(module => !module.isActiveAndEnabled)))
+                throw new InvalidOperationException("Enable the existing authored Input System EventSystem and UI module in " + scene.name + " before implanting; their disabled state was preserved.");
             if (events && events.GetComponents<BaseInputModule>().Any(module => !(module is InputSystemUIInputModule)))
                 throw new InvalidOperationException("The EventSystem in " + scene.name + " uses another input module. Configure it with InputSystemUIInputModule before setup.");
         }
