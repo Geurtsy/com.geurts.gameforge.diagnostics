@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.3
+
+- Fix crowded Editor preferences with compact shared section headers, one set of preference cards and responsive label widths. Preserve Odin controls, actual validation findings and preference saving.
+- Require God 0.33.4 for the shared bounded-icon foldout layout. Runtime console behavior and saved preference formats remain unchanged.
+
 ## 0.9.2
 
 - Give newly owned generated siblings distinguishable names and consistent numeric width; preserve all authored/vendor/GUID/API/lease identities and displayed workflows.
@@ -55,6 +60,11 @@
 - Preserved runtime-only separation with no UnityEditor references in runtime scripts.
 
 # Changelog
+
+## 0.9.3
+
+- Fix crowded Editor preferences with compact shared section headers, one set of preference cards and responsive label widths. Preserve Odin controls, actual validation findings and preference saving.
+- Require God 0.33.4 for the shared bounded-icon foldout layout. Runtime console behavior and saved preference formats remain unchanged.
 
 ## [0.6.1] - 2026-09-26
 

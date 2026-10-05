@@ -1,4 +1,4 @@
-// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using Geurts.GameForge.God;
 using UnityEngine;
@@ -16,7 +16,7 @@ namespace Geurts.GameForge.Diagnostics
         private GameObject _owner;
         public string Id => PackageId;
         public string DisplayName => "Geurts Game Forge Diagnostics";
-        public string Version => "0.9.2";
+        public string Version => "0.9.3";
         public string[] Dependencies => new[] { BrickHost.GodId };
         public object Settings => _service?.Preferences;
         /// <summary>Acquires the optional capability and capture hooks; creates a persistent pump only in a running game.</summary>

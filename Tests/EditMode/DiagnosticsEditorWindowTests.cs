@@ -1,9 +1,11 @@
-// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System.Collections;
 using System.Reflection;
+using System.Linq;
 using Geurts.GameForge.Diagnostics.Editor;
 using Geurts.GameForge.God;
 using NUnit.Framework;
+using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -23,15 +25,26 @@ namespace Geurts.GameForge.Diagnostics.Tests
             try
             {
                 DiagnosticsService.Current.SelectTab(FORGE_AUDIENCE.DEVELOPER);
+                foreach (float width in new[] { 480f, 1000f })
                 for (int view = 0; view < 5; view++)
                 {
+                    window.position = new Rect(40, 40, width, 720);
                     section.SetValue(window, view);
                     for (int frame = 0; frame < 8; frame++) { window.Repaint(); yield return null; }
                     Assert.That(preferences.GetValue(window), Is.Not.Null, "The real Odin property tree must be drawn.");
+                    if (view == 1)
+                    {
+                        var tree = (PropertyTree)preferences.GetValue(window);
+                        var limit = tree.EnumerateTree(true).Single(property => property.Name == "LoadedHistoryLimit").LastDrawnValueRect;
+                        var repeat = tree.EnumerateTree(true).Single(property => property.Name == "GroupConsecutiveRepeats").LastDrawnValueRect;
+                        Assert.That(limit.width, Is.GreaterThan(350), "Preference control rows retain usable width.");
+                        Assert.That(repeat.yMin, Is.GreaterThanOrEqualTo(limit.yMax - 1), "History fields must not overlap.");
+                        Assert.That(limit.xMax, Is.LessThanOrEqualTo(width), "Preference fields remain inside the owner.");
+                    }
                     if (view == 3)
                     {
                         var style = (GUIStyle)typeof(DiagnosticsWindow).GetField("_inspectionStyle", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window);
-                        float height = (float)typeof(DiagnosticsWindow).GetMethod("InspectionHeight", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { multiline, style, 556f });
+                        float height = (float)typeof(DiagnosticsWindow).GetMethod("InspectionHeight", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { multiline, style, width - 24 });
                         Assert.That(style.wordWrap, Is.True);
                         Assert.That(height, Is.GreaterThan(60), "Multiline inspection values must not be truncated to a fixed forty-pixel field.");
                     }

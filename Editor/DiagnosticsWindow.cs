@@ -1,4 +1,4 @@
-// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+// IMPORTANT: This script must comply with GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeDocumentation/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,6 +34,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private DiagnosticsEditorTheme _theme;
         private ForgeAuthoringValidation _authoring;
         private GUIStyle _sectionHeader;
+        private float _preferencesWidth = 440;
         private bool _resourcesReleased;
         private bool _seenCheats, _seenTesting, _seenSession;
         private const string SelectionControlName = "ForgeDiagnosticsTextSelection";
@@ -147,12 +148,11 @@ namespace Geurts.GameForge.Diagnostics.Editor
             public ContentSection(DiagnosticsWindow owner, string key, string title, GUIContent summary)
             {
                 _box = new EditorGUILayout.VerticalScope(owner._theme.Card);
-                owner._sectionHeader = owner._sectionHeader ?? new GUIStyle(owner._theme.Foldout) { wordWrap = true, fixedHeight = 0 };
+                owner._sectionHeader = owner._sectionHeader ?? ForgeAuthoringPresentation.CreateFoldoutStyle(owner._theme.Foldout);
                 string state = "Geurts.Diagnostics.Section." + key;
                 var heading = new GUIContent(title + " — " + summary.text, summary.image);
-                var rect = GUILayoutUtility.GetRect(heading, owner._sectionHeader, GUILayout.ExpandWidth(true));
                 bool prior = SessionState.GetBool(state, true);
-                Expanded = EditorGUI.Foldout(rect, prior, heading, true, owner._sectionHeader);
+                Expanded = ForgeAuthoringPresentation.DrawFoldout(prior, heading, owner._sectionHeader);
                 if (Expanded != prior) SessionState.SetBool(state, Expanded);
             }
             public void Dispose() => _box.Dispose();
@@ -220,13 +220,17 @@ namespace Geurts.GameForge.Diagnostics.Editor
         {
             _theme.Heading("02", "Console preferences", "Independent channel filters. Shared topic colours. Loaded limits never delete retained history.");
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
-            using (var section = new ContentSection(this, "Preferences", "Console preferences", TabSummary(1)))
+            using (ForgeAuthoringPresentation.Scope(_authoring, _theme))
             {
-                if (section.Expanded) using (ForgeAuthoringPresentation.Scope(_authoring, _theme))
+                var available = GUILayoutUtility.GetRect(0, 0, GUILayout.ExpandWidth(true));
+                if (Event.current.type == EventType.Repaint && available.width > 0) _preferencesWidth = available.width;
+                Sirenix.Utilities.Editor.GUIHelper.PushLabelWidth(Mathf.Clamp(_preferencesWidth * .48f, 140, 240));
+                try
                 {
                     EditorGUI.BeginChangeCheck(); _preferences.Draw(false);
                     if (EditorGUI.EndChangeCheck()) { _authoring.Invalidate(); _service.Save(); _revision = -1; }
                 }
+                finally { Sirenix.Utilities.Editor.GUIHelper.PopLabelWidth(); }
             }
             EditorGUILayout.EndScrollView();
         }
