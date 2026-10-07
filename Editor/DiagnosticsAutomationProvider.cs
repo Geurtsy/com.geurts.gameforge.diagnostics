@@ -1,5 +1,6 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System.Collections.Generic;
+using Geurts.GameForge.God;
 using Geurts.GameForge.God.Editor;
 using Object = UnityEngine.Object;
 
@@ -13,6 +14,11 @@ namespace Geurts.GameForge.Diagnostics.Editor
         public override IEnumerable<ForgeAuthoringObjectResult> Inspect(IEnumerable<Object> targets)
         {
             foreach (var value in ForgeAutomationUtility.Targets<DiagnosticsConsolePanel>(targets)) yield return Owned(DiagnosticsAuthoringRules.Console(value));
+#pragma warning disable CS0618
+            foreach (var value in ForgeAutomationUtility.Targets<GeurtsDiagnosticsSettings>(targets)) yield return Owned(DiagnosticsAuthoringRules.Legacy(value));
+            foreach (var value in ForgeAutomationUtility.Targets<GeurtsDiagnosticsManager>(targets)) yield return Owned(DiagnosticsAuthoringRules.Legacy(value));
+#pragma warning restore CS0618
+            if (targets == null) yield return Owned(DiagnosticsAuthoringRules.Preferences((BrickHost.Current?.Find(OwnerPackageId)?.Brick as IBrickSettingsEditor)?.Settings as DiagnosticsPreferences));
         }
         protected override IEnumerable<ForgeOperation> Actions()
         {
