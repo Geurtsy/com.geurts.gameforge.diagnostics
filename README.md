@@ -1,6 +1,6 @@
 # Geurts Game Forge Diagnostics
 
-Version **0.10.0** targets Unity **6000.6.3f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.34.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
+Version **0.11.0** targets Unity **6000.6.3f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.35.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
 Diagnostics extends the real Quantum Console with grouped Player/Developer channels, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its runtime console uses dark panels and green active states, with labelled Channel, Views and Logs groups, short explanations, and an explicit Fullscreen/Restore button. Fullscreen expands the console inside its existing canvas and restores its previous window without changing the game's screen mode. The diagonal native grip remains a resize handle.
 
@@ -18,7 +18,7 @@ Diagnostics runtime hosts now belong to the ordinary retained bootstrap scene. T
 
 ## Start here
 
-Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God from `https://github.com/Geurtsy/com.geurts.gameforge.god.git#v0.34.0`, followed by Diagnostics from `https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#v0.10.0`. Use the authoritative catalogue's immutable source when selecting a specific release. Enable Diagnostics in **Tools → Geurts Game Forge → Game Forge God**. Acquire compatible Commandments through God, complete the separate Build Forge bootstrap, then open **Tools > Geurts Game Forge > Diagnostics Console Setup**. Import missing TMP resources with its separate explicit prerequisite action, then review implantation into saved SCN_BigBang. The passive Companion adapter is optional. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
+Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God from `https://github.com/Geurtsy/com.geurts.gameforge.god.git#v0.34.0`, followed by Diagnostics from `https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#v0.11.0`. Use the authoritative catalogue's immutable source when selecting a specific release. Enable Diagnostics in **Tools → Geurts Game Forge → Game Forge God**. Acquire compatible Commandments through God, complete the separate Build Forge bootstrap, then open **Tools > Geurts Game Forge > Diagnostics Console Setup**. Import missing TMP resources with its separate explicit prerequisite action, then review implantation into saved SCN_BigBang. The passive Companion adapter is optional. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
 
 Read the [Setup guide](Documentation~/GeurtsDiagnostics_SetupGuide.md) and [Command reference](Documentation~/GeurtsDiagnostics_CommandReference.md). Generic integration contracts belong to the authoritative documentation repository's manifest-selected Diagnostics Technique.
 
@@ -45,16 +45,28 @@ Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, 
 
 Testing override is compiled only for Editor or `GGF_INTERNAL_TESTS`, visibly labelled, and never bypasses host/server authority. Developer tab alone grants no override. Ending gameplay releases Diagnostics' owned simulation pause without cleaning old saves.
 
-Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this version is 0.10.0. Users install published updates manually; catalogue publication does not update their installed project packages.
+Legacy manager/logger/sink/settings types are compatibility surfaces only; God alone starts/stops the service. Historical milestone plans are superseded. Every update requires a version bump; this version is 0.11.0. Users install published updates manually; catalogue publication does not update their installed project packages.
 
 New controlled creation follows the current Naming registry; existing assets, scene objects, prefab identities and displayed labels stay preserved. See [historical0.9.1 naming acceptance](Documentation~/NamingPreservationValidation.md) for exact source, native workflow and Windows evidence. Historical authoring records retain their originally tested revisions.
 
 Diagnostics0.9.2 makes newly owned sibling names distinguishable, retaining original record text/controls/vendor identities. Native74/74, consolePlay11/11 and fresh Windows peer34/console142 checks pass; see [current owned naming validation](Documentation~/OwnedNamingValidation.md).
 
-Diagnostics 0.10.0 owns explicit saved-bootstrap console installation, configuration, input cooperation and capture-only logging. God 0.34.0 provides shared lifecycle, neutral capture contracts and authoring presentation. Install the compatible pair manually; existing preferences, console references and scene contents are preserved.
+Diagnostics 0.11.0 owns explicit saved-bootstrap console installation, configuration, input cooperation and capture-only logging. God 0.34.0 provides shared lifecycle, neutral capture contracts and authoring presentation. Install the compatible pair manually; existing preferences, console references and scene contents are preserved.
 
 See [historical preferences layout validation](Documentation~/PreferencesLayoutValidation.md) for its original geometry checks, and [integrated setup](Documentation~/IntegratedSetup.md) for this release.
 
 ## Help for console setup and migration
 
 Use the standalone Diagnostics Console Setup window for scene implantation, resource prerequisites and conflict explanations. The bridge inspector explains gameplay-input bindings. No console, resources or scene changes occur merely by opening a window or enabling Diagnostics. The runtime owner releases its callbacks, presentation accessor and input lease when stopped. See [integrated setup](Documentation~/IntegratedSetup.md) for current evidence and manual upgrade instructions.
+
+<!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
+```json
+{
+  "packageId": "com.geurts.gameforge.diagnostics",
+  "packageVersion": "0.11.0",
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.35.0"
+  }
+}
+```
+<!-- GEURTS-RELEASE-CONTEXT:END -->

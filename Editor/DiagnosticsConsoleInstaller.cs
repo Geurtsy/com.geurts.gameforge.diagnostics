@@ -33,9 +33,11 @@ namespace Geurts.GameForge.Diagnostics.Editor
             BrickHost.Current?.Find(DiagnosticsBrick.PackageId)?.Status == BRICK_STATUS.RUNNING;
 
         /// <summary>Offers one cancel-default review before configuring the saved SCN_BigBang scene and owned console resources.</summary>
-        public static async void Implant()
-        {
-            if (!CanAdd()) { LastResult = "Enable Diagnostics and wait for Unity and Forge operations to finish, then exit Play Mode."; Failed = true; return; }
+        public static async void Implant() { await ImplantWithResultAsync(new ForgeOperationRequest(DiagnosticsBrick.PackageId, "install_console")); }
+        /// <summary>Offers the existing exact cancel-default review and awaits console setup with structured completion evidence.</summary>
+        public static async Task<ForgeOperationResult> ImplantWithResultAsync(ForgeOperationRequest request)
+{
+            if (!CanAdd()) { LastResult = "Enable Diagnostics and wait for Unity and Forge operations to finish, then exit Play Mode."; Failed = true; return ForgeOperationResult.For(request, FORGE_OPERATION_STATUS.BLOCKED, LastResult); }
             try
             {
                 var foundation = CommandmentsIntegration.InspectLocalFoundation();
@@ -49,10 +51,13 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 var reviewedKeys = KeyPaths.Select(key => Snapshot(Path.GetDirectoryName(Application.dataPath), key)).ToArray();
                 if (!ConsoleSetupConfirmation.Confirm("Configure the developer console in:\n" + BuildForgeSetup.BootScenePath +
                     "\n\nThis creates or repairs its Quantum Console instance, Diagnostics panel/input bridge, scene-owned Input System EventSystem, generated console key asset (Assets/_Generated/GeurtsGameForge/DATA_Diagnostics_ConsoleKeys.asset, or the retained ForgeConsoleKeys.asset). Existing authored gameplay-input references are retained. The active scene is preserved. Partial failures are reported for review; no automatic rollback is performed."))
-                { LastResult = "Console setup cancelled; no changes made."; Failed = false; return; }
+                { LastResult = "Console setup cancelled; no changes made."; Failed = false; return ForgeOperationResult.For(request, FORGE_OPERATION_STATUS.CANCELLED, LastResult, FORGE_VERIFICATION.NOT_APPLICABLE); }
                 LastResult = await ImplantAsync(reviewedScene, reviewedKeys, reviewedMeta); Failed = false;
+                var state = Inspect();
+                return new ForgeOperationResult(DiagnosticsBrick.PackageId, request.OperationId, state.Status == FORGE_SETUP_STATUS.READY ? FORGE_OPERATION_STATUS.SUCCEEDED : FORGE_OPERATION_STATUS.PARTIAL,
+                    LastResult, new[] { ForgeTarget.File(BuildForgeSetup.BootScenePath) }, state.Status == FORGE_SETUP_STATUS.READY ? FORGE_VERIFICATION.VERIFIED : FORGE_VERIFICATION.UNKNOWN);
             }
-            catch (Exception error) { Failed = true; LastResult = "Console setup stopped: " + error.Message + " Review any reported scene/resource changes before retrying."; }
+            catch (Exception error) { Failed = true; LastResult = "Console setup stopped: " + error.Message + " Review any reported scene/resource changes before retrying."; return ForgeOperationResult.For(request, FORGE_OPERATION_STATUS.FAILED, LastResult); }
         }
 
         internal static Task<string> ImplantAsync(byte[] reviewedScene = null, byte[][][] reviewedKeys = null, byte[] reviewedMeta = null)

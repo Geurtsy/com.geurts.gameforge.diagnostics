@@ -30,3 +30,15 @@ Overlay names: FramesPerSecond, ProcessMemory, SystemMemory, GpuUtilization, Gra
 The importable sample supplies `GeurtsGameForge.Sample.Begin [PLAYER_CHOICE|FORBIDDEN|REQUIRED]`, End, `Enter zone noCheats [simulateFailure]`, `AddCoins count` (Developer + Cheat), Save and Load. Save stores gameplay state/provenance, not diagnostics.
 
 New commands need real QC [Command] and God [ForgeCommand] metadata. Unclassified commands, unapproved setter overloads, internal-dispatch spoofing and nested expressions are rejected. Ordinary QC logs stay Developer. Deferred work needs captured-audience `ForgeLog.CommandResponse` and permission rechecking immediately before mutation; native async/task/action forms require explicit adapters.
+
+<!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
+```json
+{
+  "packageId": "com.geurts.gameforge.diagnostics",
+  "packageVersion": "0.11.0",
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.35.0"
+  }
+}
+```
+<!-- GEURTS-RELEASE-CONTEXT:END -->

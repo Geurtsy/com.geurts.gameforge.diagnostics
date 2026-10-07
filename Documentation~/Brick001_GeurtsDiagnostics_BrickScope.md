@@ -1159,3 +1159,15 @@ Diagnostics.TestInfoLog
 Performance.ToggleStats
 Performance.SetPosition TopRight
 ```
+
+<!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
+```json
+{
+  "packageId": "com.geurts.gameforge.diagnostics",
+  "packageVersion": "0.11.0",
+  "dependencies": {
+    "com.geurts.gameforge.god": "0.35.0"
+  }
+}
+```
+<!-- GEURTS-RELEASE-CONTEXT:END -->
