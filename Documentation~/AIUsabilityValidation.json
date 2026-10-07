@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.diagnostics",
+  "packageVersion": "0.11.0",
+  "unityVersion": "6000.6.3f1",
+  "sourceFingerprint": "8ec1c423843c3829d4d26185c0494768b52c6cbc59213eb9169d87a45c4c223d",
+  "testedCandidateCommit": "3bc99e1f28faf63ca41d189f9c45fef3b987e045",
+  "recordedUtc": "2026-10-07T07:32:49.686087+00:00",
+  "passed": 79,
+  "failed": 0,
+  "skipped": 0,
+  "examplesCompiled": true,
+  "exampleSource": "Tools~/Examples/AutomationExample.cs",
+  "scope": "Installed candidate Git packages; Editor source, owner operations, metadata and existing regression suites. Graphics-enabled hidden Unity batch fixture with separately installed licensed vendors.",
+  "resultFileSha256": "841d9e31fe50cea58500d8ce41e643207016d644288eb65551019e6ca75ce3fa",
+  "conditionalChecks": [],
+  "unverified": [
+    "Physical input and visual acceptance on the user desktop",
+    "Vendor devices, native backend playback and real player behavior",
+    "Unopened scenes and game-design content",
+    "Conditions explicitly skipped by the recorded fixture"
+  ]
+}

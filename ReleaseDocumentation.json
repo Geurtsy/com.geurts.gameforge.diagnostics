@@ -8,7 +8,6 @@
     "Documentation~/Brick001_GeurtsDiagnostics_BrickScope.md",
     "Documentation~/GeurtsDiagnostics_CommandReference.md",
     "Documentation~/GeurtsDiagnostics_SetupGuide.md",
-    "Documentation~/IntegratedSetup.md",
     "Documentation~/PackageSkeletonNotes.md",
     "README.md"
   ],
@@ -19,7 +18,8 @@
     "Documentation~/Milestone002_GeurtsDiagnostics_RuntimeDiagnosticsFoundation_Plan.md",
     "Documentation~/NamingPreservationValidation.md",
     "Documentation~/OwnedNamingValidation.md",
-    "Documentation~/PreferencesLayoutValidation.md"
+    "Documentation~/PreferencesLayoutValidation.md",
+    "Documentation~/IntegratedSetup.md"
   ],
   "examples": [
     {
