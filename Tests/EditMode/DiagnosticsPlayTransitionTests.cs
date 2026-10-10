@@ -32,12 +32,23 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 SessionState.SetString("diagnostics_reload.override", AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
                 SessionState.SetBool("diagnostics_reload.enabled", EditorSettings.enterPlayModeOptionsEnabled);
                 SessionState.SetInt("diagnostics_reload.options", (int)EditorSettings.enterPlayModeOptions);
+                SessionState.SetBool("diagnostics_reload.active", true);
+                BrickHost.Initialize();
+                // The optional Scene Loading provider deliberately redirects Play to its configured
+                // bootstrap. Isolate this Diagnostics-owned bootstrap and restore the exact preference.
+                const string startupId = "com.geurts.gameforge.sceneloading";
+                if (BrickHost.Current.Find(startupId) != null)
+                {
+                    string settingsPath = StartupSettingsPath();
+                    SessionState.SetString("diagnostics_reload.startupOriginal", File.Exists(settingsPath) ? Convert.ToBase64String(File.ReadAllBytes(settingsPath)) : "");
+                    BrickHost.Current.SetEnabled(startupId, false);
+                    SessionState.SetString("diagnostics_reload.startupOwned", Convert.ToBase64String(File.ReadAllBytes(settingsPath)));
+                }
                 EditorSceneManager.playModeStartScene = null;
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 var bootstrap = new GameObject("CTRL_Diagnostics_TestBootstrap").AddComponent<ForgeBootstrap>();
                 using (var serialized = new SerializedObject(bootstrap))
                 { serialized.FindProperty("_loadOnStart").boolValue = false; serialized.ApplyModifiedPropertiesWithoutUndo(); }
-                SessionState.SetBool("diagnostics_reload.active", true);
             }
             EditorSettings.enterPlayModeOptionsEnabled = disableReload;
             EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
@@ -57,6 +68,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             }
         }
         [Serializable] private sealed class SceneState { public SceneSetup[] Scenes; }
+        private static string StartupSettingsPath() => Path.GetFullPath(Path.Combine(Application.dataPath, "../ProjectSettings/GeurtsGameForge/com.geurts.gameforge.sceneloading.json"));
         /// <summary>Restores the test runner scene/override after successful or failed Play transitions.</summary>
         /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTearDown] public IEnumerator RestoreFixture()
@@ -65,12 +77,22 @@ namespace Geurts.GameForge.Diagnostics.Tests
             if (!SessionState.GetBool("diagnostics_reload.active", false)) yield break;
             EditorSettings.enterPlayModeOptions = (EnterPlayModeOptions)SessionState.GetInt("diagnostics_reload.options", 0);
             EditorSettings.enterPlayModeOptionsEnabled = SessionState.GetBool("diagnostics_reload.enabled", false);
+            string owned = SessionState.GetString("diagnostics_reload.startupOwned", "");
+            if (owned.Length > 0)
+            {
+                string path = StartupSettingsPath();
+                Assert.That(File.Exists(path) && Convert.ToBase64String(File.ReadAllBytes(path)) == owned, Is.True, "Preserve any unrelated settings change rather than replacing it during fixture cleanup.");
+                string original = SessionState.GetString("diagnostics_reload.startupOriginal", "");
+                if (original.Length == 0) File.Delete(path); else File.WriteAllBytes(path, Convert.FromBase64String(original));
+                BrickHost.Initialize();
+            }
             var scenes = JsonUtility.FromJson<SceneState>(SessionState.GetString("diagnostics_reload.scenes", "{}"))?.Scenes;
             if (scenes != null && scenes.Any(scene => scene.isActive && scene.isLoaded && !string.IsNullOrEmpty(scene.path))) EditorSceneManager.RestoreSceneManagerSetup(scenes);
             else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(SessionState.GetString("diagnostics_reload.override", ""));
             SessionState.EraseString("diagnostics_reload.scenes"); SessionState.EraseString("diagnostics_reload.override");
             SessionState.EraseBool("diagnostics_reload.active"); SessionState.EraseBool("diagnostics_reload.enabled"); SessionState.EraseInt("diagnostics_reload.options");
+            SessionState.EraseString("diagnostics_reload.startupOriginal"); SessionState.EraseString("diagnostics_reload.startupOwned");
         }
     }
 }
