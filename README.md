@@ -22,7 +22,7 @@ Diagnostics runtime hosts now belong to the ordinary retained bootstrap scene. T
 
 ## Start here
 
-Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God from `https://github.com/Geurtsy/com.geurts.gameforge.god.git#v0.34.0`, followed by Diagnostics from `https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#v0.11.0`. Use the authoritative catalogue's immutable source when selecting a specific release. Enable Diagnostics in **Tools → Geurts Game Forge → Game Forge God**. Acquire compatible Commandments through God, complete the separate Build Forge bootstrap, then open **Tools > Geurts Game Forge > Diagnostics Console Setup**. Import missing TMP resources with its separate explicit prerequisite action, then review implantation into saved SCN_BigBang. The passive Companion adapter is optional. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
+Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God first, then Diagnostics, using each current compatible release's immutable Git source from the [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). God minimum requirements remain explicit in the release context. Enable Diagnostics in **Tools → Geurts Game Forge → Game Forge God**. Acquire compatible Commandments through God, complete the separate Build Forge bootstrap, then open **Tools > Geurts Game Forge > Diagnostics Console Setup**. Import missing TMP resources with its separate explicit prerequisite action, then review implantation into saved SCN_BigBang. The passive Companion adapter is optional. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
 
 Read the [Setup guide](Documentation~/GeurtsDiagnostics_SetupGuide.md) and [Command reference](Documentation~/GeurtsDiagnostics_CommandReference.md). Generic integration contracts belong to the authoritative documentation repository's manifest-selected Diagnostics Technique.
 
@@ -67,10 +67,12 @@ Use the standalone Diagnostics Console Setup window for scene implantation, reso
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.0",
+  "packageVersion": "0.11.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.35.0"
   }
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+Use [practical game integration](Documentation~/GameIntegration.md) for setup, use, failure handling and cleanup.

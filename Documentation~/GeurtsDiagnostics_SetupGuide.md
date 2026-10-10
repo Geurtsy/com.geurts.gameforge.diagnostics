@@ -1,6 +1,6 @@
 # Diagnostics 0.11.0 setup
 
-Use Unity 6000.6.3f1 with licensed Odin Inspector and Quantum Console imported. Historical isolated validation used Odin4.0.2.4 and QC2.6.7; older Unity6000.3 results are historical evidence. In Unity Package Manager, use **Install package from git URL** with `https://github.com/Geurtsy/com.geurts.gameforge.god.git#v0.34.0`, then `https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#v0.11.0`. Diagnostics0.11.0 requires God0.34.0 for shared Editor header layout; historical naming validation used God0.33.3; use the authoritative catalogue's immutable sources for specific releases. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions. See [Authoring Validation](AuthoringValidation.md) for exact checks and limitations.
+Use Unity 6000.6.3f1 with licensed Odin Inspector and Quantum Console imported. Historical isolated validation used Odin4.0.2.4 and QC2.6.7; older Unity6000.3 results are historical evidence. In Unity Package Manager, use **Install package from git URL** with [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json), then [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). Diagnostics0.11.0 requires God0.34.0 for shared Editor header layout; historical naming validation used God0.33.3; use the authoritative catalogue's immutable sources for specific releases. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions. See [Authoring Validation](AuthoringValidation.md) for exact checks and limitations.
 
 The performance overlay fits enabled metric content automatically. Drag its top bar to reposition it or drag the bottom-left grip to choose a manual size. Manual layout persists; use the Metrics view's auto-fit toggle or reset action to return to content-sized defaults. In **Metrics**, move **Background transparency** from **0% solid** to **100% clear** for an immediate preview. It saves across launches and is also available in the Editor's Performance overlay preferences. The default 12% preserves the previous background; text and drag/resize handles retain their opacity. Resetting size and position does not reset transparency.
 
@@ -38,7 +38,7 @@ For example, complete God bootstrap, acquire compatible Commandments, then impor
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.0",
+  "packageVersion": "0.11.1",
   "dependencies": {
     "com.geurts.gameforge.god": "0.35.0"
   }

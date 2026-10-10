@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.0",
-  "previousVersion": "0.10.0",
+  "packageVersion": "0.11.1",
+  "previousVersion": "0.11.0",
   "currentDocuments": [
     "Documentation~/AIUsability.md",
-    "Documentation~/Brick001_GeurtsDiagnostics_BrickScope.md",
     "Documentation~/GeurtsDiagnostics_CommandReference.md",
     "Documentation~/GeurtsDiagnostics_SetupGuide.md",
     "Documentation~/PackageSkeletonNotes.md",
-    "README.md"
+    "README.md",
+    "Documentation~/GameIntegration.md"
   ],
   "historicalDocuments": [
     "Documentation~/AuthoringValidation.md",
@@ -19,12 +19,26 @@
     "Documentation~/NamingPreservationValidation.md",
     "Documentation~/OwnedNamingValidation.md",
     "Documentation~/PreferencesLayoutValidation.md",
-    "Documentation~/IntegratedSetup.md"
+    "Documentation~/IntegratedSetup.md",
+    "Documentation~/Brick001_GeurtsDiagnostics_BrickScope.md"
   ],
   "examples": [
     {
       "source": "Tools~/Examples/AutomationExample.cs",
       "symbol": "GeurtsGameForgeDiagnosticsAutomationExample"
+    },
+    {
+      "source": "Tools~/Examples/GameIntegrationRecipe.cs",
+      "symbol": "GameTargetDiagnostics"
+    }
+  ],
+  "integrationRecipes": [
+    {
+      "source": "Tools~/Examples/GameIntegrationRecipe.cs",
+      "testSource": "Tools~/Examples/GameIntegrationRecipeTests.cs",
+      "tests": [
+        "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
+      ]
     }
   ]
 }
