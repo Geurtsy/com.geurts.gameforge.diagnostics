@@ -109,13 +109,19 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(_service.Preferences.Developer.Topics, Is.Empty); Assert.That(_service.Preferences.Developer.Info, Is.True);
             Assert.That(_service.Preferences.TopicColours.Single(x => x.Name == "RegisteredBeforeFirstLog").Assigned, Is.EqualTo(colour));
         }
-        /// <summary>Asserts malformed Nested Preferences Recover Without Leaking Provider using isolated fixture state.</summary>
-        [Test] public void MalformedNestedPreferencesRecoverWithoutLeakingProvider()
+        /// <summary>Rejects malformed nested preferences before saving or attaching a provider, preserving the accepted configuration.</summary>
+        [Test] public void MalformedNestedPreferencesAreRetainedWithoutLeakingProvider()
         {
+            var store = new BrickSettingsStore(_directory);
+            store.Save(DiagnosticsBrick.PackageId, new DiagnosticsPreferences());
+            string path = Path.Combine(_directory, DiagnosticsBrick.PackageId + ".json"); byte[] accepted = File.ReadAllBytes(path);
             var preferences = new DiagnosticsPreferences { LastTab = (FORGE_AUDIENCE)77 }; preferences.TopicColours.Add(null); preferences.Player.Topics.Add(null);
-            new BrickSettingsStore(_directory).Save(DiagnosticsBrick.PackageId, preferences);
-            var service = Service(); Assert.That(service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.PLAYER)); Assert.That(service.Preferences.TopicColours.All(x => x != null), Is.True);
-            service.Dispose(); Assert.That(ForgeLog.CaptureAvailable, Is.False);
+            Assert.Throws<InvalidDataException>(() => store.Save(DiagnosticsBrick.PackageId, preferences));
+            Assert.That(File.ReadAllBytes(path), Is.EqualTo(accepted)); Assert.That(ForgeLog.CaptureAvailable, Is.False);
+            File.WriteAllText(path, JsonUtility.ToJson(new BrickSettingsRecord { id = DiagnosticsBrick.PackageId, json = JsonUtility.ToJson(preferences) }));
+            byte[] damaged = File.ReadAllBytes(path);
+            Assert.Throws<InvalidDataException>(() => Service());
+            Assert.That(File.ReadAllBytes(path), Is.EqualTo(damaged)); Assert.That(ForgeLog.CaptureAvailable, Is.False);
         }
         /// <summary>Asserts explicit Deferred Response Survives Display Pause And Respects Audience using isolated fixture state.</summary>
         [Test] public void ExplicitDeferredResponseSurvivesDisplayPauseAndRespectsAudience()
