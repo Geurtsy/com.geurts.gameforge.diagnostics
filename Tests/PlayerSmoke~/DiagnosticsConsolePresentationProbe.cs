@@ -42,8 +42,17 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         string[] args = Environment.GetCommandLineArgs();
         int index = Array.IndexOf(args, "-ggfConsoleEvidence");
         if (index < 0 || index + 1 >= args.Length) return;
-        var owner = ForgeBootstrap.CreateRuntimeHost("DBG_Diagnostics_ConsolePresentationProbe").AddComponent<DiagnosticsConsolePresentationProbe>();
-        owner._evidence = Path.GetFullPath(args[index + 1]);
+        string evidence = Path.GetFullPath(args[index + 1]);
+        DiagnosticsConsolePresentationProbe owner;
+        try { owner = ForgeBootstrap.CreateRuntimeHost("DBG_Diagnostics_ConsolePresentationProbe").AddComponent<DiagnosticsConsolePresentationProbe>(); }
+        catch (Exception error)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(evidence));
+            File.WriteAllText(evidence, JsonUtility.ToJson(new Report { unity = Application.unityVersion, error = error.ToString(), completedUtc = DateTime.UtcNow.ToString("O") }, true));
+            if (!args.Contains("-ggfConsoleHold")) Application.Quit(1);
+            return;
+        }
+        owner._evidence = evidence;
         Directory.CreateDirectory(Path.GetDirectoryName(owner._evidence));
         owner._report.unity = Application.unityVersion;
         owner._report.diagnostics = new DiagnosticsBrick().Version;
@@ -51,7 +60,17 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         owner._report.developmentBuild = Debug.isDebugBuild;
         owner._report.heldForReview = args.Contains("-ggfConsoleHold");
         owner._report.startedUtc = DateTime.UtcNow.ToString("O");
-        owner.StartCoroutine(owner.Guard(owner.Run()));
+        owner.StartCoroutine(owner.Guard(args.Contains("-ggfConsoleOwnershipOnly") ? owner.RunOwnershipOnly() : owner.Run()));
+    }
+
+    private IEnumerator RunOwnershipOnly()
+    {
+        Check(gameObject.name == "DBG_Diagnostics_ConsolePresentationProbe", "The opt-in probe retains its diagnostic authored role.");
+        Check(gameObject.scene == ForgeBootstrap.RequireOwnershipScene(), "The opt-in probe belongs to the ordinary loaded bootstrap.");
+        var owned = ForgeBootstrap.CreateRuntimeHost("DBG_Diagnostics_ConsoleOwnershipTarget");
+        Check(owned.scene == gameObject.scene, "A fresh test target shares the known bootstrap ownership.");
+        Destroy(owned); yield return null;
+        Check(!owned, "The owner releases its exact temporary target without persistent Unity scene state.");
     }
 
     private IEnumerator Guard(IEnumerator work)
