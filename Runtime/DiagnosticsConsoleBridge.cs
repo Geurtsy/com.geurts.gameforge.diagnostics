@@ -25,6 +25,8 @@ namespace Geurts.GameForge.Diagnostics
         public InputActionAsset[] GameplayInput => (InputActionAsset[])(_gameplayInput ?? Array.Empty<InputActionAsset>()).Clone();
         public static event Action BindingsChanged;
         /// <summary>Configures the selected authored instance during explicit Diagnostics setup.</summary>
+        /// <param name="console">Caller-supplied QuantumConsole input selecting the console for this operation.</param>
+        /// <param name="gameplayInput">Caller-supplied InputActionAsset[] input selecting the gameplay input for this operation.</param>
         public void Configure(QuantumConsole console, InputActionAsset[] gameplayInput)
         { _console = console; _gameplayInput = (InputActionAsset[])(gameplayInput ?? Array.Empty<InputActionAsset>()).Clone(); BindingsChanged?.Invoke(); }
         private void OnEnable() => BindingsChanged?.Invoke();

@@ -38,7 +38,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private bool _resourcesReleased;
         private bool _seenCheats, _seenTesting, _seenSession;
         private const string SelectionControlName = "ForgeDiagnosticsTextSelection";
-        private static readonly string[] Sections = { "Logs", "Preferences", "Health", "Inspect", "Session" };
+        private static readonly string[] _sections = { "Logs", "Preferences", "Health", "Inspect", "Session" };
         [MenuItem("Tools/Geurts Game Forge/Diagnostics", priority = 20)]
         private static void Open() { DiagnosticsEditorTheme.OpenWindow<DiagnosticsWindow>(new Vector2(480, 440), "Forge Diagnostics").Show(); }
         protected override void OnEnable()
@@ -206,10 +206,10 @@ namespace Geurts.GameForge.Diagnostics.Editor
         {
             using (new EditorGUILayout.HorizontalScope())
             {
-                for (int i = 0; i < Sections.Length; i++)
+                for (int i = 0; i < _sections.Length; i++)
                 using (new EditorGUILayout.VerticalScope(GUILayout.ExpandWidth(true)))
                 {
-                    if (GUILayout.Button(Sections[i], _section == i ? _theme.SelectedButton : _theme.Button, GUILayout.Height(34)))
+                    if (GUILayout.Button(_sections[i], _section == i ? _theme.SelectedButton : _theme.Button, GUILayout.Height(34)))
                     {
                         if (_section != i) { EndTextSelection(); _scroll = Vector2.zero; }
                         _section = i;

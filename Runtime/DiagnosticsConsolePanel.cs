@@ -47,9 +47,14 @@ namespace Geurts.GameForge.Diagnostics
         public bool Configured => _console && _container && _scroll && _nativeText;
         public bool Connected => _service != null && _content;
         /// <summary>Stores explicit vendor references during project setup; runtime uses no private field reflection.</summary>
+        /// <param name="console">Caller-supplied QuantumConsole input selecting the console for this operation.</param>
+        /// <param name="container">Caller-supplied RectTransform input selecting the container for this operation.</param>
+        /// <param name="scroll">Caller-supplied ScrollRect input selecting the scroll for this operation.</param>
+        /// <param name="nativeText">Caller-supplied TextMeshProUGUI input selecting the native text for this operation.</param>
         public void Configure(QuantumConsole console, RectTransform container, ScrollRect scroll, TextMeshProUGUI nativeText)
         { _console = console; _container = container; _scroll = scroll; _nativeText = nativeText; }
         /// <summary>Connects a God-owned service and replaces only the console's presentation area.</summary>
+        /// <param name="service">Existing registered service used by this view; creating the view does not enable its owner.</param>
         public void Attach(DiagnosticsService service)
         {
             if (_service == service) return;
@@ -78,7 +83,7 @@ namespace Geurts.GameForge.Diagnostics
             AddOverlayHandle("Move performance overlay", _overlay, new Vector2(0, 1), new Vector2(1, 1), new Vector2(0, -22), new Vector2(0, 0),
                 new Color(.16f, .34f, .25f, .95f), "Performance · drag", null, MoveOverlay);
             AddOverlayHandle("Resize performance overlay", _overlay, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(22, 22),
-                Accent, ResizeGripLabel, BeginResize, ResizeOverlay);
+                _accent, ResizeGripLabel, BeginResize, ResizeOverlay);
             ApplyOverlayLayout(true);
             _console.OnLog += CaptureConsole;
             _console.OnDeactivate += ConsoleDeactivated;
@@ -286,6 +291,10 @@ namespace Geurts.GameForge.Diagnostics
             _transparencyRow.gameObject.SetActive(transparencyVisible);
         }
         /// <summary>Formats a record using persisted topic colours; raw source text remains unchanged in storage.</summary>
+        /// <param name="row">Caller-supplied DiagnosticsRow input selecting the row for this operation.</param>
+        /// <param name="service">Existing registered service used by this view; creating the view does not enable its owner.</param>
+        /// <param name="expanded">Caller-supplied bool input selecting the expanded for this operation.</param>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static string FormatRow(DiagnosticsRow row, DiagnosticsService service, bool expanded)
         {
             var record = row.Record; var builder = new StringBuilder();
@@ -298,6 +307,8 @@ namespace Geurts.GameForge.Diagnostics
             return builder.ToString();
         }
         /// <summary>Prevents caller-supplied TMP tags from changing the surrounding record's formatting.</summary>
+        /// <param name="text">Caller-supplied string input selecting the text for this operation.</param>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static string Escape(string text) => (text ?? "").Replace("<", "<\u200b");
         private static string ObjectName(string name)
         {
@@ -310,7 +321,7 @@ namespace Geurts.GameForge.Diagnostics
         private TextMeshProUGUI Label(RectTransform parent, string text)
         {
             var rect = Rect("Label", parent); rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = new Vector2(6, 3); rect.offsetMax = new Vector2(-6, -3);
-            var label = rect.gameObject.AddComponent<TextMeshProUGUI>(); label.font = _nativeText.font; label.fontSize = 15; label.text = text; label.color = Text; label.richText = true; label.raycastTarget = false; label.isOrthographic = true; label.textWrappingMode = TextWrappingModes.Normal; label.alignment = TextAlignmentOptions.MidlineLeft; return label;
+            var label = rect.gameObject.AddComponent<TextMeshProUGUI>(); label.font = _nativeText.font; label.fontSize = 15; label.text = text; label.color = _text; label.richText = true; label.raycastTarget = false; label.isOrthographic = true; label.textWrappingMode = TextWrappingModes.Normal; label.alignment = TextAlignmentOptions.MidlineLeft; return label;
         }
         private Button AddButton(RectTransform parent, string title, Action action)
         {
@@ -402,6 +413,7 @@ namespace Geurts.GameForge.Diagnostics
             _service.Preferences.OverlayPosition = _overlay.anchoredPosition;
         }
         /// <summary>Checks the real runtime presentation only when explicitly requested.</summary>
+        /// <returns>The ForgeCheckResult result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static ForgeCheckResult CheckConnection()
         {
             if (!Application.isPlaying) return new ForgeCheckResult("QuantumConsole", FORGE_CHECK_STATUS.SKIPPED, "Runtime connection requires Play Mode; use God project-setup checks for saved scene validation.");

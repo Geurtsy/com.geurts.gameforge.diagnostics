@@ -64,6 +64,7 @@ namespace Geurts.GameForge.Diagnostics
             }
         }
         /// <summary>Queues a record from any thread; serialization and Unity context inspection happen on the main thread.</summary>
+        /// <param name="message">Caller-supplied ForgeLogMessage input selecting the message for this operation.</param>
         public void Capture(ForgeLogMessage message) { lock (_captureGate) if (_accepting) _pending.Enqueue(message); }
         private void UnityLog(string message, string trace, LogType type)
         {
@@ -95,6 +96,10 @@ namespace Geurts.GameForge.Diagnostics
             catch (Exception error) when (error is System.IO.IOException || error is UnauthorizedAccessException) { StorageError = "Session history storage failed: " + error.Message; }
         }
         /// <summary>Stores a direct response; responses remain readable while display is paused.</summary>
+        /// <param name="message">Caller-supplied string input selecting the message for this operation.</param>
+        /// <param name="audience">Caller-supplied FORGE_AUDIENCE? input selecting the audience for this operation.</param>
+        /// <param name="severity">Caller-supplied FORGE_SEVERITY input selecting the severity for this operation.</param>
+        /// <param name="details">Caller-supplied string input selecting the details for this operation.</param>
         public void Response(string message, FORGE_AUDIENCE? audience = null, FORGE_SEVERITY severity = FORGE_SEVERITY.INFO, string details = "Command response")
         {
             Append(new DiagnosticsRecord { UtcTicks = DateTime.UtcNow.Ticks, Message = message, Details = details, Severity = severity,
@@ -102,6 +107,8 @@ namespace Geurts.GameForge.Diagnostics
             if ((audience ?? Preferences.LastTab) == FORGE_AUDIENCE.PLAYER || Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER) NotifyObservers(ResponseReceived);
         }
         /// <summary>Gets a page with current filters, retaining older records on disk.</summary>
+        /// <param name="before">Caller-supplied long input selecting the before for this operation.</param>
+        /// <returns>The List&lt;DiagnosticsRow&gt; result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public List<DiagnosticsRow> ReadPage(long before = long.MaxValue) => History.Read(Preferences.Filter, Preferences.LastTab, Preferences.LoadedHistoryLimit, before, _pausedAt, Preferences.GroupConsecutiveRepeats);
         /// <summary>Persists independent filters and appearance through God.</summary>
         public void Save()
@@ -112,10 +119,14 @@ namespace Geurts.GameForge.Diagnostics
             _dirty = false; Notify(); NotifyObservers(PreferencesChanged);
         }
         /// <summary>Switches freely between Player and Developer and saves the selection.</summary>
+        /// <param name="tab">Caller-supplied FORGE_AUDIENCE input selecting the tab for this operation.</param>
         public void SelectTab(FORGE_AUDIENCE tab) { Preferences.LastTab = tab; Save(); }
         /// <summary>Pauses display only; capture, commands and responses continue.</summary>
+        /// <param name="value">The bool value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
         public void PauseDisplay(bool value) { _pausedAt = value ? History.Count : long.MaxValue; Notify(); }
         /// <summary>Sets loaded capacity without changing retention; returns the required unlimited warning.</summary>
+        /// <param name="value">The int value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public string SetHistoryLimit(int value)
         {
             if (!DiagnosticsPreferenceRules.ValidHistoryLimit(value)) throw new ArgumentOutOfRangeException(nameof(value), "Use a positive record count or -1 for unlimited.");
@@ -123,6 +134,8 @@ namespace Geurts.GameForge.Diagnostics
             return value == -1 ? "Unlimited loaded history can use substantial memory and reduce performance." : "Loaded history limit: " + value + ". Earlier records remain on disk.";
         }
         /// <summary>Returns one persisted readable topic colour across both tabs.</summary>
+        /// <param name="name">Caller-supplied string input selecting the name for this operation.</param>
+        /// <returns>The Color result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public Color TopicColour(string name) => Preferences.TopicColours.Find(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase))?.Colour ?? Color.gray;
         private void SynchronizeTopics()
         {
@@ -139,6 +152,9 @@ namespace Geurts.GameForge.Diagnostics
             }
         }
         /// <summary>Runs only explicitly requested checks, one check per yielded stage; gameplay-changing deep checks require cheat policy.</summary>
+        /// <param name="owner">Caller-supplied string input selecting the owner for this operation.</param>
+        /// <param name="deep">Caller-supplied bool input selecting the deep for this operation.</param>
+        /// <returns>The System.Collections.IEnumerator result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public System.Collections.IEnumerator RunChecks(string owner = null, bool deep = false)
         {
             if (Checking || _disposed) yield break;

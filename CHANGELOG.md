@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1 — 2026-10-11
+
+- Validate saved preference admission and keep the opt-in presentation probe in the retained ordinary bootstrap scene.
+- Complete missing public API contracts, serialized field guidance and safe internal naming conventions.
+
+
 ## 0.11.0 - 2026-10-07
 
 - Add versioned AI capability declarations and a documentation/source-evidence release gate.

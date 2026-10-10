@@ -11,8 +11,10 @@ namespace Geurts.GameForge.Diagnostics
         private QuantumConsole _console;
         private QuantumKeyConfig _original, _owned;
         /// <summary>Connects this owned input to the existing console's public key configuration.</summary>
+        /// <param name="console">Caller-supplied QuantumConsole input selecting the console for this operation.</param>
         public void Configure(QuantumConsole console) { _console = console; }
         /// <summary>Suppresses command editing and action cancellation while the output owns focus; visibility shortcuts remain intact.</summary>
+        /// <param name="eventData">Caller-supplied BaseEventData input selecting the event data for this operation.</param>
         public void OnSelect(BaseEventData eventData)
         {
             if (!_console || _owned || !_console.KeyConfig) return;
@@ -25,6 +27,7 @@ namespace Geurts.GameForge.Diagnostics
             _console.KeyConfig = _owned;
         }
         /// <summary>Restores the exact prior key configuration without replacing a configuration supplied meanwhile by another owner.</summary>
+        /// <param name="eventData">Caller-supplied BaseEventData input selecting the event data for this operation.</param>
         public void OnDeselect(BaseEventData eventData) { Release(); }
         private void OnDisable() { Release(); }
         private void OnDestroy() { Release(); }

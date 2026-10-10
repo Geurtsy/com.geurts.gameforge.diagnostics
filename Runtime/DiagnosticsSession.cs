@@ -27,6 +27,10 @@ namespace Geurts.GameForge.Diagnostics
             }
         }
         /// <summary>Begins an explicitly separate gameplay session. End the previous session before starting another.</summary>
+        /// <param name="id">Stable identity selecting the requested owner, definition or authored route; existing saved identities are retained.</param>
+        /// <param name="policy">Caller-supplied FORGE_CHEAT_POLICY input selecting the policy for this operation.</param>
+        /// <param name="multiplayer">Caller-supplied bool input selecting the multiplayer for this operation.</param>
+        /// <param name="enableCheats">Caller-supplied bool input selecting the enable cheats for this operation.</param>
         public void Begin(string id, FORGE_CHEAT_POLICY policy, bool multiplayer = false, bool enableCheats = false)
         {
             if (Active) throw new InvalidOperationException("End the current gameplay session before starting another.");
@@ -54,6 +58,10 @@ namespace Geurts.GameForge.Diagnostics
             if (!TestingOverride && (Policy == FORGE_CHEAT_POLICY.FORBIDDEN || InNoCheatsZone)) throw new InvalidOperationException("This session or area forbids cheats.");
         }
         /// <summary>Pure preflight before loading a game/scene; leaves the current zone untouched even on success.</summary>
+        /// <param name="destination">Caller-supplied string input selecting the destination for this operation.</param>
+        /// <param name="noCheats">Caller-supplied bool input selecting the no cheats for this operation.</param>
+        /// <param name="reason">Actionable explanation returned to the caller when the requested capability cannot proceed.</param>
+        /// <returns>True when the requested condition or operation succeeds; otherwise false according to the owning operation&apos;s status.</returns>
         public bool TryEnter(string destination, bool noCheats, out string reason)
         {
             RequireActive();
@@ -63,17 +71,24 @@ namespace Geurts.GameForge.Diagnostics
             reason = ""; return true;
         }
         /// <summary>Revalidates and commits policy after a successful transition, before enabling destination gameplay.</summary>
+        /// <param name="destination">Caller-supplied string input selecting the destination for this operation.</param>
+        /// <param name="noCheats">Caller-supplied bool input selecting the no cheats for this operation.</param>
         public void CommitEntry(string destination, bool noCheats)
         {
             if (!TryEnter(destination, noCheats, out string reason)) throw new InvalidOperationException(reason);
             InNoCheatsZone = noCheats;
         }
         /// <summary>Returns the flag to include in the game's save payload.</summary>
+        /// <returns>The ForgeGameplaySaveFlags result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public ForgeGameplaySaveFlags CaptureSave() { RequireActive(); return new ForgeGameplaySaveFlags { SessionId = SessionId, CheatsEnabled = CheatsEnabled }; }
         /// <summary>Restores saved cheat provenance into a new explicit gameplay session.</summary>
+        /// <param name="flags">Caller-supplied ForgeGameplaySaveFlags input selecting the flags for this operation.</param>
+        /// <param name="policy">Caller-supplied FORGE_CHEAT_POLICY input selecting the policy for this operation.</param>
+        /// <param name="multiplayer">Caller-supplied bool input selecting the multiplayer for this operation.</param>
         public void Restore(ForgeGameplaySaveFlags flags, FORGE_CHEAT_POLICY policy, bool multiplayer = false)
         { if (flags == null) throw new ArgumentNullException(nameof(flags)); Begin(flags.SessionId, policy, multiplayer, flags.CheatsEnabled); }
         /// <summary>Activates the visibly labelled testing capability only in Editor/designated internal builds.</summary>
+        /// <param name="value">The bool value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
         public void SetTestingOverride(bool value)
         {
             if (!TestingAvailable) throw new InvalidOperationException("Testing override is only available in Unity Editor or GGF_INTERNAL_TESTS builds.");

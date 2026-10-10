@@ -11,17 +11,20 @@ using UnityEngine.TestTools;
 
 namespace Geurts.GameForge.Diagnostics.Tests
 {
+    /// <summary>Exercises Diagnostics Contract behavior with isolated inputs and owned fixture cleanup.</summary>
     public sealed class DiagnosticsContractTests
     {
         private string _directory;
         private DiagnosticsHistory _history;
         private DiagnosticsService _service;
+        /// <summary>Creates isolated fixture inputs and captures state needed for restoration after this test.</summary>
         [SetUp] public void Setup()
         {
             BrickHost.Shutdown();
             _directory = Path.Combine(Path.GetTempPath(), "GGF-DiagnosticsTests-" + Guid.NewGuid().ToString("N"));
             _history = new DiagnosticsHistory(_directory);
         }
+        /// <summary>Restores the fixture's prior state and disposes only resources created by this test.</summary>
         [TearDown] public void Teardown()
         {
             _service?.Dispose(); _service = null; DiagnosticsService.Current = null; _history.Dispose();
@@ -32,6 +35,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         private DiagnosticsService Service() { _service = new DiagnosticsService(new BrickSettingsStore(_directory), _history); DiagnosticsService.Current = _service; return _service; }
         private static DiagnosticsRecord Record(string message, FORGE_AUDIENCE audience = FORGE_AUDIENCE.DEVELOPER, FORGE_SEVERITY severity = FORGE_SEVERITY.INFO, params string[] topics)
             => new DiagnosticsRecord { UtcTicks = DateTime.UtcNow.Ticks, Message = message, Details = "source", Audience = audience, Severity = severity, Topics = topics };
+        /// <summary>Asserts defaults Audience Overrides And Or Topics using isolated fixture state.</summary>
         [Test] public void DefaultsAudienceOverridesAndOrTopics()
         {
             var preferences = new DiagnosticsPreferences(); var filter = preferences.Player;
@@ -45,6 +49,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(filter.Allows(response, FORGE_AUDIENCE.PLAYER), Is.True); response.Audience = FORGE_AUDIENCE.DEVELOPER;
             Assert.That(filter.Allows(response, FORGE_AUDIENCE.PLAYER), Is.False); Assert.That(preferences.Developer.Topics, Is.Empty);
         }
+        /// <summary>Asserts full History Pages Grouping And Paused Responses using isolated fixture state.</summary>
         [Test] public void FullHistoryPagesGroupingAndPausedResponses()
         {
             var filter = new DiagnosticsFilter { Info = true };
@@ -59,6 +64,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(paused.Count, Is.EqualTo(11)); Assert.That(paused.Last().Record.Response, Is.True);
             Assert.That(_history.Read(filter, FORGE_AUDIENCE.DEVELOPER, -1).Count, Is.EqualTo(2201));
         }
+        /// <summary>Asserts non Matching Hundred Thousand Records Skip Deserialization using isolated fixture state.</summary>
         [Test] public void NonMatchingHundredThousandRecordsSkipDeserialization()
         {
             for (int i = 0; i < 100000; i++) _history.Append(Record("Developer workload " + i, topics: new[] { "Heavy" }));
@@ -70,6 +76,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             var filter = new DiagnosticsFilter(); filter.Topics.Add("Visible");
             Assert.That(_history.Read(filter, FORGE_AUDIENCE.PLAYER, 1000).Single().Record.Message, Is.EqualTo("player"));
         }
+        /// <summary>Asserts worker Burst Larger Than Tick Budget Fully Drains On Dispose using isolated fixture state.</summary>
         [Test] public void WorkerBurstLargerThanTickBudgetFullyDrainsOnDispose()
         {
             var service = Service();
@@ -78,6 +85,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             service.Capture(new ForgeLogMessage("after stop", FORGE_SEVERITY.INFO, FORGE_AUDIENCE.DEVELOPER, null));
             service.Tick(); Assert.That(_history.Count, Is.EqualTo(10000));
         }
+        /// <summary>Asserts forge Does Not Mirror And External Unity Logs Are Captured Once using isolated fixture state.</summary>
         [Test] public void ForgeDoesNotMirrorAndExternalUnityLogsAreCapturedOnce()
         {
             var service = Service();
@@ -89,6 +97,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             service.Dispose(); ForgeLog.Info("discarded-without-provider");
             Assert.That(_history.Count, Is.EqualTo(2));
         }
+        /// <summary>Asserts preferences Persist Topics Before Logging And Independent Tabs using isolated fixture state.</summary>
         [Test] public void PreferencesPersistTopicsBeforeLoggingAndIndependentTabs()
         {
             ForgeLog.RegisterTopics("RegisteredBeforeFirstLog", "registeredbeforefirstlog"); var service = Service();
@@ -100,6 +109,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(_service.Preferences.Developer.Topics, Is.Empty); Assert.That(_service.Preferences.Developer.Info, Is.True);
             Assert.That(_service.Preferences.TopicColours.Single(x => x.Name == "RegisteredBeforeFirstLog").Assigned, Is.EqualTo(colour));
         }
+        /// <summary>Asserts malformed Nested Preferences Recover Without Leaking Provider using isolated fixture state.</summary>
         [Test] public void MalformedNestedPreferencesRecoverWithoutLeakingProvider()
         {
             var preferences = new DiagnosticsPreferences { LastTab = (FORGE_AUDIENCE)77 }; preferences.TopicColours.Add(null); preferences.Player.Topics.Add(null);
@@ -107,6 +117,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             var service = Service(); Assert.That(service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.PLAYER)); Assert.That(service.Preferences.TopicColours.All(x => x != null), Is.True);
             service.Dispose(); Assert.That(ForgeLog.CaptureAvailable, Is.False);
         }
+        /// <summary>Asserts explicit Deferred Response Survives Display Pause And Respects Audience using isolated fixture state.</summary>
         [Test] public void ExplicitDeferredResponseSurvivesDisplayPauseAndRespectsAudience()
         {
             var service = Service(); service.PauseDisplay(true);
@@ -114,6 +125,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             ForgeLog.CommandResponse("developer deferred", FORGE_AUDIENCE.DEVELOPER); service.Tick();
             Assert.That(service.ReadPage().Single().Record.Message, Is.EqualTo("player deferred"));
         }
+        /// <summary>Asserts cheat Flag Is Sticky Saved And Scene Preflight Does Not Commit using isolated fixture state.</summary>
         [Test] public void CheatFlagIsStickySavedAndScenePreflightDoesNotCommit()
         {
             var session = new DiagnosticsSession(); session.Begin("run", FORGE_CHEAT_POLICY.PLAYER_CHOICE);
@@ -124,6 +136,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             session.Restore(flags, FORGE_CHEAT_POLICY.PLAYER_CHOICE); Assert.That(session.CheatsEnabled, Is.True);
             session.End(); session.Begin("clean", FORGE_CHEAT_POLICY.FORBIDDEN); Assert.That(session.CheatsEnabled, Is.False); Assert.Throws<InvalidOperationException>(session.EnableCheats);
         }
+        /// <summary>Asserts testing Override Never Bypasses Host Authority using isolated fixture state.</summary>
         [Test] public void TestingOverrideNeverBypassesHostAuthority()
         {
             using var network = ForgeDiagnostics.RegisterNetwork(new Network { Host = false, Connected = true });
@@ -131,8 +144,10 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.Throws<InvalidOperationException>(session.EnableCheats); Assert.That(session.TryEnter("restricted", true, out _), Is.False);
             session.End(); Assert.Throws<InvalidOperationException>(() => session.Begin("required-client", FORGE_CHEAT_POLICY.REQUIRED, true));
         }
+        /// <summary>Asserts invalid Policies Fail Closed using isolated fixture state.</summary>
         [Test] public void InvalidPoliciesFailClosed()
         { var session = new DiagnosticsSession(); Assert.Throws<ArgumentOutOfRangeException>(() => session.Begin("bad", (FORGE_CHEAT_POLICY)88)); Assert.That(session.Active, Is.False); }
+        /// <summary>Asserts health Checks Are On Demand And Gameplay Changes Are Explicit using isolated fixture state.</summary>
         [Test] public void HealthChecksAreOnDemandAndGameplayChangesAreExplicit()
         {
             var service = Service(); int called = 0;
@@ -141,8 +156,10 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(called, Is.Zero); var checks = service.RunChecks("test"); while (checks.MoveNext()) { } Assert.That(called, Is.EqualTo(1));
             checks = service.RunChecks("test", true); while (checks.MoveNext()) { } Assert.That(called, Is.EqualTo(2)); Assert.That(service.CheckResults.Last().Status, Is.EqualTo(FORGE_CHECK_STATUS.FAIL));
         }
+        /// <summary>Asserts temporary History Deletes Only Its Own File using isolated fixture state.</summary>
         [Test] public void TemporaryHistoryDeletesOnlyItsOwnFile()
         { string path = _history.Path; Assert.That(File.Exists(path), Is.True); _history.Dispose(); Assert.That(File.Exists(path), Is.False); }
+        /// <summary>Asserts stopped Service Cannot Advance Previously Yielded Health Work using isolated fixture state.</summary>
         [Test] public void StoppedServiceCannotAdvancePreviouslyYieldedHealthWork()
         {
             var service = Service(); int called = 0;
@@ -150,6 +167,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             var checks = service.RunChecks("stopped"); Assert.That(checks.MoveNext(), Is.True);
             service.Dispose(); Assert.That(checks.MoveNext(), Is.False); Assert.That(called, Is.Zero); Assert.That(service.Checking, Is.False);
         }
+        /// <summary>Asserts stopped Policy Preserves Read Only God Fallback using isolated fixture state.</summary>
         [Test] public void StoppedPolicyPreservesReadOnlyGodFallback()
         {
             var service = Service(); QuantumConsoleProcessor.GenerateCommandTable(); service.Dispose(); DiagnosticsService.Current = null;
@@ -157,6 +175,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(Assert.Throws<Exception>(() => QuantumConsoleProcessor.InvokeCommand("time-scale 0")).Message, Does.Contain("read-only"));
             Assert.That(QuantumConsoleProcessor.InvokeCommand("GeurtsGameForge.ListBricks"), Is.TypeOf<string>());
         }
+        /// <summary>Asserts real Qc Execution And Help Respect Policy And Reject Nested Commands using isolated fixture state.</summary>
         [Test] public void RealQcExecutionAndHelpRespectPolicyAndRejectNestedCommands()
         {
             var service = Service(); QuantumConsoleProcessor.GenerateCommandTable(); _executions = 0;
@@ -198,6 +217,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 Assert.That(DiagnosticsCommandGate.Policy(command) != null, Is.EqualTo(command.ParamCount == 0));
         }
         private static int _executions;
+        /// <summary>Asserts actual Qc Router Captures Responses And Errors With Explicit Audience using isolated fixture state.</summary>
         [Test] public void ActualQcRouterCapturesResponsesAndErrorsWithExplicitAudience()
         {
             var service = Service(); QuantumConsoleProcessor.GenerateCommandTable(); service.PauseDisplay(true);
@@ -213,6 +233,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.DEVELOPER));
             Assert.That(service.ReadPage().Last().Record.Severity, Is.EqualTo(FORGE_SEVERITY.ERROR));
         }
+        /// <summary>Asserts attributed Field Commands Use Safe Metadata using isolated fixture state.</summary>
         [Test] public void AttributedFieldCommandsUseSafeMetadata()
         {
             Service(); QuantumConsoleProcessor.GenerateCommandTable();
@@ -224,12 +245,14 @@ namespace Geurts.GameForge.Diagnostics.Tests
         [Command("GGF.Tests.DeveloperEcho"), ForgeCommand(FORGE_AUDIENCE.DEVELOPER)] private static string DeveloperEcho(string text) { _executions++; return text; }
         [Command("GGF.Tests.Unclassified")] private static string Unclassified() { _executions++; return "unsafe"; }
         [Command("GGF.Tests.Cheat"), ForgeCommand(FORGE_AUDIENCE.DEVELOPER, Cheat = true)] private static string Cheat() { DiagnosticsService.Current.Session.RequireCheat(); return "cheat"; }
+        /// <summary>Asserts gpu Engine Grouping Keeps Physical Engine Identity using isolated fixture state.</summary>
         [Test] public void GpuEngineGroupingKeepsPhysicalEngineIdentity()
         {
             Assert.That(DiagnosticsPerformance.EngineIdentity("pid_1_luid_0x1_phys_0_eng_3_engtype_3D"), Is.EqualTo(DiagnosticsPerformance.EngineIdentity("pid_2_luid_0x1_phys_0_eng_3_engtype_3D")));
             Assert.That(DiagnosticsPerformance.EngineIdentity("pid_1_luid_0x1_phys_0_eng_4_engtype_3D"), Is.Not.EqualTo(DiagnosticsPerformance.EngineIdentity("pid_1_luid_0x1_phys_0_eng_3_engtype_3D")));
             Assert.That(DiagnosticsPerformance.EngineIdentity("_Total"), Is.Null);
         }
+        /// <summary>Asserts overlay Layout Clamps Manual Size And Position Inside Canvas using isolated fixture state.</summary>
         [Test] public void OverlayLayoutClampsManualSizeAndPositionInsideCanvas()
         {
             Assert.That(DiagnosticsConsolePanel.ClampOverlaySize(new Vector2(50, 20), new Vector2(1920, 1080)), Is.EqualTo(new Vector2(220, 60)));
@@ -238,6 +261,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(DiagnosticsConsolePanel.ClampOverlayPosition(new Vector2(200, 100), new Vector2(300, 120), new Vector2(800, 600)), Is.EqualTo(new Vector2(-8, -8)));
             Assert.That(DiagnosticsConsolePanel.ClampOverlayPosition(new Vector2(-900, -700), new Vector2(300, 120), new Vector2(800, 600)), Is.EqualTo(new Vector2(-492, -472)));
         }
+        /// <summary>Asserts overlay Preferences Repair Invalid Persisted Layout Without Overwriting Valid Manual Choice using isolated fixture state.</summary>
         [Test] public void OverlayPreferencesRepairInvalidPersistedLayoutWithoutOverwritingValidManualChoice()
         {
             var preferences = new DiagnosticsPreferences { OverlayAutoSize = false, OverlayPosition = new Vector2(-120, -80), OverlaySize = new Vector2(360, 140) };
@@ -246,12 +270,14 @@ namespace Geurts.GameForge.Diagnostics.Tests
             preferences.OverlayPosition = new Vector2(float.NaN, 0); preferences.OverlaySize = new Vector2(10, float.PositiveInfinity); preferences.Validate();
             Assert.That(preferences.OverlayPosition, Is.EqualTo(new Vector2(-16, -16))); Assert.That(preferences.OverlaySize, Is.EqualTo(new Vector2(410, 210)));
         }
+        /// <summary>Asserts overlay Resize Grip Uses Font Safe Basic Ascii using isolated fixture state.</summary>
         [Test] public void OverlayResizeGripUsesFontSafeBasicAscii()
         {
             Assert.That(DiagnosticsConsolePanel.ResizeGripLabel, Is.EqualTo("//"));
             Assert.That(DiagnosticsConsolePanel.ResizeGripLabel.All(character => character >= ' ' && character <= '~'), Is.True);
         }
         /// <summary>Loading pre-slider settings retains the former overlay opacity and all saved layout choices.</summary>
+        /// <param name="exportedDefaults">Caller-supplied bool input selecting the exported defaults for this operation.</param>
         [TestCase(false)]
         [TestCase(true)]
         public void LegacyOverlaySettingsKeepDefaultTransparencyThroughGodStore(bool exportedDefaults)
@@ -278,6 +304,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             else Assert.That(File.ReadAllText(path), Is.EqualTo(legacy), "Loading an older record must not rewrite it.");
         }
         /// <summary>The shared store preserves deliberate transparency endpoints and fractional Editor choices.</summary>
+        /// <param name="value">The float value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
         [TestCase(0f)]
         [TestCase(37.5f)]
         [TestCase(100f)]
@@ -297,6 +324,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(store.Read(DiagnosticsBrick.PackageId).enabled, Is.False, "An appearance preference must not enable its brick.");
         }
         /// <summary>Malformed transparency values cannot create invalid UI alpha values.</summary>
+        /// <param name="value">The float value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <param name="expected">Caller-supplied float input selecting the expected for this operation.</param>
         [TestCase(-10f, 0f)]
         [TestCase(110f, 100f)]
         [TestCase(float.NaN, 12f)]

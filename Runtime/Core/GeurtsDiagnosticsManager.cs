@@ -9,7 +9,7 @@ namespace Geurts.GameForge.Diagnostics
     [Obsolete("Remove this legacy scene component after migration. Enable Diagnostics through God's Brick Manager.")]
     public sealed class GeurtsDiagnosticsManager : MonoBehaviour
     {
-        [ForgeSection("Migration data"), BoxGroup("Migration data/Values", false), SerializeField] private GeurtsDiagnosticsSettings _settings;
+        [Tooltip("Serialized settings used by Geurts Diagnostics Manager. Retain existing authored identities when changing related settings.")] [ForgeSection("Migration data"), BoxGroup("Migration data/Values", false), SerializeField] private GeurtsDiagnosticsSettings _settings;
         public static GeurtsDiagnosticsManager Instance { get; private set; }
         public bool IsInitialised => DiagnosticsService.Current != null;
         public bool HasQueuedInitialisationMessage => false;
@@ -21,6 +21,7 @@ namespace Geurts.GameForge.Diagnostics
         /// <summary>Compatibility no-op; cannot stop God's shared service.</summary>
         public void Shutdown() { }
         /// <summary>Retains a legacy asset for migration without activating obsolete defaults.</summary>
+        /// <param name="settings">Caller-supplied GeurtsDiagnosticsSettings input selecting the settings for this operation.</param>
         public void SetSettings(GeurtsDiagnosticsSettings settings) { _settings = settings; }
     }
 }

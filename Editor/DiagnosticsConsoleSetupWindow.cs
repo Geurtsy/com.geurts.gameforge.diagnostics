@@ -16,6 +16,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private BrickRegistry _registry;
         private string _seenResult;
         private bool _seenBusy;
+        /// <summary>Opens the owning Editor tool through its supported route; configuration changes remain explicit.</summary>
         [MenuItem("Tools/Geurts Game Forge/Diagnostics Console Setup", priority = 21)]
         public static void Open() { var window = ForgeEditorTheme.OpenWindow<DiagnosticsConsoleSetupWindow>(new Vector2(520, 420)); window.titleContent = new GUIContent("Diagnostics Console Setup"); }
         private void OnEnable()
@@ -43,6 +44,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
         }
         private void PlayStateChanged(PlayModeStateChange _) => ScheduleRefresh();
         private void ScheduleRefresh() { EditorApplication.delayCall -= Refresh; EditorApplication.delayCall += Refresh; }
+        /// <summary>Constructs this owner&apos;s Editor controls and binds their supported explicit actions and current status.</summary>
         public void CreateGUI()
         {
             rootVisualElement.Clear(); ForgeEditorTheme.ApplyToolkit(rootVisualElement);

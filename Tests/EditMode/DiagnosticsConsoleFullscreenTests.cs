@@ -5,11 +5,13 @@ using UnityEngine;
 
 namespace Geurts.GameForge.Diagnostics.Tests
 {
+    /// <summary>Exercises Diagnostics Console Fullscreen behavior with isolated inputs and owned fixture cleanup.</summary>
     public sealed class DiagnosticsConsoleFullscreenTests
     {
         private RectTransform _parent, _container;
         private DiagnosticsConsoleFullscreen _fullscreen;
 
+        /// <summary>Creates isolated fixture inputs and captures state needed for restoration after this test.</summary>
         [SetUp] public void Setup()
         {
             _parent = new GameObject("Fullscreen test canvas", typeof(RectTransform)).GetComponent<RectTransform>();
@@ -21,12 +23,14 @@ namespace Geurts.GameForge.Diagnostics.Tests
             _fullscreen = new DiagnosticsConsoleFullscreen(_container);
         }
 
+        /// <summary>Restores the fixture's prior state and disposes only resources created by this test.</summary>
         [TearDown] public void Teardown()
         {
             _fullscreen?.Dispose();
             if (_parent) Object.DestroyImmediate(_parent.gameObject);
         }
 
+        /// <summary>Asserts fullscreen Fits Scaled Container And Restores User Layout And Native Controls using isolated fixture state.</summary>
         [Test] public void FullscreenFitsScaledContainerAndRestoresUserLayoutAndNativeControls()
         {
             var drag = Child("Native drag", _container).gameObject.AddComponent<DraggableUI>();
@@ -56,6 +60,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(disabled.enabled, Is.False, "A previously disabled native control must remain disabled.");
         }
 
+        /// <summary>Asserts refresh Fits After Display Resize And Native Zoom Offset Changes using isolated fixture state.</summary>
         [Test] public void RefreshFitsAfterDisplayResizeAndNativeZoomOffsetChanges()
         {
             _fullscreen.Toggle();
@@ -71,6 +76,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             AssertFits(true);
         }
 
+        /// <summary>Asserts restore Keeps Window Reachable When Display Became Smaller using isolated fixture state.</summary>
         [Test] public void RestoreKeepsWindowReachableWhenDisplayBecameSmaller()
         {
             _container.anchorMin = _container.anchorMax = Vector2.zero;
@@ -87,6 +93,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(_container.rect.width, Is.GreaterThan(0)); Assert.That(_container.rect.height, Is.GreaterThan(0));
         }
 
+        /// <summary>Asserts dispose Restores Exact Snapshot Even After Display Shrinks And Is Idempotent using isolated fixture state.</summary>
         [Test] public void DisposeRestoresExactSnapshotEvenAfterDisplayShrinksAndIsIdempotent()
         {
             var resize = Child("Native resize", _container).gameObject.AddComponent<ResizableUI>();
@@ -106,6 +113,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(_container.localScale, Is.EqualTo(scale)); Assert.That(resize.enabled, Is.True);
         }
 
+        /// <summary>Asserts restore Repairs Stretched Window When Display Is Smaller Than Saved Insets using isolated fixture state.</summary>
         [Test] public void RestoreRepairsStretchedWindowWhenDisplayIsSmallerThanSavedInsets()
         {
             _fullscreen.Toggle();

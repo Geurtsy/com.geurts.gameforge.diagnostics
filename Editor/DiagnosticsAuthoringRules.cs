@@ -12,11 +12,16 @@ namespace Geurts.GameForge.Diagnostics.Editor
     public static class DiagnosticsAuthoringRules
     {
         /// <summary>Reads the supplied preference values and returns owner rules; unavailable preferences remain explicit.</summary>
+        /// <param name="value">The DiagnosticsPreferences value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <param name="owner">Caller-supplied string input selecting the owner for this operation.</param>
+        /// <returns>The ForgeAuthoringObjectResult result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static ForgeAuthoringObjectResult Preferences(DiagnosticsPreferences value, string owner = "Diagnostics preferences") => value == null
             ? new ForgeAuthoringObjectResult(owner, FORGE_AUTHORING_STATE.UNAVAILABLE, detail: "Enable Diagnostics through God to make its preferences available.")
             : new ForgeAuthoringObjectResult(owner, FORGE_AUTHORING_STATE.CHECKED, DiagnosticsPreferenceRules.Issues(value).Select(issue =>
                 ForgeAuthoringFinding.Detailed(issue.Section, issue.Field, issue.Message, issue.Warning ? FORGE_AUTHORING_SEVERITY.WARNING : FORGE_AUTHORING_SEVERITY.ERROR, ruleId: "preferences_configuration", ownerPackageId: "com.geurts.gameforge.diagnostics", remedy: "Correct the indicated source using the owner rule detail; inspection changes nothing.")));
         /// <summary>Checks the selected Diagnostics panel references without configuring or creating console objects.</summary>
+        /// <param name="panel">Caller-supplied DiagnosticsConsolePanel input selecting the panel for this operation.</param>
+        /// <returns>The ForgeAuthoringObjectResult result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static ForgeAuthoringObjectResult Console(DiagnosticsConsolePanel panel)
         {
             if (!panel) return new ForgeAuthoringObjectResult("Missing console panel", FORGE_AUTHORING_STATE.UNAVAILABLE);
@@ -28,6 +33,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
         }
 #pragma warning disable CS0618
         /// <summary>Reports retained migration data and current owner boundaries without starting an independent legacy service.</summary>
+        /// <param name="value">The GeurtsDiagnosticsSettings value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <returns>The ForgeAuthoringObjectResult result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static ForgeAuthoringObjectResult Legacy(GeurtsDiagnosticsSettings value)
         {
             if (!value) return new ForgeAuthoringObjectResult("Missing migration asset", FORGE_AUTHORING_STATE.UNAVAILABLE);
@@ -41,6 +48,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
             return ForgeAuthoringObjectResult.Checked(value, findings.Select(finding => finding.ForObject(value, finding.Field == "Id" ? "_id" : finding.Field)).ToArray());
         }
         /// <summary>Reports retained migration data and current owner boundaries without starting an independent legacy service.</summary>
+        /// <param name="value">The GeurtsDiagnosticsManager value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <returns>The ForgeAuthoringObjectResult result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static ForgeAuthoringObjectResult Legacy(GeurtsDiagnosticsManager value) => value
             ? ForgeAuthoringObjectResult.Checked(value, ForgeAuthoringFinding.Detailed("Migration data", "Legacy manager", "God owns Diagnostics lifecycle. This retained component cannot start or stop an independent service; remove it explicitly after migrating existing references.", FORGE_AUTHORING_SEVERITY.WARNING, ruleId: "migration_manager", ownerPackageId: "com.geurts.gameforge.diagnostics", remedy: "Correct the indicated source using the owner rule detail; inspection changes nothing."))
             : new ForgeAuthoringObjectResult("Missing migration component", FORGE_AUTHORING_STATE.UNAVAILABLE);

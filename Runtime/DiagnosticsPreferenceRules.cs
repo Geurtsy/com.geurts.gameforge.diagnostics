@@ -20,11 +20,29 @@ namespace Geurts.GameForge.Diagnostics
     /// <summary>Shared predicates retain the supported runtime normalization contract without modifying inspected values.</summary>
     public static class DiagnosticsPreferenceRules
     {
+        /// <summary>Checks that a loaded-history limit is positive or the supported unlimited sentinel -1.</summary>
+        /// <param name="value">The int value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <returns>True when the supplied value meets the shared predicate; otherwise false.</returns>
         public static bool ValidHistoryLimit(int value) => value == -1 || value > 0;
+        /// <summary>Checks that the selected audience is Player or Developer.</summary>
+        /// <param name="value">The FORGE_AUDIENCE value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <returns>True when the supplied value meets the shared predicate; otherwise false.</returns>
         public static bool ValidAudience(FORGE_AUDIENCE value) => value == FORGE_AUDIENCE.PLAYER || value == FORGE_AUDIENCE.DEVELOPER;
+        /// <summary>Checks that every supplied numeric component is finite.</summary>
+        /// <param name="value">The float value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <returns>True when the supplied value meets the shared predicate; otherwise false.</returns>
         public static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+        /// <summary>Checks that every supplied numeric component is finite.</summary>
+        /// <param name="value">The Vector2 value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <returns>True when the supplied value meets the shared predicate; otherwise false.</returns>
         public static bool Finite(Vector2 value) => Finite(value.x) && Finite(value.y);
+        /// <summary>Checks that the overlay dimensions are finite and meet the supported minimum size.</summary>
+        /// <param name="value">The Vector2 value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <returns>True when the supplied value meets the shared predicate; otherwise false.</returns>
         public static bool ValidOverlaySize(Vector2 value) => Finite(value) && value.x >= 220 && value.y >= 60;
+        /// <summary>Returns the owner&apos;s actionable configuration findings without repairing the inspected values.</summary>
+        /// <param name="value">The DiagnosticsPreferences value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <returns>The IReadOnlyList&lt;DiagnosticsPreferenceIssue&gt; result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static IReadOnlyList<DiagnosticsPreferenceIssue> Issues(DiagnosticsPreferences value)
         {
             var issues = new List<DiagnosticsPreferenceIssue>();

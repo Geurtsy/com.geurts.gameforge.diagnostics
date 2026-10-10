@@ -10,6 +10,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
     /// <summary>Checks that copyable text preserves source records and stays tied to the visible history scope.</summary>
     public sealed class DiagnosticsConsoleTextTests
     {
+        /// <summary>Asserts snapshot Preserves Literal Text And Only Expanded Details using isolated fixture state.</summary>
         [Test]
         public void SnapshotPreservesLiteralTextAndOnlyExpandedDetails()
         {
@@ -40,6 +41,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(text, Does.Not.Contain("\u200b"), "Copying must not insert the display's rich-text escaping characters.");
         }
 
+        /// <summary>Asserts empty And Large Snapshots Have No Implicit Character Truncation using isolated fixture state.</summary>
         [Test]
         public void EmptyAndLargeSnapshotsHaveNoImplicitCharacterTruncation()
         {
@@ -56,6 +58,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(text, Does.Not.EndWith("\n"), "Missing details must not inject blank trailing lines.");
         }
 
+        /// <summary>Asserts changed Visible Scope Invalidates Snapshot using isolated fixture state.</summary>
+        /// <param name="change">Caller-supplied string input selecting the change for this operation.</param>
         [TestCase("channel")]
         [TestCase("limit")]
         [TestCase("group")]
@@ -84,6 +88,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(scope.Matches(preferences), Is.False, change + " changes which records or groups are visible.");
         }
 
+        /// <summary>Asserts unrelated Preferences And Equivalent Topic Case Keep Snapshot Valid using isolated fixture state.</summary>
         [Test]
         public void UnrelatedPreferencesAndEquivalentTopicCaseKeepSnapshotValid()
         {

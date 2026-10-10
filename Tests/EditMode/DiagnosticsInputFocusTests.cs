@@ -7,8 +7,10 @@ using UnityEngine.InputSystem;
 
 namespace Geurts.GameForge.Diagnostics.Tests
 {
+    /// <summary>Exercises Diagnostics Input Focus behavior with isolated inputs and owned fixture cleanup.</summary>
     public sealed class DiagnosticsInputFocusTests
     {
+        /// <summary>Asserts diagnostics Lease Keeps Focus When Scene Transition Releases Its Lease using isolated fixture state.</summary>
         [Test] public void DiagnosticsLeaseKeepsFocusWhenSceneTransitionReleasesItsLease()
         {
             var asset = ScriptableObject.CreateInstance<InputActionAsset>();

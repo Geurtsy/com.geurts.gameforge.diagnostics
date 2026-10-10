@@ -19,6 +19,8 @@ namespace Geurts.GameForge.Diagnostics
         public int Priority => int.MinValue;
         private static readonly HashSet<string> _help = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "help", "man", "manual", "commands", "all-commands", "user-commands" };
         /// <summary>Enforces command classification and session/authority policy before any target method runs.</summary>
+        /// <param name="text">Caller-supplied string input selecting the text for this operation.</param>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public string Process(string text)
         {
             var service = DiagnosticsService.Current;
@@ -61,6 +63,9 @@ namespace Geurts.GameForge.Diagnostics
             }
         }
         /// <summary>Filters QC's actual command and command-name suggestions; arbitrary macro suggestions are not exposed.</summary>
+        /// <param name="suggestion">Caller-supplied IQcSuggestion input selecting the suggestion for this operation.</param>
+        /// <param name="context">Owning lifecycle or contextual evidence supplied by the caller; unrelated ownership is preserved.</param>
+        /// <returns>True when the requested condition or operation succeeds; otherwise false according to the owning operation&apos;s status.</returns>
         public bool IsSuggestionPermitted(IQcSuggestion suggestion, SuggestionContext context)
         {
             if (DiagnosticsService.Current == null) return true;
@@ -71,6 +76,8 @@ namespace Geurts.GameForge.Diagnostics
             return true;
         }
         /// <summary>Returns policy declared on a real QC command method.</summary>
+        /// <param name="command">Caller-supplied CommandData input selecting the command for this operation.</param>
+        /// <returns>The ForgeCommandAttribute result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static ForgeCommandAttribute Policy(CommandData command)
         {
             var method = command.MethodData;
@@ -99,6 +106,8 @@ namespace Geurts.GameForge.Diagnostics
             return allowed ? new ForgeCommandAttribute(FORGE_AUDIENCE.DEVELOPER) : null;
         }
         /// <summary>Describes commands permitted in the selected tab without hiding a Cheat command's enablement instructions.</summary>
+        /// <param name="command">Caller-supplied CommandData input selecting the command for this operation.</param>
+        /// <returns>True when the requested condition or operation succeeds; otherwise false according to the owning operation&apos;s status.</returns>
         public static bool Visible(CommandData command)
         {
             var policy = Policy(command);
@@ -168,6 +177,8 @@ namespace Geurts.GameForge.Diagnostics
         [Command("GeurtsGameForge.Diagnostics.Inspect", "Reads registered values allowed in the current tab without changing them."), ForgeCommand(FORGE_AUDIENCE.PLAYER), Preserve]
         private static string Inspect() => string.Join("\n", ForgeDiagnostics.Values.Where(x => x.Audience == FORGE_AUDIENCE.PLAYER || Service.Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER).Select(x => x.Label + ": " + ReadValue(x)));
         /// <summary>Reads safely so one failing game-owned inspector never breaks the diagnostics UI.</summary>
+        /// <param name="value">The ForgeInspection value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static string ReadValue(ForgeInspection value) { try { return value.Read() ?? "(null)"; } catch (Exception error) { return "Unavailable: " + error.Message; } }
         [Command("GeurtsGameForge.Diagnostics.EnableCheats", "Enables cheats until the current explicit gameplay session ends, subject to game and host policy."), ForgeCommand(FORGE_AUDIENCE.PLAYER), Preserve]
         private static string EnableCheats() { Service.Session.EnableCheats(); return "Cheats enabled for this gameplay session. Saved games retain this flag."; }

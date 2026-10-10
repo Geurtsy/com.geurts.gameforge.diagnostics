@@ -11,15 +11,15 @@ namespace Geurts.GameForge.Diagnostics
     public sealed partial class DiagnosticsConsolePanel
     {
         // Runtime colours stay independent of God's Editor-only theme assembly.
-        private static readonly Color Accent = new Color32(110, 242, 157, 255);
-        private static readonly Color Surface = new Color32(10, 16, 18, 255);
-        private static readonly Color Panel = new Color32(18, 28, 30, 255);
-        private static readonly Color Raised = new Color32(23, 36, 37, 255);
-        private static readonly Color Text = new Color32(222, 236, 231, 255);
-        private static readonly Color Muted = new Color32(143, 168, 161, 255);
-        private static readonly string[] ChannelControls = { "Player", "Developer" };
-        private static readonly string[] ViewControls = { "Logs", "Topics", "Health", "Inspect", "Overlay", "History", "Session" };
-        private static readonly string[] LogControls = { "Pause/resume", "Older", "Newer", "Latest", "Select text", "Help" };
+        private static readonly Color _accent = new Color32(110, 242, 157, 255);
+        private static readonly Color _surface = new Color32(10, 16, 18, 255);
+        private static readonly Color _panel = new Color32(18, 28, 30, 255);
+        private static readonly Color _raised = new Color32(23, 36, 37, 255);
+        private static readonly Color _text = new Color32(222, 236, 231, 255);
+        private static readonly Color _muted = new Color32(143, 168, 161, 255);
+        private static readonly string[] _channelControls = { "Player", "Developer" };
+        private static readonly string[] _viewControls = { "Logs", "Topics", "Health", "Inspect", "Overlay", "History", "Session" };
+        private static readonly string[] _logControls = { "Pause/resume", "Older", "Newer", "Latest", "Select text", "Help" };
         private readonly Dictionary<string, GameObject> _selectionMarks = new Dictionary<string, GameObject>();
         private RectTransform _channelGroup, _windowGroup, _viewGroup, _logGroup;
         private TextMeshProUGUI _channelHint, _viewHint;
@@ -33,25 +33,25 @@ namespace Geurts.GameForge.Diagnostics
         {
             _fullscreen = new DiagnosticsConsoleFullscreen(_container);
             _containerBackground = _scroll.GetComponent<Image>();
-            if (_containerBackground) { _containerBackgroundColour = _containerBackground.color; _containerBackground.color = Surface; }
+            if (_containerBackground) { _containerBackgroundColour = _containerBackground.color; _containerBackground.color = _surface; }
             _console.OnActivate += ConsoleActivated;
             _header = Rect("Diagnostics controls", _scroll.transform);
             _header.anchorMin = new Vector2(0, 1); _header.anchorMax = Vector2.one; _header.pivot = new Vector2(.5f, 1);
             _header.offsetMin = new Vector2(12, -180); _header.offsetMax = new Vector2(-40, -12);
             _header.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            Background(_header, Surface).raycastTarget = false;
+            Background(_header, _surface).raycastTarget = false;
             var accent = Rect("Green accent", _header); accent.anchorMin = new Vector2(0, 1); accent.anchorMax = Vector2.one;
-            accent.offsetMin = new Vector2(0, -2); accent.offsetMax = Vector2.zero; Background(accent, Accent).raycastTarget = false;
+            accent.offsetMin = new Vector2(0, -2); accent.offsetMax = Vector2.zero; Background(accent, _accent).raycastTarget = false;
 
             _channelGroup = ToolbarGroup("Channel");
             ToolbarButton(_channelGroup, "Player", "Player", () => Switch(FORGE_AUDIENCE.PLAYER));
             ToolbarButton(_channelGroup, "Developer", "Developer", () => Switch(FORGE_AUDIENCE.DEVELOPER));
             _windowGroup = Rect("Window controls", _header);
             ToolbarButton(_windowGroup, "Fullscreen", "Fullscreen", () => { _fullscreen.Toggle(); _dirty = true; UpdateToolbarState(); });
-            _channelHint = Label(_header, ""); _channelHint.name = ObjectName("Channel explanation"); _channelHint.fontSize = 13; _channelHint.color = Muted;
+            _channelHint = Label(_header, ""); _channelHint.name = ObjectName("Channel explanation"); _channelHint.fontSize = 13; _channelHint.color = _muted;
 
             _viewGroup = ToolbarGroup("Views");
-            foreach (string id in ViewControls)
+            foreach (string id in _viewControls)
             {
                 string view = id;
                 ToolbarButton(_viewGroup, id, id == "Topics" ? "Filters" : id == "Overlay" ? "Metrics" : id, () => Show(view));
@@ -63,16 +63,16 @@ namespace Geurts.GameForge.Diagnostics
             ToolbarButton(_logGroup, "Latest", "Latest", () => { Show("Logs"); Latest(); });
             ToolbarButton(_logGroup, "Select text", "Select text", ToggleTextSelection);
             ToolbarButton(_logGroup, "Help", "Help", () => _console.InvokeCommand("GeurtsGameForge.Diagnostics.Help"));
-            _viewHint = Label(_header, ""); _viewHint.name = ObjectName("View explanation"); _viewHint.fontSize = 13; _viewHint.color = Text;
-            _status = Label(_header, ""); _status.name = ObjectName("Capture status"); _status.fontSize = 12; _status.color = Muted;
+            _viewHint = Label(_header, ""); _viewHint.name = ObjectName("View explanation"); _viewHint.fontSize = 13; _viewHint.color = _text;
+            _status = Label(_header, ""); _status.name = ObjectName("Capture status"); _status.fontSize = 12; _status.color = _muted;
             RefreshToolbarLayout(true);
         }
 
         private RectTransform ToolbarGroup(string name)
         {
-            var group = Rect(name, _header); Background(group, Panel).raycastTarget = false;
+            var group = Rect(name, _header); Background(group, _panel).raycastTarget = false;
             var heading = Label(group, name == "Log actions" ? "LOGS" : name.ToUpperInvariant());
-            heading.name = ObjectName(name + " heading"); heading.fontSize = 12; heading.color = Muted; heading.fontStyle = FontStyles.Bold;
+            heading.name = ObjectName(name + " heading"); heading.fontSize = 12; heading.color = _muted; heading.fontStyle = FontStyles.Bold;
             Place((RectTransform)heading.transform, 6, 0, 64, 30);
             return group;
         }
@@ -82,13 +82,13 @@ namespace Geurts.GameForge.Diagnostics
             var button = AddButton(group, id, action); button.GetComponentInChildren<TextMeshProUGUI>().text = label;
             var mark = Rect("Selected", button.transform); mark.anchorMin = Vector2.zero; mark.anchorMax = new Vector2(1, 0);
             mark.offsetMin = new Vector2(1, 0); mark.offsetMax = new Vector2(-1, 3);
-            Background(mark, Accent).raycastTarget = false; mark.gameObject.SetActive(false); _selectionMarks[id] = mark.gameObject;
+            Background(mark, _accent).raycastTarget = false; mark.gameObject.SetActive(false); _selectionMarks[id] = mark.gameObject;
         }
 
         private static ColorBlock ButtonColours(bool selected)
         {
             var colours = ColorBlock.defaultColorBlock;
-            colours.normalColor = selected ? new Color32(34, 66, 48, 255) : Raised;
+            colours.normalColor = selected ? new Color32(34, 66, 48, 255) : _raised;
             colours.highlightedColor = new Color32(46, 77, 60, 255);
             colours.pressedColor = new Color32(53, 100, 68, 255);
             colours.selectedColor = new Color32(43, 82, 60, 255);
@@ -107,7 +107,7 @@ namespace Geurts.GameForge.Diagnostics
                     string.Equals(control.Key, preferences.LastTab.ToString(), StringComparison.OrdinalIgnoreCase) ||
                     (control.Key == "Fullscreen" && _fullscreen.IsFullscreen) || (control.Key == "Select text" && _selectingText);
                 control.Value.colors = ButtonColours(selected);
-                var label = control.Value.GetComponentInChildren<TextMeshProUGUI>(); label.color = selected ? Accent : Text;
+                var label = control.Value.GetComponentInChildren<TextMeshProUGUI>(); label.color = selected ? _accent : _text;
                 label.fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
                 _selectionMarks[control.Key].SetActive(selected);
             }
@@ -124,7 +124,7 @@ namespace Geurts.GameForge.Diagnostics
                 (_selectingText ? " · Selection snapshot; output is read-only" : _view != "Logs" ? " · Paging is available in Logs" : _first == 0 ? " · No matching log pages" : _newer.Count == 0 ? " · Latest page" : " · Older page") +
                 (preferences.LoadedHistoryLimit < 0 ? " · UNLIMITED: memory warning" : "") + (_service.StorageError == null ? "" : " · STORAGE FAILED");
             _status.color = _service.StorageError != null ? new Color32(255, 107, 107, 255) :
-                _service.DisplayPaused || preferences.LoadedHistoryLimit < 0 ? new Color32(255, 230, 109, 255) : Muted;
+                _service.DisplayPaused || preferences.LoadedHistoryLimit < 0 ? new Color32(255, 230, 109, 255) : _muted;
             RefreshToolbarLayout(true);
         }
 
@@ -152,20 +152,20 @@ namespace Geurts.GameForge.Diagnostics
             float top = 6;
             if (width >= 400)
             {
-                ArrangeGroup(_channelGroup, ChannelControls, 2, width - 116, top);
+                ArrangeGroup(_channelGroup, _channelControls, 2, width - 116, top);
                 Place(_windowGroup, width - 108, top, 108, 30);
                 top += 38;
             }
             else
             {
-                top = ArrangeGroup(_channelGroup, ChannelControls, 2, width, top);
+                top = ArrangeGroup(_channelGroup, _channelControls, 2, width, top);
                 Place(_windowGroup, width - 108, top, 108, 30); top += 34;
             }
             Place((RectTransform)_controls["Fullscreen"].transform, 0, 0, 108, 30);
             float channelHeight = Mathf.Max(20, _channelHint.GetPreferredValues(_channelHint.text, width - 12, 1000).y + 4);
             Place((RectTransform)_channelHint.transform, 0, top, width, channelHeight); top += channelHeight + 2;
-            top = ArrangeGroup(_viewGroup, ViewControls, width >= 760 ? 7 : width >= 360 ? 4 : 3, width, top);
-            top = ArrangeGroup(_logGroup, LogControls, width >= 760 ? 6 : 3, width, top);
+            top = ArrangeGroup(_viewGroup, _viewControls, width >= 760 ? 7 : width >= 360 ? 4 : 3, width, top);
+            top = ArrangeGroup(_logGroup, _logControls, width >= 760 ? 6 : 3, width, top);
             float hintHeight = Mathf.Max(20, _viewHint.GetPreferredValues(_viewHint.text, width - 12, 1000).y + 4);
             Place((RectTransform)_viewHint.transform, 0, top, width, hintHeight); top += hintHeight;
             float statusHeight = Mathf.Max(18, _status.GetPreferredValues(_status.text, width - 12, 1000).y + 4);
@@ -194,7 +194,7 @@ namespace Geurts.GameForge.Diagnostics
 
         private void ConsoleActivated()
         {
-            if (_containerBackground) _containerBackground.color = Surface;
+            if (_containerBackground) _containerBackground.color = _surface;
             _dirty = true;
         }
 

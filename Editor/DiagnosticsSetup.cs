@@ -9,6 +9,7 @@ using TMPro;
 
 namespace Geurts.GameForge.Diagnostics.Editor
 {
+    /// <summary>Exposes the optional console&apos;s guarded, explicit Editor setup through the supported God setup boundary.</summary>
     [InitializeOnLoad]
     public static class DiagnosticsSetup
     {
@@ -22,6 +23,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
             EditorApplication.playModeStateChanged += state => { if (state == PlayModeStateChange.ExitingEditMode || state == PlayModeStateChange.ExitingPlayMode) Close(); };
         }
         /// <summary>Extends the installed QC instance during explicit Build Forge setup using serialized references, never vendor-source edits.</summary>
+        /// <param name="console">Caller-supplied QuantumConsole input selecting the console for this operation.</param>
+        /// <returns>True when the requested condition or operation succeeds; otherwise false according to the owning operation&apos;s status.</returns>
         public static bool Configure(QuantumConsole console)
         {
             var adapter = console.GetComponent<DiagnosticsConsolePanel>();
@@ -46,6 +49,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
             return true;
         }
         /// <summary>Starts on-demand health work outside Play Mode without changing scenes.</summary>
+        /// <param name="owner">Caller-supplied string input selecting the owner for this operation.</param>
+        /// <param name="deep">Caller-supplied bool input selecting the deep for this operation.</param>
         public static void StartChecks(string owner = null, bool deep = false)
         {
             if (EditorApplication.isPlaying) { DiagnosticsRuntime.StartChecks(owner, deep); return; }

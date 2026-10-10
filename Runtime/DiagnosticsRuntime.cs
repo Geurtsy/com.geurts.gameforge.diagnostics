@@ -19,6 +19,7 @@ namespace Geurts.GameForge.Diagnostics
         public static DiagnosticsRuntime Instance { get; private set; }
         public DiagnosticsPerformance Performance => _performance;
         /// <summary>Acquires the runtime presentation and Windows sampler after God starts this brick.</summary>
+        /// <param name="service">Existing registered service used by this view; creating the view does not enable its owner.</param>
         public void Initialize(DiagnosticsService service) { Instance = this; _service = service; _service.Session.Ended += ReleaseSessionPause; _consoleOwner = new DiagnosticsConsoleOwner(service); _performance = new DiagnosticsPerformance(); _performance.Start(); }
         private void ReleaseSessionPause() { if (_pausedGameplay) { Time.timeScale = _previousScale; _pausedGameplay = false; } }
         private void Update()
@@ -37,12 +38,15 @@ namespace Geurts.GameForge.Diagnostics
             }
         }
         /// <summary>Starts on-demand runtime checks without blocking the command input.</summary>
+        /// <param name="owner">Caller-supplied string input selecting the owner for this operation.</param>
+        /// <param name="deep">Caller-supplied bool input selecting the deep for this operation.</param>
         public static void StartChecks(string owner = null, bool deep = false)
         {
             if (!Instance) throw new System.InvalidOperationException("Run runtime checks in Play Mode, or use the Diagnostics Editor window.");
             if (Instance._checks == null) Instance._checks = Instance._service.RunChecks(owner, deep);
         }
         /// <summary>Pauses simulation only, preserving real-time diagnostics.</summary>
+        /// <param name="paused">Caller-supplied bool input selecting the paused for this operation.</param>
         public static void PauseGameplay(bool paused)
         {
             if (!Instance) throw new System.InvalidOperationException("Gameplay is not running.");

@@ -9,6 +9,9 @@ namespace Geurts.GameForge.Diagnostics
     public static class DiagnosticsConsoleText
     {
         /// <summary>Builds a stable copyable snapshot without injecting presentation tags or changing stored records.</summary>
+        /// <param name="rows">Caller-supplied IReadOnlyList&lt;DiagnosticsRow&gt; input selecting the rows for this operation.</param>
+        /// <param name="expanded">Caller-supplied ISet&lt;long&gt; input selecting the expanded for this operation.</param>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static string Build(IReadOnlyList<DiagnosticsRow> rows, ISet<long> expanded)
         {
             var text = new StringBuilder();
@@ -44,6 +47,8 @@ namespace Geurts.GameForge.Diagnostics
                 _info = filter.Info; _warning = filter.Warning; _error = filter.Error; _topics = filter.Topics.ToArray();
             }
             /// <summary>Checks whether the snapshot still belongs to the current visible scope without allocating per refresh.</summary>
+            /// <param name="preferences">Caller-supplied DiagnosticsPreferences input selecting the preferences for this operation.</param>
+            /// <returns>True when the requested condition or operation succeeds; otherwise false according to the owning operation&apos;s status.</returns>
             public bool Matches(DiagnosticsPreferences preferences)
             {
                 if (_audience != preferences.LastTab || _limit != preferences.LoadedHistoryLimit || _group != preferences.GroupConsecutiveRepeats) return false;

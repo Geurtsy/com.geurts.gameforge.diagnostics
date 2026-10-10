@@ -6,9 +6,12 @@ using UnityEditor;
 using UnityEngine;
 namespace Geurts.GameForge.Diagnostics.Editor
 {
+    /// <summary>Inspects the authored console and applies only explicitly reviewed Diagnostics presentation configuration.</summary>
     public static class DiagnosticsConsoleAuthoring
     {
         /// <summary>Returns a read-only explanation of the selected vendor console configuration.</summary>
+        /// <param name="console">Caller-supplied QuantumConsole input selecting the console for this operation.</param>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static string Configuration(QuantumConsole console)
         {
             if (!console) return "Assign the licensed Quantum Console instance from the retained bootstrap.";

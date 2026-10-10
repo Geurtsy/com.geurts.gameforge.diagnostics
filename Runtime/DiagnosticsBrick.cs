@@ -16,10 +16,11 @@ namespace Geurts.GameForge.Diagnostics
         private GameObject _owner;
         public string Id => PackageId;
         public string DisplayName => "Geurts Game Forge Diagnostics";
-        public string Version => "0.11.0";
+        public string Version => "0.11.1";
         public string[] Dependencies => new[] { BrickHost.GodId };
         public object Settings => _service?.Preferences;
         /// <summary>Acquires the optional capability and capture hooks; creates a persistent pump only in a running game.</summary>
+        /// <param name="context">Owning lifecycle or contextual evidence supplied by the caller; unrelated ownership is preserved.</param>
         public void Start(BrickContext context)
         {
             _service = new DiagnosticsService(context.Settings, DiagnosticsApplication.History);

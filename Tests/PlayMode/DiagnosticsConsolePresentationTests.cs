@@ -40,6 +40,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         private Dictionary<Image, Color> _nativeSurfaceColours;
 
         /// <summary>Loads only the host's licensed prefab; no vendor fixture is copied into the package.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnitySetUp]
         public IEnumerator SetUp()
         {
@@ -122,6 +123,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Multiple actual captured records allocate distinct owned virtual rows without changing display text.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest] public IEnumerator GeneratedVirtualRowsHaveDistinctNumericNames()
         {
             _service.Capture(new ForgeLogMessage("first naming record", FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Naming" }));
@@ -142,6 +144,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Releases only test-owned objects and its fresh temporary settings/history directory.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTearDown]
         public IEnumerator TearDown()
         {
@@ -164,6 +167,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Checks grouped controls drive real independent channel filters and allowed paused responses.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator GroupsChannelsAndActionsPreserveServiceBehavior()
         {
@@ -211,6 +215,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Checks real canvas geometry at ordinary, narrow, and fullscreen sizes without obscuring input.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator ResponsiveHeaderAndFullscreenKeepControlsReachable()
         {
@@ -247,6 +252,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Checks repeated detach from fullscreen restores QC's original content, geometry and native controls.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator DetachRestoresNativePresentationAcrossRepeatedAttachment()
         {
@@ -278,6 +284,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>The real uGUI slider supports pointer dragging and keyboard navigation without fading metric text or handles.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator MetricsTransparencySliderChangesOnlyBackgroundWithPointerAndKeyboard()
         {
@@ -330,6 +337,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Repeated ownership changes recreate one slider, retain saved transparency and release its old UI.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator TransparencySurvivesDetachAndReattachWithoutDuplicateControls()
         {
@@ -361,6 +369,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Uses TMP's actual pointer and keyboard paths to copy literal output and paste into the existing command input.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator TextSelectionCopiesLiteralOutputWithoutEditingOrExecutingCommands()
         {
@@ -459,6 +468,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>New capture and pause preserve a stable snapshot; only visible scope changes or allowed responses dismiss it.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator TextSelectionSnapshotTracksVisibleScopeWithoutFreezingCapture()
         {
@@ -502,6 +512,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Paging, close and teardown release selection ownership without duplicating input fields or retaining key overrides.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator TextSelectionPagingCloseAndDetachRestoreNativeOwnership()
         {
@@ -557,6 +568,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Rejects a TMP highlight mesh beyond its safe capacity with visible recovery guidance instead of truncated text.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator OversizedSelectionExplainsRecoveryAndRestoresHistory()
         {
@@ -581,6 +593,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Wrapping after a narrower window must recheck the highlight-mesh capacity before selection renders.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator NarrowingSelectedOutputRechecksRenderedLineCapacity()
         {

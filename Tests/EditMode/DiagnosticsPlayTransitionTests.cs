@@ -13,9 +13,14 @@ using Object = UnityEngine.Object;
 
 namespace Geurts.GameForge.Diagnostics.Tests
 {
+    /// <summary>Exercises Diagnostics Play Transition behavior with isolated inputs and owned fixture cleanup.</summary>
     public sealed class DiagnosticsPlayTransitionTests
     {
+        /// <summary>Asserts repeated Play With Domain Reload using isolated fixture state.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest] public IEnumerator RepeatedPlayWithDomainReload() => Run(false);
+        /// <summary>Asserts repeated Play Without Domain Reload using isolated fixture state.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest] public IEnumerator RepeatedPlayWithoutDomainReload() => Run(true);
         private static IEnumerator Run(bool disableReload)
         {
@@ -51,6 +56,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
         [Serializable] private sealed class SceneState { public SceneSetup[] Scenes; }
         /// <summary>Restores the test runner scene/override after successful or failed Play transitions.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTearDown] public IEnumerator RestoreFixture()
         {
             if (EditorApplication.isPlaying) yield return new ExitPlayMode();

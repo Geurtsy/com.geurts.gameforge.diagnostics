@@ -8,6 +8,7 @@ using Geurts.GameForge.God;
 
 namespace Geurts.GameForge.Diagnostics
 {
+    /// <summary>A detached set of sampled performance metrics with availability tracked independently from displayed values.</summary>
     public sealed class DiagnosticsPerformanceSnapshot
     {
         public double GpuPercent;
@@ -38,8 +39,11 @@ namespace Geurts.GameForge.Diagnostics
 #endif
         }
         /// <summary>Measures frames per real elapsed second on the main thread.</summary>
+        /// <param name="unscaledDeltaTime">Caller-supplied float input selecting the unscaled delta time for this operation.</param>
         public void Tick(float unscaledDeltaTime) { _frames++; _elapsed += unscaledDeltaTime; if (_elapsed >= .5f) { _fps = _frames / _elapsed; _frames = 0; _elapsed = 0; } }
         /// <summary>Formats only individually selected metrics, with truthful unavailable/stale labels.</summary>
+        /// <param name="p">Caller-supplied DiagnosticsPreferences input selecting the p for this operation.</param>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public string Format(DiagnosticsPreferences p)
         {
             var s = Snapshot; var text = new StringBuilder(); bool stale = s.Utc != default && (DateTime.UtcNow - s.Utc).TotalSeconds > 4;
@@ -130,6 +134,8 @@ namespace Geurts.GameForge.Diagnostics
             }
         }
         /// <summary>Removes process identity while preserving physical adapter/engine identity for utilization aggregation.</summary>
+        /// <param name="name">Caller-supplied string input selecting the name for this operation.</param>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static string EngineIdentity(string name)
         {
             if (name == null || !name.StartsWith("pid_", StringComparison.Ordinal)) return null;

@@ -28,6 +28,7 @@ namespace Geurts.GameForge.Diagnostics.Sample
             }
         }
         /// <summary>Registers domain-owned facts without running a health check or beginning a gameplay session.</summary>
+        /// <param name="context">Owning lifecycle or contextual evidence supplied by the caller; unrelated ownership is preserved.</param>
         public void Start(BrickContext context)
         {
             _current = this; ForgeLog.RegisterTopics("SampleGame", "Inventory");

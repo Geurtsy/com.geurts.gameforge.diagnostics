@@ -7,6 +7,7 @@ using UnityEngine;
 
 namespace Geurts.GameForge.Diagnostics
 {
+    /// <summary>A captured log record retaining its audience, severity, topic, timestamp and contextual evidence.</summary>
     [Serializable]
     public sealed class DiagnosticsRecord
     {
@@ -18,11 +19,13 @@ namespace Geurts.GameForge.Diagnostics
         public bool Response;
         [NonSerialized] public UnityEngine.Object Context;
     }
+    /// <summary>A presentation row grouping captured records while retaining their individual history identities.</summary>
     public sealed class DiagnosticsRow
     {
         public DiagnosticsRecord Record;
         public int Count = 1;
     }
+    /// <summary>Audience-specific severity, topic and search preferences used to select visible captured records.</summary>
     [Serializable]
     public sealed class DiagnosticsFilter
     {
@@ -30,6 +33,9 @@ namespace Geurts.GameForge.Diagnostics
         public bool Info;
         public bool Warning = true, Error = true;
         /// <summary>Classification is applied before overrides. Selected topics match with OR semantics.</summary>
+        /// <param name="record">Caller-supplied DiagnosticsRecord input selecting the record for this operation.</param>
+        /// <param name="tab">Caller-supplied FORGE_AUDIENCE input selecting the tab for this operation.</param>
+        /// <returns>True when the requested condition or operation succeeds; otherwise false according to the owning operation&apos;s status.</returns>
         public bool Allows(DiagnosticsRecord record, FORGE_AUDIENCE tab)
         {
             if (tab == FORGE_AUDIENCE.PLAYER && record.Audience != FORGE_AUDIENCE.PLAYER) return false;
@@ -39,6 +45,7 @@ namespace Geurts.GameForge.Diagnostics
             return false;
         }
     }
+    /// <summary>A named Diagnostics topic and its authored or assigned presentation colour.</summary>
     [Serializable]
     public sealed class DiagnosticsTopic
     {
@@ -46,8 +53,9 @@ namespace Geurts.GameForge.Diagnostics
         [ReadOnly] public Color Assigned;
         public Color Colour;
     }
+    /// <summary>Supplies the isolated diagnostics preferences validation workflow; it is not imported as ordinary package functionality.</summary>
     [Serializable]
-    public sealed class DiagnosticsPreferences
+    public sealed class DiagnosticsPreferences : IValidatedBrickSettings
     {
         [ForgeSection("Console"), BoxGroup("Console/Values", false), Tooltip("The Player tab only shows explicitly player-classified records.")]
         public FORGE_AUDIENCE LastTab;
@@ -67,6 +75,13 @@ namespace Geurts.GameForge.Diagnostics
         public float OverlayBackgroundTransparency = 12;
         [ForgeSection("Compatibility"), BoxGroup("Compatibility/Values", false), Tooltip("Retained from Diagnostics 0.2.0.")] public string TestMessage = "Hello from Geurts Game Forge Diagnostics";
         public DiagnosticsFilter Filter => LastTab == FORGE_AUDIENCE.PLAYER ? Player : Developer;
+        /// <summary>Rejects unsupported saved values before the shared store permits configuration use or persistence.</summary>
+        /// <returns>The first blocking preference finding, or null when all saved values are supported.</returns>
+        public string ValidateSettings()
+        {
+            foreach (var issue in DiagnosticsPreferenceRules.Issues(this)) if (!issue.Warning) return issue.Field + ": " + issue.Message;
+            return null;
+        }
         /// <summary>Restores missing collections without deleting existing settings.</summary>
         public void Validate()
         {

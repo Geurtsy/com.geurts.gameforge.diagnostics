@@ -46,6 +46,7 @@ namespace Geurts.GameForge.Diagnostics
             _writer = new BinaryWriter(_stream, Encoding.UTF8, true); _reader = new BinaryReader(_stream, Encoding.UTF8, true);
         }
         /// <summary>Retains every original occurrence, including repetitions hidden by presentation grouping.</summary>
+        /// <param name="record">Caller-supplied DiagnosticsRecord input selecting the record for this operation.</param>
         public void Append(DiagnosticsRecord record)
         {
             _stream.Position = _stream.Length;
@@ -58,6 +59,13 @@ namespace Geurts.GameForge.Diagnostics
             Count++;
         }
         /// <summary>Reads a bounded page of matching records before an exclusive sequence, scanning disk blocks newest first.</summary>
+        /// <param name="filter">Caller-supplied DiagnosticsFilter input selecting the filter for this operation.</param>
+        /// <param name="tab">Caller-supplied Geurts.GameForge.God.FORGE_AUDIENCE input selecting the tab for this operation.</param>
+        /// <param name="limit">Caller-supplied int input selecting the limit for this operation.</param>
+        /// <param name="before">Caller-supplied long input selecting the before for this operation.</param>
+        /// <param name="pausedAt">Caller-supplied long input selecting the paused at for this operation.</param>
+        /// <param name="group">Caller-supplied bool input selecting the group for this operation.</param>
+        /// <returns>The List&lt;DiagnosticsRow&gt; result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public List<DiagnosticsRow> Read(DiagnosticsFilter filter, Geurts.GameForge.God.FORGE_AUDIENCE tab, int limit, long before = long.MaxValue, long pausedAt = long.MaxValue, bool group = false)
         {
             _writer.Flush();

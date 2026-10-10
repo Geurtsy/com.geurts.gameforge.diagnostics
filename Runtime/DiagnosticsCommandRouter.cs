@@ -19,6 +19,8 @@ namespace Geurts.GameForge.Diagnostics
         [ThreadStatic] private static QuantumSerializer _serializer;
         public int Priority => int.MaxValue;
         /// <summary>Wraps only the outer invocation. The original command still passes through QC macro expansion, policy checking, parsing and execution.</summary>
+        /// <param name="text">Caller-supplied string input selecting the text for this operation.</param>
+        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public string Process(string text)
         {
             var service = DiagnosticsService.Current;
@@ -50,6 +52,8 @@ namespace Geurts.GameForge.Diagnostics
             finally { _depth--; }
         }
         /// <summary>Programmatic adapter for code that needs a return value; still runs QC parsing and policy enforcement, and leaves response presentation to its caller.</summary>
+        /// <param name="command">Caller-supplied string input selecting the command for this operation.</param>
+        /// <returns>The object result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static object InvokeForResult(string command)
         { try { _depth++; return QuantumConsoleProcessor.InvokeCommand(command); } finally { _depth--; } }
     }
@@ -60,8 +64,15 @@ namespace Geurts.GameForge.Diagnostics
         private readonly Regex _expression = new Regex(@"^{.+}\??$");
         public int Precedence => int.MinValue;
         /// <summary>Recognizes exactly QC's expression-body grammar while Diagnostics is active.</summary>
+        /// <param name="value">The string value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <param name="type">Caller-supplied Type input selecting the type for this operation.</param>
+        /// <returns>True when the requested condition or operation succeeds; otherwise false according to the owning operation&apos;s status.</returns>
         public bool Match(string value, Type type) => DiagnosticsService.Current != null && _expression.IsMatch(value);
         /// <summary>Requires separate command invocations so argument evaluation cannot change policy between checking and mutation.</summary>
+        /// <param name="value">The string value checked or used by this operation; invalid inputs follow the owner&apos;s reported failure contract.</param>
+        /// <param name="type">Caller-supplied Type input selecting the type for this operation.</param>
+        /// <param name="recursiveParser">Caller-supplied Func&lt;string, Type, object&gt; input selecting the recursive parser for this operation.</param>
+        /// <returns>The object result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public object Parse(string value, Type type, Func<string, Type, object> recursiveParser) => throw new InvalidOperationException("Nested command expressions are not supported by this policy adapter. Run each classified command separately.");
     }
 }

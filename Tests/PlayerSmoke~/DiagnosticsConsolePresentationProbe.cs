@@ -42,8 +42,7 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         string[] args = Environment.GetCommandLineArgs();
         int index = Array.IndexOf(args, "-ggfConsoleEvidence");
         if (index < 0 || index + 1 >= args.Length) return;
-        var owner = new GameObject("Console presentation acceptance probe").AddComponent<DiagnosticsConsolePresentationProbe>();
-        DontDestroyOnLoad(owner.gameObject);
+        var owner = ForgeBootstrap.CreateRuntimeHost("DBG_Diagnostics_ConsolePresentationProbe").AddComponent<DiagnosticsConsolePresentationProbe>();
         owner._evidence = Path.GetFullPath(args[index + 1]);
         Directory.CreateDirectory(Path.GetDirectoryName(owner._evidence));
         owner._report.unity = Application.unityVersion;
@@ -538,6 +537,7 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         _report.completedUtc = DateTime.UtcNow.ToString("O");
         _report.screenWidth = Screen.width; _report.screenHeight = Screen.height;
         File.WriteAllText(_evidence, JsonUtility.ToJson(_report, true));
+        Destroy(gameObject);
         if (!_report.heldForReview) Application.Quit(error == null ? 0 : 1);
     }
     private readonly struct Geometry

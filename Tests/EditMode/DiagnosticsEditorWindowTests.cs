@@ -12,8 +12,11 @@ using UnityEngine.TestTools;
 
 namespace Geurts.GameForge.Diagnostics.Tests
 {
+    /// <summary>Exercises Diagnostics Editor Window behavior with isolated inputs and owned fixture cleanup.</summary>
     public sealed class DiagnosticsEditorWindowTests
     {
+        /// <summary>Asserts real Odin Window Draws All Sections At Narrow Width using isolated fixture state.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest] public IEnumerator RealOdinWindowDrawsAllSectionsAtNarrowWidth()
         {
             BrickHost.Initialize(); Assert.That(DiagnosticsService.Current, Is.Not.Null);

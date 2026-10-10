@@ -14,12 +14,14 @@ using Object = UnityEngine.Object;
 
 namespace Geurts.GameForge.Diagnostics.Tests
 {
+    /// <summary>Exercises Diagnostics Authoring behavior with isolated inputs and owned fixture cleanup.</summary>
     public sealed class DiagnosticsAuthoringTests
     {
         private string _directory;
         private DiagnosticsHistory _history;
         private DiagnosticsService _service;
         private DiagnosticsWindow _window;
+        /// <summary>Creates isolated fixture inputs and captures state needed for restoration after this test.</summary>
         [SetUp] public void Setup()
         {
             BrickHost.Shutdown();
@@ -29,6 +31,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             _window = ScriptableObject.CreateInstance<DiagnosticsWindow>();
             typeof(DiagnosticsWindow).GetMethod("BindService", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_window, new object[] { _service });
         }
+        /// <summary>Restores retained fixture state and removes only resources created by this test.</summary>
         [TearDown] public void Cleanup()
         {
             if (_window) Object.DestroyImmediate(_window);
@@ -38,6 +41,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
         private ForgeAuthoringValidation Cache => (ForgeAuthoringValidation)typeof(DiagnosticsWindow).GetField("_authoring", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(_window);
         private GUIContent Summary(int index) => (GUIContent)typeof(DiagnosticsWindow).GetMethod("TabSummary", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_window, new object[] { index });
+        /// <summary>Asserts shared Preference Rules Collect Hidden Issues Without Normalization Or Logging using isolated fixture state.</summary>
         [Test] public void SharedPreferenceRulesCollectHiddenIssuesWithoutNormalizationOrLogging()
         {
             var preferences = new DiagnosticsPreferences { LastTab = (FORGE_AUDIENCE)99, LoadedHistoryLimit = 0, OverlayPosition = new Vector2(float.NaN, 0), OverlaySize = Vector2.zero, OverlayBackgroundTransparency = -5 };
@@ -53,6 +57,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             }
             LogAssert.NoUnexpectedReceived();
         }
+        /// <summary>Asserts inactive Tabs Report Actual Preference And Health Evidence Before Opening using isolated fixture state.</summary>
         [Test] public void InactiveTabsReportActualPreferenceAndHealthEvidenceBeforeOpening()
         {
             Assert.That(Summary(2).text, Does.Contain("Not checked")); Assert.That(_service.CheckResults, Is.Empty);
@@ -69,6 +74,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             _service.Session.End(); Assert.That(Summary(4).text, Does.Contain("Not checked"));
             LogAssert.NoUnexpectedReceived();
         }
+        /// <summary>Asserts actual Preference Save Invalidates Window And Registry While Log Capture Does Not using isolated fixture state.</summary>
         [Test] public void ActualPreferenceSaveInvalidatesWindowAndRegistryWhileLogCaptureDoesNot()
         {
             var provider = typeof(DiagnosticsWindow).Assembly.GetType("Geurts.GameForge.Diagnostics.Editor.DiagnosticsSettingsValidation");
@@ -87,11 +93,13 @@ namespace Geurts.GameForge.Diagnostics.Tests
             }
             finally { ForgeSettingsValidationRegistry.Changed -= changed; }
         }
+        /// <summary>Asserts closing Window Disposes Its Preference Cache And Owned Callbacks using isolated fixture state.</summary>
         [Test] public void ClosingWindowDisposesItsPreferenceCacheAndOwnedCallbacks()
         {
             var cache = Cache; cache.Refresh(); Object.DestroyImmediate(_window); _window = null;
             _service.Save(); Assert.Throws<ObjectDisposedException>(() => cache.Refresh()); LogAssert.NoUnexpectedReceived();
         }
+        /// <summary>Asserts reload And Quit Release Prevents Late Native Draw From Recreating An Odin Tree using isolated fixture state.</summary>
         [Test] public void ReloadAndQuitReleasePreventsLateNativeDrawFromRecreatingAnOdinTree()
         {
             var cache = Cache; cache.Refresh();
@@ -104,6 +112,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             _service.Save(); LogAssert.NoUnexpectedReceived();
         }
 #pragma warning disable CS0618
+        /// <summary>Asserts retained Legacy Asset Is Read Only And Explicit Reset Supports Undo using isolated fixture state.</summary>
         [Test] public void RetainedLegacyAssetIsReadOnlyAndExplicitResetSupportsUndo()
         {
             var asset = ScriptableObject.CreateInstance<GeurtsDiagnosticsSettings>();
@@ -121,6 +130,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             finally { Undo.ClearUndo(asset); Object.DestroyImmediate(asset); }
         }
 #pragma warning restore CS0618
+        /// <summary>Asserts native Multi Object Console Inspector Keeps Actual Reference Context And Undo using isolated fixture state.</summary>
         [Test] public void NativeMultiObjectConsoleInspectorKeepsActualReferenceContextAndUndo()
         {
             var first = new GameObject("CTRL_Diagnostics_First", typeof(RectTransform)); var second = new GameObject("CTRL_Diagnostics_Second", typeof(RectTransform)); UnityEditor.Editor inspector = null;

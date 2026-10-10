@@ -13,6 +13,7 @@ using UnityEngine.TestTools;
 
 namespace Geurts.GameForge.Diagnostics.Tests
 {
+    /// <summary>Exercises Diagnostics Editor Selection behavior with isolated inputs and owned fixture cleanup.</summary>
     public sealed class DiagnosticsEditorSelectionTests
     {
         private string _directory;
@@ -84,6 +85,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Leaving the selected page or changing its audience/filter rules drops the old snapshot.</summary>
+        /// <param name="change">Caller-supplied string input selecting the change for this operation.</param>
         [TestCase("channel")]
         [TestCase("topics")]
         [TestCase("severity")]
@@ -111,6 +113,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Allowed command responses reveal the latest logs without changing the independent pause state.</summary>
+        /// <param name="channel">Caller-supplied FORGE_AUDIENCE input selecting the channel for this operation.</param>
+        /// <param name="audience">Caller-supplied FORGE_AUDIENCE input selecting the audience for this operation.</param>
         [TestCase(FORGE_AUDIENCE.PLAYER, FORGE_AUDIENCE.PLAYER)]
         [TestCase(FORGE_AUDIENCE.DEVELOPER, FORGE_AUDIENCE.PLAYER)]
         [TestCase(FORGE_AUDIENCE.DEVELOPER, FORGE_AUDIENCE.DEVELOPER)]
@@ -144,6 +148,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>Leaving selection removes its response listener, including after the window changes service.</summary>
+        /// <param name="serviceChanged">Caller-supplied bool input selecting the service changed for this operation.</param>
         [TestCase(false)]
         [TestCase(true)]
         public void ExitedSelectionDoesNotHandleLaterResponses(bool serviceChanged)
@@ -159,6 +164,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
         }
 
         /// <summary>The real Editor read-only text control copies the complete snapshot and rejects paste without losing selection to live updates.</summary>
+        /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest]
         public IEnumerator RealSelectableSnapshotCopiesAndRemainsReadOnly()
         {

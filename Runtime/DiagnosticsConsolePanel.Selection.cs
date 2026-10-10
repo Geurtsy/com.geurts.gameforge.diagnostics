@@ -50,7 +50,7 @@ namespace Geurts.GameForge.Diagnostics
             _selectionRoot.gameObject.SetActive(false);
             _selectionRoot.anchorMin = Vector2.zero; _selectionRoot.anchorMax = Vector2.one;
             _selectionRoot.offsetMin = Vector2.zero; _selectionRoot.offsetMax = Vector2.zero;
-            Background(_selectionRoot, Panel);
+            Background(_selectionRoot, _panel);
             var viewport = Rect("Selection viewport", _selectionRoot);
             viewport.anchorMin = Vector2.zero; viewport.anchorMax = Vector2.one;
             viewport.offsetMin = new Vector2(8, 4); viewport.offsetMax = new Vector2(-24, -4);
@@ -64,17 +64,17 @@ namespace Geurts.GameForge.Diagnostics
             _selectionInput.lineType = TMP_InputField.LineType.MultiLineNewline;
             _selectionInput.characterLimit = 0; _selectionInput.lineLimit = 0;
             _selectionInput.onFocusSelectAll = false; _selectionInput.resetOnDeActivation = false;
-            _selectionInput.selectionColor = new Color(Accent.r, Accent.g, Accent.b, .35f);
-            _selectionInput.customCaretColor = true; _selectionInput.caretColor = Accent;
+            _selectionInput.selectionColor = new Color(_accent.r, _accent.g, _accent.b, .35f);
+            _selectionInput.customCaretColor = true; _selectionInput.caretColor = _accent;
             _selectionInput.scrollSensitivity = 8;
             _selectionRoot.gameObject.AddComponent<DiagnosticsSelectionFocus>().Configure(_console);
 
             var bar = Rect("Selection scrollbar", _selectionRoot);
             bar.anchorMin = new Vector2(1, 0); bar.anchorMax = Vector2.one;
             bar.offsetMin = new Vector2(-18, 2); bar.offsetMax = new Vector2(-2, -2);
-            Background(bar, Surface);
+            Background(bar, _surface);
             var handle = Rect("Handle", bar); handle.anchorMin = Vector2.zero; handle.anchorMax = Vector2.one; handle.offsetMin = handle.offsetMax = Vector2.zero;
-            var graphic = Background(handle, Muted);
+            var graphic = Background(handle, _muted);
             var scrollbar = bar.gameObject.AddComponent<Scrollbar>(); scrollbar.handleRect = handle;
             scrollbar.targetGraphic = graphic; scrollbar.direction = Scrollbar.Direction.TopToBottom;
             // Pointer scrolling must preserve TMP keyboard focus and the user's selected range.
