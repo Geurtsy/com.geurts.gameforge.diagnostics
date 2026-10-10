@@ -1,0 +1,68 @@
+{
+  "kind": "play",
+  "unityVersion": "6000.6.3f1",
+  "testedCandidateCommit": "adfe0dde30c52ac129cb45952634c97afbdfd343",
+  "startUtc": "2026-10-10 23:11:31Z",
+  "endUtc": "2026-10-10 23:12:04Z",
+  "wholeRunResultSha256": "51c75958fb584c3d7f641e9a7f283a4da2041578b270d74c29180b98f75c365a",
+  "passed": 11,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.DetachRestoresNativePresentationAcrossRepeatedAttachment",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.GeneratedVirtualRowsHaveDistinctNumericNames",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.GroupsChannelsAndActionsPreserveServiceBehavior",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.MetricsTransparencySliderChangesOnlyBackgroundWithPointerAndKeyboard",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.NarrowingSelectedOutputRechecksRenderedLineCapacity",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.OversizedSelectionExplainsRecoveryAndRestoresHistory",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ResponsiveHeaderAndFullscreenKeepControlsReachable",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.TextSelectionCopiesLiteralOutputWithoutEditingOrExecutingCommands",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.TextSelectionPagingCloseAndDetachRestoreNativeOwnership",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.TextSelectionSnapshotTracksVisibleScopeWithoutFreezingCapture",
+      "result": "Passed",
+      "reason": null
+    },
+    {
+      "name": "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.TransparencySurvivesDetachAndReattachWithoutDuplicateControls",
+      "result": "Passed",
+      "reason": null
+    }
+  ]
+}
