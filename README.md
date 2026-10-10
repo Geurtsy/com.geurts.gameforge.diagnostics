@@ -14,7 +14,7 @@ The Editor window and current/migration inspectors use boxed collapsible section
 
 Owner windows dispose their caches and Odin property trees on close, reload and quit, and avoid recreating resources during late drawing. See [Authoring Validation](Documentation~/AuthoringValidation.md) for scoped evidence and remaining native appearance/physical acceptance.
 
-New Diagnostics windows prefer 1000 × 760, reduced to fit the main Unity Editor where space permits, subject to the existing 480 × 440 minimum. An already-open window keeps its size and docking; windows remain resizable.
+New Diagnostics windows prefer 1000 Ã— 760, reduced to fit the main Unity Editor where space permits, subject to the existing 480 Ã— 440 minimum. An already-open window keeps its size and docking; windows remain resizable.
 
 Both consoles offer **Select text** in Logs. It holds a read-only snapshot of the current loaded page so you can drag across records, use Shift with navigation keys, or press Ctrl+A then Ctrl+C. Literal markup and expanded details are copied as plain text. Capture continues while you select. **Exit selection** returns to normal history without changing Pause logs; changing channel, filters, page or view also ends selection. Use Ctrl+V in the runtime command field or another editable field. Pasting never changes stored output or executes a command by itself. Runtime pages exceeding 12,000 rendered lines show an explanation instead of a partial selection; lower the History loaded limit or collapse expanded details and try again.
 
@@ -22,7 +22,7 @@ Diagnostics runtime hosts now belong to the ordinary retained bootstrap scene. T
 
 ## Start here
 
-Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God from `https://github.com/Geurtsy/com.geurts.gameforge.god.git#v0.34.0`, followed by Diagnostics from `https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#v0.11.1`. Use the authoritative catalogue's immutable source when selecting a specific release. Enable Diagnostics in **Tools → Geurts Game Forge → Game Forge God**. Acquire compatible Commandments through God, complete the separate Build Forge bootstrap, then open **Tools > Geurts Game Forge > Diagnostics Console Setup**. Import missing TMP resources with its separate explicit prerequisite action, then review implantation into saved SCN_BigBang. The passive Companion adapter is optional. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools → Geurts Game Forge → Diagnostics** opens the Odin window.
+Import the licensed tools, then use Unity Package Manager's **Install package from git URL** to install God first, then Diagnostics, using each current compatible release's immutable Git source from the [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). God minimum requirements remain explicit in the release context. Enable Diagnostics in **Tools â†’ Geurts Game Forge â†’ Game Forge God**. Acquire compatible Commandments through God, complete the separate Build Forge bootstrap, then open **Tools > Geurts Game Forge > Diagnostics Console Setup**. Import missing TMP resources with its separate explicit prerequisite action, then review implantation into saved SCN_BigBang. The passive Companion adapter is optional. Play from BigBang and press tilde/backquote. The console is available in release players. **Tools â†’ Geurts Game Forge â†’ Diagnostics** opens the Odin window.
 
 Read the [Setup guide](Documentation~/GeurtsDiagnostics_SetupGuide.md) and [Command reference](Documentation~/GeurtsDiagnostics_CommandReference.md). Generic integration contracts belong to the authoritative documentation repository's manifest-selected Diagnostics Technique.
 
@@ -74,3 +74,5 @@ Use the standalone Diagnostics Console Setup window for scene implantation, reso
 }
 ```
 <!-- GEURTS-RELEASE-CONTEXT:END -->
+
+Use [practical game integration](Documentation~/GameIntegration.md) for setup, use, failure handling and cleanup.
