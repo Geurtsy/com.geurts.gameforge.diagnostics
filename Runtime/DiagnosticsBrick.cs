@@ -8,8 +8,12 @@ namespace Geurts.GameForge.Diagnostics
 {
     /// <summary>The sole entry point is God's brick lifecycle. No independent auto-start manager exists.</summary>
     [Brick, Preserve]
-    public sealed class DiagnosticsBrick : IBrick, IBrickSettingsEditor
+    public sealed class DiagnosticsBrick : IBrick, IBrickSettingsEditor, IBrickSettingsValidation
     {
+        /// <summary>Checks supported saved configuration while disabled or running, without starting services or repairing stored values.</summary>
+        /// <param name="json">The complete object payload from this owner's settings envelope.</param>
+        public void ValidateSettingsJson(string json) => BrickSettingsStore.ValidateJson<DiagnosticsPreferences>(json);
+
         public const string PackageId = "com.geurts.gameforge.diagnostics";
         private DiagnosticsService _service;
         private DiagnosticsRuntime _runner;
