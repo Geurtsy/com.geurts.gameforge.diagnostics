@@ -53,7 +53,7 @@ namespace Geurts.GameForge.Diagnostics
         [ReadOnly] public Color Assigned;
         public Color Colour;
     }
-    /// <summary>Supplies the isolated diagnostics preferences validation workflow; it is not imported as ordinary package functionality.</summary>
+    /// <summary>Per-module console audience, history, filter, topic and performance-overlay preferences, validated before use or persistence.</summary>
     [Serializable]
     public sealed class DiagnosticsPreferences : IValidatedBrickSettings
     {
