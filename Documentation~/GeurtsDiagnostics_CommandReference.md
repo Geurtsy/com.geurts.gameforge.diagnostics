@@ -35,9 +35,9 @@ New commands need real QC [Command] and God [ForgeCommand] metadata. Unclassifie
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.1",
+  "packageVersion": "0.11.2",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.38.2"
+    "com.geurts.gameforge.god": "0.38.3"
   }
 }
 ```

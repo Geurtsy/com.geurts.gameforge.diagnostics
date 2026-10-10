@@ -1,14 +1,14 @@
 # Changelog
+## 0.11.2 — 2026-10-11
+
+- Validate saved preference admission and keep the opt-in presentation probe in the retained ordinary bootstrap scene.
+- Complete missing public API contracts, serialized field guidance and safe internal naming conventions.
+
+
 ## 0.11.1
 
 - Route current installation selection through the Commandments catalogue; retain dependency minimums.
 - Add practical integration setup, lifecycle, failures and cleanup with release-matched source/validation.
-
-
-## 0.11.1 — 2026-10-11
-
-- Validate saved preference admission and keep the opt-in presentation probe in the retained ordinary bootstrap scene.
-- Complete missing public API contracts, serialized field guidance and safe internal naming conventions.
 
 
 ## 0.11.0 - 2026-10-07
