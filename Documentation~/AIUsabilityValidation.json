@@ -2,22 +2,25 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
   "packageVersion": "0.11.2",
-  "sourceFingerprint": "de69af311b792c4c0fbf6873041c9703c70c51ef87a1969ef405654fd4b9f2b1",
-  "testedCandidateCommit": "adfe0dde30c52ac129cb45952634c97afbdfd343",
+  "sourceFingerprint": "08204383390b742965133a18496a8cbcc5d7313d13e13ee33d73a0439a25488e",
+  "testedCandidateCommit": "9ced9523e100379ca38eea811161192cf878c0a3",
   "unityVersion": "6000.6.3f1",
-  "recordedUtc": "2026-10-10T23:14:12.382771+00:00",
-  "publicationReady": false,
-  "passed": 90,
+  "recordedUtc": "2026-10-11T00:24:28.605804+00:00",
+  "publicationReady": true,
+  "passed": 170,
   "failed": 0,
   "skipped": 0,
-  "examplesCompiled": false,
+  "examplesCompiled": true,
   "exampleSource": "Tools~/Examples/AutomationExample.cs",
   "commandmentsBaseline": {
-    "version": "0.59.0",
-    "commit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
-    "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git"
+    "version": "0.59.1",
+    "commit": "1501f4644f1d750c7dd8ce7422163de648ee4d7d",
+    "repository": "https://github.com/Geurtsy/GeurtsGameForge_Commandments.git",
+    "originalAuditVersion": "0.59.0",
+    "originalAuditCommit": "1efe5e03eb6b70a1188d9d999678dc6fb38b483a",
+    "changeReview": "Reviewed the complete upstream delta. Brick Contract 1.22.1 adds catalogue-only installation routing and release-matched practical recipes. Published upstream recipes and executable tests were preserved, declared, compiled and re-exercised in this combined delivery; the original seventeen findings and corrections remain applicable. Other selected subject rules are unchanged."
   },
-  "scope": "Pending fresh validation after preserving upstream integration recipes and selecting unoccupied releases.",
+  "scope": "Demonstrated compliance corrections only; source-matched Editor/Play checks and separately scoped native evidence. Counts are actual successful executions across the named runs, including repeated independent/bootstrap checks.",
   "findings": [
     {
       "id": "GF-R3-006",
@@ -97,10 +100,10 @@
   "runs": [
     {
       "kind": "full",
-      "passed": 79,
+      "passed": 80,
       "failed": 0,
       "skipped": 0,
-      "wholeRunResultSha256": "1bcc013974f88ebbe44fb29ed39a1a4baa06965e0ff39a02acef115ef4ebecbd",
+      "wholeRunResultSha256": "b93de884c9d244b97b39ff0dfea134ef7cb3b1b168ca7910d8f7ff8bcebeba69",
       "resultFile": "Documentation~/Validation/Compliance17/fullResults.json"
     },
     {
@@ -108,8 +111,16 @@
       "passed": 11,
       "failed": 0,
       "skipped": 0,
-      "wholeRunResultSha256": "51c75958fb584c3d7f641e9a7f283a4da2041578b270d74c29180b98f75c365a",
+      "wholeRunResultSha256": "b77755ed19e3954b164d4812048ab520be30e1ef288a9e0e6e58c6126aa5fab9",
       "resultFile": "Documentation~/Validation/Compliance17/playResults.json"
+    },
+    {
+      "kind": "focus",
+      "passed": 79,
+      "failed": 0,
+      "skipped": 0,
+      "wholeRunResultSha256": "3a74641d2e9ba263f056d53f10d6b96a9e7a62d4736a6557bc4d2e4f24715dce",
+      "resultFile": "Documentation~/Validation/Compliance17/focusResults.json"
     }
   ],
   "conditionalChecks": [],
@@ -122,7 +133,25 @@
   ],
   "historicalEvidence": "Earlier evidence remains under Documentation~/History and is not used as validation for this release.",
   "bigBangDependencyExempt": false,
+  "exampleSources": [
+    "Tools~/Examples/AutomationExample.cs",
+    "Tools~/Examples/GameIntegrationRecipe.cs"
+  ],
+  "integrationRecipes": [
+    {
+      "source": "Tools~/Examples/GameIntegrationRecipe.cs",
+      "testSource": "Tools~/Examples/GameIntegrationRecipeTests.cs",
+      "compiled": true,
+      "failed": 0,
+      "skipped": 0,
+      "passedTests": [
+        "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
+      ],
+      "testedCandidateCommit": "9ced9523e100379ca38eea811161192cf878c0a3",
+      "scope": "Copied declared source and tests exactly into the isolated real-dependency Editor fixture; complete declared workflows passed. Native, interactive and device limits remain separate."
+    }
+  ],
   "windowsPlayerValidation": "Documentation~/Validation/Compliance17/WindowsPlayers.json",
-  "ordinalSourceTreeSha256": "2de5c4a7129dd5613add5b86deda4c46d74e18b749ee3cea30e2c0d443885bf3",
+  "ordinalSourceTreeSha256": "7228fae51acc00c2548d0c35af45985dd5ca1ff123840c2d39c3c8fe191b4ecd",
   "sourceFingerprintAlgorithm": "The owning Validate-Release.ps1 algorithm; independent ordinal source hashes additionally match the Git-resolved fixture byte for byte after newline normalization."
 }
