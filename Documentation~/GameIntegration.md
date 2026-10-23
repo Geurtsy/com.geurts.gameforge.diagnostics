@@ -57,7 +57,7 @@ The paired [recipe test](../Tools~/Examples/GameIntegrationRecipeTests.cs) is im
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.2",
+  "packageVersion": "0.11.3",
   "dependencies": {
     "com.geurts.gameforge.god": "0.38.3"
   }

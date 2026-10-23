@@ -1,4 +1,8 @@
 # Changelog
+
+## 0.11.3 - 2026-10-23
+
+- Add concise task-based reading routes and preserve current installation, consent and compatibility boundaries.
 ## 0.11.2 — 2026-10-11
 
 - Validate saved preference admission and keep the opt-in presentation probe in the retained ordinary bootstrap scene.

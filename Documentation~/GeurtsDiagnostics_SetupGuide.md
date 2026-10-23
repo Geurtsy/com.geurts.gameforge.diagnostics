@@ -1,4 +1,4 @@
-# Diagnostics 0.11.2 setup
+# Diagnostics 0.11.3 setup
 
 Use Unity 6000.6.3f1 with licensed Odin Inspector and Quantum Console imported. Historical isolated validation used Odin4.0.2.4 and QC2.6.7; older Unity6000.3 results are historical evidence. In Unity Package Manager, use **Install package from git URL** to install God first and Diagnostics second, selecting their compatible immutable sources from the [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). Diagnostics requires God 0.38.3 or newer; historical naming validation used God 0.33.3; use the authoritative catalogue's immutable sources for specific releases. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions. See [Authoring Validation](AuthoringValidation.md) for exact checks and limitations.
 
@@ -38,7 +38,7 @@ For example, complete God bootstrap, acquire compatible Commandments, then impor
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.2",
+  "packageVersion": "0.11.3",
   "dependencies": {
     "com.geurts.gameforge.god": "0.38.3"
   }
