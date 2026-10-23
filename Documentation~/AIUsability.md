@@ -15,6 +15,7 @@ After the current Commandments entry and manifest, select the row matching the t
 | Configure capture and optional console | [Read this section](GeurtsDiagnostics_SetupGuide.md) |
 | Connect game diagnostics | [Read this section](GameIntegration.md) |
 | Use existing commands | [Read this section](GeurtsDiagnostics_CommandReference.md) |
+| Validate this owner (maintainers) | [Release gate](../Tools~/Validate-Release.ps1) and [recorded evidence](AIUsabilityValidation.json) |
 
 ## Supported operations
 
