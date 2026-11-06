@@ -1,7 +1,6 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using System.IO;
-using System.Threading.Tasks;
 using Geurts.GameForge.God;
 using NUnit.Framework;
 using UnityEditor;
@@ -15,30 +14,61 @@ namespace Geurts.GameForge.Diagnostics.Editor.Tests
     /// <summary>Explicit disposable-project authoring and strict Windows builds for the foreground release; never runs in a live game.</summary>
     public static class ConsoleForegroundBuild
     {
-        /// <summary>Imports native TMP resources and creates only the disposable bootstrap/content scenes and real console.</summary>
-        public static async void Prepare()
-        {
-            try { await PrepareAsync(); if (Application.isBatchMode) EditorApplication.Exit(0); }
-            catch (Exception error) { Debug.LogException(error); if (Application.isBatchMode) EditorApplication.Exit(1); }
-        }
+        private static double _importDeadline;
 
-        /// <summary>Waits for Unity's asynchronous package importer before authoring the explicitly disposable scenes.</summary>
-        /// <returns>The preparation task; failure never reports a completed fixture.</returns>
-        private static async Task PrepareAsync()
+        /// <summary>Imports native TMP resources and completes disposable scene preparation through the actual importer callback.</summary>
+        public static void Prepare()
         {
-            Guard();
-            // TMP can return an unsaved default instance before its resources are actually installed.
-            if (AssetDatabase.FindAssets("t:TMP_Settings").Length == 0)
+            try
             {
+                Guard();
+                if (AssetDatabase.FindAssets("t:TMP_Settings").Length > 0) { FinishPreparation(); return; }
                 string package = Path.Combine(UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(TMPro.TMP_Settings).Assembly).resolvedPath,
                     "Package Resources/TMP Essential Resources.unitypackage");
                 if (!File.Exists(package)) throw new FileNotFoundException("TMP Essential Resources archive is missing.", package);
+                _importDeadline = EditorApplication.timeSinceStartup + 120;
+                AssetDatabase.importPackageCompleted += Imported;
+                AssetDatabase.importPackageFailed += ImportFailed;
+                AssetDatabase.importPackageCancelled += ImportCancelled;
+                EditorApplication.update += ImportTimeout;
                 AssetDatabase.ImportPackage(package, false);
-                double deadline = EditorApplication.timeSinceStartup + 120;
-                while (AssetDatabase.FindAssets("t:TMP_Settings").Length == 0 && EditorApplication.timeSinceStartup < deadline) await Task.Delay(100);
-                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             }
-            if (AssetDatabase.FindAssets("t:TMP_Settings").Length == 0) throw new InvalidOperationException("TMP resource import has not completed; rerun preparation after import finishes.");
+            catch (Exception error) { Finish(error); }
+        }
+
+        /// <summary>Continues only after Unity reports the real resource import completed.</summary>
+        /// <param name="packageName">The native importer's completed package name.</param>
+        private static void Imported(string packageName) { FinishPreparation(); }
+        /// <summary>Reports native import failure without authoring a partial scene fixture.</summary>
+        /// <param name="packageName">The failed package name.</param>
+        /// <param name="message">Unity's actual failure detail.</param>
+        private static void ImportFailed(string packageName, string message) { Finish(new InvalidOperationException(packageName + ": " + message)); }
+        /// <summary>Reports cancellation without claiming the fixture was prepared.</summary>
+        /// <param name="packageName">The cancelled package name.</param>
+        private static void ImportCancelled(string packageName) { Finish(new OperationCanceledException(packageName)); }
+        /// <summary>Bounds the otherwise asynchronous native-import wait; no callback survives completion.</summary>
+        private static void ImportTimeout() { if (EditorApplication.timeSinceStartup >= _importDeadline) Finish(new TimeoutException("TMP resource import did not finish.")); }
+        /// <summary>Authors the fixture after resource readiness and completes the explicitly launched batch process.</summary>
+        private static void FinishPreparation()
+        {
+            try { PrepareScenes(); Finish(null); }
+            catch (Exception error) { Finish(error); }
+        }
+        /// <summary>Releases native callbacks and records the batch outcome without taking over a foreground Editor.</summary>
+        /// <param name="error">The actual failure, or null for completed preparation.</param>
+        private static void Finish(Exception error)
+        {
+            AssetDatabase.importPackageCompleted -= Imported; AssetDatabase.importPackageFailed -= ImportFailed;
+            AssetDatabase.importPackageCancelled -= ImportCancelled; EditorApplication.update -= ImportTimeout;
+            if (error != null) Debug.LogException(error);
+            if (Application.isBatchMode) EditorApplication.Exit(error == null ? 0 : 1);
+        }
+
+        /// <summary>Creates only explicitly disposable scenes after actual imported TMP settings exist.</summary>
+        private static void PrepareScenes()
+        {
+            Guard();
+            if (AssetDatabase.FindAssets("t:TMP_Settings").Length == 0) throw new InvalidOperationException("TMP resources are not installed.");
             // QC's licensed key module uses legacy input; the real EventSystem uses Input System.
             var playerSettings = Resources.FindObjectsOfTypeAll<PlayerSettings>();
             if (playerSettings.Length != 1) throw new InvalidOperationException("The disposable fixture needs one unambiguous global PlayerSettings object.");
