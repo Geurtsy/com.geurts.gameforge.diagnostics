@@ -18,13 +18,21 @@ namespace Geurts.GameForge.Diagnostics.Editor.Tests
         public static void Prepare()
         {
             Guard();
-            if (!Resources.Load<TMPro.TMP_Settings>("TMP Settings"))
+            // TMP can return an unsaved default instance before its resources are actually installed.
+            if (AssetDatabase.FindAssets("t:TMP_Settings").Length == 0)
             {
                 string package = Path.Combine(UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(TMPro.TMP_Settings).Assembly).resolvedPath,
                     "Package Resources/TMP Essential Resources.unitypackage");
                 if (!File.Exists(package)) throw new FileNotFoundException("TMP Essential Resources archive is missing.", package);
                 AssetDatabase.ImportPackage(package, false);
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             }
+            if (AssetDatabase.FindAssets("t:TMP_Settings").Length == 0) throw new InvalidOperationException("TMP resource import has not completed; rerun preparation after import finishes.");
+            // QC's licensed key module uses legacy input; the real EventSystem uses Input System.
+            var playerSettings = Resources.FindObjectsOfTypeAll<PlayerSettings>();
+            if (playerSettings.Length != 1) throw new InvalidOperationException("The disposable fixture needs one unambiguous global PlayerSettings object.");
+            using (var data = new SerializedObject(playerSettings[0]))
+            { data.FindProperty("activeInputHandler").intValue = 2; data.ApplyModifiedPropertiesWithoutUndo(); }
             Directory.CreateDirectory("Assets/_Project/Scenes/Boot"); Directory.CreateDirectory("Assets/_Project/Scenes/Test"); AssetDatabase.Refresh();
             var boot = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var bootstrap = new GameObject("CTRL_Validation_Bootstrap").AddComponent<ForgeBootstrap>();

@@ -48,13 +48,13 @@ namespace Geurts.GameForge.Diagnostics.Tests
             var canvas = _console.GetComponentInParent<Canvas>(true).rootCanvas;
             var originalMode = canvas.renderMode;
             int originalOrder = canvas.sortingOrder;
-            var content = UnityEngine.SceneManagement.SceneManager.CreateScene("Foreground test content");
-            var game = new GameObject("Late game canvas", typeof(Canvas), typeof(GraphicRaycaster), typeof(Image));
+            var content = UnityEngine.SceneManagement.SceneManager.CreateScene("SCN_Validation_Content");
+            var game = new GameObject("UI_Validation_GameCanvas", typeof(Canvas), typeof(GraphicRaycaster), typeof(Image));
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(game, content);
             var rival = game.GetComponent<Canvas>(); rival.renderMode = RenderMode.ScreenSpaceOverlay; rival.sortingOrder = short.MaxValue;
             game.GetComponent<Image>().color = Color.red;
             var panelSettings = ScriptableObject.CreateInstance<UnityEngine.UIElements.PanelSettings>(); panelSettings.sortingOrder = 50000;
-            var toolkit = new GameObject("Late game toolkit"); toolkit.SetActive(false);
+            var toolkit = new GameObject("UI_Validation_GameToolkit"); toolkit.SetActive(false);
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(toolkit, content);
             toolkit.AddComponent<UnityEngine.UIElements.UIDocument>().panelSettings = panelSettings;
             var connection = new DiagnosticsConsoleConnection(_console, null);
