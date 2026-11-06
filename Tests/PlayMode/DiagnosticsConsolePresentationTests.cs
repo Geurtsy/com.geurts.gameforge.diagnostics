@@ -39,6 +39,62 @@ namespace Geurts.GameForge.Diagnostics.Tests
         private bool _nativeContentActive;
         private Dictionary<Image, Color> _nativeSurfaceColours;
 
+        /// <summary>Checks the real console stays visible and receives pointer events above UI added later, then restores ordering.</summary>
+        /// <returns>The real-frame foreground, input-routing and additive-unload regression routine.</returns>
+        [UnityTest]
+        public IEnumerator ForegroundWinsLateGameUiRaycastsAndReleasesOnClose()
+        {
+            var originalScene = _console.gameObject.scene;
+            var canvas = _console.GetComponentInParent<Canvas>(true).rootCanvas;
+            var originalMode = canvas.renderMode;
+            int originalOrder = canvas.sortingOrder;
+            var content = UnityEngine.SceneManagement.SceneManager.CreateScene("Foreground test content");
+            var game = new GameObject("Late game canvas", typeof(Canvas), typeof(GraphicRaycaster), typeof(Image));
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(game, content);
+            var rival = game.GetComponent<Canvas>(); rival.renderMode = RenderMode.ScreenSpaceOverlay; rival.sortingOrder = short.MaxValue;
+            game.GetComponent<Image>().color = Color.red;
+            var panelSettings = ScriptableObject.CreateInstance<UnityEngine.UIElements.PanelSettings>(); panelSettings.sortingOrder = 50000;
+            var toolkit = new GameObject("Late game toolkit"); toolkit.SetActive(false);
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(toolkit, content);
+            toolkit.AddComponent<UnityEngine.UIElements.UIDocument>().panelSettings = panelSettings;
+            var connection = new DiagnosticsConsoleConnection(_console, null);
+            try
+            {
+                toolkit.SetActive(true);
+                yield return Settle();
+                Assert.That(canvas.renderOrder, Is.GreaterThan(rival.renderOrder));
+                Assert.That(panelSettings.sortingOrder, Is.LessThan(canvas.sortingOrder));
+                var button = Control("Developer");
+                var rectangle = (RectTransform)button.transform;
+                var pointer = new PointerEventData(_eventSystem.GetComponent<EventSystem>())
+                { button = PointerEventData.InputButton.Left, position = RectTransformUtility.WorldToScreenPoint(null, rectangle.TransformPoint(rectangle.rect.center)) };
+                var hits = new List<RaycastResult>();
+                _eventSystem.GetComponent<EventSystem>().RaycastAll(pointer, hits);
+                Assert.That(hits, Is.Not.Empty);
+                Assert.That(hits[0].gameObject.transform.IsChildOf(_console.transform), Is.True, "Game UI must not intercept the console's pointer target.");
+                ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
+                Assert.That(_service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.DEVELOPER));
+                _console.Deactivate();
+                yield return Settle();
+                Assert.That(canvas.renderMode, Is.EqualTo(originalMode)); Assert.That(canvas.sortingOrder, Is.EqualTo(originalOrder));
+                Assert.That(rival.sortingOrder, Is.EqualTo(short.MaxValue)); Assert.That(panelSettings.sortingOrder, Is.EqualTo(50000));
+                _console.Activate(false);
+                yield return UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(content);
+                yield return Settle();
+                Assert.That(_console.gameObject.scene, Is.EqualTo(originalScene));
+                Assert.That(canvas.sortingOrder, Is.EqualTo(short.MaxValue));
+                connection.Dispose();
+                yield return Settle();
+                Assert.That(canvas.sortingOrder, Is.EqualTo(originalOrder));
+            }
+            finally
+            {
+                connection.Dispose();
+                if (content.IsValid() && content.isLoaded) UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(content);
+                Object.Destroy(panelSettings);
+            }
+        }
+
         /// <summary>Loads only the host's licensed prefab; no vendor fixture is copied into the package.</summary>
         /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnitySetUp]
