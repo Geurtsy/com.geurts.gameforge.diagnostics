@@ -20,7 +20,7 @@ namespace Geurts.GameForge.Diagnostics
         private GameObject _owner;
         public string Id => PackageId;
         public string DisplayName => "Geurts Game Forge Diagnostics";
-        public string Version => "0.11.3";
+        public string Version => "0.11.4";
         public string[] Dependencies => new[] { BrickHost.GodId };
         public object Settings => _service?.Preferences;
         /// <summary>Acquires the optional capability and capture hooks; creates a persistent pump only in a running game.</summary>
