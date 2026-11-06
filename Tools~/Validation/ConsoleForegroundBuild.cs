@@ -1,6 +1,7 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using System.IO;
+using System.Threading.Tasks;
 using Geurts.GameForge.God;
 using NUnit.Framework;
 using UnityEditor;
@@ -15,7 +16,15 @@ namespace Geurts.GameForge.Diagnostics.Editor.Tests
     public static class ConsoleForegroundBuild
     {
         /// <summary>Imports native TMP resources and creates only the disposable bootstrap/content scenes and real console.</summary>
-        public static void Prepare()
+        public static async void Prepare()
+        {
+            try { await PrepareAsync(); if (Application.isBatchMode) EditorApplication.Exit(0); }
+            catch (Exception error) { Debug.LogException(error); if (Application.isBatchMode) EditorApplication.Exit(1); }
+        }
+
+        /// <summary>Waits for Unity's asynchronous package importer before authoring the explicitly disposable scenes.</summary>
+        /// <returns>The preparation task; failure never reports a completed fixture.</returns>
+        private static async Task PrepareAsync()
         {
             Guard();
             // TMP can return an unsaved default instance before its resources are actually installed.
@@ -25,6 +34,8 @@ namespace Geurts.GameForge.Diagnostics.Editor.Tests
                     "Package Resources/TMP Essential Resources.unitypackage");
                 if (!File.Exists(package)) throw new FileNotFoundException("TMP Essential Resources archive is missing.", package);
                 AssetDatabase.ImportPackage(package, false);
+                double deadline = EditorApplication.timeSinceStartup + 120;
+                while (AssetDatabase.FindAssets("t:TMP_Settings").Length == 0 && EditorApplication.timeSinceStartup < deadline) await Task.Delay(100);
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             }
             if (AssetDatabase.FindAssets("t:TMP_Settings").Length == 0) throw new InvalidOperationException("TMP resource import has not completed; rerun preparation after import finishes.");
