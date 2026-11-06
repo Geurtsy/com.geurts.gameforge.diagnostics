@@ -62,6 +62,10 @@ namespace Geurts.GameForge.Diagnostics.Tests
             {
                 toolkit.SetActive(true);
                 yield return Settle();
+                // This fixture starts with a fixed 1000x600 world-space window; fit it to the
+                // actual batch Game view before testing a screen-space pointer target.
+                Control("Fullscreen").onClick.Invoke();
+                yield return Settle();
                 Assert.That(canvas.renderOrder, Is.GreaterThan(rival.renderOrder));
                 Assert.That(panelSettings.sortingOrder, Is.LessThan(canvas.sortingOrder));
                 var button = Control("Developer");
