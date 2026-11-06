@@ -70,7 +70,9 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 { button = PointerEventData.InputButton.Left, position = RectTransformUtility.WorldToScreenPoint(null, rectangle.TransformPoint(rectangle.rect.center)) };
                 var hits = new List<RaycastResult>();
                 _eventSystem.GetComponent<EventSystem>().RaycastAll(pointer, hits);
-                Assert.That(hits, Is.Not.Empty);
+                Assert.That(hits, Is.Not.Empty, "Pointer " + pointer.position + "; screen " + Screen.width + "x" + Screen.height +
+                    "; canvas " + ((RectTransform)canvas.transform).rect + "; button " + rectangle.rect +
+                    "; raycasters " + canvas.GetComponentsInChildren<GraphicRaycaster>().Length + "; root parent " + canvas.transform.parent);
                 Assert.That(hits[0].gameObject.transform.IsChildOf(_console.transform), Is.True, "Game UI must not intercept the console's pointer target.");
                 ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
                 Assert.That(_service.Preferences.LastTab, Is.EqualTo(FORGE_AUDIENCE.DEVELOPER));
