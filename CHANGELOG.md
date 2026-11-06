@@ -3,7 +3,7 @@
 ## 0.11.4
 
 - Enforce the SCN_BigBang console foreground while open, including later-spawned/changed game canvases and screen-space UI Toolkit panels. Restore temporary ordering on close, disable and shutdown without saving scenes or panel assets.
-- Add focused render-callback, bootstrap-lifetime and restoration regressions; validation and publication limits are recorded with this candidate.
+- Add focused render-callback, connection-lifetime and restoration regressions; validation and publication limits are recorded with this candidate.
 
 ## 0.11.3 - 2026-10-23
 

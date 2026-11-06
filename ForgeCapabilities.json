@@ -51,6 +51,20 @@
       "validation": [
         "existing_runtime_contracts_not_feature_execution"
       ]
+    },
+    {
+      "id": "console_foreground",
+      "description": "While the retained bootstrap console is open, reserve foreground priority over game canvases and screen-space UI Toolkit; restore temporary ordering on close.",
+      "implemented": true,
+      "maturity": "candidate_private_dependency_validation",
+      "provider": "runtime",
+      "operations": [],
+      "validation": [
+        "source_checked",
+        "headless_canvas_render_order_and_panel_priority",
+        "connection_close_dispose_restoration",
+        "supported_stock_dependency_and_visual_player_acceptance_blocked"
+      ]
     }
   ],
   "operations": [

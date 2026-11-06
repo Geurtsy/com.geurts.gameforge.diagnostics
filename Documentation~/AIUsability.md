@@ -58,6 +58,8 @@ public static class GeurtsGameForgeDiagnosticsAutomationExample
 
 ## Release validation
 
+The 0.11.4 foreground change is an unreleased candidate. [Its scoped validation](ConsoleForegroundValidation.json) records the Git pin, passing headless checks and private Quantum Console dependency limitation. Existing `AIUsabilityValidation.json` is historical 0.11.3 evidence and does not satisfy the new release gate. Do not install this candidate in a live consumer or advance the catalogue before the supported-dependency gate passes.
+
 Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The check rejects stale identity/version/dependencies, unsupported operation claims, unclassified documentation, broken local links and source fingerprints that do not match Unity evidence. `ReleaseDocumentation.json` identifies current guides and historical records. See `AIUsabilityValidation.json` for actual results and limits; a plan is not validation evidence.
 
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->

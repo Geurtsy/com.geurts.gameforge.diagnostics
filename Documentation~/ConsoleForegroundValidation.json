@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.diagnostics",
+  "packageVersion": "0.11.4",
+  "candidateCommit": "99771a58d7183f769b15c06b88aa37d46bd54aaf",
+  "unityVersion": "6000.6.3f1",
+  "documentationCommit": "9c926f034385ed107b30124bfa2c82f93386f5b5",
+  "sourceFingerprint": "7fa8d512f612529bad1c59786ff32181e704087e492f772280f6ff21cf08d9fb",
+  "profile": "QC-2.6.7-private-Unity6000.6-compat03",
+  "odinVersion": "4.0.2.4",
+  "publicationAuthorized": false,
+  "sourceKind": "git",
+  "resolvedGitPackages": {
+    "com.geurts.gameforge.diagnostics": "99771a58d7183f769b15c06b88aa37d46bd54aaf",
+    "com.geurts.gameforge.god": "5bab056bd33c873ccd3edce2814ae7870cdfb119"
+  },
+  "results": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "compilerWarnings": 0,
+    "compilerErrors": 0,
+    "warningsAsErrors": "Confirmed in actual Bee response files for God, Diagnostics runtime/editor/tests and QFSW assemblies."
+  },
+  "passedTests": [
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ConsoleConnectionOwnsForegroundUntilCloseOrDispose",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.RenderCallbackKeepsLateGameCanvasBehindAndRestoresOnClose",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ToolkitPriorityIsTemporaryAndOtherDisplaysRemainUntouched",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.DisposeRestoresExactSnapshotEvenAfterDisplayShrinksAndIsIdempotent",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.FullscreenFitsScaledContainerAndRestoresUserLayoutAndNativeControls",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RefreshFitsAfterDisplayResizeAndNativeZoomOffsetChanges",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RestoreKeepsWindowReachableWhenDisplayBecameSmaller",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RestoreRepairsStretchedWindowWhenDisplayIsSmallerThanSavedInsets",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsInputFocusTests.DiagnosticsLeaseKeepsFocusWhenSceneTransitionReleasesItsLease",
+    "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
+  ],
+  "limits": [
+    "Private QC profile is not an approved supported distribution; public main/release/catalogue update blocked.",
+    "No live consumer package, scene or vendor changes.",
+    "Headless engine tests verify canvas renderOrder and temporary panel priority; rendered game acceptance, physical pointer/keyboard input, native clipboard and Windows Mono/IL2CPP player behavior remain unverified.",
+    "Existing AIUsabilityValidation.json remains the historical 0.11.3 release evidence; it is not evidence for this candidate.",
+    "An active console across real Play Mode additive transitions and representative game UI performance have not been exercised."
+  ],
+  "localEvidenceRoot": "C:\\gfcfront\\Evidence",
+  "crossRepositoryImpact": {
+    "Diagnostics": "Implementation, point-of-use Help, setup guide and package/runtime/current-guide metadata updated for candidate 0.11.4.",
+    "God": "Existing retained-bootstrap ownership and Diagnostics connection contracts are reused; no changes.",
+    "BigBang": "Editor-only installer; runtime SCN_BigBang is God-owned. No installer dependency or runtime added.",
+    "Commandments": "Selected source package validated. Catalogue/usage index retain published Diagnostics 0.11.3 until a supported new release passes its gates.",
+    "Consumer": "No package, scene, prefab, settings or vendor changes in the live game or original checkout."
+  },
+  "stockQuantumConsole": {
+    "version": "2.6.7",
+    "unityVersion": "6000.6.3f1",
+    "result": "Compiler gate failed",
+    "distinctCompilerErrors": 6,
+    "codes": [
+      "CS0618",
+      "UAC0005",
+      "UAC0009"
+    ],
+    "source": "Unmodified stock asset bytes from existing licensed local fixture C:/gfrv/Assets/Plugins/QFSW",
+    "evidence": "../Evidence~/ConsoleForeground/StockCompilerDiagnostics.txt"
+  },
+  "testsEvidence": "../Evidence~/ConsoleForeground/Results.xml",
+  "privateInputsManifestSha256": "be2bb9548aefd3b1db02adcdcc11fb64b900931252671c9738e89dfbbd00d2bf",
+  "remainingDelivery": "Obtain an approved supported QC distribution that passes Unity 6000.6.3f1 warnings-as-errors, rerun matching candidate acceptance, update current AIUsabilityValidation.json, then merge/publish a higher immutable release and update the authoritative catalogue. Consumer installation remains separate and manual."
+}
