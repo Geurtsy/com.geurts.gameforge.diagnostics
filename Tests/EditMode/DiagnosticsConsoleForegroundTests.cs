@@ -76,8 +76,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
         [Test]
         public void BootstrapConnectionOwnsForegroundAndSurvivesContentSceneUnload()
         {
-            var bootstrap = SceneManager.CreateScene("SCN_BigBang_ForegroundFixture");
-            var content = SceneManager.CreateScene("Foreground_ContentFixture");
+            var bootstrap = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Additive);
+            var content = UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Additive);
             var root = new GameObject("Bootstrap console fixture", typeof(Canvas)); root.SetActive(false);
             SceneManager.MoveGameObjectToScene(root, bootstrap);
             var canvas = root.GetComponent<Canvas>(); canvas.sortingOrder = 3;

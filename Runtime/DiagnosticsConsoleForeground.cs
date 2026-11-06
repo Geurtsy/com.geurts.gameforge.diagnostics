@@ -19,6 +19,7 @@ namespace Geurts.GameForge.Diagnostics
         private readonly List<Canvas> _canvases = new List<Canvas>();
         private readonly List<UIDocument> _documents = new List<UIDocument>();
         private readonly Dictionary<Canvas, CanvasState> _owned = new Dictionary<Canvas, CanvasState>();
+        private readonly Dictionary<Canvas, bool> _children = new Dictionary<Canvas, bool>();
         private readonly Dictionary<Canvas, int> _gameCanvases = new Dictionary<Canvas, int>();
         private readonly Dictionary<PanelSettings, float> _panels = new Dictionary<PanelSettings, float>();
         private bool _open;
@@ -69,7 +70,7 @@ namespace Geurts.GameForge.Diagnostics
                         if (!canvas.isActiveAndEnabled || canvas == _canvas) continue;
                         if (canvas.transform.IsChildOf(_canvas.transform))
                         {
-                            Remember(canvas);
+                            if (!_children.ContainsKey(canvas)) _children.Add(canvas, canvas.overrideSorting);
                             if (canvas.overrideSorting) canvas.overrideSorting = false;
                         }
                         else if (canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay &&
@@ -106,11 +107,12 @@ namespace Geurts.GameForge.Diagnostics
         {
             _open = false;
             Canvas.preWillRenderCanvases -= Refresh;
+            foreach (var pair in _children) if (pair.Key) pair.Key.overrideSorting = pair.Value;
             foreach (var pair in _owned) if (pair.Key) pair.Value.Restore(pair.Key);
             // Preserve a game-authored change made after our last enforcement instead of overwriting it at close.
             foreach (var pair in _gameCanvases) if (pair.Key && pair.Key.sortingOrder == GameOrder) pair.Key.sortingOrder = pair.Value;
             foreach (var pair in _panels) if (pair.Key && pair.Key.sortingOrder == GameOrder) pair.Key.sortingOrder = pair.Value;
-            _owned.Clear(); _gameCanvases.Clear(); _panels.Clear();
+            _owned.Clear(); _children.Clear(); _gameCanvases.Clear(); _panels.Clear();
             _roots.Clear(); _canvases.Clear(); _documents.Clear();
         }
 
