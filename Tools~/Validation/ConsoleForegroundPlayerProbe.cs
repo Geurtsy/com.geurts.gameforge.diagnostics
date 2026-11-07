@@ -94,6 +94,7 @@ namespace Geurts.GameForge.Diagnostics.Validation
             var theme = ScriptableObject.CreateInstance<ThemeStyleSheet>(); panelSettings.themeStyleSheet = theme;
             var toolkit = new GameObject("UI_Validation_GameToolkit"); toolkit.SetActive(false); SceneManager.MoveGameObjectToScene(toolkit, content);
             var document = toolkit.AddComponent<UIDocument>(); document.panelSettings = panelSettings; toolkit.SetActive(true);
+            UnityEngine.Object.DontDestroyOnLoad(toolkit);
             var cover = new VisualElement(); cover.style.position = Position.Absolute;
             cover.style.left = cover.style.right = cover.style.top = cover.style.bottom = 0;
             cover.style.backgroundColor = Color.blue; document.rootVisualElement.Add(cover);
@@ -138,7 +139,7 @@ namespace Geurts.GameForge.Diagnostics.Validation
             _completed.Add("close-reopen-and-additive-content-unload");
             console.Deactivate(); yield return null;
             Require(gameplay.enabled && canvas.sortingOrder == originalOrder, "Final close did not release owned state.");
-            Destroy(actions); Destroy(panelSettings); Destroy(theme);
+            Destroy(toolkit); Destroy(actions); Destroy(panelSettings); Destroy(theme);
         }
 
         /// <summary>Finds one real visible Diagnostics control by its label for the scripted pointer acceptance step.</summary>

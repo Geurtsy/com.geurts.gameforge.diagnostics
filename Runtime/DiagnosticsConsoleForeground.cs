@@ -23,6 +23,7 @@ namespace Geurts.GameForge.Diagnostics
         private readonly Dictionary<Canvas, int> _gameCanvases = new Dictionary<Canvas, int>();
         private readonly Dictionary<PanelSettings, float> _panels = new Dictionary<PanelSettings, float>();
         private bool _open;
+        private Scene _persistentScene;
 
         /// <summary>Remembers the existing console canvas without creating another UI or changing serialized assets.</summary>
         /// <param name="canvas">The existing Quantum Console root canvas in the retained bootstrap scene.</param>
@@ -38,6 +39,15 @@ namespace Geurts.GameForge.Diagnostics
         internal void Open()
         {
             if (_open || !_canvas) return;
+            if (Application.isPlaying && !_persistentScene.IsValid())
+            {
+                // Unity excludes DontDestroyOnLoad from SceneManager.sceneCount. Resolve its
+                // scene once without retaining another runtime service or scanning all Objects.
+                var probe = new GameObject("CTRL_ConsoleForegroundSceneProbe") { hideFlags = HideFlags.HideAndDontSave };
+                UnityEngine.Object.DontDestroyOnLoad(probe);
+                _persistentScene = probe.scene;
+                UnityEngine.Object.Destroy(probe);
+            }
             _open = true;
             Canvas.preWillRenderCanvases += Refresh;
             Refresh();
@@ -56,10 +66,10 @@ namespace Geurts.GameForge.Diagnostics
             // Arbitrary game code can create or reprioritize UI without a notification. A render callback,
             // rather than a timed coroutine, is required for same-frame enforcement. Reuse collection storage
             // and scan only while open; do not perform allocating global Object discovery every frame.
-            for (int index = 0; index < SceneManager.sceneCount; index++)
+            for (int index = 0; index <= SceneManager.sceneCount; index++)
             {
-                Scene scene = SceneManager.GetSceneAt(index);
-                if (!scene.isLoaded) continue;
+                Scene scene = index == SceneManager.sceneCount ? _persistentScene : SceneManager.GetSceneAt(index);
+                if (!scene.IsValid() || !scene.isLoaded) continue;
                 if (_roots.Capacity <= scene.rootCount) _roots.Capacity = scene.rootCount + 1;
                 scene.GetRootGameObjects(_roots);
                 foreach (GameObject root in _roots)

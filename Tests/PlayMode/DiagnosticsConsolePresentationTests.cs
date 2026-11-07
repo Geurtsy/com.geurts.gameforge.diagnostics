@@ -62,6 +62,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
             try
             {
                 toolkit.SetActive(true);
+                Object.DontDestroyOnLoad(toolkit);
+                Object.DontDestroyOnLoad(game);
                 yield return Settle();
                 // This fixture starts with a fixed 1000x600 world-space window; fit it to the
                 // actual batch Game view before testing a screen-space pointer target.
@@ -98,6 +100,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
             {
                 connection.Dispose();
                 if (content.IsValid() && content.isLoaded) UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(content);
+                Object.Destroy(game);
+                Object.Destroy(toolkit);
                 Object.Destroy(panelSettings);
                 Object.Destroy(theme);
             }
