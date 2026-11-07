@@ -3,7 +3,8 @@
 ## 0.11.4
 
 - Enforce the SCN_BigBang console foreground while open, including later-spawned/changed game canvases and screen-space UI Toolkit panels. Restore temporary ordering on close, disable and shutdown without saving scenes or panel assets.
-- Add focused render-callback, connection-lifetime and restoration regressions; validation and publication limits are recorded with this candidate.
+- Add an explicit eight-file, hash-checked QC 2.6.7 Unity 6.6 compatibility repair for separately licensed installations, preserving metadata and refusing unknown source. Update two known imported TMP shaders to the supported debug-symbol directive.
+- Add real-console pointer/rendering, additive-scene and strict Windows Mono/development/IL2CPP acceptance tooling. Exact results and limits are recorded with this release.
 
 ## 0.11.3 - 2026-10-23
 

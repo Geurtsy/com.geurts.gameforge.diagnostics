@@ -9,7 +9,8 @@
     "Documentation~/GeurtsDiagnostics_SetupGuide.md",
     "Documentation~/PackageSkeletonNotes.md",
     "README.md",
-    "Documentation~/GameIntegration.md"
+    "Documentation~/GameIntegration.md",
+    "Documentation~/QuantumConsoleUnity66Compatibility.md"
   ],
   "historicalDocuments": [
     "Documentation~/AuthoringValidation.md",

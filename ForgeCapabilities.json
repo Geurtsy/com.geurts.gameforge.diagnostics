@@ -24,6 +24,13 @@
       "minimumVersion": "",
       "required": true,
       "detail": "Import licensed Quantum Console through its supported distribution; declaration does not prove vendor readiness."
+    },
+    {
+      "id": "com.unity.modules.uielements",
+      "kind": "package",
+      "minimumVersion": "1.0.0",
+      "required": true,
+      "detail": "Runtime UI Toolkit panel ordering for the console foreground policy."
     }
   ],
   "features": [

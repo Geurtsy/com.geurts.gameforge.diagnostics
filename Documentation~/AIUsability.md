@@ -58,7 +58,7 @@ public static class GeurtsGameForgeDiagnosticsAutomationExample
 
 ## Release validation
 
-The 0.11.4 foreground change is an unreleased candidate. [Its scoped validation](ConsoleForegroundValidation.json) records the Git pin, passing headless checks and private Quantum Console dependency limitation. Existing `AIUsabilityValidation.json` is historical 0.11.3 evidence and does not satisfy the new release gate. Do not install this candidate in a live consumer or advance the catalogue before the supported-dependency gate passes.
+Use the explicit [QC Unity 6.6 compatibility guide](QuantumConsoleUnity66Compatibility.md) when a licensed QC 2.6.7 installation cannot compile. The [foreground release evidence](ConsoleForegroundReleaseValidation.json) records the actual accepted source and test scope; the earlier [private candidate record](ConsoleForegroundValidation.json) is historical and grants no deployment authority.
 
 Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The check rejects stale identity/version/dependencies, unsupported operation claims, unclassified documentation, broken local links and source fingerprints that do not match Unity evidence. `ReleaseDocumentation.json` identifies current guides and historical records. See `AIUsabilityValidation.json` for actual results and limits; a plan is not validation evidence.
 
@@ -68,7 +68,8 @@ Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The 
   "packageId": "com.geurts.gameforge.diagnostics",
   "packageVersion": "0.11.4",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.38.3"
+    "com.geurts.gameforge.god": "0.38.3",
+    "com.unity.modules.uielements": "1.0.0"
   }
 }
 ```

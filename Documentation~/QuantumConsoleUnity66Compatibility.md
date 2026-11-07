@@ -44,7 +44,7 @@ Invoke `Geurts.GameForge.Diagnostics.Editor.Tests.ConsoleForegroundBuild.Prepare
 
 Run the owner's focused Edit Mode tests and `DiagnosticsConsolePresentationTests` in actual Editor Play Mode with graphics enabled. Use `-runTests -testPlatform PlayMode -testResults <path>` without `-quit`; the existing real-prefab fixture verifies channel/layout/fullscreen behavior and the foreground case verifies later game UI, pointer routing, restoration and additive content unload. The [recorded results](ConsoleForegroundReleaseValidation.json) identify the exact executed methods and limits.
 
-For Windows builds invoke `ConsoleForegroundBuild.MonoRelease`, `MonoDevelopment` or `Il2CppRelease` with `-batchmode -nographics -disable-audio -quit -executeMethod`. The helper requires strict builds with zero errors/warnings; IL2CPP uses High stripping. Launch each resulting player with graphics enabled, `-batchmode -disable-audio -screen-width 1280 -screen-height 720 --foreground-report <absolute-result-path>`. Require exit code zero, `Passed: true` and the rendered screenshot. Synthetic pointer dispatch and rendered pixels are verified separately from physical-device or live-game acceptance.
+For Windows builds invoke `ConsoleForegroundBuild.MonoRelease`, `MonoDevelopment` or `Il2CppRelease` with `-batchmode -nographics -disable-audio -quit -executeMethod`. The helper requires strict builds with zero errors/warnings; IL2CPP uses High stripping. For rendered acceptance, launch each resulting player through [RunConsoleForegroundPlayer.ps1](../Tools~/Validation/RunConsoleForegroundPlayer.ps1) with `-ProjectRoot`, `-PlayerPath` and a fresh `-ReportDirectory` below the fixture Evidence/Players directory. Unity batch mode does not produce the required screenshot; this explicit launcher uses a separate unselected Windows desktop and enables background rendering without switching desktops, injecting desktop input or creating player windows on the original desktop. Audio is disabled from launch, the process is bounded, owned handles are released and timeout stops only the owned test player. Require exit code zero, `Passed: true` and the rendered screenshot. Synthetic pointer dispatch and rendered pixels are verified separately from physical-device or live-game acceptance.
 
 <!-- GEURTS-RELEASE-CONTEXT:BEGIN -->
 ```json
@@ -52,7 +52,8 @@ For Windows builds invoke `ConsoleForegroundBuild.MonoRelease`, `MonoDevelopment
   "packageId": "com.geurts.gameforge.diagnostics",
   "packageVersion": "0.11.4",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.38.3"
+    "com.geurts.gameforge.god": "0.38.3",
+    "com.unity.modules.uielements": "1.0.0"
   }
 }
 ```
