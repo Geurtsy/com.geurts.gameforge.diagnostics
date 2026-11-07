@@ -95,10 +95,15 @@ namespace Geurts.GameForge.Diagnostics.Validation
             var toolkit = new GameObject("UI_Validation_GameToolkit"); toolkit.SetActive(false); SceneManager.MoveGameObjectToScene(toolkit, content);
             var document = toolkit.AddComponent<UIDocument>(); document.panelSettings = panelSettings; toolkit.SetActive(true);
             UnityEngine.Object.DontDestroyOnLoad(toolkit);
+            document.rootVisualElement.style.position = Position.Absolute;
+            document.rootVisualElement.style.left = document.rootVisualElement.style.right =
+                document.rootVisualElement.style.top = document.rootVisualElement.style.bottom = 0;
             var cover = new VisualElement(); cover.style.position = Position.Absolute;
             cover.style.left = cover.style.right = cover.style.top = cover.style.bottom = 0;
             cover.style.backgroundColor = Color.blue; document.rootVisualElement.Add(cover);
             for (int frame = 0; frame < 30; frame++) yield return null;
+            Require(document.rootVisualElement.worldBound.width > 100 && document.rootVisualElement.worldBound.height > 100,
+                "UI Toolkit acceptance panel has no rendered surface: " + document.rootVisualElement.worldBound);
             Canvas.ForceUpdateCanvases();
             Require(canvas.sortingOrder == short.MaxValue && rival.sortingOrder < canvas.sortingOrder && panelSettings.sortingOrder < canvas.sortingOrder,
                 "Later-created game UI exceeded console priority.");
@@ -129,7 +134,8 @@ namespace Geurts.GameForge.Diagnostics.Validation
             for (int frame = 0; frame < 180 && !File.Exists(closedScreenshot); frame++) yield return null;
             Require(File.Exists(closedScreenshot), "Renderer did not produce the closed-console comparison.");
             Color background = ReadPixel(closedScreenshot);
-            Require(background.b > .95f && background.r < .05f && background.g < .05f, "Closed-console comparison did not show the known opaque blue UI Toolkit game panel.");
+            Require(background.b > .95f && background.r < .05f && background.g < .05f,
+                "Closed-console comparison did not show the known opaque blue UI Toolkit game panel: " + background + "; " + document.rootVisualElement.worldBound);
             console.Activate(false); yield return null;
             yield return SceneManager.UnloadSceneAsync(content);
             for (int frame = 0; frame < 5; frame++) yield return null;
