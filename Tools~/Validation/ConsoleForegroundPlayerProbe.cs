@@ -23,6 +23,7 @@ namespace Geurts.GameForge.Diagnostics.Validation
         private string _reportPath;
         private readonly List<string> _completed = new List<string>();
         private Vector2 _pointerPosition;
+        private VisualElement _nativeRoot;
 
         /// <summary>Read-only attributed command used to verify actual discovery, parsing and command-policy integration in a stripped player.</summary>
         /// <param name="first">The first integer to add.</param>
@@ -137,6 +138,35 @@ namespace Geurts.GameForge.Diagnostics.Validation
             Require(background.b > .95f && background.r < .05f && background.g < .05f,
                 "Closed-console comparison did not show the known opaque blue UI Toolkit game panel: " + background + "; " + document.rootVisualElement.worldBound);
             console.Activate(false); yield return null;
+            var nativeSettings = ScriptableObject.CreateInstance<PanelSettings>(); nativeSettings.sortingOrder = 60000;
+            nativeSettings.themeStyleSheet = theme;
+            var native = ForgeBootstrap.CreateRuntimeHost("UI_Validation_NativeToolkit"); native.SetActive(false);
+            var renderer = native.AddComponent<PanelRenderer>(); renderer.RegisterUIReloadCallback(NativeReloaded);
+            renderer.panelSettings = nativeSettings; native.SetActive(true);
+            for (int frame = 0; frame < 30; frame++) yield return null;
+            Require(native.GetComponent<UIDocument>() == null && _nativeRoot != null && _nativeRoot.worldBound.width > 100,
+                "The native PanelRenderer acceptance surface must be independent of UIDocument and actually rendered.");
+            Require(nativeSettings.sortingOrder < canvas.sortingOrder, "Later native PanelRenderer exceeded console priority.");
+            hits.Clear(); EventSystem.current.RaycastAll(pointer, hits);
+            Require(hits.Count > 0 && hits[0].gameObject.transform.IsChildOf(console.transform), "Native Toolkit intercepted the console pointer.");
+            DiagnosticsService.Current.SelectTab(FORGE_AUDIENCE.PLAYER);
+            ExecuteEvents.ExecuteHierarchy(hits[0].gameObject, pointer, ExecuteEvents.pointerClickHandler);
+            Require(DiagnosticsService.Current.Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER, "Native-panel pointer dispatch missed the actual toolbar.");
+            string nativeScreenshot = Path.Combine(Path.GetDirectoryName(_reportPath), "NativePanelConsoleForeground.png");
+            ScreenCapture.CaptureScreenshot(nativeScreenshot);
+            for (int frame = 0; frame < 180 && !File.Exists(nativeScreenshot); frame++) yield return null;
+            Require(File.Exists(nativeScreenshot), "Renderer did not produce the native-panel screenshot.");
+            Require(!IsGreen(ReadPixel(nativeScreenshot)), "The opaque green native panel still covers the console control.");
+            _completed.Add("native-panelrenderer-rendered-priority-and-pointer-routing");
+            console.Deactivate(); yield return null;
+            Require(nativeSettings.sortingOrder == 60000 && panelSettings.sortingOrder == 50000,
+                "Close did not restore native and legacy panel priorities.");
+            string nativeClosed = Path.Combine(Path.GetDirectoryName(_reportPath), "NativePanelAfterConsoleClose.png");
+            ScreenCapture.CaptureScreenshot(nativeClosed);
+            for (int frame = 0; frame < 180 && !File.Exists(nativeClosed); frame++) yield return null;
+            Require(File.Exists(nativeClosed) && IsGreen(ReadPixel(nativeClosed)), "Closed comparison did not show the opaque green native panel.");
+            _completed.Add("native-panelrenderer-close-restoration-and-rendered-comparison");
+            console.Activate(false); yield return null;
             yield return SceneManager.UnloadSceneAsync(content);
             for (int frame = 0; frame < 5; frame++) yield return null;
             Require(console && console.IsActive && canvas.sortingOrder == short.MaxValue && !gameplay.enabled, "Content unload lost bootstrap console priority or input ownership.");
@@ -145,8 +175,22 @@ namespace Geurts.GameForge.Diagnostics.Validation
             _completed.Add("close-reopen-and-additive-content-unload");
             console.Deactivate(); yield return null;
             Require(gameplay.enabled && canvas.sortingOrder == originalOrder, "Final close did not release owned state.");
-            Destroy(toolkit); Destroy(actions); Destroy(panelSettings); Destroy(theme);
+            Destroy(native); Destroy(nativeSettings); Destroy(toolkit); Destroy(actions); Destroy(panelSettings); Destroy(theme);
         }
+
+        /// <summary>Fills a real native Toolkit surface after Unity builds or reloads its visual tree.</summary>
+        /// <param name="renderer">The native component under acceptance.</param><param name="root">Its current real visual root.</param>
+        /// <param name="version">The native UI reload generation.</param>
+        private void NativeReloaded(PanelRenderer renderer, VisualElement root, int version)
+        {
+            _nativeRoot = root; root.style.position = Position.Absolute;
+            root.style.left = root.style.right = root.style.top = root.style.bottom = 0;
+            root.style.backgroundColor = Color.green;
+        }
+
+        /// <summary>Recognizes the known opaque native-panel comparison color.</summary>
+        /// <param name="pixel">The actual rendered pixel at the console control.</param><returns>Whether the native green panel is visible.</returns>
+        private static bool IsGreen(Color pixel) => pixel.g > .95f && pixel.r < .05f && pixel.b < .05f;
 
         /// <summary>Finds one real visible Diagnostics control by its label for the scripted pointer acceptance step.</summary>
         /// <param name="console">The actual connected vendor console.</param>

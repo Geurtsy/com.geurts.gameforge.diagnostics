@@ -18,6 +18,7 @@ namespace Geurts.GameForge.Diagnostics
         private readonly List<GameObject> _roots = new List<GameObject>();
         private readonly List<Canvas> _canvases = new List<Canvas>();
         private readonly List<UIDocument> _documents = new List<UIDocument>();
+        private readonly List<PanelRenderer> _renderers = new List<PanelRenderer>();
         private readonly Dictionary<Canvas, CanvasState> _owned = new Dictionary<Canvas, CanvasState>();
         private readonly Dictionary<Canvas, bool> _children = new Dictionary<Canvas, bool>();
         private readonly Dictionary<Canvas, int> _gameCanvases = new Dictionary<Canvas, int>();
@@ -93,16 +94,25 @@ namespace Geurts.GameForge.Diagnostics
                     root.GetComponentsInChildren(false, _documents);
                     foreach (UIDocument document in _documents)
                     {
-                        PanelSettings panel = document.panelSettings;
-                        if (!document.isActiveAndEnabled || !panel || panel.targetTexture ||
-                            panel.renderMode != PanelRenderMode.ScreenSpaceOverlay || panel.targetDisplay != _canvas.targetDisplay ||
-                            panel.sortingOrder < ConsoleOrder) continue;
-                        _panels[panel] = panel.sortingOrder;
-                        // This is a temporary in-memory property change, never SetDirty or an asset save.
-                        panel.sortingOrder = GameOrder;
+                        if (document.isActiveAndEnabled) ReservePanel(document.panelSettings);
                     }
+                    // Unity 6.6's native renderer is independent of the legacy UIDocument component.
+                    root.GetComponentsInChildren(false, _renderers);
+                    foreach (PanelRenderer renderer in _renderers)
+                        if (renderer.enabled) ReservePanel(renderer.panelSettings);
                 }
             }
+        }
+
+        /// <summary>Temporarily lowers conflicting screen panels shared by either supported Toolkit component.</summary>
+        /// <param name="panel">The component's runtime panel settings; other displays and render textures remain untouched.</param>
+        private void ReservePanel(PanelSettings panel)
+        {
+            if (!panel || panel.targetTexture || panel.renderMode != PanelRenderMode.ScreenSpaceOverlay ||
+                panel.targetDisplay != _canvas.targetDisplay || panel.sortingOrder < ConsoleOrder) return;
+            _panels[panel] = panel.sortingOrder;
+            // This is a temporary in-memory property change, never SetDirty or an asset save.
+            panel.sortingOrder = GameOrder;
         }
 
         /// <summary>Captures each console canvas once before changing its runtime render properties.</summary>
@@ -123,7 +133,7 @@ namespace Geurts.GameForge.Diagnostics
             foreach (var pair in _gameCanvases) if (pair.Key && pair.Key.sortingOrder == GameOrder) pair.Key.sortingOrder = pair.Value;
             foreach (var pair in _panels) if (pair.Key && pair.Key.sortingOrder == GameOrder) pair.Key.sortingOrder = pair.Value;
             _owned.Clear(); _children.Clear(); _gameCanvases.Clear(); _panels.Clear();
-            _roots.Clear(); _canvases.Clear(); _documents.Clear();
+            _roots.Clear(); _canvases.Clear(); _documents.Clear(); _renderers.Clear();
         }
 
         /// <summary>Original console render settings restored when its foreground lease ends.</summary>
