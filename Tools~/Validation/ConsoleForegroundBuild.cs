@@ -106,6 +106,7 @@ namespace Geurts.GameForge.Diagnostics.Editor.Tests
         {
             Guard();
             var target = NamedBuildTarget.Standalone;
+            PlayerSettings.runInBackground = true;
             PlayerSettings.SetScriptingBackend(target, backend);
             PlayerSettings.SetManagedStrippingLevel(target, backend == ScriptingImplementation.IL2CPP ? ManagedStrippingLevel.High : ManagedStrippingLevel.Low);
             string directory = "Evidence/Players/" + backend + (development ? "Development" : "Release"); Directory.CreateDirectory(directory);
