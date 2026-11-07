@@ -152,10 +152,17 @@ if ($RequireUnityEvidence) {
     $foreground = Read-Json 'Documentation~/ConsoleForegroundReleaseValidation.json'
     Require ($foreground.publicationReady -and $foreground.packageVersion -eq $package.version -and $foreground.sourceFingerprint -eq $fingerprint) 'Foreground release evidence is stale or incomplete.'
     Require ($foreground.launcherNormalizedSha256 -eq (Normalized-Hash 'Tools~/Validation/RunConsoleForegroundPlayer.ps1')) 'Rendered acceptance does not match the shipped player launcher.'
+    function Require-Artifact($Record) {
+        $path = Resolve-Owned $Record.file
+        Require ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -eq $Record.sha256) "Validation artifact differs from its recorded bytes: $($Record.file)"
+    }
+    foreach ($record in $foreground.runs) { Require-Artifact $record }
+    Require-Artifact $foreground.compatibilityProfile.repairEvidence
     foreach ($variant in @('Mono2xRelease','Mono2xDevelopment','IL2CPPRelease')) {
         $run = @($foreground.windowsPlayers | Where-Object { $_.variant -eq $variant })
         Require ($run.Count -eq 1 -and $run[0].passed -and $run[0].buildWarnings -eq 0 -and $run[0].buildErrors -eq 0 -and
             -not $run[0].windowOnOriginalDesktop -and -not $run[0].timedOut) "Missing strict isolated rendered acceptance: $variant"
+        foreach ($property in $run[0].files.PSObject.Properties) { Require-Artifact $property.Value }
     }
 }
 [pscustomobject]@{ Package=$package.name; Version=$package.version; SourceFingerprint=$fingerprint; CurrentGuides=$current.Count; Operations=@($capability.operations).Count; UnityEvidenceRequired=[bool]$RequireUnityEvidence } | ConvertTo-Json -Compress

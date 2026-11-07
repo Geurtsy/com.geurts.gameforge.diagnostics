@@ -1,0 +1,2 @@
+# Preserve the exact validation bytes addressed by recorded SHA-256 values.
+* -text
