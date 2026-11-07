@@ -34,6 +34,8 @@ Unity uGUI 2.6.0 TMP Essential Resources also contain the deprecated `enable_d3d
 
 This changes only the supported pragma spelling to `enable_debug_symbols`, retaining debug-symbol generation, shader logic, source encoding and metadata. Unknown shader inputs are preserved and rejected. It does not suppress a warning or remove debug information. See [Unity's deprecation notice](https://unity.com/releases/editor/alpha/6000.6.0a7). Apply this resource repair after native TMP import and before the strict Windows builds. No shader is replaced or automatically patched by console installation.
 
+Unity separately tracks [UUM-145600](https://issuetracker.unity3d.com/issues/textmeshpro-warnings-are-thrown-after-building-ar-mobile-vr-and-mixed-reality-projects): initial IL2CPP conversion can report three TMP method-splitting warnings that are absent on a repeat build. This repair does not fix or suppress that engine regression. Retain the failed strict report and distinguish final incremental acceptance from warning-free cold-build acceptance; the final build must still pass the unchanged zero-warning gate.
+
 ## Reproduce isolated acceptance
 
 Use a short disposable Unity 6000.6.3f1 project, import licensed Odin 4.0.2.4 and QC 2.6.7, apply the explicit repair, and resolve God, Diagnostics and the official Steamworks.NET prerequisite from the exact Git pins recorded in the evidence. Native Steam initialization is not used. Copy current Commandments into the fixture and enable warnings-as-errors through `Assets/csc.rsp` containing `-warnaserror+`. Include God and Diagnostics in manifest `testables`.

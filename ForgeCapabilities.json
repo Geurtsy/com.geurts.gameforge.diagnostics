@@ -23,7 +23,7 @@
       "kind": "licensed_integration",
       "minimumVersion": "",
       "required": true,
-      "detail": "Import licensed Quantum Console through its supported distribution; declaration does not prove vendor readiness."
+      "detail": "Separately licensed QC 2.6.7 with explicit Geurts quantum_console_267_unity_66 profile 1.0.0; see Documentation~/QuantumConsoleUnity66Compatibility.md. Other versions are not certified by this release."
     },
     {
       "id": "com.unity.modules.uielements",
@@ -63,14 +63,14 @@
       "id": "console_foreground",
       "description": "While the retained bootstrap console is open, reserve foreground priority over game canvases and screen-space UI Toolkit; restore temporary ordering on close.",
       "implemented": true,
-      "maturity": "candidate_private_dependency_validation",
+      "maturity": "pre_release",
       "provider": "runtime",
       "operations": [],
       "validation": [
         "source_checked",
-        "headless_canvas_render_order_and_panel_priority",
-        "connection_close_dispose_restoration",
-        "supported_stock_dependency_and_visual_player_acceptance_blocked"
+        "editmode_canvas_and_panel_order_restoration",
+        "graphics_playmode_persistent_ui_pointer_and_additive_unload",
+        "windows_mono_release_development_and_stripped_il2cpp_rendered_acceptance"
       ]
     }
   ],

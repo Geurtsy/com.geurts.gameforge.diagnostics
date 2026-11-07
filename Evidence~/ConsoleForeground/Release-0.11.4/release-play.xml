@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-07 00:31:47Z" end-time="2026-11-07 00:31:55Z" duration="8.7003189">
+  <test-suite type="TestSuite" id="1021" name="p" fullname="p" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-07 00:31:47Z" end-time="2026-11-07 00:31:55Z" duration="8.700319" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1014" name="Geurts.GameForge.Diagnostics.PlayModeTests.dll" fullname="C:/gfcfront/Library/ScriptAssemblies/Geurts.GameForge.Diagnostics.PlayModeTests.dll" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-07 00:31:47Z" end-time="2026-11-07 00:31:55Z" duration="8.690080" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="142104" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1015" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-07 00:31:47Z" end-time="2026-11-07 00:31:55Z" duration="8.688391" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1016" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-07 00:31:47Z" end-time="2026-11-07 00:31:55Z" duration="8.687713" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1017" name="Diagnostics" fullname="Geurts.GameForge.Diagnostics" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-07 00:31:47Z" end-time="2026-11-07 00:31:55Z" duration="8.687083" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1018" name="Tests" fullname="Geurts.GameForge.Diagnostics.Tests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-07 00:31:47Z" end-time="2026-11-07 00:31:55Z" duration="8.686368" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="DiagnosticsConsolePresentationTests" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-11-07 00:31:47Z" end-time="2026-11-07 00:31:55Z" duration="8.684696" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1006" name="DetachRestoresNativePresentationAcrossRepeatedAttachment" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.DetachRestoresNativePresentationAcrossRepeatedAttachment" methodname="DetachRestoresNativePresentationAcrossRepeatedAttachment" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests" runstate="Runnable" seed="1574630666" result="Passed" start-time="2026-11-07 00:31:47Z" end-time="2026-11-07 00:31:49Z" duration="2.755879" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1002" name="ForegroundWinsLateGameUiRaycastsAndReleasesOnClose" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ForegroundWinsLateGameUiRaycastsAndReleasesOnClose" methodname="ForegroundWinsLateGameUiRaycastsAndReleasesOnClose" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests" runstate="Runnable" seed="167191479" result="Passed" start-time="2026-11-07 00:31:49Z" end-time="2026-11-07 00:31:51Z" duration="1.856517" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1004" name="GroupsChannelsAndActionsPreserveServiceBehavior" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.GroupsChannelsAndActionsPreserveServiceBehavior" methodname="GroupsChannelsAndActionsPreserveServiceBehavior" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests" runstate="Runnable" seed="153699087" result="Passed" start-time="2026-11-07 00:31:51Z" end-time="2026-11-07 00:31:53Z" duration="1.639415" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1005" name="ResponsiveHeaderAndFullscreenKeepControlsReachable" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ResponsiveHeaderAndFullscreenKeepControlsReachable" methodname="ResponsiveHeaderAndFullscreenKeepControlsReachable" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests" runstate="Runnable" seed="448959642" result="Passed" start-time="2026-11-07 00:31:53Z" end-time="2026-11-07 00:31:55Z" duration="2.406698" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:\gfcfront\Evidence\release-play.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

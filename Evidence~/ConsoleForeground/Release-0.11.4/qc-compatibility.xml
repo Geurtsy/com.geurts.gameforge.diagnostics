@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-06 23:59:19Z" end-time="2026-11-06 23:59:23Z" duration="3.451218">
+  <test-suite type="TestSuite" id="1000" name="Dreadvault" fullname="Dreadvault" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-06 23:59:19Z" end-time="2026-11-06 23:59:23Z" duration="3.451218" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1009" name="PrivateQC.Editor.dll" fullname="C:/dvwork/qccompat-smoke/Library/ScriptAssemblies/PrivateQC.Editor.dll" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-06 23:59:22Z" end-time="2026-11-06 23:59:23Z" duration="0.593627" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="137796" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1010" name="PrivateQCValidation" fullname="PrivateQCValidation" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-11-06 23:59:22Z" end-time="2026-11-06 23:59:23Z" duration="0.554752" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestFixture" id="1001" name="CompatibilityTests" fullname="PrivateQCValidation.CompatibilityTests" classname="PrivateQCValidation.CompatibilityTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-06 23:59:13Z" end-time="2026-11-06 23:59:14Z" duration="0.488744" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1002" name="Discovery" fullname="PrivateQCValidation.CompatibilityTests.Discovery" methodname="Discovery" classname="PrivateQCValidation.CompatibilityTests" runstate="Runnable" seed="657177936" result="Passed" start-time="2026-11-06 23:59:13Z" end-time="2026-11-06 23:59:13Z" duration="0.018421" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1006" name="KeyBinding" fullname="PrivateQCValidation.CompatibilityTests.KeyBinding" methodname="KeyBinding" classname="PrivateQCValidation.CompatibilityTests" runstate="Runnable" seed="610588900" result="Passed" start-time="2026-11-06 23:59:13Z" end-time="2026-11-06 23:59:13Z" duration="0.143980" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1003" name="ReflectionAndParsing" fullname="PrivateQCValidation.CompatibilityTests.ReflectionAndParsing" methodname="ReflectionAndParsing" classname="PrivateQCValidation.CompatibilityTests" runstate="Runnable" seed="818077192" result="Passed" start-time="2026-11-06 23:59:13Z" end-time="2026-11-06 23:59:14Z" duration="0.298076" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1004" name="Suggestions" fullname="PrivateQCValidation.CompatibilityTests.Suggestions" methodname="Suggestions" classname="PrivateQCValidation.CompatibilityTests" runstate="Runnable" seed="181280083" result="Passed" start-time="2026-11-06 23:59:14Z" end-time="2026-11-06 23:59:14Z" duration="0.004015" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1005" name="SupportState" fullname="PrivateQCValidation.CompatibilityTests.SupportState" methodname="SupportState" classname="PrivateQCValidation.CompatibilityTests" runstate="Runnable" seed="716875831" result="Passed" start-time="2026-11-06 23:59:14Z" end-time="2026-11-06 23:59:14Z" duration="0.001220" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="TestFixture" id="1007" name="NativeReloadTests" fullname="PrivateQCValidation.NativeReloadTests" classname="PrivateQCValidation.NativeReloadTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-06 23:59:22Z" end-time="2026-11-06 23:59:23Z" duration="0.510477" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1008" name="CommandDiscoveryUsesCurrentContextAfterScriptReload" fullname="PrivateQCValidation.NativeReloadTests.CommandDiscoveryUsesCurrentContextAfterScriptReload" methodname="CommandDiscoveryUsesCurrentContextAfterScriptReload" classname="PrivateQCValidation.NativeReloadTests" runstate="Runnable" seed="310826962" result="Passed" start-time="2026-11-06 23:59:14Z" end-time="2026-11-06 23:59:22Z" duration="8.976503" asserts="0">
+            <properties>
+              <property name="_JOINTYPE" value="UnityCombinatorial" />
+              <property name="retryIteration" value="0" />
+              <property name="repeatIteration" value="0" />
+            </properties>
+            <output><![CDATA[Saving results to: C:\gfcfront\Evidence\qc-compatibility.xml
+]]></output>
+          </test-case>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

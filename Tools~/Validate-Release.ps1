@@ -149,5 +149,13 @@ if ($RequireUnityEvidence) {
         foreach ($testName in $recipe.tests) { Require ($testName -in @($record[0].passedTests)) "Integration recipe test was not executed: $testName" }
     }
     Require ($evidence.failed -eq 0 -and $evidence.passed -gt 0 -and $evidence.examplesCompiled) 'Unity validation/examples did not pass.'
+    $foreground = Read-Json 'Documentation~/ConsoleForegroundReleaseValidation.json'
+    Require ($foreground.publicationReady -and $foreground.packageVersion -eq $package.version -and $foreground.sourceFingerprint -eq $fingerprint) 'Foreground release evidence is stale or incomplete.'
+    Require ($foreground.launcherNormalizedSha256 -eq (Normalized-Hash 'Tools~/Validation/RunConsoleForegroundPlayer.ps1')) 'Rendered acceptance does not match the shipped player launcher.'
+    foreach ($variant in @('Mono2xRelease','Mono2xDevelopment','IL2CPPRelease')) {
+        $run = @($foreground.windowsPlayers | Where-Object { $_.variant -eq $variant })
+        Require ($run.Count -eq 1 -and $run[0].passed -and $run[0].buildWarnings -eq 0 -and $run[0].buildErrors -eq 0 -and
+            -not $run[0].windowOnOriginalDesktop -and -not $run[0].timedOut) "Missing strict isolated rendered acceptance: $variant"
+    }
 }
 [pscustomobject]@{ Package=$package.name; Version=$package.version; SourceFingerprint=$fingerprint; CurrentGuides=$current.Count; Operations=@($capability.operations).Count; UnityEvidenceRequired=[bool]$RequireUnityEvidence } | ConvertTo-Json -Compress
