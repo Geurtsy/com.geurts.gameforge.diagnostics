@@ -54,6 +54,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             var rival = game.GetComponent<Canvas>(); rival.renderMode = RenderMode.ScreenSpaceOverlay; rival.sortingOrder = short.MaxValue;
             game.GetComponent<Image>().color = Color.red;
             var panelSettings = ScriptableObject.CreateInstance<UnityEngine.UIElements.PanelSettings>(); panelSettings.sortingOrder = 50000;
+            var theme = ScriptableObject.CreateInstance<UnityEngine.UIElements.ThemeStyleSheet>(); panelSettings.themeStyleSheet = theme;
             var toolkit = new GameObject("UI_Validation_GameToolkit"); toolkit.SetActive(false);
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(toolkit, content);
             toolkit.AddComponent<UnityEngine.UIElements.UIDocument>().panelSettings = panelSettings;
@@ -98,6 +99,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 connection.Dispose();
                 if (content.IsValid() && content.isLoaded) UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(content);
                 Object.Destroy(panelSettings);
+                Object.Destroy(theme);
             }
         }
 

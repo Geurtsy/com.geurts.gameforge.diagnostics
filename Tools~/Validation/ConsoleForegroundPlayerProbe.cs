@@ -91,11 +91,12 @@ namespace Geurts.GameForge.Diagnostics.Validation
             var rival = game.GetComponent<Canvas>(); rival.renderMode = RenderMode.ScreenSpaceOverlay; rival.sortingOrder = short.MaxValue;
             rival.sortingLayerID = canvas.sortingLayerID; game.GetComponent<UnityEngine.UI.Image>().color = Color.red;
             var panelSettings = ScriptableObject.CreateInstance<PanelSettings>(); panelSettings.sortingOrder = 50000;
+            var theme = ScriptableObject.CreateInstance<ThemeStyleSheet>(); panelSettings.themeStyleSheet = theme;
             var toolkit = new GameObject("UI_Validation_GameToolkit"); toolkit.SetActive(false); SceneManager.MoveGameObjectToScene(toolkit, content);
             var document = toolkit.AddComponent<UIDocument>(); document.panelSettings = panelSettings; toolkit.SetActive(true);
             var cover = new VisualElement(); cover.style.position = Position.Absolute;
             cover.style.left = cover.style.right = cover.style.top = cover.style.bottom = 0;
-            cover.style.backgroundColor = Color.red; document.rootVisualElement.Add(cover);
+            cover.style.backgroundColor = Color.blue; document.rootVisualElement.Add(cover);
             for (int frame = 0; frame < 30; frame++) yield return null;
             Canvas.ForceUpdateCanvases();
             Require(canvas.sortingOrder == short.MaxValue && rival.sortingOrder < canvas.sortingOrder && panelSettings.sortingOrder < canvas.sortingOrder,
@@ -116,7 +117,7 @@ namespace Geurts.GameForge.Diagnostics.Validation
             for (int frame = 0; frame < 180 && !File.Exists(screenshot); frame++) yield return null;
             Require(File.Exists(screenshot), "Renderer did not produce the acceptance screenshot.");
             Color pixel = ReadPixel(screenshot);
-            Require(!(pixel.r > .95f && pixel.g < .05f && pixel.b < .05f), "The opaque red game UI is still drawn over the console control.");
+            Require(!(pixel.b > .95f && pixel.r < .05f && pixel.g < .05f), "The opaque blue UI Toolkit game panel is still drawn over the console control.");
             _completed.Add("rendered-console-above-opaque-game-ui");
 
             console.Deactivate(); yield return null;
@@ -127,7 +128,7 @@ namespace Geurts.GameForge.Diagnostics.Validation
             for (int frame = 0; frame < 180 && !File.Exists(closedScreenshot); frame++) yield return null;
             Require(File.Exists(closedScreenshot), "Renderer did not produce the closed-console comparison.");
             Color background = ReadPixel(closedScreenshot);
-            Require(background.r > .95f && background.g < .05f && background.b < .05f, "Closed-console comparison did not show the known opaque red game UI.");
+            Require(background.b > .95f && background.r < .05f && background.g < .05f, "Closed-console comparison did not show the known opaque blue UI Toolkit game panel.");
             console.Activate(false); yield return null;
             yield return SceneManager.UnloadSceneAsync(content);
             for (int frame = 0; frame < 5; frame++) yield return null;
@@ -137,7 +138,7 @@ namespace Geurts.GameForge.Diagnostics.Validation
             _completed.Add("close-reopen-and-additive-content-unload");
             console.Deactivate(); yield return null;
             Require(gameplay.enabled && canvas.sortingOrder == originalOrder, "Final close did not release owned state.");
-            Destroy(actions); Destroy(panelSettings);
+            Destroy(actions); Destroy(panelSettings); Destroy(theme);
         }
 
         /// <summary>Finds one real visible Diagnostics control by its label for the scripted pointer acceptance step.</summary>
