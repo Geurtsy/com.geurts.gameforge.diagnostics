@@ -1,1 +1,3 @@
 * -text whitespace=cr-at-eol
+# Native diagnostic logs retain all original bytes, including their engine-owned spacing.
+*.log -text -whitespace
