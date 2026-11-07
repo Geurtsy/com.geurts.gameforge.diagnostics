@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="12" result="Passed" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-07 08:41:08Z" end-time="2026-11-07 08:41:10Z" duration="1.5353213">
+  <test-suite type="TestSuite" id="1000" name="p" fullname="p" runstate="Runnable" testcasecount="595" result="Passed" start-time="2026-11-07 08:41:08Z" end-time="2026-11-07 08:41:10Z" duration="1.535321" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1103" name="Geurts.GameForge.Diagnostics.EditModeTests.dll" fullname="C:/gfcfront/Library/ScriptAssemblies/Geurts.GameForge.Diagnostics.EditModeTests.dll" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-11-07 08:41:08Z" end-time="2026-11-07 08:41:09Z" duration="0.488466" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="130152" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1104" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-11-07 08:41:08Z" end-time="2026-11-07 08:41:09Z" duration="0.486949" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1105" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-11-07 08:41:08Z" end-time="2026-11-07 08:41:09Z" duration="0.485839" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1108" name="Diagnostics" fullname="Geurts.GameForge.Diagnostics" runstate="Runnable" testcasecount="83" result="Passed" start-time="2026-11-07 08:41:08Z" end-time="2026-11-07 08:41:09Z" duration="0.456518" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1109" name="Tests" fullname="Geurts.GameForge.Diagnostics.Tests" runstate="Runnable" testcasecount="83" result="Passed" start-time="2026-11-07 08:41:08Z" end-time="2026-11-07 08:41:09Z" duration="0.455251" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1011" name="DiagnosticsConsoleForegroundTests" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-11-07 08:41:08Z" end-time="2026-11-07 08:41:09Z" duration="0.319547" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1015" name="ConsoleConnectionOwnsForegroundUntilCloseOrDispose" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ConsoleConnectionOwnsForegroundUntilCloseOrDispose" methodname="ConsoleConnectionOwnsForegroundUntilCloseOrDispose" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests" runstate="Runnable" seed="1817119550" result="Passed" start-time="2026-11-07 08:41:08Z" end-time="2026-11-07 08:41:08Z" duration="0.040217" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1014" name="NativePanelRendererPriorityIsTemporaryAndTracksLaterGameChanges" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.NativePanelRendererPriorityIsTemporaryAndTracksLaterGameChanges" methodname="NativePanelRendererPriorityIsTemporaryAndTracksLaterGameChanges" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests" runstate="Runnable" seed="725691902" result="Passed" start-time="2026-11-07 08:41:08Z" end-time="2026-11-07 08:41:09Z" duration="0.238424" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1012" name="RenderCallbackKeepsLateGameCanvasBehindAndRestoresOnClose" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.RenderCallbackKeepsLateGameCanvasBehindAndRestoresOnClose" methodname="RenderCallbackKeepsLateGameCanvasBehindAndRestoresOnClose" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests" runstate="Runnable" seed="1938824336" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.005705" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="ToolkitPriorityIsTemporaryAndOtherDisplaysRemainUntouched" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ToolkitPriorityIsTemporaryAndOtherDisplaysRemainUntouched" methodname="ToolkitPriorityIsTemporaryAndOtherDisplaysRemainUntouched" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests" runstate="Runnable" seed="1395276454" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.016311" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1016" name="DiagnosticsConsoleFullscreenTests" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.044244" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1020" name="DisposeRestoresExactSnapshotEvenAfterDisplayShrinksAndIsIdempotent" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.DisposeRestoresExactSnapshotEvenAfterDisplayShrinksAndIsIdempotent" methodname="DisposeRestoresExactSnapshotEvenAfterDisplayShrinksAndIsIdempotent" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests" runstate="Runnable" seed="1551762204" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.012151" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1017" name="FullscreenFitsScaledContainerAndRestoresUserLayoutAndNativeControls" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.FullscreenFitsScaledContainerAndRestoresUserLayoutAndNativeControls" methodname="FullscreenFitsScaledContainerAndRestoresUserLayoutAndNativeControls" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests" runstate="Runnable" seed="519466223" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.004279" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="RefreshFitsAfterDisplayResizeAndNativeZoomOffsetChanges" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RefreshFitsAfterDisplayResizeAndNativeZoomOffsetChanges" methodname="RefreshFitsAfterDisplayResizeAndNativeZoomOffsetChanges" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests" runstate="Runnable" seed="2082035286" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.000648" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1019" name="RestoreKeepsWindowReachableWhenDisplayBecameSmaller" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RestoreKeepsWindowReachableWhenDisplayBecameSmaller" methodname="RestoreKeepsWindowReachableWhenDisplayBecameSmaller" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests" runstate="Runnable" seed="291619104" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.001516" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1021" name="RestoreRepairsStretchedWindowWhenDisplayIsSmallerThanSavedInsets" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RestoreRepairsStretchedWindowWhenDisplayIsSmallerThanSavedInsets" methodname="RestoreRepairsStretchedWindowWhenDisplayIsSmallerThanSavedInsets" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests" runstate="Runnable" seed="1626201190" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.000458" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="TestFixture" id="1098" name="DiagnosticsInputFocusTests" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsInputFocusTests" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsInputFocusTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.042659" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1099" name="DiagnosticsLeaseKeepsFocusWhenSceneTransitionReleasesItsLease" fullname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsInputFocusTests.DiagnosticsLeaseKeepsFocusWhenSceneTransitionReleasesItsLease" methodname="DiagnosticsLeaseKeepsFocusWhenSceneTransitionReleasesItsLease" classname="Geurts.GameForge.Diagnostics.Tests.DiagnosticsInputFocusTests" runstate="Runnable" seed="445699640" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.022027" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestSuite" id="1106" name="Examples" fullname="Geurts.GameForge.Examples" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.026542" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1107" name="Tests" fullname="Geurts.GameForge.Examples.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.007686" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1001" name="DiagnosticsIntegrationRecipeTests" fullname="Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests" classname="Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.006201" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1002" name="TargetReadinessAndTeardownRemainIndependentOfCapture" fullname="Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture" methodname="TargetReadinessAndTeardownRemainIndependentOfCapture" classname="Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests" runstate="Runnable" seed="1093800033" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:09Z" duration="0.004261" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1724" name="Geurts.GameForge.God.Editor.Tests.dll" fullname="C:/gfcfront/Library/ScriptAssemblies/Geurts.GameForge.God.Editor.Tests.dll" runstate="Runnable" testcasecount="511" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:10Z" duration="0.885392" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="130152" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1725" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="511" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:10Z" duration="0.762969" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1726" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="511" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:10Z" duration="0.617396" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1727" name="God" fullname="Geurts.GameForge.God" runstate="Runnable" testcasecount="511" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:10Z" duration="0.413637" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1732" name="Tests" fullname="Geurts.GameForge.God.Tests" runstate="Runnable" testcasecount="367" result="Passed" start-time="2026-11-07 08:41:09Z" end-time="2026-11-07 08:41:10Z" duration="0.260012" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1482" name="ForgeAutomationTests" fullname="Geurts.GameForge.God.Tests.ForgeAutomationTests" classname="Geurts.GameForge.God.Tests.ForgeAutomationTests" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-11-07 08:41:10Z" end-time="2026-11-07 08:41:10Z" duration="0.084680" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1497" name="EveryInstalledDeclarationMatchesRealOwnerOperations" fullname="Geurts.GameForge.God.Tests.ForgeAutomationTests.EveryInstalledDeclarationMatchesRealOwnerOperations" methodname="EveryInstalledDeclarationMatchesRealOwnerOperations" classname="Geurts.GameForge.God.Tests.ForgeAutomationTests" runstate="Runnable" seed="1749500343" result="Passed" start-time="2026-11-07 08:41:10Z" end-time="2026-11-07 08:41:10Z" duration="0.035743" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:\dvup1107\Source\edit.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

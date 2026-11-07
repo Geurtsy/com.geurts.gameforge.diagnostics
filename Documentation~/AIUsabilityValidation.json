@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.4",
+  "packageVersion": "0.11.5",
   "publicationReady": true,
-  "sourceFingerprint": "0a8421ea4a6ab37c5cecc57158d035fdfa86f5ed92cc2f99c0740ac3e10f63d1",
+  "sourceFingerprint": "53ef3185e53b9678128f259625e1790a5d303bbd9fddc04edd45a8060d685d37",
   "unityVersion": "6000.6.3f1",
-  "testedCandidateCommit": "3e793341d5853a35727788287580ab6bb942e3b6",
+  "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
   "compatibilityProfile": {
     "id": "quantum_console_267_unity_66",
     "version": "1.0.0",
@@ -27,19 +27,19 @@
     "changedFiles": 2
   },
   "unverified": [
-    "Live Dreadvault was not changed or run by this validation; consumer installation remains a separate action.",
-    "Real renderer pixels, native UI raycasting and scripted EventSystem dispatch were tested. Physical keyboard/mouse, Steam-native initialization, other displays, world-space/texture UI, URP/HDRP projects and newer Editors were not accepted by these runs.",
-    "Unity UUM-145600 emitted three TMP method-splitting warnings in the first IL2CPP build. The failed strict report/log is preserved locally; the final recorded build must independently report zero warnings. Incremental zero-warning acceptance does not establish warning-free cold IL2CPP builds."
+    "Source acceptance uses the disposable C:/gfcfront fixture; Dreadvault consumer acceptance is recorded separately.",
+    "Native renderer pixels and scripted EventSystem pointer dispatch passed. Physical keyboard/mouse, native Steam, other displays and world-space/texture UI are outside rendered acceptance.",
+    "The first IL2CPP conversion emitted three known Unity UUM-145600 TMP split-method warnings and failed strict mode. The unchanged incremental build passed with zero warnings/errors; cold warning-free builds are not established."
   ],
   "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# hashes",
   "sourceKind": "git",
-  "resolvedPackageHash": "3e793341d5853a35727788287580ab6bb942e3b6",
+  "resolvedPackageHash": "28cf199fcb186416fb219c61b18b231f6cce973b",
   "testedPackagePins": {
-    "com.geurts.gameforge.diagnostics": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#3e793341d5853a35727788287580ab6bb942e3b6",
+    "com.geurts.gameforge.diagnostics": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#28cf199fcb186416fb219c61b18b231f6cce973b",
     "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#5bab056bd33c873ccd3edce2814ae7870cdfb119",
     "com.rlabrecque.steamworks.net": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8"
   },
-  "passed": 21,
+  "passed": 16,
   "failed": 0,
   "skipped": 0,
   "examplesCompiled": true,
@@ -62,13 +62,14 @@
   ],
   "runs": [
     {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.4/release-edit.xml",
-      "sha256": "22436bf77da7bb11d8e2dc09cbf07fe99c84530dbbc40cfbe919196ed042afd4",
-      "passed": 11,
+      "file": "Evidence~/ConsoleForeground/Release-0.11.5/edit.xml",
+      "sha256": "f689b52c2631370c8c1ad98ed9034c8203f12a533b052e69bf322a9f44658bbc",
+      "passed": 12,
       "failed": 0,
       "skipped": 0,
       "passedTests": [
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ConsoleConnectionOwnsForegroundUntilCloseOrDispose",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.NativePanelRendererPriorityIsTemporaryAndTracksLaterGameChanges",
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.RenderCallbackKeepsLateGameCanvasBehindAndRestoresOnClose",
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ToolkitPriorityIsTemporaryAndOtherDisplaysRemainUntouched",
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.DisposeRestoresExactSnapshotEvenAfterDisplayShrinksAndIsIdempotent",
@@ -82,8 +83,8 @@
       ]
     },
     {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.4/release-play.xml",
-      "sha256": "6a4f0720aa3710dfd4ec18157403468a9a10de5e13489aa4066870e9648a9bc9",
+      "file": "Evidence~/ConsoleForeground/Release-0.11.5/play.xml",
+      "sha256": "278ac339e472dd3d19fba799bb232e652d8f52547cf1c383332eeecb5eae073c",
       "passed": 4,
       "failed": 0,
       "skipped": 0,
@@ -93,24 +94,9 @@
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.GroupsChannelsAndActionsPreserveServiceBehavior",
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ResponsiveHeaderAndFullscreenKeepControlsReachable"
       ]
-    },
-    {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.4/qc-compatibility.xml",
-      "sha256": "0c850912e476dc4c13de2a30162375611f0a6d7b690139751f2048bee29a134d",
-      "passed": 6,
-      "failed": 0,
-      "skipped": 0,
-      "passedTests": [
-        "PrivateQCValidation.CompatibilityTests.Discovery",
-        "PrivateQCValidation.CompatibilityTests.KeyBinding",
-        "PrivateQCValidation.CompatibilityTests.ReflectionAndParsing",
-        "PrivateQCValidation.CompatibilityTests.Suggestions",
-        "PrivateQCValidation.CompatibilityTests.SupportState",
-        "PrivateQCValidation.NativeReloadTests.CommandDiscoveryUsesCurrentContextAfterScriptReload"
-      ]
     }
   ],
   "foregroundEvidence": "Documentation~/ConsoleForegroundReleaseValidation.json",
-  "historicalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.3.json",
-  "scope": "11 focused EditMode tests, four real-console graphics PlayMode tests, six QC compatibility/domain-reload tests and three strict rendered Windows players; repair preservation checks separately cover PowerShell 5.1 and 7."
+  "historicalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.4.json",
+  "scope": "12 focused EditMode tests, four graphics PlayMode tests and three strict rendered Windows player variants. Unchanged QC repair acceptance remains frozen in the 0.11.4 evidence."
 }
