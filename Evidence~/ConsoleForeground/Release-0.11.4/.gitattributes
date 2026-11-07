@@ -1,2 +1,2 @@
-# Preserve the exact validation bytes addressed by recorded SHA-256 values.
-* -text
+# Preserve exact validation bytes and recognize their native Windows line endings.
+* -text whitespace=cr-at-eol
