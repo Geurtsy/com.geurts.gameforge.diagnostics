@@ -73,6 +73,32 @@ namespace Geurts.GameForge.Diagnostics.Tests
             finally { foreground.Dispose(); Object.DestroyImmediate(game); Object.DestroyImmediate(panel); Object.DestroyImmediate(root); }
         }
 
+        /// <summary>Exercises Unity's independent native renderer, shared panels, late reprioritization and restoration.</summary>
+        [Test]
+        public void NativePanelRendererPriorityIsTemporaryAndTracksLaterGameChanges()
+        {
+            var root = new GameObject("Foreground console fixture", typeof(Canvas));
+            var game = new GameObject("Late native Toolkit fixture"); game.SetActive(false);
+            var panel = ScriptableObject.CreateInstance<PanelSettings>(); panel.sortingOrder = 50000;
+            var renderer = game.AddComponent<PanelRenderer>(); renderer.panelSettings = panel;
+            var foreground = new DiagnosticsConsoleForeground(root.GetComponent<Canvas>());
+            try
+            {
+                foreground.Open(); game.SetActive(true); Canvas.ForceUpdateCanvases();
+                Assert.That(game.GetComponent<UIDocument>(), Is.Null, "The native path must be tested independently of legacy UI.");
+                Assert.That(panel.sortingOrder, Is.LessThan(short.MaxValue));
+                panel.sortingOrder = 60000; Canvas.ForceUpdateCanvases();
+                Assert.That(panel.sortingOrder, Is.LessThan(short.MaxValue));
+                foreground.Dispose(); Assert.That(panel.sortingOrder, Is.EqualTo(60000));
+                panel.targetDisplay = 1; foreground.Open(); Canvas.ForceUpdateCanvases();
+                Assert.That(panel.sortingOrder, Is.EqualTo(60000));
+                foreground.Dispose(); panel.targetDisplay = 0;
+                foreground.Open(); panel.sortingOrder = 19; foreground.Dispose();
+                Assert.That(panel.sortingOrder, Is.EqualTo(19), "Later game-authored changes survive close.");
+            }
+            finally { foreground.Dispose(); Object.DestroyImmediate(game); Object.DestroyImmediate(panel); Object.DestroyImmediate(root); }
+        }
+
         /// <summary>Exercises the actual Diagnostics input connection so scene ownership, focus and foreground lifetime share cleanup.</summary>
         [Test]
         public void ConsoleConnectionOwnsForegroundUntilCloseOrDispose()

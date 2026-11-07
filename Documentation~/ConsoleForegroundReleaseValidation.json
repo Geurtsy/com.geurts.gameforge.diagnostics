@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.4",
+  "packageVersion": "0.11.5",
   "publicationReady": true,
-  "sourceFingerprint": "0a8421ea4a6ab37c5cecc57158d035fdfa86f5ed92cc2f99c0740ac3e10f63d1",
-  "testedCandidateCommit": "3e793341d5853a35727788287580ab6bb942e3b6",
-  "documentationSourceCommit": "282d508e83485b34863afcc4a156043067a0b41d",
+  "sourceFingerprint": "53ef3185e53b9678128f259625e1790a5d303bbd9fddc04edd45a8060d685d37",
+  "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
+  "documentationSourceCommit": "79e4a77497fdc51ceb32d23834f599ae4a551cbb",
   "unityVersion": "6000.6.3f1",
   "fixture": "C:\\gfcfront",
   "dependencies": {
@@ -44,13 +44,14 @@
   "launcherNormalizedSha256": "0b90d5f53c2a9bbed0ef376c6996f4d16d04a7f5474f31a83990c3fa89ae02bb",
   "runs": [
     {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.4/release-edit.xml",
-      "sha256": "22436bf77da7bb11d8e2dc09cbf07fe99c84530dbbc40cfbe919196ed042afd4",
-      "passed": 11,
+      "file": "Evidence~/ConsoleForeground/Release-0.11.5/edit.xml",
+      "sha256": "f689b52c2631370c8c1ad98ed9034c8203f12a533b052e69bf322a9f44658bbc",
+      "passed": 12,
       "failed": 0,
       "skipped": 0,
       "passedTests": [
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ConsoleConnectionOwnsForegroundUntilCloseOrDispose",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.NativePanelRendererPriorityIsTemporaryAndTracksLaterGameChanges",
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.RenderCallbackKeepsLateGameCanvasBehindAndRestoresOnClose",
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ToolkitPriorityIsTemporaryAndOtherDisplaysRemainUntouched",
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.DisposeRestoresExactSnapshotEvenAfterDisplayShrinksAndIsIdempotent",
@@ -64,8 +65,8 @@
       ]
     },
     {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.4/release-play.xml",
-      "sha256": "6a4f0720aa3710dfd4ec18157403468a9a10de5e13489aa4066870e9648a9bc9",
+      "file": "Evidence~/ConsoleForeground/Release-0.11.5/play.xml",
+      "sha256": "278ac339e472dd3d19fba799bb232e652d8f52547cf1c383332eeecb5eae073c",
       "passed": 4,
       "failed": 0,
       "skipped": 0,
@@ -74,21 +75,6 @@
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ForegroundWinsLateGameUiRaycastsAndReleasesOnClose",
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.GroupsChannelsAndActionsPreserveServiceBehavior",
         "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ResponsiveHeaderAndFullscreenKeepControlsReachable"
-      ]
-    },
-    {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.4/qc-compatibility.xml",
-      "sha256": "0c850912e476dc4c13de2a30162375611f0a6d7b690139751f2048bee29a134d",
-      "passed": 6,
-      "failed": 0,
-      "skipped": 0,
-      "passedTests": [
-        "PrivateQCValidation.CompatibilityTests.Discovery",
-        "PrivateQCValidation.CompatibilityTests.KeyBinding",
-        "PrivateQCValidation.CompatibilityTests.ReflectionAndParsing",
-        "PrivateQCValidation.CompatibilityTests.Suggestions",
-        "PrivateQCValidation.CompatibilityTests.SupportState",
-        "PrivateQCValidation.NativeReloadTests.CommandDiscoveryUsesCurrentContextAfterScriptReload"
       ]
     }
   ],
@@ -106,32 +92,41 @@
         "quantum-console-parser-and-classified-command",
         "late-game-canvas-toolkit-and-pointer-routing",
         "rendered-console-above-opaque-game-ui",
+        "native-panelrenderer-rendered-priority-and-pointer-routing",
+        "native-panelrenderer-close-restoration-and-rendered-comparison",
         "close-reopen-and-additive-content-unload"
       ],
       "files": {
         "build": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/Mono2xRelease-BuildResult.json",
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-BuildResult.json",
           "sha256": "0f4558dbf690155dc0fdcce4e9ec942b06f1286f66d55ea77586ffeb124fe51a"
         },
         "acceptance": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/Mono2xRelease-Acceptance.json",
-          "sha256": "0bf2977a22e25f301d761a5eb31fde7104595f68499f1436c548afdf2c393bc8"
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-Acceptance.json",
+          "sha256": "ac171db36637243f17432ca682128b029109092da5bccec0b5d1d0c5f3e17b08"
         },
         "launch": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/Mono2xRelease-Launch.json",
-          "sha256": "b0c08e74e0d79f657e01d0761d00625a623b2808f0047ef0352797237c5d65bc"
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-Launch.json",
+          "sha256": "b2febe1deeadfafcf8af24e5a0f9b3ef3208dc66002c2cb26fbf34f359f40a76"
         },
         "open": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/Mono2xRelease-ConsoleForeground.png",
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-ConsoleForeground.png",
           "sha256": "ecd55dcf1372c0fa755c84e4ab5fd661a4153131777bcc2c3a3560684916db60"
         },
         "closed": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/Mono2xRelease-GameUiAfterConsoleClose.png",
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-GameUiAfterConsoleClose.png",
           "sha256": "75e21daf4bb616fe46fe61384f3d6040a0bc1670989fc4341b38b55da5e5b73a"
+        },
+        "nativeOpen": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-NativePanelConsoleForeground.png",
+          "sha256": "f03c937320e69e26554e4e73aabc970b21841b2e1c00882bb011b61b324b9c1c"
+        },
+        "nativeClosed": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-NativePanelAfterConsoleClose.png",
+          "sha256": "df44cca61fd4a4d491b921ee0aec2d32f4c2b73900ea467fa3a5f34960642a24"
         }
       },
-      "executableSha256": "96b492cb271111251fe42b8646e65370a1b7b566773a1e35b34c3f2d1ae70873",
-      "gameAssemblySha256": null
+      "executableSha256": "96b492cb271111251fe42b8646e65370a1b7b566773a1e35b34c3f2d1ae70873"
     },
     {
       "variant": "Mono2xDevelopment",
@@ -146,32 +141,41 @@
         "quantum-console-parser-and-classified-command",
         "late-game-canvas-toolkit-and-pointer-routing",
         "rendered-console-above-opaque-game-ui",
+        "native-panelrenderer-rendered-priority-and-pointer-routing",
+        "native-panelrenderer-close-restoration-and-rendered-comparison",
         "close-reopen-and-additive-content-unload"
       ],
       "files": {
         "build": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/Mono2xDevelopment-BuildResult.json",
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-BuildResult.json",
           "sha256": "0f4558dbf690155dc0fdcce4e9ec942b06f1286f66d55ea77586ffeb124fe51a"
         },
         "acceptance": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/Mono2xDevelopment-Acceptance.json",
-          "sha256": "bf0fae647463771ee7dddb769ead8f2b2aa689855a92dc24f4106b12482b99b2"
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-Acceptance.json",
+          "sha256": "875c6cc81ace013fe748c61c4683c1eb06ae60d3eee8290a37f9a6815beba70d"
         },
         "launch": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/Mono2xDevelopment-Launch.json",
-          "sha256": "8db958378c507496b3ef56e8d2a1cc5625e7b8af0b9aa6962e06e6c1b9552079"
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-Launch.json",
+          "sha256": "25c34f5fbd9fbddedfab09f035b9fa86ad3fe798c1fa20b26e7609042e5c8980"
         },
         "open": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/Mono2xDevelopment-ConsoleForeground.png",
-          "sha256": "c08534a2c661cae0d1b460d4a97285dca6c99f1050e9446e296c0de7b76c99cb"
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-ConsoleForeground.png",
+          "sha256": "cffc3dbfc607a00c769efa6aa819541e227af8a05d4edd8f4e88aa57b7c60e07"
         },
         "closed": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/Mono2xDevelopment-GameUiAfterConsoleClose.png",
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-GameUiAfterConsoleClose.png",
           "sha256": "e47070d0bf8ab92b0cfa6c70909955fce2bf76ae684a2974921b96086a15eacd"
+        },
+        "nativeOpen": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-NativePanelConsoleForeground.png",
+          "sha256": "1ec2c49b9a2c0b0827142fefcdc6d15c7887edde53ca1fb33ab9e0952bc34d3d"
+        },
+        "nativeClosed": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-NativePanelAfterConsoleClose.png",
+          "sha256": "4b45dc3c34de10995e4fba2305f9c5a30759ab4ba9ef12abc4e91540df77cb1d"
         }
       },
-      "executableSha256": "4c93a4bb060a12b9044ab2103835dd1565aec9aa8381372fa84fbbc14a19b989",
-      "gameAssemblySha256": null
+      "executableSha256": "4c93a4bb060a12b9044ab2103835dd1565aec9aa8381372fa84fbbc14a19b989"
     },
     {
       "variant": "IL2CPPRelease",
@@ -186,32 +190,42 @@
         "quantum-console-parser-and-classified-command",
         "late-game-canvas-toolkit-and-pointer-routing",
         "rendered-console-above-opaque-game-ui",
+        "native-panelrenderer-rendered-priority-and-pointer-routing",
+        "native-panelrenderer-close-restoration-and-rendered-comparison",
         "close-reopen-and-additive-content-unload"
       ],
       "files": {
         "build": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/IL2CPPRelease-BuildResult.json",
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-BuildResult.json",
           "sha256": "0f4558dbf690155dc0fdcce4e9ec942b06f1286f66d55ea77586ffeb124fe51a"
         },
         "acceptance": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/IL2CPPRelease-Acceptance.json",
-          "sha256": "0bf2977a22e25f301d761a5eb31fde7104595f68499f1436c548afdf2c393bc8"
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-Acceptance.json",
+          "sha256": "ac171db36637243f17432ca682128b029109092da5bccec0b5d1d0c5f3e17b08"
         },
         "launch": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/IL2CPPRelease-Launch.json",
-          "sha256": "b6a8653ab0afd481228670a297718b10c65fd06171d125cb21b1f5389e14ac17"
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-Launch.json",
+          "sha256": "9842bb66924a397257f12826726ea31b1b80e3fec6e9673cf844d64096b00ae9"
         },
         "open": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/IL2CPPRelease-ConsoleForeground.png",
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-ConsoleForeground.png",
           "sha256": "bd4122c94a12903a815bcad87430d18ed8588a727c9c010b4883ff76b10c1e54"
         },
         "closed": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.4/IL2CPPRelease-GameUiAfterConsoleClose.png",
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-GameUiAfterConsoleClose.png",
           "sha256": "75e21daf4bb616fe46fe61384f3d6040a0bc1670989fc4341b38b55da5e5b73a"
+        },
+        "nativeOpen": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-NativePanelConsoleForeground.png",
+          "sha256": "f03c937320e69e26554e4e73aabc970b21841b2e1c00882bb011b61b324b9c1c"
+        },
+        "nativeClosed": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-NativePanelAfterConsoleClose.png",
+          "sha256": "df44cca61fd4a4d491b921ee0aec2d32f4c2b73900ea467fa3a5f34960642a24"
         }
       },
       "executableSha256": "46e56c95ed56a47bcac9baa7dc7ea450aba0ce0998f6ad48db31680fc1d223a1",
-      "gameAssemblySha256": "4763100a5e19ba8bfc130351de24296a21111b2ff91a7c90116a767cf0c66d94"
+      "gameAssemblySha256": "a42e239053cd6f444105a7c4310bf99991d47b16de3d5cff7e1b21107836678f"
     }
   ],
   "preservation": {
@@ -220,34 +234,32 @@
     "warningSuppressionAdded": false,
     "compilerWarningsAsErrors": true,
     "il2cppStripping": "High",
-    "realRenderedToolkitPanel": "Opaque blue persistent UIDocument, distinguished from red additive game Canvas; closed/open pixels checked at the same console-control coordinate."
+    "realRenderedToolkitPanel": "Opaque blue legacy UIDocument and independent green native PanelRenderer; paired open/closed pixels and actual pointer dispatch verified."
   },
   "buildEngineIssue": {
     "id": "UUM-145600",
-    "source": "https://issuetracker.unity3d.com/issues/textmeshpro-warnings-are-thrown-after-building-ar-mobile-vr-and-mixed-reality-projects",
     "firstStrictBuildWarnings": 3,
-    "firstBuildLog": "C:\\gfcfront\\Evidence\\BeforeFinalTheme-build-IL2CPPRelease.log",
-    "sha256": "0aa99c0472f5c95eb58d52fd91c906c76351b836bdbbd8c49956e89b2d58d251",
-    "finalSourceInitialConversion": {
-      "commit": "3e793341d5853a35727788287580ab6bb942e3b6",
-      "warnings": 3,
-      "log": "C:\\gfcfront\\Evidence\\FinalSource-FirstIl2CppConversion.log",
-      "sha256": "966066489278f96e71d31b027594d148c2686a3c868c8b7e1a13d90bc6981a8b"
-    }
+    "firstConversion": {
+      "file": "Evidence~/ConsoleForeground/Release-0.11.5/FirstIl2cppConversion.log",
+      "sha256": "cd3fc54df95d91c49c39f49a483135d247053e225a259436aed7eda13a73bff7"
+    },
+    "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
+    "incrementalBuildWarnings": 0,
+    "incrementalBuildErrors": 0
   },
   "unverified": [
-    "Live Dreadvault was not changed or run by this validation; consumer installation remains a separate action.",
-    "Real renderer pixels, native UI raycasting and scripted EventSystem dispatch were tested. Physical keyboard/mouse, Steam-native initialization, other displays, world-space/texture UI, URP/HDRP projects and newer Editors were not accepted by these runs.",
-    "Unity UUM-145600 emitted three TMP method-splitting warnings in the first IL2CPP build. The failed strict report/log is preserved locally; the final recorded build must independently report zero warnings. Incremental zero-warning acceptance does not establish warning-free cold IL2CPP builds."
+    "Source acceptance uses the disposable C:/gfcfront fixture; Dreadvault consumer acceptance is recorded separately.",
+    "Native renderer pixels and scripted EventSystem pointer dispatch passed. Physical keyboard/mouse, native Steam, other displays and world-space/texture UI are outside rendered acceptance.",
+    "The first IL2CPP conversion emitted three known Unity UUM-145600 TMP split-method warnings and failed strict mode. The unchanged incremental build passed with zero warnings/errors; cold warning-free builds are not established."
   ],
   "evidenceOnlyCommitPolicy": "Later evidence/docs/capability metadata commits retain this exact normalized C# fingerprint; all final owner C# runtime, tests and validation tooling were compiled from the tested Git pin.",
   "localGates": [
-    "PowerShell 7 current release/evidence contract passed",
-    "Windows PowerShell 5.1 current release/evidence contract passed",
-    "Final fixture QC227 and TMP2 known inputs verified, no pending repair"
+    "12 focused EditMode and four graphics PlayMode checks passed.",
+    "Three strict Windows player builds and independent native/legacy rendered comparisons passed.",
+    "QC/TMP repair tools and profiles are unchanged from the separately recorded 0.11.4 repair acceptance."
   ],
   "resolvedSourceVerification": {
-    "gitPin": "3e793341d5853a35727788287580ab6bb942e3b6",
+    "gitPin": "28cf199fcb186416fb219c61b18b231f6cce973b",
     "owningCSharpFilesMatched": 59,
     "copiedBuildAndRuntimeProbeMatched": true
   }

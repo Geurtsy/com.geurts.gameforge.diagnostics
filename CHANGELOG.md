@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.5
+
+- Include Unity 6.6's native PanelRenderer in the console foreground reservation. It is independent of legacy UIDocument, and is used by Dreadvault's game menus.
+- Verify late native panels, actual rendered toolbar pixels and pointer routing, and restoration of game panel priorities when the console closes.
+
 ## 0.11.4
 
 - Enforce the SCN_BigBang console foreground while open, including later-spawned/changed game canvases and screen-space UI Toolkit panels. Restore temporary ordering on close, disable and shutdown without saving scenes or panel assets.
