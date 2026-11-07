@@ -115,16 +115,19 @@ namespace Geurts.GameForge.Diagnostics.Validation
             ScreenCapture.CaptureScreenshot(screenshot);
             for (int frame = 0; frame < 180 && !File.Exists(screenshot); frame++) yield return null;
             Require(File.Exists(screenshot), "Renderer did not produce the acceptance screenshot.");
-            var image = new Texture2D(2, 2);
-            Require(image.LoadImage(File.ReadAllBytes(screenshot)), "Rendered screenshot could not be read.");
-            Color pixel = image.GetPixel(Mathf.Clamp((int)_pointerPosition.x, 0, image.width - 1), Mathf.Clamp((int)_pointerPosition.y, 0, image.height - 1));
-            Destroy(image);
+            Color pixel = ReadPixel(screenshot);
             Require(!(pixel.r > .95f && pixel.g < .05f && pixel.b < .05f), "The opaque red game UI is still drawn over the console control.");
             _completed.Add("rendered-console-above-opaque-game-ui");
 
             console.Deactivate(); yield return null;
             Require(gameplay.enabled && canvas.sortingOrder == originalOrder && rival.sortingOrder == short.MaxValue && panelSettings.sortingOrder == 50000,
                 "Close did not restore gameplay input and temporary UI priorities.");
+            string closedScreenshot = Path.Combine(Path.GetDirectoryName(_reportPath), "GameUiAfterConsoleClose.png");
+            ScreenCapture.CaptureScreenshot(closedScreenshot);
+            for (int frame = 0; frame < 180 && !File.Exists(closedScreenshot); frame++) yield return null;
+            Require(File.Exists(closedScreenshot), "Renderer did not produce the closed-console comparison.");
+            Color background = ReadPixel(closedScreenshot);
+            Require(background.r > .95f && background.g < .05f && background.b < .05f, "Closed-console comparison did not show the known opaque red game UI.");
             console.Activate(false); yield return null;
             yield return SceneManager.UnloadSceneAsync(content);
             for (int frame = 0; frame < 5; frame++) yield return null;
@@ -152,6 +155,20 @@ namespace Geurts.GameForge.Diagnostics.Validation
         /// <param name="condition">The real observed condition.</param>
         /// <param name="message">The actionable failure explanation.</param>
         private static void Require(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
+
+        /// <summary>Reads the actual rendered pixel at the console-control pointer coordinate, retaining both PNGs as evidence.</summary>
+        /// <param name="path">The completed engine screenshot.</param>
+        /// <returns>The decoded color at the previously tested pointer coordinate.</returns>
+        private Color ReadPixel(string path)
+        {
+            var image = new Texture2D(2, 2);
+            try
+            {
+                Require(image.LoadImage(File.ReadAllBytes(path)), "Rendered screenshot could not be read.");
+                return image.GetPixel(Mathf.Clamp((int)_pointerPosition.x, 0, image.width - 1), Mathf.Clamp((int)_pointerPosition.y, 0, image.height - 1));
+            }
+            finally { Destroy(image); }
+        }
 
         /// <summary>Writes the actual completed steps and selected backend/development evidence before process exit.</summary>
         /// <param name="passed">Whether all required acceptance steps finished.</param>
