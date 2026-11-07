@@ -1,35 +1,47 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.3",
-  "sourceFingerprint": "a68fd3f0081f524be3d60e405455898856a12580e75f92615f5032e7d44dd4ad",
-  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# hashes",
+  "packageVersion": "0.11.4",
+  "publicationReady": true,
+  "sourceFingerprint": "0a8421ea4a6ab37c5cecc57158d035fdfa86f5ed92cc2f99c0740ac3e10f63d1",
   "unityVersion": "6000.6.3f1",
-  "candidateCommit": "300f8a17cf0ed28a4c5c0018933048231bdbdf85",
-  "testedCandidateCommit": "300f8a17cf0ed28a4c5c0018933048231bdbdf85",
-  "sourceKind": "git",
-  "resolvedPackageHash": "300f8a17cf0ed28a4c5c0018933048231bdbdf85",
-  "testedPackagePins": {
-    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#2338772f7cf6232a3d40d30a8b37d23c88b6c3aa",
-    "com.geurts.gameforge.angels": "https://github.com/Geurtsy/com.geurts.gameforge.angels.git#83a0c2f0df50b6889a8777343bac2f26e9aeba21",
-    "com.geurts.gameforge.bigbang": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#788536a921fd65af691c5ddc028a55650f8ecf28",
-    "com.geurts.gameforge.documentation": "https://github.com/Geurtsy/com.geurts.gameforge.commandments.git#05e5ec0ef91e7e41ee0fd7ec262a27f6231510f4",
-    "com.geurts.gameforge.steam": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#5775e713c9b71877f89caf8035d437a49fb3285f",
-    "com.geurts.gameforge.diagnostics": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#300f8a17cf0ed28a4c5c0018933048231bdbdf85",
-    "com.geurts.gameforge.settings": "https://github.com/Geurtsy/com.geurts.gameforge.settings.git#d0d6d44b64e117b45e55193740402461ab482844",
-    "com.geurts.gameforge.sceneloading": "https://github.com/Geurtsy/com.geurts.gameforge.sceneloading.git#fc5827bbe3f6a652029541319da12d037e5db947",
-    "com.geurts.gameforge.saveload": "https://github.com/Geurtsy/com.geurts.gameforge.saveload.git#89259ddcaf89acda424a4b888af01ec80e3ed5c7",
-    "com.geurts.gameforge.audio": "https://github.com/Geurtsy/com.geurts.gameforge.audio.git#2f3d6af7c694df1eaed01fc500ad077472182625",
-    "com.geurts.gameforge.userinterface": "https://github.com/Geurtsy/com.geurts.gameforge.userinterface.git#c86f1ddbcd372b28090da23086f9980e4416b647",
-    "com.geurts.gameforge.objectpooling": "https://github.com/Geurtsy/com.geurts.gameforge.objectpooling.git#3dcefd5c1adffc73ed8a3e7e31c141a8f6f76148",
-    "com.geurts.gameforge.gitflow": "https://github.com/Geurtsy/com.geurts.gameforge.gitflow.git#88abe279dd95b45f4294e7b348a342fdbee74ea3"
+  "testedCandidateCommit": "3e793341d5853a35727788287580ab6bb942e3b6",
+  "compatibilityProfile": {
+    "id": "quantum_console_267_unity_66",
+    "version": "1.0.0",
+    "toolNormalizedSha256": "968482fe1ef52657623eae71ad82c30149a7d386df03943fc4564087dc98f89a",
+    "manifestNormalizedSha256": "8284077862d48f01522971da0c62d99a4bb6d8432c9d4a797150ba375d7d7f94",
+    "stockThenRepairVerified": true,
+    "preservationAndIdempotencyVerified": true,
+    "repairEvidence": {
+      "file": "Evidence~/ConsoleForeground/Release-0.11.4/RepairPreservation.json",
+      "sha256": "ffbf0b2d51eb4ad01195422943adf552290b4a27c26e29008dca0f1ccf43307d"
+    },
+    "knownInputs": 227,
+    "changedFiles": 8
   },
-  "passed": 1,
+  "resourceCompatibilityProfile": {
+    "id": "text_mesh_pro_ugui_260_unity_66",
+    "version": "1.0.0",
+    "manifestNormalizedSha256": "416753658d0dc746e3f2d7fa37355edaf2f027ebac88f4015ef9677edc04bd6a",
+    "changedFiles": 2
+  },
+  "unverified": [
+    "Live Dreadvault was not changed or run by this validation; consumer installation remains a separate action.",
+    "Real renderer pixels, native UI raycasting and scripted EventSystem dispatch were tested. Physical keyboard/mouse, Steam-native initialization, other displays, world-space/texture UI, URP/HDRP projects and newer Editors were not accepted by these runs.",
+    "Unity UUM-145600 emitted three TMP method-splitting warnings in the first IL2CPP build. The failed strict report/log is preserved locally; the final recorded build must independently report zero warnings. Incremental zero-warning acceptance does not establish warning-free cold IL2CPP builds."
+  ],
+  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# hashes",
+  "sourceKind": "git",
+  "resolvedPackageHash": "3e793341d5853a35727788287580ab6bb942e3b6",
+  "testedPackagePins": {
+    "com.geurts.gameforge.diagnostics": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#3e793341d5853a35727788287580ab6bb942e3b6",
+    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#5bab056bd33c873ccd3edce2814ae7870cdfb119",
+    "com.rlabrecque.steamworks.net": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8"
+  },
+  "passed": 21,
   "failed": 0,
   "skipped": 0,
-  "passedTests": [
-    "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
-  ],
   "examplesCompiled": true,
   "exampleSources": [
     "Tools~/Examples/AutomationExample.cs",
@@ -40,7 +52,7 @@
       "source": "Tools~/Examples/GameIntegrationRecipe.cs",
       "testSource": "Tools~/Examples/GameIntegrationRecipeTests.cs",
       "compiled": true,
-      "compiledSourceSha256": "aab2f450b2cbc46528ee3f128329bed6fb7a02a188ec8176166fd18a8eb08fdc",
+      "compiledSourceSha256": "a23d3a1b8153395b38c19d2c044e68a08634af25407185bfa2e5ac23c1a855d6",
       "passedTests": [
         "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
       ],
@@ -48,34 +60,57 @@
       "skipped": 0
     }
   ],
-  "publicationReady": true,
-  "historicalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.2.json",
-  "scope": "AI reading-efficiency maintenance: all supported examples compiled; ten practical recipes, selected owner lifecycle/preservation checks and all-owner operation parity executed. Package runtime behavior is unchanged apart from version metadata.",
   "runs": [
     {
-      "file": "recipes-results.xml",
-      "sha256": "eefe7e885911adfa93abe0051f3238ded7370f52066d6b5405abfabf699e230b",
-      "passed": 51,
-      "failed": 2,
-      "skipped": 0
+      "file": "Evidence~/ConsoleForeground/Release-0.11.4/release-edit.xml",
+      "sha256": "22436bf77da7bb11d8e2dc09cbf07fe99c84530dbbc40cfbe919196ed042afd4",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "passedTests": [
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ConsoleConnectionOwnsForegroundUntilCloseOrDispose",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.RenderCallbackKeepsLateGameCanvasBehindAndRestoresOnClose",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ToolkitPriorityIsTemporaryAndOtherDisplaysRemainUntouched",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.DisposeRestoresExactSnapshotEvenAfterDisplayShrinksAndIsIdempotent",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.FullscreenFitsScaledContainerAndRestoresUserLayoutAndNativeControls",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RefreshFitsAfterDisplayResizeAndNativeZoomOffsetChanges",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RestoreKeepsWindowReachableWhenDisplayBecameSmaller",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RestoreRepairsStretchedWindowWhenDisplayIsSmallerThanSavedInsets",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsInputFocusTests.DiagnosticsLeaseKeepsFocusWhenSceneTransitionReleasesItsLease",
+        "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture",
+        "Geurts.GameForge.God.Tests.ForgeAutomationTests.EveryInstalledDeclarationMatchesRealOwnerOperations"
+      ]
     },
     {
-      "file": "graphics-results.xml",
-      "sha256": "46167c5cda34a00ea40f689f6ac09fed5d94b9bdb90ab180fd32e8e30d17aacb",
-      "passed": 5,
+      "file": "Evidence~/ConsoleForeground/Release-0.11.4/release-play.xml",
+      "sha256": "6a4f0720aa3710dfd4ec18157403468a9a10de5e13489aa4066870e9648a9bc9",
+      "passed": 4,
       "failed": 0,
-      "skipped": 0
+      "skipped": 0,
+      "passedTests": [
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.DetachRestoresNativePresentationAcrossRepeatedAttachment",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ForegroundWinsLateGameUiRaycastsAndReleasesOnClose",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.GroupsChannelsAndActionsPreserveServiceBehavior",
+        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ResponsiveHeaderAndFullscreenKeepControlsReachable"
+      ]
+    },
+    {
+      "file": "Evidence~/ConsoleForeground/Release-0.11.4/qc-compatibility.xml",
+      "sha256": "0c850912e476dc4c13de2a30162375611f0a6d7b690139751f2048bee29a134d",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "passedTests": [
+        "PrivateQCValidation.CompatibilityTests.Discovery",
+        "PrivateQCValidation.CompatibilityTests.KeyBinding",
+        "PrivateQCValidation.CompatibilityTests.ReflectionAndParsing",
+        "PrivateQCValidation.CompatibilityTests.Suggestions",
+        "PrivateQCValidation.CompatibilityTests.SupportState",
+        "PrivateQCValidation.NativeReloadTests.CommandDiscoveryUsesCurrentContextAfterScriptReload"
+      ]
     }
   ],
-  "resolvedFixtureFailures": {
-    "originalFailed": [
-      "Geurts.GameForge.SaveLoad.Tests.SaveLoadStarterTests.PrimaryMenuIsTruthfulAndReadOnly",
-      "Geurts.GameForge.SaveLoad.Tests.SaveLoadStarterTests.SharedSourceRulesAndExplicitCreationPreserveScope"
-    ],
-    "reason": "Initial headless fixture could not create a real Editor view and omitted the legacy test folder. The same unchanged cases passed with graphics and the missing disposable folder; no product assertion was changed."
-  },
-  "unverified": [
-    "No new player/backend, native Steam, audio listening, physical input, visual-layout or newer-Editor acceptance is claimed. Prior release evidence retains its original source/environment scope.",
-    "No consumer project or Docs/GameDesign content was modified. Consumer adoption remains manual."
-  ]
+  "foregroundEvidence": "Documentation~/ConsoleForegroundReleaseValidation.json",
+  "historicalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.3.json",
+  "scope": "11 focused EditMode tests, four real-console graphics PlayMode tests, six QC compatibility/domain-reload tests and three strict rendered Windows players; repair preservation checks separately cover PowerShell 5.1 and 7."
 }

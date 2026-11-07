@@ -4,6 +4,12 @@ Set-StrictMode -Version Latest
 $RepositoryRoot = [IO.Path]::GetFullPath($RepositoryRoot)
 function Read-Json([string]$Relative) { return [IO.File]::ReadAllText((Join-Path $RepositoryRoot $Relative)) | ConvertFrom-Json }
 function Require([bool]$Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
+function Normalized-Hash([string]$Relative) {
+    $text = [IO.File]::ReadAllText((Join-Path $RepositoryRoot $Relative)).Replace("`r`n", "`n").Replace("`r", "`n")
+    $digest = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($digest.ComputeHash([Text.Encoding]::UTF8.GetBytes($text))).Replace('-','').ToLowerInvariant() }
+    finally { $digest.Dispose() }
+}
 function Resolve-Owned([string]$Relative) {
     Require (-not [IO.Path]::IsPathRooted($Relative) -and $Relative -notmatch '(^|[\\/])\.\.([\\/]|$)') "Unsafe release path: $Relative"
     $path = [IO.Path]::GetFullPath((Join-Path $RepositoryRoot $Relative))
@@ -126,6 +132,16 @@ try { $fingerprint = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::
 if ($RequireUnityEvidence) {
     $evidence = Read-Json 'Documentation~/AIUsabilityValidation.json'
     Require ($evidence.packageVersion -eq $package.version -and $evidence.sourceFingerprint -eq $fingerprint -and $evidence.unityVersion -eq '6000.6.3f1') 'Unity evidence does not match the current source/version.'
+    Require ($evidence.publicationReady -eq $true) 'The candidate is not ready for publication.'
+    $compatibility = Read-Json 'Tools~/QuantumConsoleUnity66Compatibility.json'
+    Require ($evidence.compatibilityProfile.id -eq $compatibility.profile -and $evidence.compatibilityProfile.version -eq $compatibility.version -and
+        $evidence.compatibilityProfile.toolNormalizedSha256 -eq (Normalized-Hash 'Tools~/RepairQuantumConsoleUnity66.ps1') -and
+        $evidence.compatibilityProfile.manifestNormalizedSha256 -eq (Normalized-Hash 'Tools~/QuantumConsoleUnity66Compatibility.json')) 'QC compatibility evidence does not match the shipped repair.'
+    Require ($evidence.compatibilityProfile.stockThenRepairVerified -and $evidence.compatibilityProfile.preservationAndIdempotencyVerified) 'The licensed QC repair lacks real stock-input and preservation evidence.'
+    $resourceCompatibility = Read-Json 'Tools~/TextMeshProUnity66Compatibility.json'
+    Require ($evidence.resourceCompatibilityProfile.id -eq $resourceCompatibility.profile -and
+        $evidence.resourceCompatibilityProfile.version -eq $resourceCompatibility.version -and
+        $evidence.resourceCompatibilityProfile.manifestNormalizedSha256 -eq (Normalized-Hash 'Tools~/TextMeshProUnity66Compatibility.json')) 'TMP resource compatibility evidence does not match the shipped repair.'
     foreach ($recipe in @($documents.integrationRecipes)) {
         if ($null -eq $recipe) { continue }
         $record = @($evidence.integrationRecipes | Where-Object { $_.source -eq $recipe.source })
@@ -133,5 +149,20 @@ if ($RequireUnityEvidence) {
         foreach ($testName in $recipe.tests) { Require ($testName -in @($record[0].passedTests)) "Integration recipe test was not executed: $testName" }
     }
     Require ($evidence.failed -eq 0 -and $evidence.passed -gt 0 -and $evidence.examplesCompiled) 'Unity validation/examples did not pass.'
+    $foreground = Read-Json 'Documentation~/ConsoleForegroundReleaseValidation.json'
+    Require ($foreground.publicationReady -and $foreground.packageVersion -eq $package.version -and $foreground.sourceFingerprint -eq $fingerprint) 'Foreground release evidence is stale or incomplete.'
+    Require ($foreground.launcherNormalizedSha256 -eq (Normalized-Hash 'Tools~/Validation/RunConsoleForegroundPlayer.ps1')) 'Rendered acceptance does not match the shipped player launcher.'
+    function Require-Artifact($Record) {
+        $path = Resolve-Owned $Record.file
+        Require ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -eq $Record.sha256) "Validation artifact differs from its recorded bytes: $($Record.file)"
+    }
+    foreach ($record in $foreground.runs) { Require-Artifact $record }
+    Require-Artifact $foreground.compatibilityProfile.repairEvidence
+    foreach ($variant in @('Mono2xRelease','Mono2xDevelopment','IL2CPPRelease')) {
+        $run = @($foreground.windowsPlayers | Where-Object { $_.variant -eq $variant })
+        Require ($run.Count -eq 1 -and $run[0].passed -and $run[0].buildWarnings -eq 0 -and $run[0].buildErrors -eq 0 -and
+            -not $run[0].windowOnOriginalDesktop -and -not $run[0].timedOut) "Missing strict isolated rendered acceptance: $variant"
+        foreach ($property in $run[0].files.PSObject.Properties) { Require-Artifact $property.Value }
+    }
 }
 [pscustomobject]@{ Package=$package.name; Version=$package.version; SourceFingerprint=$fingerprint; CurrentGuides=$current.Count; Operations=@($capability.operations).Count; UnityEvidenceRequired=[bool]$RequireUnityEvidence } | ConvertTo-Json -Compress

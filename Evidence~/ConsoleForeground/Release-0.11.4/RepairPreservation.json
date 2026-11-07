@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "library": "QuantumConsole",
+      "host": "ps7",
+      "passed": true,
+      "changedFiles": 8,
+      "readOnlyPreserved": true,
+      "unknownSourcePreserved": true,
+      "metadataAndEncodingPreserved": true,
+      "idempotent": true
+    },
+    {
+      "library": "QuantumConsole",
+      "host": "ps51",
+      "passed": true,
+      "changedFiles": 8,
+      "readOnlyPreserved": true,
+      "unknownSourcePreserved": true,
+      "metadataAndEncodingPreserved": true,
+      "idempotent": true
+    },
+    {
+      "library": "TextMeshPro",
+      "host": "ps7",
+      "passed": true,
+      "changedFiles": 2,
+      "readOnlyPreserved": true,
+      "unknownSourcePreserved": true,
+      "metadataAndEncodingPreserved": true,
+      "idempotent": true
+    },
+    {
+      "library": "TextMeshPro",
+      "host": "ps51",
+      "passed": true,
+      "changedFiles": 2,
+      "readOnlyPreserved": true,
+      "unknownSourcePreserved": true,
+      "metadataAndEncodingPreserved": true,
+      "idempotent": true
+    }
+  ]
+}

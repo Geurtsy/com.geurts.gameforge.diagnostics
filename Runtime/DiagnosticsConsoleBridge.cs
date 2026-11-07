@@ -16,7 +16,7 @@ namespace Geurts.GameForge.Diagnostics
     public sealed class DiagnosticsConsoleBridge : MonoBehaviour
     {
         [FoldoutGroup("Help"), ShowInInspector, MultiLineProperty, ReadOnly]
-        private string Help => "Enable Diagnostics and use Diagnostics Console Setup to implant into saved SCN_BigBang after God's bootstrap. Assign its Quantum Console and optional gameplay InputActionAssets here. In Play, backquote opens the console; its separate input lease suspends only the previously enabled maps, then restores them on close or Diagnostics shutdown. Example: list your gameplay action asset to keep movement inactive while typing. Keep bridge and console in the retained ordinary bootstrap. Missing or conflicting bindings appear in Diagnostics status; no automatic scene repair occurs.";
+        private string Help => "Enable Diagnostics and use Diagnostics Console Setup to implant into saved SCN_BigBang after God's bootstrap. Assign its Quantum Console and optional gameplay InputActionAssets here. In Play, backquote opens the console; its separate input lease suspends only the previously enabled maps, then restores them on close or Diagnostics shutdown. Example: list your gameplay action asset to keep movement inactive while typing. The open console stays in front of game UI, including UI created later; closing restores temporary ordering. Keep bridge and console in the retained ordinary bootstrap. Missing or conflicting bindings appear in Diagnostics status; no automatic scene repair occurs.";
         [Tooltip("The scene-owned console in the retained SCN_BigBang. Diagnostics acquires its input and presentation connection when enabled."), Required, ForgeSection("Developer console"), BoxGroup("Developer console/Values", false), SerializeField]
         private QuantumConsole _console;
         [Tooltip("Optional gameplay action assets whose enabled maps are suspended while the console is open."), ForgeSection("Gameplay input"), BoxGroup("Gameplay input/Values", false), SerializeField]
@@ -40,6 +40,7 @@ namespace Geurts.GameForge.Diagnostics
     {
         private readonly InputActionAsset[] _assets;
         private ForgeInputSuspensionLease _lease;
+        private readonly DiagnosticsConsoleForeground _foreground;
         private bool _disposed;
         public QuantumConsole Console { get; }
         /// <summary>Binds an existing bootstrap console to gameplay action maps until Diagnostics stops.</summary>
@@ -47,6 +48,8 @@ namespace Geurts.GameForge.Diagnostics
         {
             Console = console; _assets = assets ?? Array.Empty<InputActionAsset>();
             if (!console) throw new ArgumentException("An authored console is required.");
+            var canvas = console.GetComponentInParent<Canvas>(true);
+            if (canvas) _foreground = new DiagnosticsConsoleForeground(canvas.rootCanvas);
             console.OnActivate += PauseInput; console.OnDeactivate += ResumeInput;
             SceneManager.sceneLoaded += SceneLoaded;
             if (console.IsActive) PauseInput();
@@ -56,6 +59,7 @@ namespace Geurts.GameForge.Diagnostics
         public void PauseInput()
         {
             if (_disposed) return;
+            _foreground?.Open();
             if (_lease == null || _lease.IsDisposed) _lease = ForgeInputSuspension.Acquire(Maps());
             else _lease.Add(Maps());
         }
@@ -65,7 +69,7 @@ namespace Geurts.GameForge.Diagnostics
             foreach (var asset in _assets) if (asset) foreach (var map in asset.actionMaps) yield return map;
         }
         /// <summary>Releases exactly the maps suspended by this binding.</summary>
-        public void ResumeInput() { try { _lease?.Dispose(); } finally { _lease = null; } }
+        public void ResumeInput() { try { _foreground?.Dispose(); } finally { try { _lease?.Dispose(); } finally { _lease = null; } } }
         /// <summary>Closes presentation and releases all callbacks and input, including during a partial startup.</summary>
         public void Dispose()
         {

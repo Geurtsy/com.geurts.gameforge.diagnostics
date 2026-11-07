@@ -1,10 +1,12 @@
-# Diagnostics 0.11.3 setup
+# Diagnostics 0.11.4 setup
 
-Use Unity 6000.6.3f1 with licensed Odin Inspector and Quantum Console imported. Historical isolated validation used Odin4.0.2.4 and QC2.6.7; older Unity6000.3 results are historical evidence. In Unity Package Manager, use **Install package from git URL** to install God first and Diagnostics second, selecting their compatible immutable sources from the [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). Diagnostics requires God 0.38.3 or newer; historical naming validation used God 0.33.3; use the authoritative catalogue's immutable sources for specific releases. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions. See [Authoring Validation](AuthoringValidation.md) for exact checks and limitations.
+Use Unity 6000.6.3f1 with licensed Odin Inspector and Quantum Console imported. For QC 2.6.7 on Unity 6.6, apply the explicit [Geurts compatibility repair](QuantumConsoleUnity66Compatibility.md) before expecting a zero-warning compile. Historical isolated validation used Odin4.0.2.4 and QC2.6.7; older Unity6000.3 results are historical evidence. In Unity Package Manager, use **Install package from git URL** to install God first and Diagnostics second, selecting their compatible immutable sources from the [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). Diagnostics requires God 0.38.3 or newer; historical naming validation used God 0.33.3; use the authoritative catalogue's immutable sources for specific releases. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions. See [Authoring Validation](AuthoringValidation.md) for exact checks and limitations.
 
 The performance overlay fits enabled metric content automatically. Drag its top bar to reposition it or drag the bottom-left grip to choose a manual size. Manual layout persists; use the Metrics view's auto-fit toggle or reset action to return to content-sized defaults. In **Metrics**, move **Background transparency** from **0% solid** to **100% clear** for an immediate preview. It saves across launches and is also available in the Editor's Performance overlay preferences. The default 12% preserves the previous background; text and drag/resize handles retain their opacity. Resetting size and position does not reset transparency.
 
 Enable Diagnostics in **Game Forge God**. Acquire the current Commandments snapshot through God's separate content action, with its displayed four-target confirmation; the passive Compatibility adapter is optional. Commandments 0.45.0 has folder definition 0.13.0 and content contract schema 3.0.0. Complete God's minimal bootstrap in **Build Forge**, then open **Tools â†’ Geurts Game Forge â†’ Diagnostics Console Setup**. Import missing TMP Essential Resources through its separate confirmed prerequisite action, then review implantation into saved SCN_BigBang. Existing incomplete resources require the native TextMeshPro repair path. Diagnostics configures the installed QC prefab and its panel without editing vendor sources. Save dirty target scenes first. Published packages and catalogue changes are installed manually; they do not rewrite saved scenes automatically.
+
+The console automatically reserves foreground priority while open from the retained `SCN_BigBang`; no game-scene setup or sorting-number configuration is needed. Before each canvas render it uses the existing console canvas in screen-space overlay mode on the highest existing sorting layer, at the supported maximum order (32767). Nested console canvases inherit that priority. Conflicting game canvases and on-screen UI Toolkit panels on the same display temporarily stay below it, including persistent DontDestroyOnLoad UI and UI created or reprioritized after opening. Closing, disabling Diagnostics or releasing the connection removes the render callback and restores prior ordering. Panel changes are in memory only; this path never saves a scene or PanelSettings asset. Rendering to textures, world-space panels and other displays retain their settings. The existing Fullscreen/Restore and metrics-overlay ordering inside the console remain unchanged.
 
 Play from `SCN_BigBang`. Tilde/backquote toggles the single persistent console in all supported builds. Opening it suspends gameplay input maps, not simulation. Assign extra input assets on Diagnostics Console Bridge for input not managed by PlayerInput. Do not add competing EventSystems to destination scenes.
 
@@ -38,9 +40,10 @@ For example, complete God bootstrap, acquire compatible Commandments, then impor
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.3",
+  "packageVersion": "0.11.4",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.38.3"
+    "com.geurts.gameforge.god": "0.38.3",
+    "com.unity.modules.uielements": "1.0.0"
   }
 }
 ```
