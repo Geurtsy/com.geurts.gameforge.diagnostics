@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "profile": "text_mesh_pro_ugui_260_unity_66",
+  "version": "1.0.0",
+  "vendorVersion": "uGUI 2.6.0 TMP Essential Resources",
+  "minimumUnity": "6000.6.3f1",
+  "description": "Replace the deprecated shader debug-symbol directive with Unity 6.6 supported spelling; preserve generated debug symbols, shader logic and metadata. No complete Unity resources are bundled.",
+  "files": [
+    {
+      "path": "TMP_SDF-Mobile.shader",
+      "originalNormalizedSha256": "62aebabf779774063dcb4eb1b24660318da91b871484c7cecfa590febb942164",
+      "repairedNormalizedSha256": "3dbfa0fd48399c9e18a62e44c4b9d21c6a00cede836525be105d288725ba1972",
+      "edits": [
+        {
+          "before": "\n\tPass {\n\t\tCGPROGRAM\n\t\t#pragma enable_d3d11_debug_symbols\n\t\t#pragma vertex VertShader\n\t\t#pragma fragment PixShader\n\t\t#pragma shader_feature __ OUTLINE_ON\n",
+          "after": "\n\tPass {\n\t\tCGPROGRAM\n\t\t#pragma enable_debug_symbols\n\t\t#pragma vertex VertShader\n\t\t#pragma fragment PixShader\n\t\t#pragma shader_feature __ OUTLINE_ON\n"
+        }
+      ]
+    },
+    {
+      "path": "TMP_SDF-Mobile SpaceWarp.shader",
+      "originalNormalizedSha256": "d28725953a5b116c5c2e141bd7fdb8f7fbd3c0157f9dccf5c88d96b488c969bb",
+      "repairedNormalizedSha256": "967367f7702ce735d6103aadc2c04e9f86bf53a43f331d37321b867a5582db1c",
+      "edits": [
+        {
+          "before": "\n\tPass {\n\t\tCGPROGRAM\n\t\t#pragma enable_d3d11_debug_symbols\n\t\t#pragma vertex VertShader\n\t\t#pragma fragment PixShader\n\t\t#pragma shader_feature __ OUTLINE_ON\n",
+          "after": "\n\tPass {\n\t\tCGPROGRAM\n\t\t#pragma enable_debug_symbols\n\t\t#pragma vertex VertShader\n\t\t#pragma fragment PixShader\n\t\t#pragma shader_feature __ OUTLINE_ON\n"
+        },
+        {
+          "before": "        Tags { \"LightMode\" = \"XRMotionVectors\" }\n\t\tZWrite On\n\t\tCGPROGRAM\n\t\t#pragma enable_d3d11_debug_symbols\n\t\t#pragma vertex VertShader\n\t\t#pragma fragment PixShader\n\t\t#pragma shader_feature __ OUTLINE_ON\n",
+          "after": "        Tags { \"LightMode\" = \"XRMotionVectors\" }\n\t\tZWrite On\n\t\tCGPROGRAM\n\t\t#pragma enable_debug_symbols\n\t\t#pragma vertex VertShader\n\t\t#pragma fragment PixShader\n\t\t#pragma shader_feature __ OUTLINE_ON\n"
+        }
+      ]
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "TMP_SDF-Mobile.shader",
+      "normalizedSha256": "62aebabf779774063dcb4eb1b24660318da91b871484c7cecfa590febb942164"
+    },
+    {
+      "path": "TMP_SDF-Mobile SpaceWarp.shader",
+      "normalizedSha256": "d28725953a5b116c5c2e141bd7fdb8f7fbd3c0157f9dccf5c88d96b488c969bb"
+    }
+  ]
+}

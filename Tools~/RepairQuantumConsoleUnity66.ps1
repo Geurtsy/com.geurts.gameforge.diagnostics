@@ -3,13 +3,16 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][string]$ProjectRoot,
-    [Parameter(Mandatory=$true)][string]$QuantumConsoleSource,
+    [Parameter(Mandatory=$true)][Alias("QuantumConsoleSource", "TextMeshProShaders")][string]$SourceRoot,
+    [ValidateSet("QuantumConsole", "TextMeshPro")][string]$Library = "QuantumConsole",
     [switch]$Apply
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$compatibility = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'QuantumConsoleUnity66Compatibility.json') -Raw | ConvertFrom-Json
-if ($compatibility.schemaVersion -ne 1 -or $compatibility.files.Count -ne 8) { throw 'Unsupported compatibility profile.' }
+$manifestName = if ($Library -eq 'TextMeshPro') { 'TextMeshProUnity66Compatibility.json' } else { 'QuantumConsoleUnity66Compatibility.json' }
+$expectedCount = if ($Library -eq 'TextMeshPro') { 2 } else { 8 }
+$compatibility = Get-Content -LiteralPath (Join-Path $PSScriptRoot $manifestName) -Raw | ConvertFrom-Json
+if ($compatibility.schemaVersion -ne 1 -or $compatibility.files.Count -ne $expectedCount) { throw 'Unsupported compatibility profile.' }
 
 function Require-RegularPath([string]$Path) {
     $resolved = [IO.Path]::GetFullPath($Path)
@@ -32,10 +35,10 @@ function Hash-Bytes([byte[]]$Bytes) {
 function Hash-Text([string]$Text) { return Hash-Bytes ([Text.Encoding]::UTF8.GetBytes($Text)) }
 
 $project = Require-RegularPath $ProjectRoot
-$source = Require-RegularPath $QuantumConsoleSource
+$source = Require-RegularPath $SourceRoot
 $assets = Require-RegularPath (Join-Path $project 'Assets')
 if (-not $source.StartsWith($assets + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'Select the licensed Quantum Console Source directory below this project Assets directory.'
+    throw 'Select the separately acquired library source directory below this project Assets directory.'
 }
 $versionText = [IO.File]::ReadAllText((Join-Path $project 'ProjectSettings/ProjectVersion.txt'))
 if ($versionText -notmatch '(?m)^m_EditorVersion:\s*(\d+)\.(\d+)\.(\d+)f(\d+)\s*$') { throw 'A known final Unity Editor version is required.' }
@@ -65,17 +68,17 @@ foreach ($sourceInput in $compatibility.sourceInputs) {
     $hash = Hash-Text $normalized
     $change = $repaired[$sourceInput.path]
     if ($null -ne $change -and $hash -eq $change.repairedNormalizedSha256) { continue }
-    if ($hash -ne $sourceInput.normalizedSha256) { throw "Unknown or locally edited QC source; no files changed: $($sourceInput.path)" }
+    if ($hash -ne $sourceInput.normalizedSha256) { throw "Unknown or locally edited library source; no files changed: $($sourceInput.path)" }
     if ($null -eq $change) { continue }
     $output = $normalized
     foreach ($edit in $change.edits) {
         $first = $output.IndexOf($edit.before, [StringComparison]::Ordinal)
         if ($first -lt 0 -or $output.IndexOf($edit.before, $first + $edit.before.Length, [StringComparison]::Ordinal) -ge 0) {
-            throw "Ambiguous QC edit; no files changed: $($sourceInput.path)"
+            throw "Ambiguous library edit; no files changed: $($sourceInput.path)"
         }
         $output = $output.Replace($edit.before, $edit.after)
     }
-    if ((Hash-Text $output) -ne $change.repairedNormalizedSha256) { throw "QC result hash mismatch; no files changed: $($sourceInput.path)" }
+    if ((Hash-Text $output) -ne $change.repairedNormalizedSha256) { throw "Compatibility result hash mismatch; no files changed: $($sourceInput.path)" }
     # Preserve original UTF-8 BOM, newline convention and final-newline state.
     $newline = if ($text.Contains("`r`n")) { "`r`n" } elseif ($text.Contains("`r")) { "`r" } else { "`n" }
     $output = $output.Replace("`n", $newline)
@@ -91,7 +94,7 @@ try {
             [void](Require-RegularPath $plan.Path)
             if ((Hash-Bytes ([IO.File]::ReadAllBytes($plan.Path))) -ne $plan.OriginalHash -or
                 (Hash-Bytes ([IO.File]::ReadAllBytes($plan.MetadataPath))) -ne $plan.MetadataHash) {
-                throw "QC input changed after review: $($plan.Path)"
+                throw "Library input changed after review: $($plan.Path)"
             }
         }
         foreach ($plan in $plans) {
@@ -99,10 +102,10 @@ try {
             $changed.Add($plan.Path)
             if ((Hash-Bytes ([IO.File]::ReadAllBytes($plan.Path))) -ne (Hash-Bytes $plan.Bytes) -or
                 (Hash-Bytes ([IO.File]::ReadAllBytes($plan.MetadataPath))) -ne $plan.MetadataHash) {
-                throw "QC write/metadata verification failed: $($plan.Path)"
+                throw "Library write/metadata verification failed: $($plan.Path)"
             }
         }
     }
-    [pscustomobject]@{ Profile=$compatibility.profile; Version=$compatibility.version; Applied=[bool]$Apply; ValidatedInputs=$compatibility.sourceInputs.Count; Pending=$plans.Count; Changed=$changed.ToArray(); Next='Compile with warnings-as-errors and run the owning validation. This is a Geurts-maintained derivative, not an official QC update.' } | ConvertTo-Json -Depth 5
+    [pscustomobject]@{ Profile=$compatibility.profile; Version=$compatibility.version; Applied=[bool]$Apply; ValidatedInputs=$compatibility.sourceInputs.Count; Pending=$plans.Count; Changed=$changed.ToArray(); Next='Compile with warnings-as-errors and run the owning validation. This is a Geurts-maintained derivative, not an official vendor update.' } | ConvertTo-Json -Depth 5
 }
 catch { throw "Compatibility repair stopped. Completed files: $($changed -join ', '). $($_.Exception.Message)" }

@@ -80,7 +80,7 @@ namespace Geurts.GameForge.Diagnostics.Validation
             var parser = new QuantumParser();
             Require(parser.Parse<int>("42") == 42 && parser.Parse<Vector3>("(1, 2, 3)") == new Vector3(1, 2, 3), "QC parser injection failed.");
             QuantumConsoleProcessor.GenerateCommandTable(false, true);
-            Require((int)QuantumConsoleProcessor.InvokeCommand("Foreground.ValidationAdd 9 13") == 22, "QC assembly/command discovery or classified invocation failed.");
+            Require((int)DiagnosticsCommandRouter.InvokeForResult("Foreground.ValidationAdd 9 13") == 22, "QC assembly/command discovery or classified invocation failed.");
             _completed.Add("quantum-console-parser-and-classified-command");
 
             yield return SceneManager.LoadSceneAsync("Assets/_Project/Scenes/Test/SCN_DevPlayground.unity", LoadSceneMode.Additive);

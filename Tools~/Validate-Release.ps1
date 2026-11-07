@@ -4,6 +4,12 @@ Set-StrictMode -Version Latest
 $RepositoryRoot = [IO.Path]::GetFullPath($RepositoryRoot)
 function Read-Json([string]$Relative) { return [IO.File]::ReadAllText((Join-Path $RepositoryRoot $Relative)) | ConvertFrom-Json }
 function Require([bool]$Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
+function Normalized-Hash([string]$Relative) {
+    $text = [IO.File]::ReadAllText((Join-Path $RepositoryRoot $Relative)).Replace("`r`n", "`n").Replace("`r", "`n")
+    $digest = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($digest.ComputeHash([Text.Encoding]::UTF8.GetBytes($text))).Replace('-','').ToLowerInvariant() }
+    finally { $digest.Dispose() }
+}
 function Resolve-Owned([string]$Relative) {
     Require (-not [IO.Path]::IsPathRooted($Relative) -and $Relative -notmatch '(^|[\\/])\.\.([\\/]|$)') "Unsafe release path: $Relative"
     $path = [IO.Path]::GetFullPath((Join-Path $RepositoryRoot $Relative))
@@ -126,6 +132,16 @@ try { $fingerprint = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::
 if ($RequireUnityEvidence) {
     $evidence = Read-Json 'Documentation~/AIUsabilityValidation.json'
     Require ($evidence.packageVersion -eq $package.version -and $evidence.sourceFingerprint -eq $fingerprint -and $evidence.unityVersion -eq '6000.6.3f1') 'Unity evidence does not match the current source/version.'
+    Require ($evidence.publicationReady -eq $true) 'The candidate is not ready for publication.'
+    $compatibility = Read-Json 'Tools~/QuantumConsoleUnity66Compatibility.json'
+    Require ($evidence.compatibilityProfile.id -eq $compatibility.profile -and $evidence.compatibilityProfile.version -eq $compatibility.version -and
+        $evidence.compatibilityProfile.toolNormalizedSha256 -eq (Normalized-Hash 'Tools~/RepairQuantumConsoleUnity66.ps1') -and
+        $evidence.compatibilityProfile.manifestNormalizedSha256 -eq (Normalized-Hash 'Tools~/QuantumConsoleUnity66Compatibility.json')) 'QC compatibility evidence does not match the shipped repair.'
+    Require ($evidence.compatibilityProfile.stockThenRepairVerified -and $evidence.compatibilityProfile.preservationAndIdempotencyVerified) 'The licensed QC repair lacks real stock-input and preservation evidence.'
+    $resourceCompatibility = Read-Json 'Tools~/TextMeshProUnity66Compatibility.json'
+    Require ($evidence.resourceCompatibilityProfile.id -eq $resourceCompatibility.profile -and
+        $evidence.resourceCompatibilityProfile.version -eq $resourceCompatibility.version -and
+        $evidence.resourceCompatibilityProfile.manifestNormalizedSha256 -eq (Normalized-Hash 'Tools~/TextMeshProUnity66Compatibility.json')) 'TMP resource compatibility evidence does not match the shipped repair.'
     foreach ($recipe in @($documents.integrationRecipes)) {
         if ($null -eq $recipe) { continue }
         $record = @($evidence.integrationRecipes | Where-Object { $_.source -eq $recipe.source })
