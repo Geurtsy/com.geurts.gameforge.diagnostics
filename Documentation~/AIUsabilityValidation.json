@@ -2,46 +2,25 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
   "packageVersion": "0.11.6",
-  "publicationReady": false,
-  "sourceFingerprint": "pending",
+  "sourceFingerprint": "f5cd02b920be75b08a499dfae3d3a34120ef9fa639f226ca648a3cf36d245981",
+  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# text hashes and sorted relative paths.",
+  "recordedUtc": "2026-11-09T12:27:16.991551+00:00",
   "unityVersion": "6000.6.3f1",
-  "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
-  "compatibilityProfile": {
-    "id": "quantum_console_267_unity_66",
-    "version": "1.0.0",
-    "toolNormalizedSha256": "968482fe1ef52657623eae71ad82c30149a7d386df03943fc4564087dc98f89a",
-    "manifestNormalizedSha256": "8284077862d48f01522971da0c62d99a4bb6d8432c9d4a797150ba375d7d7f94",
-    "stockThenRepairVerified": true,
-    "preservationAndIdempotencyVerified": true,
-    "repairEvidence": {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.4/RepairPreservation.json",
-      "sha256": "ffbf0b2d51eb4ad01195422943adf552290b4a27c26e29008dca0f1ccf43307d"
-    },
-    "knownInputs": 227,
-    "changedFiles": 8
-  },
-  "resourceCompatibilityProfile": {
-    "id": "text_mesh_pro_ugui_260_unity_66",
-    "version": "1.0.0",
-    "manifestNormalizedSha256": "416753658d0dc746e3f2d7fa37355edaf2f027ebac88f4015ef9677edc04bd6a",
-    "changedFiles": 2
-  },
-  "unverified": [
-    "Source acceptance uses the disposable C:/gfcfront fixture; Dreadvault consumer acceptance is recorded separately.",
-    "Native renderer pixels and scripted EventSystem pointer dispatch passed. Physical keyboard/mouse, native Steam, other displays and world-space/texture UI are outside rendered acceptance.",
-    "The first IL2CPP conversion emitted three known Unity UUM-145600 TMP split-method warnings and failed strict mode. The unchanged incremental build passed with zero warnings/errors; cold warning-free builds are not established."
-  ],
-  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# hashes",
+  "candidateCommit": "c2e15138aa0c62684914b2da3a6069b7bc09274f",
+  "testedCandidateCommit": "c2e15138aa0c62684914b2da3a6069b7bc09274f",
   "sourceKind": "git",
-  "resolvedPackageHash": "28cf199fcb186416fb219c61b18b231f6cce973b",
-  "testedPackagePins": {
-    "com.geurts.gameforge.diagnostics": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#28cf199fcb186416fb219c61b18b231f6cce973b",
-    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#5bab056bd33c873ccd3edce2814ae7870cdfb119",
-    "com.rlabrecque.steamworks.net": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8"
-  },
-  "passed": 16,
+  "resolvedPackageHash": "c2e15138aa0c62684914b2da3a6069b7bc09274f",
+  "publicationReady": false,
+  "passed": 5,
   "failed": 0,
   "skipped": 0,
+  "passedTests": [
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.DefaultsAudienceOverridesAndOrTopics",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.FullHistoryPagesGroupingAndPausedResponses",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.NonMatchingHundredThousandRecordsSkipDeserialization",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.PreferencesPersistTopicsBeforeLoggingAndIndependentTabs",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.WorkerBurstLargerThanTickBudgetFullyDrainsOnDispose"
+  ],
   "examplesCompiled": true,
   "exampleSources": [
     "Tools~/Examples/AutomationExample.cs",
@@ -50,54 +29,72 @@
   "integrationRecipes": [
     {
       "source": "Tools~/Examples/GameIntegrationRecipe.cs",
-      "testSource": "Tools~/Examples/GameIntegrationRecipeTests.cs",
       "compiled": true,
-      "compiledSourceSha256": "a23d3a1b8153395b38c19d2c044e68a08634af25407185bfa2e5ac23c1a855d6",
+      "failed": 0,
+      "skipped": 0,
       "passedTests": [
         "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
-      ],
-      "failed": 0,
-      "skipped": 0
+      ]
     }
   ],
   "runs": [
     {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.5/edit.xml",
-      "sha256": "f689b52c2631370c8c1ad98ed9034c8203f12a533b052e69bf322a9f44658bbc",
-      "passed": 12,
-      "failed": 0,
-      "skipped": 0,
-      "passedTests": [
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ConsoleConnectionOwnsForegroundUntilCloseOrDispose",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.NativePanelRendererPriorityIsTemporaryAndTracksLaterGameChanges",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.RenderCallbackKeepsLateGameCanvasBehindAndRestoresOnClose",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleForegroundTests.ToolkitPriorityIsTemporaryAndOtherDisplaysRemainUntouched",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.DisposeRestoresExactSnapshotEvenAfterDisplayShrinksAndIsIdempotent",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.FullscreenFitsScaledContainerAndRestoresUserLayoutAndNativeControls",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RefreshFitsAfterDisplayResizeAndNativeZoomOffsetChanges",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RestoreKeepsWindowReachableWhenDisplayBecameSmaller",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RestoreRepairsStretchedWindowWhenDisplayIsSmallerThanSavedInsets",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsInputFocusTests.DiagnosticsLeaseKeepsFocusWhenSceneTransitionReleasesItsLease",
-        "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture",
-        "Geurts.GameForge.God.Tests.ForgeAutomationTests.EveryInstalledDeclarationMatchesRealOwnerOperations"
-      ]
+      "path": "C:\\gfe68\\additional-owners2-results.xml",
+      "sha256": "743411bdff4b03fc52d2e84d1ce27852a74cbcada76ca17890c7a7de8ee2f351",
+      "total": 178,
+      "passed": 176,
+      "failed": 2,
+      "skipped": 0
     },
     {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.5/play.xml",
-      "sha256": "278ac339e472dd3d19fba799bb232e652d8f52547cf1c383332eeecb5eae073c",
-      "passed": 4,
+      "path": "C:\\gfe68\\additional-owner-recipes-results.xml",
+      "sha256": "30de9b2d681f0cc41c341bf8eb3d9fc3a69614c6f4b4355faf5a27a535450d7d",
+      "total": 8,
+      "passed": 8,
       "failed": 0,
-      "skipped": 0,
-      "passedTests": [
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.DetachRestoresNativePresentationAcrossRepeatedAttachment",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ForegroundWinsLateGameUiRaycastsAndReleasesOnClose",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.GroupsChannelsAndActionsPreserveServiceBehavior",
-        "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ResponsiveHeaderAndFullscreenKeepControlsReachable"
-      ]
+      "skipped": 0
+    },
+    {
+      "path": "C:\\gfe68\\additional-test-fixes-results.xml",
+      "sha256": "f62878848d706f57f860f9ceab4e8892e665d043bb087e9b47172ee1cf368b08",
+      "total": 66,
+      "passed": 66,
+      "failed": 0,
+      "skipped": 0
     }
   ],
-  "foregroundEvidence": "Documentation~/ConsoleForegroundReleaseValidation.json",
-  "historicalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.4.json",
-  "scope": "12 focused EditMode tests, four graphics PlayMode tests and three strict rendered Windows player variants. Unchanged QC repair acceptance remains frozen in the 0.11.4 evidence.",
-  "currentCandidateExecution": "Exact owning-source warning repair awaiting final unsuppressed compiler qualification and source-matched headless regressions."
+  "nativeScope": "ActualUnityEditorheadlessfunctionalregressions; allsixliteralownerexamplefilescompiled. Fullcohort184passed/2failed. TwoUISettingscasescallEditorWindow.Showandfailbecause-nographics; no desktopwindow/renderedacceptance, noGUIretryafteruserstop, noLogAssertfilter/suppressionadded.",
+  "unresolvedCases": {},
+  "componentCompilerAudit": {
+    "path": "C:\\gfe68-evidence\\AdditionalOwnerFixes\\component-strict-v2\\summary.json",
+    "sha256": "1867f1a2c0ea94f8f8ad1e21be30d8fac333852cdbb12d757508010ea3dc2766",
+    "assemblyCount": 15,
+    "diagnostics": 0,
+    "recordedInputs": 1014,
+    "inputsUnchanged": true,
+    "scope": "Component-only candidate source audit using ALL actual immutable192 native sources/ref/analyzer/defines/options, replacing only declared owning C# source paths with current candidate sources; not a regenerated native full-game closure. Original native/cache files unchanged.",
+    "note": "CoverscurrentproductionRuntime/EditorsourcesofallsixownersandSteamcomponent; actualnewDiagnosticsforegroundclassretained. Thisisnotafreshfullgamenativegraphorindependentzero-warningproofforalltestassemblies."
+  },
+  "currentGraphWarningQualification": {
+    "path": "C:\\gfe68-evidence\\AdditionalOwnerFixes\\expanded-owner-final-delta\\qualification.json",
+    "sha256": "bf5070fb27bc2608d98a546b7058ce4c2d69b4c34ef0789833610f70c59fa3f9",
+    "assemblies": 60,
+    "reusedOnlyExactInputProofs": 51,
+    "recompiledChangedAssemblies": 9,
+    "diagnostics": 0,
+    "inputs": 2375,
+    "inputsUnchanged": true,
+    "scope": "Completecurrentactual60-assemblyfixturecoverage. PriorpassingassemblyproofreusedONLYwithidenticalassemblynameandorderedRSP/RSP2/source/ref/analyzer/additionalfilepathsANDallrawhashes/actualcompilerhashes; allchangedorpreviouslyfailingassembliesrecompiledatwarn4/errorwithoutfiltersinprivatecopies. Neveranative-flagsclaim."
+  },
+  "unityPackageImportBackendEvidence": "C:/gfe68-evidence/AdditionalOwnerFixes/UnityPackageImportBackend-IL.txt",
+  "preservation": "Serializedfieldidentities/types/attributesandimplicitzero/null/enumdefaultsretained; Checkpointdelegatesremainnulluntilinjected. NochangedGodAPIminimum, installed-source/cacheedits, warningfilters/compilerexclusions, featuredisablement, automaticupdates, orliveconsumerchanges.",
+  "remainingAcceptance": [
+    "DiagnosticsownrenderedMonoRelease/DevelopmentandIL2CPPforegroundacceptancearenotverifiedforthisnewsource;userUIstopretained."
+  ],
+  "limits": [
+    "ExactprofileUnity6000.6.3f1,coherentStandalone/EditorFramework4.8,licensedOdin4.0.2.4/privatepreparedQC2.6.7andrevieweddependencyprofiles.",
+    "TestedGod0.44/Core0.1candidatecohort;sourceC#onlyownerfixesretainexistingGodminimumanduseNONEWGodAPI. Donotclaimallolderdependencyprofilesorstockvendorzero-warningacceptance.",
+    "Actual192-assemblygameclosureandCore/God/Angels/BigBangpublicationremaindistinctandpending.",
+    "Nativeimmutable-packagewarn0/defaultNoWarnisreportedseparately;independentcopiedresponsesretainALLactualinputsandremovefiltersonlyfromprivatecopies."
+  ]
 }

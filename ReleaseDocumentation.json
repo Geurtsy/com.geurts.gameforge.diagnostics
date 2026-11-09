@@ -21,7 +21,8 @@
     "Documentation~/OwnedNamingValidation.md",
     "Documentation~/PreferencesLayoutValidation.md",
     "Documentation~/IntegratedSetup.md",
-    "Documentation~/Brick001_GeurtsDiagnostics_BrickScope.md"
+    "Documentation~/Brick001_GeurtsDiagnostics_BrickScope.md",
+    "Documentation~/History/AIUsabilityValidation-0.11.5.json"
   ],
   "examples": [
     {
