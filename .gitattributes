@@ -1,1 +1,4 @@
 * text=auto eol=crlf
+
+# Preserve exact native validation bytes and recorded artifact hashes.
+Evidence~/ConsoleForeground/Release-0.11.6/** -text

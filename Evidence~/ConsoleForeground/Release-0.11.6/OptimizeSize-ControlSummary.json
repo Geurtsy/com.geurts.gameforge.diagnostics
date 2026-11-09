@@ -1,0 +1,44 @@
+{
+  "scope": "ONE fresh compiler-only code-generation control using unchanged actualHigh-strippedinputs and installedUnity6000.6.3f1 nativeIL2CPP. NativeSDKGenericsOptions.EnableFullSharing=8 is the documentedOptimizeSize fullgenericsharing strategy. PlayerSettings unchanged; notanendtoendOptimizeSizeUnityBuildPlayer orstrict/native-renderacceptance. No C++compile/noSDK/cache/generatedsource edits/diagnosticfilters.",
+  "configurationDifference": "Add only --generics-option=EnableFullSharing; allassembly members/options preserved; redirectoutputs/copyexactinputs solely forprivatecoldisolation",
+  "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\rsp\\13663243375915374302.rsp",
+  "nativeResponseSha256": "675e19202d4d0c482bdfb1b75d78eab3d174851ebc1e8dc265df662663585a50",
+  "originalStrippedInputCount": 78,
+  "outputRedirections": {
+    "generatedcppdir": {
+      "native": "C:/gdv116/Library/Bee/artifacts/WinPlayerBuildProgram/il2cppOutput/cpp",
+      "private": "C:\\gdv116-evidence\\OptimizeSizeControl\\cpp"
+    },
+    "symbols-folder": {
+      "native": "C:/gdv116/Library/Bee/artifacts/WinPlayerBuildProgram/il2cppOutput/cpp/Symbols",
+      "private": "C:\\gdv116-evidence\\OptimizeSizeControl\\symbols"
+    },
+    "profiler-output-file": {
+      "native": "C:/gdv116/Library/Bee/artifacts/il2cpp_conv_0bn9.traceevents",
+      "private": "C:\\gdv116-evidence\\OptimizeSizeControl\\conversion.traceevents"
+    },
+    "data-folder": {
+      "native": "C:/gdv116/Library/Bee/artifacts/WinPlayerBuildProgram/il2cppOutput/data",
+      "private": "C:\\gdv116-evidence\\OptimizeSizeControl\\data"
+    }
+  },
+  "command": [
+    "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\il2cpp\\build\\deploy\\il2cpp.exe",
+    "@C:\\gdv116-evidence\\OptimizeSizeControl\\control.rsp"
+  ],
+  "timeoutSeconds": 180,
+  "sourceDocumentation": [
+    "https://unity.com/blog/engine-platform/il2cpp-full-generic-sharing-in-unity-2022-1-beta",
+    "https://docs.unity.com/en-us/engine/6000.6/manual/programming-environment/scripting-backends/il2cpp/il2cpp-introduction"
+  ],
+  "exitCode": 0,
+  "seconds": 6.0643150806427,
+  "warningRows": [
+    "Warning: [Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile",
+    "Warning: [Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile",
+    "Warning: [Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+  ],
+  "allOriginalAndCopiedStrippedInputsUnchanged": true,
+  "allSdkAndNativeResponseInputsUnchanged": true,
+  "privateControlResponseUnchanged": true
+}
