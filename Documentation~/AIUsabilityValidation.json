@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
   "packageVersion": "0.11.6",
-  "sourceFingerprint": "f5cd02b920be75b08a499dfae3d3a34120ef9fa639f226ca648a3cf36d245981",
+  "sourceFingerprint": "b1bea37ecdb6294d0ea8b70b104fbd1a02c2475e3abee59a8b484992b59e6898",
   "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# text hashes and sorted relative paths.",
   "recordedUtc": "2026-11-09T13:46:56.162920+00:00",
   "unityVersion": "6000.6.3f1",
@@ -126,5 +126,13 @@
     "canonicalSummaryEvidence": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility/blob/5b534b0f8ec0b7e7a85e30e1ef2ce78cc410a4e2/Documentation~/Validation/Forge67Policy262/summary.json",
     "policyScope": "Six native ruleset arguments removed only in private response copies to restore default diagnostics; original policy inputs hashed/preserved. No analyzerconfigcopy was needed in this fixture.",
     "summary": "Validation/CompilerPolicy262/summary.json"
+  },
+  "previousOwningCSharpFingerprint": "f5cd02b920be75b08a499dfae3d3a34120ef9fa639f226ca648a3cf36d245981",
+  "validationHelperChange": {
+    "source": "Tools~/Validation/ConsoleForegroundBuild.cs",
+    "change": "One proven backend-equivalent supported AssetPackage.Package.Import call replaces the obsolete AssetDatabase wrapper; all other helper bytes preserved.",
+    "rawSha256": "2407d701de5f5f060ddc1c1d4f33155cfd95886834397ed77305472794fbe9da",
+    "scope": "This tooling file was not imported into the prior 67 native Csc assemblies. That production/test closure remains valid for its recorded inputs; this new helper requires separate qualification and fresh foreground acceptance.",
+    "helperCompilation": "Pending Core262 default-diagnostic qualification; no Unity/player acceptance claimed."
   }
 }

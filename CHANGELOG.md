@@ -2,6 +2,8 @@
 
 ## 0.11.6 - 2026-11-09
 
+- Use the supported package import API in the isolated foreground validation helper, preserving importer callbacks and failure handling.
+
 - Fix Unity6.6 compiler compatibility in the owning source while preserving serialized defaults, explicit import consent and public behavior.
 
 ## 0.11.5
