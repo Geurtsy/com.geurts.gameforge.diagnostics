@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.6 - 2026-11-09
+
+- Fix Unity6.6 compiler compatibility in the owning source while preserving serialized defaults, explicit import consent and public behavior.
+
 ## 0.11.5
 
 - Include Unity 6.6's native PanelRenderer in the console foreground reservation. It is independent of legacy UIDocument, and is used by Dreadvault's game menus.

@@ -210,7 +210,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             AssetDatabase.importPackageCancelled += Cancelled;
             try
             {
-                AssetDatabase.ImportPackage(ResourcesPackage, false);
+                UnityEditor.AssetPackage.Package.Import(ResourcesPackage, false);
                 await completion.Task;
             }
             finally

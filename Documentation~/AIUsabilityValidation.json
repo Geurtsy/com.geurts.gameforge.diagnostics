@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.5",
-  "publicationReady": true,
-  "sourceFingerprint": "53ef3185e53b9678128f259625e1790a5d303bbd9fddc04edd45a8060d685d37",
+  "packageVersion": "0.11.6",
+  "publicationReady": false,
+  "sourceFingerprint": "pending",
   "unityVersion": "6000.6.3f1",
   "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
   "compatibilityProfile": {
@@ -98,5 +98,6 @@
   ],
   "foregroundEvidence": "Documentation~/ConsoleForegroundReleaseValidation.json",
   "historicalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.4.json",
-  "scope": "12 focused EditMode tests, four graphics PlayMode tests and three strict rendered Windows player variants. Unchanged QC repair acceptance remains frozen in the 0.11.4 evidence."
+  "scope": "12 focused EditMode tests, four graphics PlayMode tests and three strict rendered Windows player variants. Unchanged QC repair acceptance remains frozen in the 0.11.4 evidence.",
+  "currentCandidateExecution": "Exact owning-source warning repair awaiting final unsuppressed compiler qualification and source-matched headless regressions."
 }

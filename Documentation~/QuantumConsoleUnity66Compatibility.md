@@ -1,10 +1,10 @@
 # Quantum Console Unity 6.6 compatibility
 
-**Version:** 0.11.5
+**Version:** 0.11.6
 
 ## Supported baseline and ownership
 
-Diagnostics 0.11.5 supports separately licensed Quantum Console 2.6.7 with the Geurts-maintained `quantum_console_267_unity_66` compatibility profile 1.0.0. This is an explicitly applied integration repair, not an official QFSW release. The package contains only bounded edits and fingerprints, never the complete commercial library, fonts, themes or prefabs. Odin Inspector and Quantum Console remain required separately acquired libraries. No warning suppression, console replacement or assembly exclusion is used.
+Diagnostics 0.11.6 supports separately licensed Quantum Console 2.6.7 with the Geurts-maintained `quantum_console_267_unity_66` compatibility profile 1.0.0. This is an explicitly applied integration repair, not an official QFSW release. The package contains only bounded edits and fingerprints, never the complete commercial library, fonts, themes or prefabs. Odin Inspector and Quantum Console remain required separately acquired libraries. No warning suppression, console replacement or assembly exclusion is used.
 
 The eight-file repair replaces deprecated Unity object discovery, uses `CurrentAssemblies.GetLoadedAssemblies()` for the current assembly context and checks `Debug.isDebugBuild` at runtime for player support state. It retains active-only discovery, alphanumeric all-target ordering, parser/suggestor behavior and earlier-Unity conditional branches. Single-target discovery selects any eligible active object; Unity no longer promises historical instance-ID ordering.
 
@@ -52,7 +52,7 @@ For Windows builds invoke `ConsoleForegroundBuild.MonoRelease`, `MonoDevelopment
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.5",
+  "packageVersion": "0.11.6",
   "dependencies": {
     "com.geurts.gameforge.god": "0.38.3",
     "com.unity.modules.uielements": "1.0.0"
