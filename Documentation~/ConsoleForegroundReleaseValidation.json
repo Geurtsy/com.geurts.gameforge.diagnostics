@@ -256,7 +256,18 @@
         "file": "Evidence~/ConsoleForeground/Release-0.11.6/Csc-IL2CPP-Fresh17.json",
         "sha256": "59445b74e2a1a65ae7b05af5fe50ea3f320bc2687addcc8290a2980a4231770e"
       }
-    }
+    },
+    "oneOffAuditSources": [
+      {
+        "file": "Evidence~/ConsoleForeground/Release-0.11.6/ReusedRecipeAudit-MonoDevelopment.py.txt",
+        "sha256": "c7e08f57d6247afe64470f2aa5239b4dce093acb94aa445180f44a074798f5ac"
+      },
+      {
+        "file": "Evidence~/ConsoleForeground/Release-0.11.6/ReusedRecipeAudit-IL2CPP.py.txt",
+        "sha256": "a3f77db8b9c5076e29e291d184d551ea1f851aee9e193ca0f75a1c23d5b68dc3"
+      }
+    ],
+    "auditScope": "These evidence-only adapters enumerate the entire actual native inventory. Each reused recipe must retain every recorded input path/hash, response identity, compiler and policy. Unchanged Core262 qualifies each new or changed recipe. The joined coverage includes every native recipe; no product/cache edits or persistent cache framework."
   },
   "buildEngineIssue": {
     "id": "UUM-145600",

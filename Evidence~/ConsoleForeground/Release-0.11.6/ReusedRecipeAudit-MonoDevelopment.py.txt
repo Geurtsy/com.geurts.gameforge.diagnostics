@@ -1,0 +1,22 @@
+from pathlib import Path
+import sys,json,hashlib
+sys.path.insert(0,'C:/gfe68-evidence/CoreTool262/Tools~');import qualify_compilers as q
+root=Path('C:/gdv116').resolve();dest=Path(sys.argv[1]).resolve();basepath=Path('C:/gdv116-evidence/MonoReleaseFinalDefault262/qualification.json');base=json.loads(basepath.read_text());assert base['passed'] and base['inputsUnchanged'] and base['diagnosticPolicyCopiesUnchanged'];assert not dest.exists();assert not(root/'Temp/UnityLockfile').exists();assert hashlib.sha256(Path(q.__file__).read_bytes()).hexdigest()=='02c453fa02de1ecb71df2bde0ab262fb1b6a041c4f60e4ca7f688c8a8d16439d'
+records=q.discover(root);old={x['nativeResponse']:x for x in base['assemblies']};reused=[];fresh=[];reuse_inputs={}
+global_paths=[p for p in base['inputs'] if p.endswith('/dotnet.exe') or p.endswith('\\dotnet.exe') or p.endswith('\\csc.dll') or p.endswith('/csc.dll')];assert len(global_paths)==2
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+for rec in records:
+ key=str(rec['path']);prior=old.get(key);paths=[*rec['responseFiles'],*rec['sources']]
+ for line in rec['lines']:
+  value=line.strip();match=q.INPUT.match(value)
+  if match:paths.append(q.argument_path(value[match.end():]))
+ paths.extend(q.policy_inputs(rec));paths={str(q.core.checked(p if Path(p).is_absolute() else root/p)) for p in paths};expected=set(prior['inputPaths']) if prior else set()
+ if prior and paths==expected and prior['assembly']==rec['path'].stem and prior['exitCode']==prior['diagnosticCount']==0 and all(p in base['inputs'] and Path(p).is_file() and sha(p)==base['inputs'][p] for p in paths|set(global_paths)):
+  reused.append({'nativeResponse':key,'assembly':prior['assembly'],'inputCount':len(paths),'sameAssemblyIdentityAndEveryInputHash':True});reuse_inputs.update({p:base['inputs'][p] for p in paths|set(global_paths)})
+ else:fresh.append(rec)
+assert len(reused)+len(fresh)==len(records);dest.mkdir();original=q.discover
+try:
+ q.discover=lambda project:fresh
+ report=q.qualify(root,'C:/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Unity.exe',dest/'fresh-recipes',300) if fresh else {'passed':True,'assemblies':[],'inputsUnchanged':True}
+finally:q.discover=original
+unchanged=all(Path(p).is_file() and sha(p)==h for p,h in reuse_inputs.items());summary={'scope':'Complete actual current native Csc inventory; exact recorded source/reference/analyzer/additionalfile/rsp/rsp2/policy/compiler and assembly identity reuse only. Every changed or new recipe freshly replayed by unchanged Core262 default policy. No assembly/feature/diagnostic exclusion. One-off evidence join, no installed tool/cache/source edits.','toolCommit':'2622695d7f6384de3c9593b273088deea2721f19','diagnosticPolicyVersion':q.DIAGNOSTIC_POLICY_VERSION,'baseQualification':str(basepath),'baseQualificationSha256':sha(basepath),'actualNativeCscCount':len(records),'reusedExactRecipes':reused,'freshRecipeCount':len(fresh),'freshQualification':str(dest/'fresh-recipes/qualification.json'),'allReusedInputsStillUnchanged':unchanged,'passed':report['passed'] and unchanged,'freshDiagnostics':sum(a['diagnosticCount'] for a in report['assemblies'])};(dest/'complete-coverage.json').write_text(json.dumps(summary,indent=2));print(json.dumps({k:summary[k] for k in ['passed','actualNativeCscCount','freshRecipeCount','freshDiagnostics','allReusedInputsStillUnchanged']}))
