@@ -1,25 +1,44 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.5",
-  "publicationReady": true,
-  "sourceFingerprint": "53ef3185e53b9678128f259625e1790a5d303bbd9fddc04edd45a8060d685d37",
-  "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
-  "documentationSourceCommit": "79e4a77497fdc51ceb32d23834f599ae4a551cbb",
+  "packageVersion": "0.11.6",
+  "publicationReady": false,
+  "sourceFingerprint": "1a78631da720b66d8b54d784641f11940616894f86d3b268d0cb40c67f382aa2",
+  "testedCandidateCommit": "6760decf1d3ee8c78b7bf9eebeac995dafecddda",
+  "documentationSourceCommit": "da5b8192370eefc288aaf95a30e8c07870709aa8",
   "unityVersion": "6000.6.3f1",
-  "fixture": "C:\\gfcfront",
+  "fixture": "C:/gdv116",
+  "recordedUtc": "2026-11-09T16:42:13.061424+00:00",
   "dependencies": {
-    "God": {
-      "version": "0.43.0",
-      "commit": "5bab056bd33c873ccd3edce2814ae7870cdfb119"
+    "com.geurts.gameforge.compatibility": {
+      "gitCommit": "16640514fc998907f255a9bf5399d8c2e26c4284",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#16640514fc998907f255a9bf5399d8c2e26c4284"
     },
-    "Odin": "4.0.2.4",
-    "QuantumConsole": "2.6.7 + Geurts profile 1.0.0",
-    "InputSystem": "1.20.1",
-    "uGUI": "2.6.0",
-    "TestFramework": "1.8.0",
-    "UIElements": "1.0.0",
-    "Steamworks.NET": "c21a8f0e31c56ae8707130967faf491f7dd7c0d8"
+    "com.geurts.gameforge.god": {
+      "gitCommit": "8bf9e3f173b061cbb66c5376fe64e94754918c73",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#8bf9e3f173b061cbb66c5376fe64e94754918c73"
+    },
+    "com.geurts.gameforge.diagnostics": {
+      "gitCommit": "6760decf1d3ee8c78b7bf9eebeac995dafecddda",
+      "source": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#6760decf1d3ee8c78b7bf9eebeac995dafecddda"
+    },
+    "com.unity.ugui": {
+      "gitCommit": "c204b6037d1f858e5bd43216ad6a2390bd5c4276",
+      "source": "git+file:///C:/ggf-ugui-fix?path=/com.unity.ugui#c204b6037d1f858e5bd43216ad6a2390bd5c4276"
+    },
+    "com.unity.inputsystem": {
+      "gitCommit": "8651dec2d1d1558d47b668690e6b10ab6ba7c965",
+      "source": "git+file:///C:/ggf-input-compat-owner?path=/Packages/com.unity.inputsystem#8651dec2d1d1558d47b668690e6b10ab6ba7c965"
+    },
+    "com.unity.test-framework": {
+      "gitCommit": "8d26b912206f12dc6638f5d85df6ae3e2d070466",
+      "source": "git+file:///C:/ggf-testframework-compat-owner?path=/package#8d26b912206f12dc6638f5d85df6ae3e2d070466"
+    }
+  },
+  "privateFoundations": {
+    "Odin": "4.0.2.4 exact licensed source inventory; private copy unchanged",
+    "QuantumConsole": "2.6.7, central qc_2_6_7_unity66 profile, ten prepared files within 582 inventoried members",
+    "QCPreparationReceiptSha256": "ea8b05fdc38007ff529e67b4acdbbca474a752830e3df1955ccdc11ec5ad31f3"
   },
   "compatibilityProfile": {
     "id": "quantum_console_267_unity_66",
@@ -41,11 +60,12 @@
     "manifestNormalizedSha256": "416753658d0dc746e3f2d7fa37355edaf2f027ebac88f4015ef9677edc04bd6a",
     "changedFiles": 2
   },
+  "legacyCompatibilityEvidenceScope": "The shipped legacy repair tool and its stock-input/preservation proof are unchanged from 0.11.5. This does not describe the current fixture as an eight-file QC repair: it uses the separately inventoried central Core ten-file preparation. The TMP resource two-shader profile was explicitly reviewed and applied only in this fresh fixture.",
   "launcherNormalizedSha256": "0b90d5f53c2a9bbed0ef376c6996f4d16d04a7f5474f31a83990c3fa89ae02bb",
   "runs": [
     {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.5/edit.xml",
-      "sha256": "f689b52c2631370c8c1ad98ed9034c8203f12a533b052e69bf322a9f44658bbc",
+      "file": "Evidence~/ConsoleForeground/Release-0.11.6/edit.xml",
+      "sha256": "4fe8e3128541bc51e149ce23deb409c24d92169288d14a2801c4558889dc749c",
       "passed": 12,
       "failed": 0,
       "skipped": 0,
@@ -65,8 +85,8 @@
       ]
     },
     {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.5/play.xml",
-      "sha256": "278ac339e472dd3d19fba799bb232e652d8f52547cf1c383332eeecb5eae073c",
+      "file": "Evidence~/ConsoleForeground/Release-0.11.6/play.xml",
+      "sha256": "66b321c8f9e1abc29b2d37bcfef29c6d34bba3457e0ae83b548979e7268fbe94",
       "passed": 4,
       "failed": 0,
       "skipped": 0,
@@ -85,6 +105,41 @@
       "development": false,
       "buildWarnings": 0,
       "buildErrors": 0,
+      "buildResult": "Succeeded",
+      "files": {
+        "build": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xRelease-BuildResult.json",
+          "sha256": "0f4558dbf690155dc0fdcce4e9ec942b06f1286f66d55ea77586ffeb124fe51a"
+        },
+        "acceptance": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xRelease-Acceptance.json",
+          "sha256": "ac171db36637243f17432ca682128b029109092da5bccec0b5d1d0c5f3e17b08"
+        },
+        "launch": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xRelease-Launch.json",
+          "sha256": "3dd839b9c2bdff197a36ed4e017f59c5a47a15d19eb4556a662af1dd401eb195"
+        },
+        "open": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xRelease-ConsoleForeground.png",
+          "sha256": "7bab21ae8cfac33eac41e64711db4cd9d1c9615a2cfaf5524934c89ec393e5e6"
+        },
+        "closed": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xRelease-GameUiAfterConsoleClose.png",
+          "sha256": "75e21daf4bb616fe46fe61384f3d6040a0bc1670989fc4341b38b55da5e5b73a"
+        },
+        "nativeOpen": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xRelease-NativePanelConsoleForeground.png",
+          "sha256": "f03c937320e69e26554e4e73aabc970b21841b2e1c00882bb011b61b324b9c1c"
+        },
+        "nativeClosed": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xRelease-NativePanelAfterConsoleClose.png",
+          "sha256": "df44cca61fd4a4d491b921ee0aec2d32f4c2b73900ea467fa3a5f34960642a24"
+        },
+        "playerLog": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xRelease-Player.log",
+          "sha256": "2f8153dbce658645cab44dd1c7833eb20bd172a0d60031a9246e994ee531b7e1"
+        }
+      },
       "windowOnOriginalDesktop": false,
       "timedOut": false,
       "completed": [
@@ -96,36 +151,6 @@
         "native-panelrenderer-close-restoration-and-rendered-comparison",
         "close-reopen-and-additive-content-unload"
       ],
-      "files": {
-        "build": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-BuildResult.json",
-          "sha256": "0f4558dbf690155dc0fdcce4e9ec942b06f1286f66d55ea77586ffeb124fe51a"
-        },
-        "acceptance": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-Acceptance.json",
-          "sha256": "ac171db36637243f17432ca682128b029109092da5bccec0b5d1d0c5f3e17b08"
-        },
-        "launch": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-Launch.json",
-          "sha256": "b2febe1deeadfafcf8af24e5a0f9b3ef3208dc66002c2cb26fbf34f359f40a76"
-        },
-        "open": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-ConsoleForeground.png",
-          "sha256": "ecd55dcf1372c0fa755c84e4ab5fd661a4153131777bcc2c3a3560684916db60"
-        },
-        "closed": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-GameUiAfterConsoleClose.png",
-          "sha256": "75e21daf4bb616fe46fe61384f3d6040a0bc1670989fc4341b38b55da5e5b73a"
-        },
-        "nativeOpen": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-NativePanelConsoleForeground.png",
-          "sha256": "f03c937320e69e26554e4e73aabc970b21841b2e1c00882bb011b61b324b9c1c"
-        },
-        "nativeClosed": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xRelease-NativePanelAfterConsoleClose.png",
-          "sha256": "df44cca61fd4a4d491b921ee0aec2d32f4c2b73900ea467fa3a5f34960642a24"
-        }
-      },
       "executableSha256": "96b492cb271111251fe42b8646e65370a1b7b566773a1e35b34c3f2d1ae70873"
     },
     {
@@ -134,6 +159,41 @@
       "development": true,
       "buildWarnings": 0,
       "buildErrors": 0,
+      "buildResult": "Succeeded",
+      "files": {
+        "build": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xDevelopment-BuildResult.json",
+          "sha256": "0f4558dbf690155dc0fdcce4e9ec942b06f1286f66d55ea77586ffeb124fe51a"
+        },
+        "acceptance": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xDevelopment-Acceptance.json",
+          "sha256": "875c6cc81ace013fe748c61c4683c1eb06ae60d3eee8290a37f9a6815beba70d"
+        },
+        "launch": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xDevelopment-Launch.json",
+          "sha256": "6a6a9d3150f9082ca2d199fcbd9a354feabe0d25bd19285ef6efdda99f272900"
+        },
+        "open": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xDevelopment-ConsoleForeground.png",
+          "sha256": "cffc3dbfc607a00c769efa6aa819541e227af8a05d4edd8f4e88aa57b7c60e07"
+        },
+        "closed": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xDevelopment-GameUiAfterConsoleClose.png",
+          "sha256": "e47070d0bf8ab92b0cfa6c70909955fce2bf76ae684a2974921b96086a15eacd"
+        },
+        "nativeOpen": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xDevelopment-NativePanelConsoleForeground.png",
+          "sha256": "1ec2c49b9a2c0b0827142fefcdc6d15c7887edde53ca1fb33ab9e0952bc34d3d"
+        },
+        "nativeClosed": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xDevelopment-NativePanelAfterConsoleClose.png",
+          "sha256": "4b45dc3c34de10995e4fba2305f9c5a30759ab4ba9ef12abc4e91540df77cb1d"
+        },
+        "playerLog": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/Mono2xDevelopment-Player.log",
+          "sha256": "3cf6f47f081a99e0927d2716c16732de28e8cd74511d4c4aef5f1c9eadb9ae27"
+        }
+      },
       "windowOnOriginalDesktop": false,
       "timedOut": false,
       "completed": [
@@ -145,122 +205,97 @@
         "native-panelrenderer-close-restoration-and-rendered-comparison",
         "close-reopen-and-additive-content-unload"
       ],
-      "files": {
-        "build": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-BuildResult.json",
-          "sha256": "0f4558dbf690155dc0fdcce4e9ec942b06f1286f66d55ea77586ffeb124fe51a"
-        },
-        "acceptance": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-Acceptance.json",
-          "sha256": "875c6cc81ace013fe748c61c4683c1eb06ae60d3eee8290a37f9a6815beba70d"
-        },
-        "launch": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-Launch.json",
-          "sha256": "25c34f5fbd9fbddedfab09f035b9fa86ad3fe798c1fa20b26e7609042e5c8980"
-        },
-        "open": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-ConsoleForeground.png",
-          "sha256": "cffc3dbfc607a00c769efa6aa819541e227af8a05d4edd8f4e88aa57b7c60e07"
-        },
-        "closed": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-GameUiAfterConsoleClose.png",
-          "sha256": "e47070d0bf8ab92b0cfa6c70909955fce2bf76ae684a2974921b96086a15eacd"
-        },
-        "nativeOpen": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-NativePanelConsoleForeground.png",
-          "sha256": "1ec2c49b9a2c0b0827142fefcdc6d15c7887edde53ca1fb33ab9e0952bc34d3d"
-        },
-        "nativeClosed": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/Mono2xDevelopment-NativePanelAfterConsoleClose.png",
-          "sha256": "4b45dc3c34de10995e4fba2305f9c5a30759ab4ba9ef12abc4e91540df77cb1d"
-        }
-      },
       "executableSha256": "4c93a4bb060a12b9044ab2103835dd1565aec9aa8381372fa84fbbc14a19b989"
     },
     {
       "variant": "IL2CPPRelease",
-      "passed": true,
+      "passed": false,
       "development": false,
-      "buildWarnings": 0,
+      "buildWarnings": 3,
       "buildErrors": 0,
-      "windowOnOriginalDesktop": false,
-      "timedOut": false,
-      "completed": [
-        "bootstrap-ready-and-input-suspended",
-        "quantum-console-parser-and-classified-command",
-        "late-game-canvas-toolkit-and-pointer-routing",
-        "rendered-console-above-opaque-game-ui",
-        "native-panelrenderer-rendered-priority-and-pointer-routing",
-        "native-panelrenderer-close-restoration-and-rendered-comparison",
-        "close-reopen-and-additive-content-unload"
-      ],
+      "buildResult": "Succeeded",
       "files": {
         "build": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-BuildResult.json",
-          "sha256": "0f4558dbf690155dc0fdcce4e9ec942b06f1286f66d55ea77586ffeb124fe51a"
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/IL2CPPRelease-BuildResult.json",
+          "sha256": "c538056a2172c241f61e9b0036ab0cab18cbc5d8024ed7f02c335f60a4926e83"
         },
-        "acceptance": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-Acceptance.json",
-          "sha256": "ac171db36637243f17432ca682128b029109092da5bccec0b5d1d0c5f3e17b08"
-        },
-        "launch": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-Launch.json",
-          "sha256": "9842bb66924a397257f12826726ea31b1b80e3fec6e9673cf844d64096b00ae9"
-        },
-        "open": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-ConsoleForeground.png",
-          "sha256": "bd4122c94a12903a815bcad87430d18ed8588a727c9c010b4883ff76b10c1e54"
-        },
-        "closed": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-GameUiAfterConsoleClose.png",
-          "sha256": "75e21daf4bb616fe46fe61384f3d6040a0bc1670989fc4341b38b55da5e5b73a"
-        },
-        "nativeOpen": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-NativePanelConsoleForeground.png",
-          "sha256": "f03c937320e69e26554e4e73aabc970b21841b2e1c00882bb011b61b324b9c1c"
-        },
-        "nativeClosed": {
-          "file": "Evidence~/ConsoleForeground/Release-0.11.5/IL2CPPRelease-NativePanelAfterConsoleClose.png",
-          "sha256": "df44cca61fd4a4d491b921ee0aec2d32f4c2b73900ea467fa3a5f34960642a24"
+        "coldConversion": {
+          "file": "Evidence~/ConsoleForeground/Release-0.11.6/IL2CPPRelease-FirstColdBuild.log",
+          "sha256": "aabe6043370219a33b1163821c7e7f1802b059e5c4a209339dd302bd35647cc6"
         }
       },
-      "executableSha256": "46e56c95ed56a47bcac9baa7dc7ea450aba0ce0998f6ad48db31680fc1d223a1",
-      "gameAssemblySha256": "a42e239053cd6f444105a7c4310bf99991d47b16de3d5cff7e1b21107836678f"
+      "strictBuildPassed": false,
+      "renderedPlayerLaunched": false,
+      "reason": "Cold native build reports three real TMP large-method IL2CPP code-generation warnings. No warm retry, warning filter or waiver."
     }
   ],
-  "preservation": {
-    "liveConsumerModified": false,
-    "vendorSourceBundled": false,
-    "warningSuppressionAdded": false,
-    "compilerWarningsAsErrors": true,
-    "il2cppStripping": "High",
-    "realRenderedToolkitPanel": "Opaque blue legacy UIDocument and independent green native PanelRenderer; paired open/closed pixels and actual pointer dispatch verified."
+  "compilerQualification": {
+    "toolCommit": "2622695d7f6384de3c9593b273088deea2721f19",
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "completeCurrentNativeCscCount": 69,
+    "diagnostics": 0,
+    "scope": "C# only: complete 52 actual Editor and Mono release recipes. Each later complete 69-recipe inventory verifies every recorded input, compiler and assembly identity before reusing 52 proofs and freshly replaying 17 changed or new recipes. Native filters and policies remain disclosed; private copies restore default diagnostics. This does not establish all C++ compiler settings or whole-game acceptance.",
+    "artifacts": {
+      "releaseFull": {
+        "file": "Evidence~/ConsoleForeground/Release-0.11.6/Csc-MonoRelease-Full52.json",
+        "sha256": "992d6c072cd70b10abf19176c776268926764b83ca2ad9ce5a2a4aa68e2a86cd"
+      },
+      "developmentCoverage": {
+        "file": "Evidence~/ConsoleForeground/Release-0.11.6/Csc-MonoDevelopment-Coverage69.json",
+        "sha256": "2f3a725d9fa3bc581d03518accb0ba221f5b6231bb45b95b358db013dad11d1a"
+      },
+      "developmentFresh": {
+        "file": "Evidence~/ConsoleForeground/Release-0.11.6/Csc-MonoDevelopment-Fresh17.json",
+        "sha256": "381bafa392e915605b6a4075c2e68478c2c8bc74444610d08bfad9c4207d471f"
+      },
+      "il2cppCoverage": {
+        "file": "Evidence~/ConsoleForeground/Release-0.11.6/Csc-IL2CPP-Coverage69.json",
+        "sha256": "922a3907a3ad97116d8efe65e530be404632974d73561cb3734332b14e1ca741"
+      },
+      "il2cppFresh": {
+        "file": "Evidence~/ConsoleForeground/Release-0.11.6/Csc-IL2CPP-Fresh17.json",
+        "sha256": "59445b74e2a1a65ae7b05af5fe50ea3f320bc2687addcc8290a2980a4231770e"
+      }
+    },
+    "oneOffAuditSources": [
+      {
+        "file": "Evidence~/ConsoleForeground/Release-0.11.6/ReusedRecipeAudit-MonoDevelopment.py.txt",
+        "sha256": "c7e08f57d6247afe64470f2aa5239b4dce093acb94aa445180f44a074798f5ac"
+      },
+      {
+        "file": "Evidence~/ConsoleForeground/Release-0.11.6/ReusedRecipeAudit-IL2CPP.py.txt",
+        "sha256": "a3f77db8b9c5076e29e291d184d551ea1f851aee9e193ca0f75a1c23d5b68dc3"
+      }
+    ],
+    "auditScope": "These evidence-only adapters enumerate the entire actual native inventory. Each reused recipe must retain every recorded input path/hash, response identity, compiler and policy. Unchanged Core262 qualifies each new or changed recipe. The joined coverage includes every native recipe; no product/cache edits or persistent cache framework."
   },
   "buildEngineIssue": {
     "id": "UUM-145600",
-    "firstStrictBuildWarnings": 3,
-    "firstConversion": {
-      "file": "Evidence~/ConsoleForeground/Release-0.11.5/FirstIl2cppConversion.log",
-      "sha256": "cd3fc54df95d91c49c39f49a483135d247053e225a259436aed7eda13a73bff7"
+    "coldWarnings": 3,
+    "status": "BLOCKED: genuine strict build gate failure",
+    "methods": [
+      "TMPro.TMP_TextParsingUtilities::.cctor",
+      "TMPro.TextMeshPro::GenerateTextMesh",
+      "TMPro.TextMeshProUGUI::GenerateTextMesh"
+    ],
+    "boundedOptimizeSizeControl": {
+      "file": "Evidence~/ConsoleForeground/Release-0.11.6/OptimizeSize-ControlSummary.json",
+      "sha256": "5738e10b3fb8e4e9c2c9ceac26ce79422e650af77c523ab81113258417fc5950"
     },
-    "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
-    "incrementalBuildWarnings": 0,
-    "incrementalBuildErrors": 0
+    "boundedOptimizeSizeLog": {
+      "file": "Evidence~/ConsoleForeground/Release-0.11.6/OptimizeSize-Control.log",
+      "sha256": "3fd0a5dbc005dfc54524be608b92d7e84d82215df5cc61b927bed27874618332"
+    },
+    "controlOutcome": "One cold compiler-only full generic sharing control still reports all three warnings. All 78 stripped input members and 272 SDK/native response files remained unchanged. This is a direct code-generation strategy control, not an end-to-end PlayerSettings build.",
+    "safePrototype": "Separate unadmitted uGUI source at C:/ggf-ugui-largeinit, commit 0f195dd89380ea2ae855f0f7645cffc22f859179. It compacts the exact emoji lookup sets: initializer IL decreases from 31,701 to 63 bytes, three actual C# recipes compile without diagnostics, and all Unicode lookup answers match. Both renderer methods are unchanged. No whole AOT warning-free claim or profile admission."
   },
   "unverified": [
-    "Source acceptance uses the disposable C:/gfcfront fixture; Dreadvault consumer acceptance is recorded separately.",
-    "Native renderer pixels and scripted EventSystem pointer dispatch passed. Physical keyboard/mouse, native Steam, other displays and world-space/texture UI are outside rendered acceptance.",
-    "The first IL2CPP conversion emitted three known Unity UUM-145600 TMP split-method warnings and failed strict mode. The unchanged incremental build passed with zero warnings/errors; cold warning-free builds are not established."
+    "The IL2CPP rendered player was not launched because the actual cold strict build gate failed. No warm retry or waiver.",
+    "Core appearance and other owner release gates remain separate.",
+    "Physical keyboard/mouse, native Steam, other displays, world-space UI and texture UI remain outside this automated rendered matrix."
   ],
-  "evidenceOnlyCommitPolicy": "Later evidence/docs/capability metadata commits retain this exact normalized C# fingerprint; all final owner C# runtime, tests and validation tooling were compiled from the tested Git pin.",
-  "localGates": [
-    "12 focused EditMode and four graphics PlayMode checks passed.",
-    "Three strict Windows player builds and independent native/legacy rendered comparisons passed.",
-    "QC/TMP repair tools and profiles are unchanged from the separately recorded 0.11.4 repair acceptance."
-  ],
-  "resolvedSourceVerification": {
-    "gitPin": "28cf199fcb186416fb219c61b18b231f6cce973b",
-    "owningCSharpFilesMatched": 59,
-    "copiedBuildAndRuntimeProbeMatched": true
-  }
+  "futureOptions": [
+    "A verified official Unity or uGUI fix supporting the required baseline, followed by complete cold strict build and render qualification. No currently verified fixed Editor version is claimed.",
+    "A separately reviewed source-maintenance scope for the two large renderer methods, preserving text, layout, fallback behavior and performance with Mono and IL2CPP render comparisons. The small initializer prototype remains unadmitted until all gates pass."
+  ]
 }

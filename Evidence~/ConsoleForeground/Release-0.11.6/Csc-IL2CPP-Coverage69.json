@@ -1,0 +1,329 @@
+{
+  "scope": "Complete actual current native Csc inventory; exact recorded source/reference/analyzer/additionalfile/rsp/rsp2/policy/compiler and assembly identity reuse only. Every changed or new recipe freshly replayed by unchanged Core262 default policy. No assembly/feature/diagnostic exclusion. One-off evidence join, no installed tool/cache/source edits.",
+  "toolCommit": "2622695d7f6384de3c9593b273088deea2721f19",
+  "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+  "baseQualification": "C:\\gdv116-evidence\\MonoReleaseFinalDefault262\\qualification.json",
+  "baseQualificationSha256": "992d6c072cd70b10abf19176c776268926764b83ca2ad9ce5a2a4aa68e2a86cd",
+  "additionalQualification": "C:\\gdv116-evidence\\MonoDevelopmentFinalDefault262\\fresh-recipes\\qualification.json",
+  "additionalQualificationSha256": "381bafa392e915605b6a4075c2e68478c2c8bc74444610d08bfad9c4207d471f",
+  "actualNativeCscCount": 69,
+  "reusedExactRecipes": [
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.rsp",
+      "assembly": "Assembly-CSharp-Editor",
+      "inputCount": 346,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp.rsp",
+      "assembly": "Assembly-CSharp",
+      "inputCount": 310,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp",
+      "assembly": "Geurts.GameForge.Compatibility.Editor",
+      "inputCount": 314,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Diagnostics.EditModeTests.rsp",
+      "assembly": "Geurts.GameForge.Diagnostics.EditModeTests",
+      "inputCount": 336,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Diagnostics.Editor.rsp",
+      "assembly": "Geurts.GameForge.Diagnostics.Editor",
+      "inputCount": 332,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Diagnostics.PlayModeTests.rsp",
+      "assembly": "Geurts.GameForge.Diagnostics.PlayModeTests",
+      "inputCount": 286,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Diagnostics.Runtime.rsp",
+      "assembly": "Geurts.GameForge.Diagnostics.Runtime",
+      "inputCount": 315,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.God.Editor.rsp",
+      "assembly": "Geurts.GameForge.God.Editor",
+      "inputCount": 392,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.God.Editor.Tests.rsp",
+      "assembly": "Geurts.GameForge.God.Editor.Tests",
+      "inputCount": 367,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.God.rsp",
+      "assembly": "Geurts.GameForge.God",
+      "inputCount": 308,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.Demo.rsp",
+      "assembly": "QFSW.QC.Demo",
+      "inputCount": 293,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.Editor.rsp",
+      "assembly": "QFSW.QC.Editor",
+      "inputCount": 329,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.Editor.Tools.rsp",
+      "assembly": "QFSW.QC.Editor.Tools",
+      "inputCount": 318,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.Extras.rsp",
+      "assembly": "QFSW.QC.Extras",
+      "inputCount": 307,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.Grammar.rsp",
+      "assembly": "QFSW.QC.Grammar",
+      "inputCount": 303,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.Parsers.rsp",
+      "assembly": "QFSW.QC.Parsers",
+      "inputCount": 307,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.QGUI.rsp",
+      "assembly": "QFSW.QC.QGUI",
+      "inputCount": 320,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.rsp",
+      "assembly": "QFSW.QC",
+      "inputCount": 403,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.ScanRules.rsp",
+      "assembly": "QFSW.QC.ScanRules",
+      "inputCount": 290,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.Serializers.rsp",
+      "assembly": "QFSW.QC.Serializers",
+      "inputCount": 301,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.Suggestors.rsp",
+      "assembly": "QFSW.QC.Suggestors",
+      "inputCount": 299,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\QFSW.QC.UI.rsp",
+      "assembly": "QFSW.QC.UI",
+      "inputCount": 294,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Unity.InputSystem.DocCodeSamples.rsp",
+      "assembly": "Unity.InputSystem.DocCodeSamples",
+      "inputCount": 313,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Unity.InputSystem.ForUI.Editor.rsp",
+      "assembly": "Unity.InputSystem.ForUI.Editor",
+      "inputCount": 321,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Unity.InputSystem.ForUI.rsp",
+      "assembly": "Unity.InputSystem.ForUI",
+      "inputCount": 290,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Unity.InputSystem.rsp",
+      "assembly": "Unity.InputSystem",
+      "inputCount": 715,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Unity.InputSystem.TestFramework.rsp",
+      "assembly": "Unity.InputSystem.TestFramework",
+      "inputCount": 287,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Unity.InternalAPIEngineBridge.004.rsp",
+      "assembly": "Unity.InternalAPIEngineBridge.004",
+      "inputCount": 291,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Unity.TextMeshPro.Editor.rsp",
+      "assembly": "Unity.TextMeshPro.Editor",
+      "inputCount": 374,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Unity.TextMeshPro.rsp",
+      "assembly": "Unity.TextMeshPro",
+      "inputCount": 348,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\UnityEditor.TestRunner.rsp",
+      "assembly": "UnityEditor.TestRunner",
+      "inputCount": 550,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\UnityEditor.UI.Analytics.rsp",
+      "assembly": "UnityEditor.UI.Analytics",
+      "inputCount": 322,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\UnityEditor.UI.rsp",
+      "assembly": "UnityEditor.UI",
+      "inputCount": 359,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\UnityEngine.TestRunner.rsp",
+      "assembly": "UnityEngine.TestRunner",
+      "inputCount": 423,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\UnityEngine.UI.rsp",
+      "assembly": "UnityEngine.UI",
+      "inputCount": 375,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\Assembly-CSharp.rsp",
+      "assembly": "Assembly-CSharp",
+      "inputCount": 228,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\Geurts.GameForge.Diagnostics.Runtime.rsp",
+      "assembly": "Geurts.GameForge.Diagnostics.Runtime",
+      "inputCount": 243,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\Geurts.GameForge.God.rsp",
+      "assembly": "Geurts.GameForge.God",
+      "inputCount": 236,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\QFSW.QC.Demo.rsp",
+      "assembly": "QFSW.QC.Demo",
+      "inputCount": 218,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\QFSW.QC.Extras.rsp",
+      "assembly": "QFSW.QC.Extras",
+      "inputCount": 232,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\QFSW.QC.Grammar.rsp",
+      "assembly": "QFSW.QC.Grammar",
+      "inputCount": 228,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\QFSW.QC.Parsers.rsp",
+      "assembly": "QFSW.QC.Parsers",
+      "inputCount": 232,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\QFSW.QC.rsp",
+      "assembly": "QFSW.QC",
+      "inputCount": 328,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\QFSW.QC.ScanRules.rsp",
+      "assembly": "QFSW.QC.ScanRules",
+      "inputCount": 215,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\QFSW.QC.Serializers.rsp",
+      "assembly": "QFSW.QC.Serializers",
+      "inputCount": 226,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\QFSW.QC.Suggestors.rsp",
+      "assembly": "QFSW.QC.Suggestors",
+      "inputCount": 224,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\QFSW.QC.UI.rsp",
+      "assembly": "QFSW.QC.UI",
+      "inputCount": 219,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\Unity.InputSystem.ForUI.rsp",
+      "assembly": "Unity.InputSystem.ForUI",
+      "inputCount": 215,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\Unity.InputSystem.rsp",
+      "assembly": "Unity.InputSystem",
+      "inputCount": 640,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\Unity.InternalAPIEngineBridge.004.rsp",
+      "assembly": "Unity.InternalAPIEngineBridge.004",
+      "inputCount": 216,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\Unity.TextMeshPro.rsp",
+      "assembly": "Unity.TextMeshPro",
+      "inputCount": 273,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    },
+    {
+      "nativeResponse": "C:\\gdv116\\Library\\Bee\\artifacts\\1900b0aPDev.dag\\UnityEngine.UI.rsp",
+      "assembly": "UnityEngine.UI",
+      "inputCount": 301,
+      "sameAssemblyIdentityAndEveryInputHash": true
+    }
+  ],
+  "freshRecipeCount": 17,
+  "freshQualification": "C:\\gdv116-evidence\\Il2CppFinalDefault262\\fresh-recipes\\qualification.json",
+  "allReusedInputsStillUnchanged": true,
+  "passed": true,
+  "freshDiagnostics": 0
+}
