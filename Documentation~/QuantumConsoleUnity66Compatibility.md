@@ -1,6 +1,6 @@
 # Quantum Console Unity 6.6 compatibility
 
-**Version:** 0.11.5
+**Version:** 0.11.7
 
 ## Supported baseline and ownership
 
@@ -52,7 +52,7 @@ For Windows builds invoke `ConsoleForegroundBuild.MonoRelease`, `MonoDevelopment
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.5",
+  "packageVersion": "0.11.7",
   "dependencies": {
     "com.geurts.gameforge.god": "0.38.3",
     "com.unity.modules.uielements": "1.0.0"
