@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.5",
+  "packageVersion": "0.11.7",
   "publicationReady": true,
-  "sourceFingerprint": "53ef3185e53b9678128f259625e1790a5d303bbd9fddc04edd45a8060d685d37",
+  "sourceFingerprint": "efea45a014c5f904be41544050b83e5e1dbbcecf8acbcf62291fa1babd8c0d24",
   "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
   "documentationSourceCommit": "79e4a77497fdc51ceb32d23834f599ae4a551cbb",
   "unityVersion": "6000.6.3f1",
@@ -252,7 +252,7 @@
     "Native renderer pixels and scripted EventSystem pointer dispatch passed. Physical keyboard/mouse, native Steam, other displays and world-space/texture UI are outside rendered acceptance.",
     "The first IL2CPP conversion emitted three known Unity UUM-145600 TMP split-method warnings and failed strict mode. The unchanged incremental build passed with zero warnings/errors; cold warning-free builds are not established."
   ],
-  "evidenceOnlyCommitPolicy": "Later evidence/docs/capability metadata commits retain this exact normalized C# fingerprint; all final owner C# runtime, tests and validation tooling were compiled from the tested Git pin.",
+  "evidenceOnlyCommitPolicy": "Current metadata patch reuses unchanged foreground/rendering source acceptance from the preserved previous record; fresh C# compilation is recorded separately in AssetMetadata/summary.json. No new native/player or cold IL2CPP evidence.",
   "localGates": [
     "12 focused EditMode and four graphics PlayMode checks passed.",
     "Three strict Windows player builds and independent native/legacy rendered comparisons passed.",
@@ -262,5 +262,12 @@
     "gitPin": "28cf199fcb186416fb219c61b18b231f6cce973b",
     "owningCSharpFilesMatched": 59,
     "copiedBuildAndRuntimeProbeMatched": true
+  },
+  "renderedEvidenceReuse": {
+    "previousVersion": "0.11.5",
+    "previousSourceFingerprint": "53ef3185e53b9678128f259625e1790a5d303bbd9fddc04edd45a8060d685d37",
+    "previousRecord": "Documentation~/Validation/AssetMetadata/previous-foreground-validation.json",
+    "summary": "Documentation~/Validation/AssetMetadata/summary.json",
+    "scope": "All rendering/console/input implementation and acceptance artifacts are unchanged. Only the package-version return string, an Editor-only deprecated import-call replacement, and metadata/release checks changed. No new rendering, player build or cold IL2CPP acceptance is claimed."
   }
 }

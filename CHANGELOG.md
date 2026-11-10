@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.11.7] - 2026-11-11
+
+- Use Unity 6.6 `AssetPackage.Package.Import` for the existing TMP resource import, retaining completion/failure/cancellation handling.
+- Ship Unity-generated `AGENTS.md.meta` so installed Git packages import their AI instructions without immutable-folder errors.
+- Reject missing or invalid instruction metadata during release validation. Runtime behavior and existing asset GUIDs are retained.
+
 ## 0.11.5
 
 - Include Unity 6.6's native PanelRenderer in the console foreground reservation. It is independent of legacy UIDocument, and is used by Dreadvault's game menus.

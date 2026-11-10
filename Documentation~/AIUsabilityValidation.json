@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.5",
+  "packageVersion": "0.11.7",
   "publicationReady": true,
-  "sourceFingerprint": "53ef3185e53b9678128f259625e1790a5d303bbd9fddc04edd45a8060d685d37",
+  "sourceFingerprint": "efea45a014c5f904be41544050b83e5e1dbbcecf8acbcf62291fa1babd8c0d24",
   "unityVersion": "6000.6.3f1",
   "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
   "compatibilityProfile": {
@@ -98,5 +98,24 @@
   ],
   "foregroundEvidence": "Documentation~/ConsoleForegroundReleaseValidation.json",
   "historicalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.4.json",
-  "scope": "12 focused EditMode tests, four graphics PlayMode tests and three strict rendered Windows player variants. Unchanged QC repair acceptance remains frozen in the 0.11.4 evidence."
+  "scope": "12 focused EditMode tests, four graphics PlayMode tests and three strict rendered Windows player variants. Unchanged QC repair acceptance remains frozen in the 0.11.4 evidence.",
+  "assetMetadataPatch": {
+    "summary": "Documentation~/Validation/AssetMetadata/summary.json",
+    "previousEvidence": "Documentation~/Validation/AssetMetadata/previous-validation.json",
+    "functionalEvidenceReused": true,
+    "freshCompilerAssemblies": 4,
+    "freshCompilerDiagnostics": 0,
+    "consumerInstalled": false
+  },
+  "compilerQualification": {
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "assemblies": 4,
+    "diagnostics": 0,
+    "inputsUnchanged": true,
+    "diagnosticPolicyCopiesUnchanged": true,
+    "owningCSharpSourceFingerprint": "efea45a014c5f904be41544050b83e5e1dbbcecf8acbcf62291fa1babd8c0d24",
+    "summary": "Documentation~/Validation/AssetMetadata/summary.json",
+    "qualificationSha256": "9e6836b4e8fda9a1bff9aa1030297c8ca3adf80f7d83e11a921bdaffcf124dd6",
+    "unityVersion": "6000.6.3f1"
+  }
 }
