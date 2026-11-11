@@ -1,5 +1,6 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
+using System.Collections;
 using System.IO;
 using System.Linq;
 using Geurts.GameForge.Diagnostics.Editor;
@@ -12,6 +13,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
 namespace Geurts.GameForge.Diagnostics.Tests
 {
     /// <summary>Exercises Diagnostics Console Installer behavior with isolated inputs and owned fixture cleanup.</summary>
@@ -73,6 +75,26 @@ namespace Geurts.GameForge.Diagnostics.Tests
         {
             ConsoleSetupConfirmation.OpenedForTests = window => window.Close();
             Assert.That(ConsoleSetupConfirmation.Confirm("Fixture review"), Is.False);
+            Assert.That(_scene.GetRootGameObjects().Length, Is.Zero);
+        }
+
+        /// <summary>Prevents nested modal dispatch and duplicate reviews while retaining cancellation and cleanup.</summary>
+        [UnityTest] public IEnumerator ConsoleReviewWaitsForEventDispatchAndRejectsDuplicates()
+        {
+            bool returnedFromRequest = false;
+            ConsoleSetupConfirmation.OpenedForTests = window =>
+            {
+                Assert.That(returnedFromRequest, Is.True, "The requesting event must finish before opening the modal.");
+                window.Close();
+            };
+            var review = ConsoleSetupConfirmation.ConfirmAsync("Deferred fixture review");
+            Assert.That(review.IsCompleted, Is.False);
+            Assert.That(ConsoleSetupConfirmation.IsBusy, Is.True);
+            Assert.Throws<InvalidOperationException>(() => ConsoleSetupConfirmation.ConfirmAsync("Duplicate review"));
+            returnedFromRequest = true;
+            while (!review.IsCompleted) yield return null;
+            Assert.That(review.GetAwaiter().GetResult(), Is.False);
+            Assert.That(ConsoleSetupConfirmation.IsBusy, Is.False);
             Assert.That(_scene.GetRootGameObjects().Length, Is.Zero);
         }
     }

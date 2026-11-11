@@ -21,13 +21,13 @@ namespace Geurts.GameForge.Diagnostics.Editor
     public static class DiagnosticsConsoleInstaller
     {
         private static bool _adding;
-        internal static bool Busy => _adding;
+        internal static bool Busy => _adding || ConsoleSetupConfirmation.IsBusy;
         public static string LastResult { get; private set; } = "Console setup runs only when explicitly requested.";
         public static bool Failed { get; private set; }
-        public static bool IsBusy => _adding;
+        public static bool IsBusy => Busy;
         public static string UnavailableReason => CanAdd() ? null : "Enable Diagnostics, exit Play Mode and wait for other Unity or Forge operations to finish.";
         public static bool ResourcesReady => Resources.Load<TMPro.TMP_Settings>("TMP Settings") != null;
-        private static bool CanAdd() => !_adding && ForgeEditorOperations.UnavailableReason == null && !BuildForgeSetup.Busy && !EditorApplication.isPlayingOrWillChangePlaymode &&
+        private static bool CanAdd() => !Busy && ForgeEditorOperations.UnavailableReason == null && !BuildForgeSetup.Busy && !EditorApplication.isPlayingOrWillChangePlaymode &&
             !EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorUtility.scriptCompilationFailed &&
             !BuildPipeline.isBuildingPlayer && !CommandmentsIntegration.IsBusy &&
             BrickHost.Current?.Find(DiagnosticsBrick.PackageId)?.Status == BRICK_STATUS.RUNNING;
@@ -51,7 +51,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 byte[] reviewedScene = File.ReadAllBytes(ForgeProjectPaths.RequireRegularTarget(Path.GetDirectoryName(Application.dataPath), BuildForgeSetup.BootScenePath, false));
                 byte[] reviewedMeta = File.ReadAllBytes(ForgeProjectPaths.RequireRegularTarget(Path.GetDirectoryName(Application.dataPath), BuildForgeSetup.BootScenePath + ".meta", false));
                 var reviewedKeys = _keyPaths.Select(key => Snapshot(Path.GetDirectoryName(Application.dataPath), key)).ToArray();
-                if (!ConsoleSetupConfirmation.Confirm("Configure the developer console in:\n" + BuildForgeSetup.BootScenePath +
+                if (!await ConsoleSetupConfirmation.ConfirmAsync("Configure the developer console in:\n" + BuildForgeSetup.BootScenePath +
                     "\n\nThis creates or repairs its Quantum Console instance, Diagnostics panel/input bridge, scene-owned Input System EventSystem, generated console key asset (Assets/_Generated/GeurtsGameForge/DATA_Diagnostics_ConsoleKeys.asset, or the retained ForgeConsoleKeys.asset). Existing authored gameplay-input references are retained. The active scene is preserved. Partial failures are reported for review; no automatic rollback is performed."))
                 { LastResult = "Console setup cancelled; no changes made."; Failed = false; return ForgeOperationResult.For(request, FORGE_OPERATION_STATUS.CANCELLED, LastResult, FORGE_VERIFICATION.NOT_APPLICABLE); }
                 LastResult = await ImplantAsync(reviewedScene, reviewedKeys, reviewedMeta); Failed = false;
@@ -176,7 +176,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 if (!foundation.Ready) throw new InvalidOperationException(foundation.Reason);
                 ValidateResources();
                 if (ResourcesReady) { LastResult = "TMP Essential Resources already available; no import performed."; Failed = false; return; }
-                if (!ConsoleSetupConfirmation.Confirm("Import only TMP Essential Resources from the installed Unity UI package into Assets/TextMesh Pro. This is a separate prerequisite; no scene or console is changed. Existing incomplete resources must be reviewed through Window > TextMeshPro > Import TMP Essential Resources.", "Import TMP Essential Resources"))
+                if (!await ConsoleSetupConfirmation.ConfirmAsync("Import only TMP Essential Resources from the installed Unity UI package into Assets/TextMesh Pro. This is a separate prerequisite; no scene or console is changed. Existing incomplete resources must be reviewed through Window > TextMeshPro > Import TMP Essential Resources.", "Import TMP Essential Resources"))
                 { LastResult = "TMP resource import cancelled; no changes made."; Failed = false; return; }
                 if (!CanAdd()) throw new InvalidOperationException(UnavailableReason);
                 ValidateResources();

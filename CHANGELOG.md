@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.8 - 2026-11-11
+
+- Queue user-requested confirmation workflows after UI event dispatch, retain cancel-default review and reject duplicate queued actions.
+
 ## [0.11.7] - 2026-11-11
 
 - Use Unity 6.6 `AssetPackage.Package.Import` for the existing TMP resource import, retaining completion/failure/cancellation handling.
