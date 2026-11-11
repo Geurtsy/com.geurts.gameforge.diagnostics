@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.7",
+  "packageVersion": "0.11.8",
   "publicationReady": true,
-  "sourceFingerprint": "efea45a014c5f904be41544050b83e5e1dbbcecf8acbcf62291fa1babd8c0d24",
+  "sourceFingerprint": "412bd88d8a6cb00e0dc8bfcd7d0f8280a958b482f213c82b1eb0edbac7b5ab54",
   "unityVersion": "6000.6.3f1",
-  "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
+  "testedCandidateCommit": "8e7ad022e132a27e071f2ecd3e734efeef24a88b",
   "compatibilityProfile": {
     "id": "quantum_console_267_unity_66",
     "version": "1.0.0",
@@ -33,13 +33,13 @@
   ],
   "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# hashes",
   "sourceKind": "git",
-  "resolvedPackageHash": "28cf199fcb186416fb219c61b18b231f6cce973b",
+  "resolvedPackageHash": "8e7ad022e132a27e071f2ecd3e734efeef24a88b",
   "testedPackagePins": {
     "com.geurts.gameforge.diagnostics": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#28cf199fcb186416fb219c61b18b231f6cce973b",
     "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#5bab056bd33c873ccd3edce2814ae7870cdfb119",
     "com.rlabrecque.steamworks.net": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#c21a8f0e31c56ae8707130967faf491f7dd7c0d8"
   },
-  "passed": 16,
+  "passed": 2,
   "failed": 0,
   "skipped": 0,
   "examplesCompiled": true,
@@ -98,7 +98,7 @@
   ],
   "foregroundEvidence": "Documentation~/ConsoleForegroundReleaseValidation.json",
   "historicalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.4.json",
-  "scope": "12 focused EditMode tests, four graphics PlayMode tests and three strict rendered Windows player variants. Unchanged QC repair acceptance remains frozen in the 0.11.4 evidence.",
+  "scope": "Focused confirmation scheduling and cancellation checks in Unity 6000.6.3f1 and 6000.6.8f1. Unchanged runtime, player and integration-recipe acceptance is retained at its original source revision; see confirmationFocusPatch summary.",
   "assetMetadataPatch": {
     "summary": "Documentation~/Validation/AssetMetadata/summary.json",
     "previousEvidence": "Documentation~/Validation/AssetMetadata/previous-validation.json",
@@ -113,9 +113,25 @@
     "diagnostics": 0,
     "inputsUnchanged": true,
     "diagnosticPolicyCopiesUnchanged": true,
-    "owningCSharpSourceFingerprint": "efea45a014c5f904be41544050b83e5e1dbbcecf8acbcf62291fa1babd8c0d24",
-    "summary": "Documentation~/Validation/AssetMetadata/summary.json",
-    "qualificationSha256": "9e6836b4e8fda9a1bff9aa1030297c8ca3adf80f7d83e11a921bdaffcf124dd6",
+    "owningCSharpSourceFingerprint": "412bd88d8a6cb00e0dc8bfcd7d0f8280a958b482f213c82b1eb0edbac7b5ab54",
+    "summary": "Documentation~/Validation/ConfirmationFocus/summary.json",
+    "qualificationSha256": "184d4a91c3e2d94c4dbdd62cfcb806a5cba7fc4898e5637d1fcac0286002579f",
     "unityVersion": "6000.6.3f1"
+  },
+  "candidateCommit": "8e7ad022e132a27e071f2ecd3e734efeef24a88b",
+  "documentationAuthorityCommit": "dac8ada749e0b65cc32330f20563d4d4ed771714",
+  "recordedUtc": "2026-11-11T02:03:23.601376+00:00",
+  "passedTests": [
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleInstallerTests.ConsoleReviewDefaultsToCancelOnClose",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleInstallerTests.ConsoleReviewWaitsForEventDispatchAndRejectsDuplicates"
+  ],
+  "confirmationFocusPatch": {
+    "summary": "Documentation~/Validation/ConfirmationFocus/summary.json",
+    "previousEvidence": "Documentation~/Validation/ConfirmationFocus/previous-validation.json",
+    "runtimeEvidenceReused": true,
+    "compilerDiagnostics": 0,
+    "nativeTestsPerEditor": 2,
+    "focusWarnings": 0,
+    "consumerInstalled": false
   }
 }

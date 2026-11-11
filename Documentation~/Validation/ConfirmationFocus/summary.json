@@ -1,0 +1,235 @@
+{
+  "packageId": "com.geurts.gameforge.diagnostics",
+  "packageVersion": "0.11.8",
+  "sourceFingerprint": "412bd88d8a6cb00e0dc8bfcd7d0f8280a958b482f213c82b1eb0edbac7b5ab54",
+  "testedCandidateCommit": "8e7ad022e132a27e071f2ecd3e734efeef24a88b",
+  "documentationAuthorityCommit": "dac8ada749e0b65cc32330f20563d4d4ed771714",
+  "nativeUnityVersions": [
+    "6000.6.3f1",
+    "6000.6.8f1"
+  ],
+  "testsPerEditor": 2,
+  "passedTests": [
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleInstallerTests.ConsoleReviewDefaultsToCancelOnClose",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleInstallerTests.ConsoleReviewWaitsForEventDispatchAndRejectsDuplicates"
+  ],
+  "failed": 0,
+  "skipped": 0,
+  "focusWarnings": 0,
+  "compilerDiagnostics": 0,
+  "isolation": "Separate unselected Windows desktop, no audio from launch, no desktop input injected; process reports verify no window on original desktop.",
+  "checkedBehavior": [
+    "Dispatch returns before the modal opens",
+    "Repeated queued requests are rejected or coalesced",
+    "Closing the Angels owner cancels pending work",
+    "Cancel, close, Enter, KeypadEnter and Escape preserve guide content",
+    "Only explicit confirmation permits guide installation"
+  ],
+  "unchangedRuntimeAndRecipes": [
+    {
+      "path": "Runtime/AssemblyInfo.cs",
+      "baselineSha256": "b530bf10056ee61d10410bd39a488cfa6721355e9159be19c50e3b7a41162c0c",
+      "currentSha256": "b530bf10056ee61d10410bd39a488cfa6721355e9159be19c50e3b7a41162c0c",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsBrick.cs",
+      "baselineSha256": "6512add1c3843de8792dc014de59a7f466ae67d9d713cd6a819f3ca0a47eed57",
+      "currentSha256": "aaeca0cdc921b9d998b9feae9ae4743011d770753a88ad27ba5f57e44266dd3d",
+      "difference": "Release version only"
+    },
+    {
+      "path": "Runtime/DiagnosticsCommandRouter.cs",
+      "baselineSha256": "df7bbc63fc2e67ffa2f69af6388078880a37febccb5bebb8162956ee430d8569",
+      "currentSha256": "df7bbc63fc2e67ffa2f69af6388078880a37febccb5bebb8162956ee430d8569",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsCommands.cs",
+      "baselineSha256": "04590a5013331cfa067397bb0af1b8f9f40605fc625b5c98902f92a919e03dc4",
+      "currentSha256": "04590a5013331cfa067397bb0af1b8f9f40605fc625b5c98902f92a919e03dc4",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsConsoleBridge.cs",
+      "baselineSha256": "6e0d9bbcc0492c56827c1be566c6fb389fd8a2a3bf31773a9d16fae61668265c",
+      "currentSha256": "6e0d9bbcc0492c56827c1be566c6fb389fd8a2a3bf31773a9d16fae61668265c",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsConsoleForeground.cs",
+      "baselineSha256": "1e632af0046d58eae3a2e4385fde1f5832c5c4f57027caac7c20e8bdf03b1035",
+      "currentSha256": "1e632af0046d58eae3a2e4385fde1f5832c5c4f57027caac7c20e8bdf03b1035",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsConsoleFullscreen.cs",
+      "baselineSha256": "633096edc2115f03f76158ce4fc900aa3d9a91209a88d3b9774d494ab2effd14",
+      "currentSha256": "633096edc2115f03f76158ce4fc900aa3d9a91209a88d3b9774d494ab2effd14",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsConsolePanel.cs",
+      "baselineSha256": "18c418ac96f4c5ab44c165e0953882aed6e70b0ade43f0293fd9ab8f540da14e",
+      "currentSha256": "18c418ac96f4c5ab44c165e0953882aed6e70b0ade43f0293fd9ab8f540da14e",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsConsolePanel.Selection.cs",
+      "baselineSha256": "614a0f9bea754e8413ec3c8d96d4968e37c533cc6698a7ac9d3d2c16a7e17b3b",
+      "currentSha256": "614a0f9bea754e8413ec3c8d96d4968e37c533cc6698a7ac9d3d2c16a7e17b3b",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsConsolePanel.Toolbar.cs",
+      "baselineSha256": "8b98f894de74f951d72f8e92baaf3e2483d9b32adfec1a050a446c2d39d02a41",
+      "currentSha256": "8b98f894de74f951d72f8e92baaf3e2483d9b32adfec1a050a446c2d39d02a41",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsConsolePanel.Transparency.cs",
+      "baselineSha256": "1a495e4ef36ecd3210441a47e86218039daa3340dec690e6e3a53954ce2e24c9",
+      "currentSha256": "1a495e4ef36ecd3210441a47e86218039daa3340dec690e6e3a53954ce2e24c9",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsConsoleText.cs",
+      "baselineSha256": "ee2978a20ebf8b8511ef744bc99240657105073ad78d43ad7b352350dc3c5a36",
+      "currentSha256": "ee2978a20ebf8b8511ef744bc99240657105073ad78d43ad7b352350dc3c5a36",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsHistory.cs",
+      "baselineSha256": "e40f533fa7ff20ebc3ff97a62bc053074484ce144072f0c40e3c1191041c1e60",
+      "currentSha256": "e40f533fa7ff20ebc3ff97a62bc053074484ce144072f0c40e3c1191041c1e60",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsModels.cs",
+      "baselineSha256": "2a0a9cbf03df69d3607c56c97bc73a00030d8a85e90313c6a476e6e79cd99065",
+      "currentSha256": "2a0a9cbf03df69d3607c56c97bc73a00030d8a85e90313c6a476e6e79cd99065",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsOverlayHandle.cs",
+      "baselineSha256": "b46044e2c6221e92bc0b69322901e242cc405def55b299c95884d6dd190c67af",
+      "currentSha256": "b46044e2c6221e92bc0b69322901e242cc405def55b299c95884d6dd190c67af",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsPerformance.cs",
+      "baselineSha256": "05039c85bad58fedd0eacf202628b6a909fa213f5eec2b08b50fa90a62c192e6",
+      "currentSha256": "05039c85bad58fedd0eacf202628b6a909fa213f5eec2b08b50fa90a62c192e6",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsPreferenceRules.cs",
+      "baselineSha256": "e5104c792da360d0f8d02931c121c5642d520ad59df012b5ac16f6e5f4cdbc20",
+      "currentSha256": "e5104c792da360d0f8d02931c121c5642d520ad59df012b5ac16f6e5f4cdbc20",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsRuntime.cs",
+      "baselineSha256": "c408db645b5fd3e45c247131ab8127b487543302ecd5686680b3baeae92fb8ab",
+      "currentSha256": "c408db645b5fd3e45c247131ab8127b487543302ecd5686680b3baeae92fb8ab",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsSelectionFocus.cs",
+      "baselineSha256": "ea5afd7d537ccf390b4123a1c24a4c09d152898a8f3a09a652e47e5549f2517a",
+      "currentSha256": "ea5afd7d537ccf390b4123a1c24a4c09d152898a8f3a09a652e47e5549f2517a",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsService.cs",
+      "baselineSha256": "f5175118b062e4937d2265ee0fa9423d151c67fcf5b45353a94f4f6ce1cbe0d1",
+      "currentSha256": "f5175118b062e4937d2265ee0fa9423d151c67fcf5b45353a94f4f6ce1cbe0d1",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/DiagnosticsSession.cs",
+      "baselineSha256": "bdb8c08f65a01c5e7ecbdb5308a2aaacf7700bc645c752e281a077e6f5f1e11f",
+      "currentSha256": "bdb8c08f65a01c5e7ecbdb5308a2aaacf7700bc645c752e281a077e6f5f1e11f",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/Configuration/GeurtsDiagnosticsSettings.cs",
+      "baselineSha256": "d02e43f415ddf1c109abea9caa9f042265c2eb34ec219d60a1d1a74eeacb946c",
+      "currentSha256": "d02e43f415ddf1c109abea9caa9f042265c2eb34ec219d60a1d1a74eeacb946c",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/Core/GeurtsDiagnosticsManager.cs",
+      "baselineSha256": "f0994e6e39323170d5e2c871d94f7503ef4f292fb7a15e4d136b77b421f0c036",
+      "currentSha256": "f0994e6e39323170d5e2c871d94f7503ef4f292fb7a15e4d136b77b421f0c036",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/Logging/GeurtsLogCategory.cs",
+      "baselineSha256": "1328e1286c7451cf8f45c62fc6435e2f35270e9dee89e1d3049bf58874993073",
+      "currentSha256": "1328e1286c7451cf8f45c62fc6435e2f35270e9dee89e1d3049bf58874993073",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/Logging/GeurtsLogEntry.cs",
+      "baselineSha256": "e9f70b2193f49c2eccfa8cc73fb937e5af5b52c48aee24315eaf88ce69c3401d",
+      "currentSha256": "e9f70b2193f49c2eccfa8cc73fb937e5af5b52c48aee24315eaf88ce69c3401d",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/Logging/GeurtsLogFormatter.cs",
+      "baselineSha256": "25b219c1ebec05d9369a4ad1c62cada27357de8eacdb8f88cd29e286168acbe3",
+      "currentSha256": "25b219c1ebec05d9369a4ad1c62cada27357de8eacdb8f88cd29e286168acbe3",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/Logging/GeurtsLogger.cs",
+      "baselineSha256": "da02d9fb946c74c092f9c49ba871f8fe6394c41af0a0852ff08807ad462a3c3b",
+      "currentSha256": "da02d9fb946c74c092f9c49ba871f8fe6394c41af0a0852ff08807ad462a3c3b",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/Logging/GeurtsLogSeverity.cs",
+      "baselineSha256": "2d593530408d31b43d18d8ff2893b89ba0ed6ce06be40dd03727538b121b273a",
+      "currentSha256": "2d593530408d31b43d18d8ff2893b89ba0ed6ce06be40dd03727538b121b273a",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/Logging/GeurtsQuantumConsoleLogSink.cs",
+      "baselineSha256": "2f838f3527e8b1be578e7b0f14bde19d7acedf996e039b1076291134efb38776",
+      "currentSha256": "2f838f3527e8b1be578e7b0f14bde19d7acedf996e039b1076291134efb38776",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Runtime/Performance/GeurtsPerformanceSnapshot.cs",
+      "baselineSha256": "e1683acd71690a1438af028e5f4de3bd6a37a50e11cd18007bbdd944629f375b",
+      "currentSha256": "e1683acd71690a1438af028e5f4de3bd6a37a50e11cd18007bbdd944629f375b",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Tools~/Examples/AutomationExample.cs",
+      "baselineSha256": "92c304e2a0d11a27a96af90c3b19008713461ed405c4de65fed3a5bd08894494",
+      "currentSha256": "92c304e2a0d11a27a96af90c3b19008713461ed405c4de65fed3a5bd08894494",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Tools~/Examples/GameIntegrationRecipe.cs",
+      "baselineSha256": "a23d3a1b8153395b38c19d2c044e68a08634af25407185bfa2e5ac23c1a855d6",
+      "currentSha256": "a23d3a1b8153395b38c19d2c044e68a08634af25407185bfa2e5ac23c1a855d6",
+      "difference": "Identical source"
+    },
+    {
+      "path": "Tools~/Examples/GameIntegrationRecipeTests.cs",
+      "baselineSha256": "2bb4b1fc9e5780cf77e1810da465b0ea54ffb9b2867c41041768b90609a44a12",
+      "currentSha256": "2bb4b1fc9e5780cf77e1810da465b0ea54ffb9b2867c41041768b90609a44a12",
+      "difference": "Identical source"
+    }
+  ],
+  "reusedEvidence": "previous-validation.json retains the original tested revisions, runtime/player and recipe scope. Relevant sources are byte-identical apart from the Diagnostics version string; their original acceptance is reused, not rerun or attributed to this Editor patch.",
+  "limits": [
+    "No new Windows player or physical-input acceptance is claimed.",
+    "No UI geometry or visual styling changes.",
+    "The initial no-graphics run could not render modal windows and is excluded; graphics-enabled reruns passed."
+  ],
+  "consumerInstalled": false
+}
