@@ -67,7 +67,7 @@ Use the standalone Diagnostics Console Setup window for scene implantation, reso
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.7",
+  "packageVersion": "0.11.8",
   "dependencies": {
     "com.geurts.gameforge.god": "0.38.3",
     "com.unity.modules.uielements": "1.0.0"

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.7",
+  "packageVersion": "0.11.8",
   "publicationReady": true,
-  "sourceFingerprint": "efea45a014c5f904be41544050b83e5e1dbbcecf8acbcf62291fa1babd8c0d24",
+  "sourceFingerprint": "412bd88d8a6cb00e0dc8bfcd7d0f8280a958b482f213c82b1eb0edbac7b5ab54",
   "testedCandidateCommit": "28cf199fcb186416fb219c61b18b231f6cce973b",
   "documentationSourceCommit": "79e4a77497fdc51ceb32d23834f599ae4a551cbb",
   "unityVersion": "6000.6.3f1",
@@ -269,5 +269,11 @@
     "previousRecord": "Documentation~/Validation/AssetMetadata/previous-foreground-validation.json",
     "summary": "Documentation~/Validation/AssetMetadata/summary.json",
     "scope": "All rendering/console/input implementation and acceptance artifacts are unchanged. Only the package-version return string, an Editor-only deprecated import-call replacement, and metadata/release checks changed. No new rendering, player build or cold IL2CPP acceptance is claimed."
+  },
+  "editorOnlyMaintenance": {
+    "summary": "Documentation~/Validation/ConfirmationFocus/summary.json",
+    "previousEvidence": "Documentation~/Validation/ConfirmationFocus/previous-foreground-validation.json",
+    "runtimeSourceDifference": "DiagnosticsBrick.Version string only; verified raw source and recipe comparisons are recorded in summary.",
+    "renderedAcceptanceReused": true
   }
 }
