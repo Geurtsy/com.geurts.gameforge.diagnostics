@@ -4,6 +4,7 @@
 
 - Keep the disabled runtime metrics formatting path allocation-free and reduce temporary strings when metrics are selected.
 - Document the Diagnostics Editor window and its selection-test helpers.
+- Keep the console's retained scene ownership and order late game UI without a persistence probe object.
 
 ## 0.11.10
 

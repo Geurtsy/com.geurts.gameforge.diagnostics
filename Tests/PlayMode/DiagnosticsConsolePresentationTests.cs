@@ -62,8 +62,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
             try
             {
                 toolkit.SetActive(true);
-                Object.DontDestroyOnLoad(toolkit);
-                Object.DontDestroyOnLoad(game);
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(toolkit, originalScene);
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(game, originalScene);
                 yield return Settle();
                 // This fixture starts with a fixed 1000x600 world-space window; fit it to the
                 // actual batch Game view before testing a screen-space pointer target.
@@ -91,6 +91,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 yield return UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(content);
                 yield return Settle();
                 Assert.That(_console.gameObject.scene, Is.EqualTo(originalScene));
+                Assert.That(game.scene, Is.EqualTo(originalScene));
+                Assert.That(toolkit.scene, Is.EqualTo(originalScene));
                 Assert.That(canvas.sortingOrder, Is.EqualTo(short.MaxValue));
                 connection.Dispose();
                 yield return Settle();
@@ -183,6 +185,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
 #endif
         }
 
+        /// <summary>Verifies that Diagnostics-owned siblings have distinct UI role names.</summary>
         private void AssertOwnedSiblingNames()
         {
             var owned = _console.GetComponentsInChildren<Transform>(true).Where(item => item.name.StartsWith("UI_Diagnostics_", StringComparison.Ordinal));
@@ -691,8 +694,12 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(_service.ReadPage().Single().Record.Message, Is.EqualTo(message));
         }
 
+        /// <summary>Locates the real selectable log output in the installed console.</summary>
+        /// <returns>The read-only TMP selection input.</returns>
         private TMP_InputField SelectionInput() => _panel.GetComponentsInChildren<TMP_InputField>(true).Single(item => item.name == "UI_Diagnostics_DiagnosticsSelectableOutput");
 
+        /// <summary>Checks that exiting text selection restores the native input and key configuration.</summary>
+        /// <param name="originalKeys">The native key configuration captured before selection.</param>
         private void AssertSelectionEnded(QuantumKeyConfig originalKeys)
         {
             Assert.That(Field<bool>("_selectingText"), Is.False);
@@ -702,6 +709,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(Field<RectTransform>("_content").gameObject.activeSelf, Is.True);
         }
 
+        /// <summary>Verifies that text selection leaves the original console shortcut settings intact.</summary>
+        /// <param name="originalKeys">The original console key configuration to compare.</param>
         private void AssertSelectionKeysMasked(QuantumKeyConfig originalKeys)
         {
             var keys = _console.KeyConfig;
@@ -720,6 +729,10 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(keys.ZoomOutKey, Is.EqualTo(originalKeys.ZoomOutKey));
         }
 
+        /// <summary>Dispatches a representative drag over the selectable output's real glyph positions.</summary>
+        /// <param name="output">The active read-only TMP game log field.</param>
+        /// <param name="startIndex">The first selected character index.</param>
+        /// <param name="length">The selected character range length.</param>
         private void DragSelection(TMP_InputField output, int startIndex, int length)
         {
             var text = output.textComponent;
@@ -747,8 +760,13 @@ namespace Geurts.GameForge.Diagnostics.Tests
             ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.pointerUpHandler);
         }
 
+        /// <summary>Finds the owned runtime background transparency control.</summary>
+        /// <returns>The actual slider from the Diagnostics panel.</returns>
         private Slider TransparencySlider() => _panel.GetComponentsInChildren<Slider>(true).Single(item => item.name == "UI_Diagnostics_BackgroundTransparency");
 
+        /// <summary>Checks the requested transparency without modifying the captured native colors.</summary>
+        /// <param name="value">The expected normalized transparency.</param>
+        /// <param name="colours">The authored native graphic colors recorded before the change.</param>
         private void AssertTransparency(float value, Dictionary<Graphic, Color> colours)
         {
             Assert.That(_service.Preferences.OverlayBackgroundTransparency, Is.EqualTo(value));
@@ -758,6 +776,9 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(TransparencySlider().transform.parent.GetComponentsInChildren<TextMeshProUGUI>(true).Any(label => label.text.Contains(value.ToString("0") + "%")), Is.True);
         }
 
+        /// <summary>Dispatches pointer drag events to the owned slider.</summary>
+        /// <param name="slider">The actual Diagnostics slider under test.</param>
+        /// <param name="fraction">The normalized destination along the track.</param>
         private void DragTransparency(Slider slider, float fraction)
         {
             var track = (RectTransform)slider.handleRect.parent;
@@ -778,6 +799,9 @@ namespace Geurts.GameForge.Diagnostics.Tests
             ExecuteEvents.Execute(slider.gameObject, pointer, ExecuteEvents.pointerUpHandler);
         }
 
+        /// <summary>Dispatches one keyboard representative move to the slider.</summary>
+        /// <param name="slider">The actual Diagnostics slider under test.</param>
+        /// <param name="direction">The Unity navigation direction to dispatch.</param>
         private void MoveTransparency(Slider slider, MoveDirection direction)
         {
             var system = _eventSystem.GetComponent<EventSystem>();
@@ -786,6 +810,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(ExecuteEvents.Execute(system.currentSelectedGameObject, move, ExecuteEvents.moveHandler), Is.True);
         }
 
+        /// <summary>Waits for the fixture's layout and canvas callbacks before inspecting state.</summary>
+        /// <returns>The bounded frame sequence used by the presentation fixture.</returns>
         private static IEnumerator Settle()
         {
             yield return null;
@@ -795,8 +821,17 @@ namespace Geurts.GameForge.Diagnostics.Tests
             yield return null;
         }
 
+        /// <summary>Reads a retained implementation field from the actual test panel.</summary>
+        /// <typeparam name="T">The field's expected retained type.</typeparam>
+        /// <param name="name">The exact inspected member name.</param>
+        /// <returns>The retained value; a missing member fails the test.</returns>
         private T Field<T>(string name) => (T)typeof(DiagnosticsConsolePanel).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(_panel);
+        /// <summary>Retrieves the actual registered console control by its supported fixture key.</summary>
+        /// <param name="key">The exact control dictionary key.</param>
+        /// <returns>The button used by the simulated action.</returns>
         private Button Control(string key) => Field<Dictionary<string, Button>>("_controls")[key];
+        /// <summary>Checks the relative overlay ordering within the console presentation.</summary>
+        /// <param name="behind">Whether the metrics overlay should be behind the console controls.</param>
         private void AssertOverlayLayer(bool behind)
         {
             var overlay = Field<RectTransform>("_overlay");
@@ -805,17 +840,23 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 behind ? "The fullscreen console must cover the performance overlay so saved oversized overlays cannot obstruct its controls."
                     : "Windowed or closed QC must leave the performance overlay and its handles above the container.");
         }
+        /// <summary>Checks that the requested controls reside in the expected container.</summary>
+        /// <param name="group">The console group identity.</param>
+        /// <param name="keys">The control keys to verify in that group.</param>
         private void AssertGroup(string group, params string[] keys)
         {
             foreach (string key in keys)
                 Assert.That(Control(key).GetComponentsInParent<RectTransform>(true).Any(item => item.name == "UI_Diagnostics_" + string.Concat(System.Text.RegularExpressions.Regex.Split(group, "[^A-Za-z0-9]+").Where(word => word.Length > 0).Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1)))), Is.True, key + " belongs under " + group);
         }
+        /// <summary>Verifies the selected control's retained accent color.</summary>
+        /// <param name="button">The actual selected control.</param>
         private static void AssertGreenSelection(Button button)
         {
             Color color = button.GetComponentInChildren<TextMeshProUGUI>().color;
             Assert.That(color.g, Is.GreaterThan(color.r + .1f), button.name + " selection should have a visible green accent.");
             Assert.That(color.g, Is.GreaterThan(color.b + .1f));
         }
+        /// <summary>Checks layout bounds and control separation through actual RectTransform geometry.</summary>
         private void AssertUsableLayout()
         {
             var header = Field<RectTransform>("_header");
@@ -852,6 +893,10 @@ namespace Geurts.GameForge.Diagnostics.Tests
                     AssertDisjoint((RectTransform)buttons[first].transform, (RectTransform)buttons[second].transform,
                         buttons[first].name + " and " + buttons[second].name);
         }
+        /// <summary>Verifies that two resulting control rectangles have no overlapping area.</summary>
+        /// <param name="first">The first control rectangle.</param>
+        /// <param name="second">The second control rectangle.</param>
+        /// <param name="message">The failure detail for this control pair.</param>
         private void AssertDisjoint(RectTransform first, RectTransform second, string message)
         {
             Rect a = Bounds(first, _canvas), b = Bounds(second, _canvas);
@@ -859,6 +904,10 @@ namespace Geurts.GameForge.Diagnostics.Tests
             float y = Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin);
             Assert.That(x <= .5f || y <= .5f, Is.True, message + " overlap: " + a + " / " + b);
         }
+        /// <summary>Checks that a control rectangle fits inside its owned ancestor.</summary>
+        /// <param name="item">The child control whose bounds are checked.</param>
+        /// <param name="parent">The allowed outer rectangle.</param>
+        /// <param name="message">The failure detail for this layout assertion.</param>
         private static void AssertInside(RectTransform item, RectTransform parent, string message)
         {
             Rect bounds = Bounds(item, parent), allowed = parent.rect;
@@ -867,6 +916,10 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(bounds.xMax, Is.LessThanOrEqualTo(allowed.xMax + 1), message);
             Assert.That(bounds.yMax, Is.LessThanOrEqualTo(allowed.yMax + 1), message);
         }
+        /// <summary>Projects the item's four corner positions into a reference rectangle.</summary>
+        /// <param name="item">The actual control rectangle.</param>
+        /// <param name="relativeTo">The origin and orientation for the returned bounds.</param>
+        /// <returns>The enclosing rectangle in the reference coordinate space.</returns>
         private static Rect Bounds(RectTransform item, RectTransform relativeTo)
         {
             var corners = new Vector3[4];
@@ -883,8 +936,12 @@ namespace Geurts.GameForge.Diagnostics.Tests
         {
             private readonly Vector2 _min, _max, _pivot, _offsetMin, _offsetMax;
             private readonly Vector3 _scale;
+            /// <summary>Captures the console's initial geometry during this scenario.</summary>
+            /// <param name="rect">The console rectangle to capture.</param>
             internal Geometry(RectTransform rect)
             { _min = rect.anchorMin; _max = rect.anchorMax; _pivot = rect.pivot; _offsetMin = rect.offsetMin; _offsetMax = rect.offsetMax; _scale = rect.localScale; }
+            /// <summary>Verifies that the console regained its exact captured geometry.</summary>
+            /// <param name="rect">The console rectangle after restoration.</param>
             internal void AssertRestored(RectTransform rect)
             {
                 Assert.That(rect.anchorMin, Is.EqualTo(_min)); Assert.That(rect.anchorMax, Is.EqualTo(_max));
