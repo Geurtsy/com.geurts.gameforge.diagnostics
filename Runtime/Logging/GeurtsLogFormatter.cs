@@ -111,6 +111,9 @@ namespace Geurts.GameForge.Diagnostics
             }
         }
 
+        /// <summary>Appends the console-facing text for a structured log entry to the supplied builder.</summary>
+        /// <param name="builder">The destination text builder.</param>
+        /// <param name="entry">The log entry to format.</param>
         private static void AppendConsoleMessage(StringBuilder builder, GeurtsLogEntry entry)
         {
             builder.Append('[');
@@ -121,6 +124,8 @@ namespace Geurts.GameForge.Diagnostics
             builder.Append(entry.Message);
         }
 
+        /// <summary>Gets an empty reusable builder for the current logging thread.</summary>
+        /// <returns>The builder to use for the next log message.</returns>
         private static StringBuilder GetBuilder()
         {
             if (_cachedBuilder == null)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.9 - 2026-11-29
+
+- Skip records newer than the requested history cursor and reuse one block buffer per read. Preserve audience, filters, pause behaviour, grouping and retained history.
+- Document every Runtime class and method and clarify history paging controls.
+- Qualify the release in Unity 6000.6.10f1 with strict compiler replay and functional tests. Retain earlier foreground evidence under its tested release.
+
 ## 0.11.8 - 2026-11-11
 
 - Queue user-requested confirmation workflows after UI event dispatch, retain cancel-default review and reject duplicate queued actions.

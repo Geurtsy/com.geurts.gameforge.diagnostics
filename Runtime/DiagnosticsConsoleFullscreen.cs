@@ -22,6 +22,8 @@ namespace Geurts.GameForge.Diagnostics
             public Vector3 Scale;
         }
 
+        /// <summary>Retains the exact native window controlled by the fullscreen owner.</summary>
+        /// <param name="container">The authored console window transform.</param>
         internal DiagnosticsConsoleFullscreen(RectTransform container) { _container = container; }
         internal bool IsFullscreen { get; private set; }
 
@@ -61,12 +63,16 @@ namespace Geurts.GameForge.Diagnostics
             _container.anchoredPosition = position - parent.rect.min - Vector2.Scale(parent.rect.size, pivot);
         }
 
+        /// <summary>Captures one native interaction state before disabling it for fullscreen.</summary>
+        /// <param name="component">The native drag or resize behavior being suspended.</param>
         private void Suspend(Behaviour component)
         {
             _interactions.Add(new InteractionState { Component = component, Enabled = component.enabled });
             component.enabled = false;
         }
 
+        /// <summary>Restores the captured window and native interaction states after fullscreen.</summary>
+        /// <param name="keepReachable">Whether to fit the restored window to a changed parent area.</param>
         private void Restore(bool keepReachable)
         {
             if (_container)
@@ -84,6 +90,9 @@ namespace Geurts.GameForge.Diagnostics
             IsFullscreen = false;
         }
 
+        /// <summary>Computes a reachable region that leaves room for the native console controls.</summary>
+        /// <param name="parent">The parent canvas transform.</param>
+        /// <returns>The usable rectangle in parent coordinates.</returns>
         private static Rect AvailableRect(RectTransform parent)
         {
             Rect rect = parent.rect;
@@ -94,6 +103,9 @@ namespace Geurts.GameForge.Diagnostics
             return Rect.MinMaxRect(rect.xMin + horizontal, rect.yMin + bottom, rect.xMax - horizontal, rect.yMax - top);
         }
 
+        /// <summary>Measures the current console bounds in its parent's coordinate space.</summary>
+        /// <param name="parent">The viewport transform used to measure the bounds.</param>
+        /// <returns>The enclosing parent-local rectangle.</returns>
         private Rect BoundsIn(RectTransform parent)
         {
             _container.GetWorldCorners(_corners);
@@ -106,6 +118,8 @@ namespace Geurts.GameForge.Diagnostics
             return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
         }
 
+        /// <summary>Fits a restored console window within the current parent while retaining its size when possible.</summary>
+        /// <param name="parent">The viewport whose available area bounds the window.</param>
         private void KeepReachable(RectTransform parent)
         {
             // Stretched anchors with saved insets can produce an inverted rect on a much smaller display.

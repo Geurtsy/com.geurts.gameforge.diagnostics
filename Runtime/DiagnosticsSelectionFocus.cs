@@ -29,8 +29,11 @@ namespace Geurts.GameForge.Diagnostics
         /// <summary>Restores the exact prior key configuration without replacing a configuration supplied meanwhile by another owner.</summary>
         /// <param name="eventData">Caller-supplied BaseEventData input selecting the event data for this operation.</param>
         public void OnDeselect(BaseEventData eventData) { Release(); }
+        /// <summary>Releases the temporary console key configuration when the selection component is disabled.</summary>
         private void OnDisable() { Release(); }
+        /// <summary>Releases the temporary console key configuration when the selection component is destroyed.</summary>
         private void OnDestroy() { Release(); }
+        /// <summary>Restores the original console key configuration if still owned and destroys the temporary copy.</summary>
         private void Release()
         {
             if (!_owned) return;

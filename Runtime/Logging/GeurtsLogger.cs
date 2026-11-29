@@ -7,7 +7,12 @@ namespace Geurts.GameForge.Diagnostics
     public static class GeurtsLogger
     {
         private static readonly System.Collections.Generic.Dictionary<GEURTS_LOG_CATEGORY, string[]> _topics = BuildTopics();
+        /// <summary>Builds a one-element array containing the Forge topic named for the category.</summary>
+        /// <param name="category">The category flag to map.</param>
+        /// <returns>The category's Forge topic array.</returns>
         private static string[] BuildTopic(GEURTS_LOG_CATEGORY category) => new[] { category.ToString() };
+        /// <summary>Builds the topic lookup table for the defined log categories.</summary>
+        /// <returns>The precomputed topic arrays keyed by category.</returns>
         private static System.Collections.Generic.Dictionary<GEURTS_LOG_CATEGORY, string[]> BuildTopics()
         {
             var result = new System.Collections.Generic.Dictionary<GEURTS_LOG_CATEGORY, string[]>();

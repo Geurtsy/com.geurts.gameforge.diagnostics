@@ -1,4 +1,4 @@
-# Diagnostics 0.6.1 command reference
+# Diagnostics 0.11.9 command reference
 
 Prefix every Diagnostics command below with `GeurtsGameForge.Diagnostics.`. They use the real QC parser. Player commands work in either tab. Developer commands require switching tabs, including when manually typed; this is not authentication.
 
@@ -23,6 +23,10 @@ Prefix every Diagnostics command below with `GeurtsGameForge.Diagnostics.`. They
 | `PauseGameplay true` | Developer + Cheat | Pause simulation separately from display; End releases owned pause. |
 | `TestLog` | Developer | Send configured test text through ForgeLog. |
 
+## Help with session history
+
+`HistoryLimit` counts matching original occurrences before grouping. Use **Older**, **Newer** or **Latest** in Logs to move between pages. Pausing the display keeps capture active and preserves ordinary displayed records at the pause boundary; command responses stay visible through the live response path. Grouped rows describe consecutive matching occurrences on the loaded page.
+
 Overlay names: FramesPerSecond, ProcessMemory, SystemMemory, GpuUtilization, GraphicsMemory, Ping. Quote topics containing spaces. Topic matches are ANY; severity overrides never reveal Developer messages in Player.
 
 `GeurtsGameForge.ListBricks` is God's inventory, the only allowed read-only fallback when Diagnostics stops.
@@ -35,7 +39,7 @@ New commands need real QC [Command] and God [ForgeCommand] metadata. Unclassifie
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.8",
+  "packageVersion": "0.11.9",
   "dependencies": {
     "com.geurts.gameforge.god": "0.38.3",
     "com.unity.modules.uielements": "1.0.0"

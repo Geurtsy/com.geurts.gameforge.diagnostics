@@ -12,6 +12,7 @@ namespace Geurts.GameForge.Diagnostics
         private TextMeshProUGUI _transparencyLabel;
         private Image _overlayBackground;
 
+        /// <summary>Creates the native slider that controls only the metrics overlay background opacity.</summary>
         private void BuildTransparencyControl()
         {
             _transparencyRow = Rect("Overlay transparency controls", _content);
@@ -52,6 +53,8 @@ namespace Geurts.GameForge.Diagnostics
             _transparencyRow.gameObject.SetActive(false);
         }
 
+        /// <summary>Applies and saves the selected background transparency.</summary>
+        /// <param name="value">The chosen percentage of transparency.</param>
         private void SetOverlayTransparency(float value)
         {
             if (_service == null) return;
@@ -61,6 +64,7 @@ namespace Geurts.GameForge.Diagnostics
             _service.Save();
         }
 
+        /// <summary>Reflects the saved background transparency in the slider and its status label.</summary>
         private void SyncTransparencyControl()
         {
             float value = _service.Preferences.OverlayBackgroundTransparency;
@@ -68,6 +72,7 @@ namespace Geurts.GameForge.Diagnostics
             _transparencyLabel.text = "Background transparency: " + value.ToString("0") + "%";
         }
 
+        /// <summary>Applies the current opacity preference to the metrics overlay background.</summary>
         private void ApplyOverlayTransparency()
         {
             if (!_overlayBackground || _service == null) return;

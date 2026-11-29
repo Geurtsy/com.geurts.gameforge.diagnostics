@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.8",
-  "previousVersion": "0.11.7",
+  "packageVersion": "0.11.9",
+  "previousVersion": "0.11.8",
   "currentDocuments": [
     "Documentation~/AIUsability.md",
     "Documentation~/GeurtsDiagnostics_CommandReference.md",
@@ -21,7 +21,9 @@
     "Documentation~/OwnedNamingValidation.md",
     "Documentation~/PreferencesLayoutValidation.md",
     "Documentation~/IntegratedSetup.md",
-    "Documentation~/Brick001_GeurtsDiagnostics_BrickScope.md"
+    "Documentation~/Brick001_GeurtsDiagnostics_BrickScope.md",
+    "Documentation~/ConsoleForegroundReleaseValidation.json",
+    "Documentation~/History/AIUsabilityValidation-0.11.8.json"
   ],
   "examples": [
     {

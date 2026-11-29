@@ -21,7 +21,9 @@ namespace Geurts.GameForge.Diagnostics
         /// <summary>Acquires the runtime presentation and Windows sampler after God starts this brick.</summary>
         /// <param name="service">Existing registered service used by this view; creating the view does not enable its owner.</param>
         public void Initialize(DiagnosticsService service) { Instance = this; _service = service; _service.Session.Ended += ReleaseSessionPause; _consoleOwner = new DiagnosticsConsoleOwner(service); _performance = new DiagnosticsPerformance(); _performance.Start(); }
+        /// <summary>Restores the gameplay time scale when Diagnostics releases its session pause.</summary>
         private void ReleaseSessionPause() { if (_pausedGameplay) { Time.timeScale = _previousScale; _pausedGameplay = false; } }
+        /// <summary>Processes pending Diagnostics work and updates the runtime console and performance sample for the frame.</summary>
         private void Update()
         {
             if (_service == null) return;
@@ -65,6 +67,7 @@ namespace Geurts.GameForge.Diagnostics
             if (_panel) _panel.Detach(); _performance?.Dispose(); _service = null;
             if (Instance == this) Instance = null;
         }
+        /// <summary>Shuts down the runtime Diagnostics owner when its Unity component is destroyed.</summary>
         private void OnDestroy() { Shutdown(); }
     }
 }

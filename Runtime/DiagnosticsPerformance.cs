@@ -60,7 +60,11 @@ namespace Geurts.GameForge.Diagnostics
             if (stale && text.Length > 0) text.AppendLine("Windows metrics are stale.");
             return text.ToString().TrimEnd();
         }
+        /// <summary>Formats a byte count as mebibytes with one decimal place.</summary>
+        /// <param name="bytes">The byte count to format.</param>
+        /// <returns>The formatted size with its MiB unit.</returns>
         private static string MiB(ulong bytes) => (bytes / 1048576d).ToString("0.0") + " MiB";
+        /// <summary>Samples process memory and Windows performance counters until the worker is stopped.</summary>
         private void SampleLoop()
         {
             IntPtr query = IntPtr.Zero, engines = IntPtr.Zero, dedicated = IntPtr.Zero, shared = IntPtr.Zero;
@@ -143,6 +147,10 @@ namespace Geurts.GameForge.Diagnostics
             if (luid < 0 || name.IndexOf("_phys_", StringComparison.Ordinal) < 0 || name.IndexOf("_eng_", StringComparison.Ordinal) < 0) return null;
             return name.Substring(luid + 1);
         }
+        /// <summary>Reads the formatted instances of a Windows performance counter and retries when the buffer size changes.</summary>
+        /// <param name="counter">The open performance counter.</param>
+        /// <param name="format">The requested PDH value format.</param>
+        /// <returns>The copied counter instances, or an empty list when unavailable.</returns>
         private static List<CounterValue> ReadCounter(IntPtr counter, uint format)
         {
             const uint MoreData = 0x800007D2;
@@ -184,13 +192,47 @@ namespace Geurts.GameForge.Diagnostics
         [StructLayout(LayoutKind.Sequential)] private struct PdhItem { public IntPtr Name; public PdhValue Value; }
         [StructLayout(LayoutKind.Sequential)] private struct MemoryStatus { public uint Length, Load; public ulong TotalPhys, AvailPhys, TotalPage, AvailPage, TotalVirtual, AvailVirtual, AvailExtended; }
         [StructLayout(LayoutKind.Sequential)] private struct ProcessMemory { public uint Cb, PageFaults; public UIntPtr PeakWorking, Working, PeakPaged, Paged, PeakNonPaged, NonPaged, PageFile, PeakPageFile, Private; }
+        /// <summary>Opens a Windows performance data query.</summary>
+        /// <param name="source">The performance data source, or null for live data.</param>
+        /// <param name="userData">The value associated with the query.</param>
+        /// <param name="query">Receives the opened query handle.</param>
+        /// <returns>The PDH status code.</returns>
         [DllImport("pdh.dll", CharSet = CharSet.Unicode, ExactSpelling = true)] private static extern uint PdhOpenQueryW(string source, UIntPtr userData, out IntPtr query);
+        /// <summary>Adds an English-named counter to a Windows performance data query.</summary>
+        /// <param name="query">The open query handle.</param>
+        /// <param name="path">The English counter path.</param>
+        /// <param name="userData">The value associated with the counter.</param>
+        /// <param name="counter">Receives the counter handle.</param>
+        /// <returns>The PDH status code.</returns>
         [DllImport("pdh.dll", CharSet = CharSet.Unicode, ExactSpelling = true)] private static extern uint PdhAddEnglishCounterW(IntPtr query, string path, UIntPtr userData, out IntPtr counter);
+        /// <summary>Collects the current data for each counter in a Windows performance query.</summary>
+        /// <param name="query">The open query handle.</param>
+        /// <returns>The PDH status code.</returns>
         [DllImport("pdh.dll", ExactSpelling = true)] private static extern uint PdhCollectQueryData(IntPtr query);
+        /// <summary>Retrieves formatted instances of a Windows performance counter or reports the required buffer size.</summary>
+        /// <param name="counter">The open counter handle.</param>
+        /// <param name="format">The requested PDH value format.</param>
+        /// <param name="size">The buffer capacity in bytes, updated with the required size.</param>
+        /// <param name="count">Receives the number of counter instances.</param>
+        /// <param name="buffer">The output buffer, or a null pointer to query the size.</param>
+        /// <returns>The PDH status code.</returns>
         [DllImport("pdh.dll", CharSet = CharSet.Unicode, ExactSpelling = true)] private static extern uint PdhGetFormattedCounterArrayW(IntPtr counter, uint format, ref uint size, out uint count, IntPtr buffer);
+        /// <summary>Closes a Windows performance data query and its counters.</summary>
+        /// <param name="query">The handle to close.</param>
+        /// <returns>The PDH status code.</returns>
         [DllImport("pdh.dll", ExactSpelling = true)] private static extern uint PdhCloseQuery(IntPtr query);
+        /// <summary>Gets the Windows pseudo-handle for the current process.</summary>
+        /// <returns>The current process pseudo-handle.</returns>
         [DllImport("kernel32.dll", ExactSpelling = true)] private static extern IntPtr GetCurrentProcess();
+        /// <summary>Reads Windows system memory availability and capacity.</summary>
+        /// <param name="status">The initialized native memory status structure to populate.</param>
+        /// <returns>Whether Windows returned memory status.</returns>
         [DllImport("kernel32.dll", ExactSpelling = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GlobalMemoryStatusEx(ref MemoryStatus status);
+        /// <summary>Reads memory usage counters for the selected Windows process.</summary>
+        /// <param name="process">The process handle.</param>
+        /// <param name="counters">The native memory counter structure to populate.</param>
+        /// <param name="size">The structure size in bytes.</param>
+        /// <returns>Whether Windows returned the counters.</returns>
         [DllImport("psapi.dll", ExactSpelling = true)] [return: MarshalAs(UnmanagedType.Bool)] private static extern bool GetProcessMemoryInfo(IntPtr process, ref ProcessMemory counters, uint size);
     }
 }

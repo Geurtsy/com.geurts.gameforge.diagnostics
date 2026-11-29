@@ -14,7 +14,9 @@ namespace Geurts.GameForge.Diagnostics
         public bool IsInitialised => DiagnosticsService.Current != null;
         public bool HasQueuedInitialisationMessage => false;
         public GeurtsDiagnosticsSettings Settings => _settings;
+        /// <summary>Registers the active manager instance when no manager has claimed it.</summary>
         private void Awake() { if (!Instance) Instance = this; }
+        /// <summary>Clears the legacy instance reference when its owning manager is destroyed.</summary>
         private void OnDestroy() { if (Instance == this) Instance = null; }
         /// <summary>Compatibility no-op; cannot create an independent service.</summary>
         public void Initialise() { }

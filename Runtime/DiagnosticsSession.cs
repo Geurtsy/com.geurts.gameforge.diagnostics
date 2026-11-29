@@ -95,7 +95,9 @@ namespace Geurts.GameForge.Diagnostics
             if (!value && Active && CheatsEnabled && InNoCheatsZone) throw new InvalidOperationException("End the test gameplay session before leaving testing override in a restricted zone.");
             TestingOverride = value;
         }
+        /// <summary>Rejects session operations until the game explicitly starts a gameplay session.</summary>
         private void RequireActive() { if (!Active) throw new InvalidOperationException("No gameplay session is active. The game must explicitly start one."); }
+        /// <summary>Rejects multiplayer cheat changes without host or server authority.</summary>
         private void RequireAuthority() { if (Multiplayer && !(ForgeDiagnostics.Network?.HasHostAuthority ?? false)) throw new InvalidOperationException("This cheat requires host/server authority; client overrides cannot bypass it."); }
     }
 }

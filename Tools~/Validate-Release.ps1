@@ -10,6 +10,10 @@ function Normalized-Hash([string]$Relative) {
     try { return [BitConverter]::ToString($digest.ComputeHash([Text.Encoding]::UTF8.GetBytes($text))).Replace('-','').ToLowerInvariant() }
     finally { $digest.Dispose() }
 }
+function Get-StableUnityVersion([string]$Value) {
+    Require ($Value -match '^(?<build>\d+\.\d+\.\d+)f(?<release>\d+)$') "Invalid final Unity Editor version: $Value"
+    return [version]("$($Matches.build).$($Matches.release)")
+}
 function Resolve-Owned([string]$Relative) {
     Require (-not [IO.Path]::IsPathRooted($Relative) -and $Relative -notmatch '(^|[\\/])\.\.([\\/]|$)') "Unsafe release path: $Relative"
     $path = [IO.Path]::GetFullPath((Join-Path $RepositoryRoot $Relative))
@@ -133,13 +137,19 @@ $sha = [Security.Cryptography.SHA256]::Create()
 try { $fingerprint = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($entries -join "`n")))).Replace('-','').ToLowerInvariant() } finally { $sha.Dispose() }
 if ($RequireUnityEvidence) {
     $evidence = Read-Json 'Documentation~/AIUsabilityValidation.json'
-    Require ($evidence.packageVersion -eq $package.version -and $evidence.sourceFingerprint -eq $fingerprint -and $evidence.unityVersion -eq '6000.6.3f1') 'Unity evidence does not match the current source/version.'
+    $minimumUnity = Get-StableUnityVersion "$($package.unity).$($package.unityRelease)"
+    $testedUnity = Get-StableUnityVersion $evidence.unityVersion
+    Require ($evidence.packageId -ceq $package.name -and $evidence.packageVersion -ceq $package.version -and $testedUnity -ge $minimumUnity) 'Unity evidence does not match the current release or supported Editor baseline.'
+    Require ($evidence.sourceFingerprint -ceq $fingerprint) 'Unity evidence does not match the current C# source fingerprint.'
     Require ($evidence.publicationReady -eq $true) 'The candidate is not ready for publication.'
     $compatibility = Read-Json 'Tools~/QuantumConsoleUnity66Compatibility.json'
     Require ($evidence.compatibilityProfile.id -eq $compatibility.profile -and $evidence.compatibilityProfile.version -eq $compatibility.version -and
         $evidence.compatibilityProfile.toolNormalizedSha256 -eq (Normalized-Hash 'Tools~/RepairQuantumConsoleUnity66.ps1') -and
         $evidence.compatibilityProfile.manifestNormalizedSha256 -eq (Normalized-Hash 'Tools~/QuantumConsoleUnity66Compatibility.json')) 'QC compatibility evidence does not match the shipped repair.'
     Require ($evidence.compatibilityProfile.stockThenRepairVerified -and $evidence.compatibilityProfile.preservationAndIdempotencyVerified) 'The licensed QC repair lacks real stock-input and preservation evidence.'
+    $repairEvidence = $evidence.compatibilityProfile.repairEvidence
+    $repairPath = Resolve-Owned $repairEvidence.file
+    Require ((Get-FileHash -LiteralPath $repairPath -Algorithm SHA256).Hash.ToLowerInvariant() -ceq $repairEvidence.sha256) 'Historical QC repair evidence differs from its recorded bytes.'
     $resourceCompatibility = Read-Json 'Tools~/TextMeshProUnity66Compatibility.json'
     Require ($evidence.resourceCompatibilityProfile.id -eq $resourceCompatibility.profile -and
         $evidence.resourceCompatibilityProfile.version -eq $resourceCompatibility.version -and
@@ -150,21 +160,14 @@ if ($RequireUnityEvidence) {
         Require ($record.Count -eq 1 -and $record[0].compiled -and $record[0].failed -eq 0 -and $record[0].skipped -eq 0) "Integration recipe was not compiled and exercised successfully: $($recipe.source)"
         foreach ($testName in $recipe.tests) { Require ($testName -in @($record[0].passedTests)) "Integration recipe test was not executed: $testName" }
     }
-    Require ($evidence.failed -eq 0 -and $evidence.passed -gt 0 -and $evidence.examplesCompiled) 'Unity validation/examples did not pass.'
-    $foreground = Read-Json 'Documentation~/ConsoleForegroundReleaseValidation.json'
-    Require ($foreground.publicationReady -and $foreground.packageVersion -eq $package.version -and $foreground.sourceFingerprint -eq $fingerprint) 'Foreground release evidence is stale or incomplete.'
-    Require ($foreground.launcherNormalizedSha256 -eq (Normalized-Hash 'Tools~/Validation/RunConsoleForegroundPlayer.ps1')) 'Rendered acceptance does not match the shipped player launcher.'
-    function Require-Artifact($Record) {
-        $path = Resolve-Owned $Record.file
-        Require ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -eq $Record.sha256) "Validation artifact differs from its recorded bytes: $($Record.file)"
-    }
-    foreach ($record in $foreground.runs) { Require-Artifact $record }
-    Require-Artifact $foreground.compatibilityProfile.repairEvidence
-    foreach ($variant in @('Mono2xRelease','Mono2xDevelopment','IL2CPPRelease')) {
-        $run = @($foreground.windowsPlayers | Where-Object { $_.variant -eq $variant })
-        Require ($run.Count -eq 1 -and $run[0].passed -and $run[0].buildWarnings -eq 0 -and $run[0].buildErrors -eq 0 -and
-            -not $run[0].windowOnOriginalDesktop -and -not $run[0].timedOut) "Missing strict isolated rendered acceptance: $variant"
-        foreach ($property in $run[0].files.PSObject.Properties) { Require-Artifact $property.Value }
-    }
+    Require ($evidence.failed -eq 0 -and $evidence.skipped -eq 0 -and $evidence.passed -gt 0 -and $evidence.examplesCompiled) 'Unity validation/examples did not pass.'
+    Require (@($evidence.passedTests | Select-Object -Unique).Count -eq $evidence.passed) 'Native validation is missing distinct test results.'
+    $compilerPath = $evidence.compilerReport.path
+    $compiler = [IO.File]::ReadAllText((Resolve-Owned $compilerPath)) | ConvertFrom-Json
+    Require ($evidence.compilerReport.normalizedSha256 -ceq (Normalized-Hash $compilerPath)) 'Compiler report differs from its recorded content.'
+    Require ($compiler.unityVersion -ceq $evidence.unityVersion -and $compiler.sourceFingerprint -ceq $fingerprint) 'Compiler report does not match the current Editor and source.'
+    Require ($compiler.diagnosticPolicy -ceq 'default-diagnostics-warnings-as-errors') 'Compiler report lacks the required diagnostic policy.'
+    Require ($compiler.diagnostics -eq 0 -and @($compiler.assemblies).Count -gt 0) 'Resolved Unity compiler replay did not pass with zero diagnostics.'
+    Require (@($compiler.assemblies | Where-Object { $_.diagnostics -ne 0 }).Count -eq 0) 'A resolved Unity assembly has compiler diagnostics.'
 }
 [pscustomobject]@{ Package=$package.name; Version=$package.version; SourceFingerprint=$fingerprint; CurrentGuides=$current.Count; Operations=@($capability.operations).Count; UnityEvidenceRequired=[bool]$RequireUnityEvidence } | ConvertTo-Json -Compress

@@ -13,6 +13,7 @@ namespace Geurts.GameForge.Diagnostics
     public sealed class DiagnosticsCommandRouter : IQcPreprocessor
     {
         internal const string DispatchName = "GeurtsGameForge.Diagnostics.InternalDispatch";
+        /// <summary>Captures an original Quantum Console invocation and its originating audience for one dispatch.</summary>
         private sealed class Ticket { public string Text; public FORGE_AUDIENCE Audience; public DiagnosticsService Service; public DateTime Created; }
         private static readonly ConcurrentDictionary<string, Ticket> _tickets = new ConcurrentDictionary<string, Ticket>();
         [ThreadStatic] private static int _depth;
@@ -30,7 +31,12 @@ namespace Geurts.GameForge.Diagnostics
             _tickets[id] = new Ticket { Text = text, Audience = service.Preferences.LastTab, Service = service, Created = DateTime.UtcNow };
             return DispatchName + " " + id;
         }
+        /// <summary>Checks that an internal dispatch selects a current ticket outside recursive processing.</summary>
+        /// <param name="parts">The parsed dispatch name and ticket arguments.</param>
+        /// <returns>Whether the current service owns an eligible ticket.</returns>
         internal static bool PermittedTicket(string[] parts) => _depth == 0 && parts.Length == 2 && _tickets.TryGetValue(parts[1], out var ticket) && ReferenceEquals(ticket.Service, DiagnosticsService.Current);
+        /// <summary>Consumes the exact ticket, invokes the normal command pipeline and routes its response to the originating audience.</summary>
+        /// <param name="id">The one-use invocation ticket identity.</param>
         [Command(DispatchName), Preserve]
         private static void Dispatch(string id)
         {
