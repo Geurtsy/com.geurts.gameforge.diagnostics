@@ -1,15 +1,13 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "profile": "quantum_console_267_unity_66",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "vendorVersion": "2.6.7",
   "minimumUnity": "6000.6.3f1",
   "description": "Geurts-maintained compatibility edits for a separately licensed Quantum Console installation; not an official vendor release. No complete vendor source or assets are bundled.",
   "files": [
     {
       "path": "Scripts/InvocationTargetFactory.cs",
-      "originalNormalizedSha256": "75e7a22dfeaecbd1457d2500b22833d35a4ec7ad44aa71464036d693d8f9f681",
-      "repairedNormalizedSha256": "6cf8d2bc721b9ffc38348877079b174ececec75ad5dd201618fc8424092877bd",
       "edits": [
         {
           "before": "            {\n                case MonoTargetType.Single:\n                {\n#if UNITY_6000_0_OR_NEWER\n                    Object target = Object.FindFirstObjectByType(classType);\n#else\n                    Object target = Object.FindObjectOfType(classType);\n",
@@ -23,8 +21,6 @@
     },
     {
       "path": "Scripts/Parsing/QuantumParser.cs",
-      "originalNormalizedSha256": "72de08cd4bb3a1d34ec4c4e22d271b01ceda59993d4ed7f0d786ef3d5feee954",
-      "repairedNormalizedSha256": "dd856b6fede4cc09645974c1e8bc307934f20ae5f3dbe251049b79a131176c75",
       "edits": [
         {
           "before": "        };\n\n        private static readonly Dictionary<string, Type> _reverseTypeDisplayNames = _typeDisplayNames.Invert();\n        private static readonly Assembly[] _loadedAssemblies = AppDomain.CurrentDomain.GetAssemblies();\n        private static readonly string[] _defaultNamespaces = new string[] { \"System\", \"System.Collections\", \"System.Collections.Generic\", \"UnityEngine\", \"UnityEngine.UI\", \"QFSW.QC\" };\n        private static readonly List<string> _namespaceTable = new List<string>(_defaultNamespaces);\n\n",
@@ -34,8 +30,6 @@
     },
     {
       "path": "Scripts/QuantumConsoleProcessor.cs",
-      "originalNormalizedSha256": "bef91766e3e1c2e972338fea014100ffe077342ee7348a1ec39d8323144ab934",
-      "repairedNormalizedSha256": "127179bda3efc4a0afbcc8cbc07d51f66b6d617a0795a1f95d8e2907438fa4a8",
       "edits": [
         {
           "before": "        private static int _loadedCommandCount = 0;\n        private static bool _commandCacheDirty = true;\n\n        private static readonly Assembly[] _loadedAssemblies = AppDomain.CurrentDomain.GetAssemblies();\n\n        /// <summary>\n        /// Gets all loaded commands.\n",
@@ -45,8 +39,6 @@
     },
     {
       "path": "Scripts/QuantumConsole.cs",
-      "originalNormalizedSha256": "7bffb3987abc0fd3eb914d499a98f135514657b8fc95c8700df89cc435132227",
-      "repairedNormalizedSha256": "08a8f837635e63a62999216adfc0e0710fb891eaa5f044325271ff07d6d6fc49",
       "edits": [
         {
           "before": "            return false;\n#endif\n            SupportedState currentState = SupportedState.Always;\n#if DEVELOPMENT_BUILD\n            currentState = SupportedState.Development;\n#elif UNITY_EDITOR\n            currentState = SupportedState.Editor;\n#endif\n            return _supportedState <= currentState;\n        }\n",
@@ -56,8 +48,6 @@
     },
     {
       "path": "Scripts/Suggestions/Suggestors/GameObjectSuggestor.cs",
-      "originalNormalizedSha256": "c054668e027000158e00a56dd8e213d1967f64caca2ca4601946e89f7857959b",
-      "repairedNormalizedSha256": "cc5879ceb9621ee0e5651e82782cba363f1677084121ed902cb55d5370ebe0a9",
       "edits": [
         {
           "before": "\n        protected override IEnumerable<string> GetItems(SuggestionContext context, SuggestorOptions options)\n        {\n#if UNITY_6000_0_OR_NEWER\n            return Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None)\n#else\n            return Object.FindObjectsOfType<GameObject>()\n",
@@ -67,8 +57,6 @@
     },
     {
       "path": "Scripts/Suggestions/Suggestors/ComponentSuggestor.cs",
-      "originalNormalizedSha256": "9bccf9e331042a4dcc89293ca61d01d7fdb3428130274eefa7ea2db22a8767da",
-      "repairedNormalizedSha256": "e6e4aec807d0e4312cc57da49723c3f84e56cff16d8878692f46269322b4c0f3",
       "edits": [
         {
           "before": "\n        protected override IEnumerable<string> GetItems(SuggestionContext context, SuggestorOptions options)\n        {\n#if UNITY_6000_0_OR_NEWER\n            return Object.FindObjectsByType(context.TargetType, FindObjectsSortMode.None)\n#else\n            return Object.FindObjectsOfType(context.TargetType)\n",
@@ -78,8 +66,6 @@
     },
     {
       "path": "Extras/KeyBinderModule.cs",
-      "originalNormalizedSha256": "a16919be3970410c97ec8a0a5a6f1a05ef3a865e983f4943953a3ac44ba25708",
-      "repairedNormalizedSha256": "d1518eb7bb45c83fee976e0044f01fff550c190536437718553dcf299db4dad4",
       "edits": [
         {
           "before": "        {\n            if (!_consoleInstance)\n            {\n#if UNITY_6000_0_OR_NEWER\n                _consoleInstance = FindFirstObjectByType<QuantumConsole>();\n#else\n                _consoleInstance = FindObjectOfType<QuantumConsole>();\n",
@@ -89,8 +75,6 @@
     },
     {
       "path": "Scripts/InjectionLoader.cs",
-      "originalNormalizedSha256": "a33b9108fed354812efe31a6ae530c81b45ee009fa3a76064e8b7b51ea1556a9",
-      "repairedNormalizedSha256": "6e32430463da84054561dac16958f3baa5cedc1b9cc922a10567988d68661a58",
       "edits": [
         {
           "before": "                                                        .Where(type => !type.IsDefined(typeof(NoInjectAttribute), false))\n                                                        .ToArray();\n#else\n                _injectableTypes = AppDomain.CurrentDomain.GetAssemblies()\n                                                          .SelectMany(assembly => GetTypesSafe(assembly))\n                                                          .Where(type => typeof(T).IsAssignableFrom(type))\n                                                          .Where(type => !type.IsAbstract)\n",
@@ -101,912 +85,686 @@
   ],
   "sourceInputs": [
     {
-      "path": "Demo Scene/QFSW.QC.Demo.asmdef",
-      "normalizedSha256": "07de64c8bc3230e979d605394b16d00e9165ec1f5de70c6c35118b35f63a7bbb"
+      "path": "Demo Scene/QFSW.QC.Demo.asmdef"
     },
     {
-      "path": "Demo Scene/Scripts/Gate.cs",
-      "normalizedSha256": "9d1eeff46cb98da833814f1581f077a48db25a43781ee9f3b6f7ba92f1c1e48e"
+      "path": "Demo Scene/Scripts/Gate.cs"
     },
     {
-      "path": "Demo Scene/Scripts/Robot.cs",
-      "normalizedSha256": "09d715ee1a1b98b2beb7c0c71326cb67dc20116d7962960e1d309b8a3f9481f0"
+      "path": "Demo Scene/Scripts/Robot.cs"
     },
     {
-      "path": "Demo Scene/Scripts/RobotCollector.cs",
-      "normalizedSha256": "7ba1d112104dc1bfe0a3b0f2b48bd04b4756b68e957673626f4359ff150de721"
+      "path": "Demo Scene/Scripts/RobotCollector.cs"
     },
     {
-      "path": "Demo Scene/Scripts/RobotSpawner.cs",
-      "normalizedSha256": "c02c8c2e0a273fa09312e86346cf7d367f22f98731b829314baa872c1e74f9c7"
+      "path": "Demo Scene/Scripts/RobotSpawner.cs"
     },
     {
-      "path": "Extras/ApplicationCommands.cs",
-      "normalizedSha256": "1a2aedda37484dd4ce6a28dc4efe4fec3010000df3703930762d50b404e5ccf2"
+      "path": "Extras/ApplicationCommands.cs"
     },
     {
-      "path": "Extras/CoroutineCommands.cs",
-      "normalizedSha256": "c14372876b49ad5c15b6f379948eef2fce96225c1f08f57de7849e78ddddb606"
+      "path": "Extras/CoroutineCommands.cs"
     },
     {
-      "path": "Extras/EditorCommands.cs",
-      "normalizedSha256": "600dcbe6b28e13f7cfb3588a4ad42142d72a20a913c1351792c8f9d0a0385808"
+      "path": "Extras/EditorCommands.cs"
     },
     {
-      "path": "Extras/FileCommands.cs",
-      "normalizedSha256": "15cd84bd0d5d059062a84d54e15f3001b3cf3581de1c5326c3bd8386dfea27ea"
+      "path": "Extras/FileCommands.cs"
     },
     {
-      "path": "Extras/GraphicsCommands.cs",
-      "normalizedSha256": "9a38175013373b835027b6050e0d460e9506aaa57cc948ec3e3d1e14de171c17"
+      "path": "Extras/GraphicsCommands.cs"
     },
     {
-      "path": "Extras/HttpCommands.cs",
-      "normalizedSha256": "ecbef4677da9c0a83bbd2df9becf84bfcb6fc7896fd1cb922de57038f3924e72"
+      "path": "Extras/HttpCommands.cs"
     },
     {
-      "path": "Extras/KeyBinderModule.cs",
-      "normalizedSha256": "a16919be3970410c97ec8a0a5a6f1a05ef3a865e983f4943953a3ac44ba25708"
+      "path": "Extras/KeyBinderModule.cs"
     },
     {
-      "path": "Extras/MegaCommands.cs",
-      "normalizedSha256": "f6ae072ad437a3916fbbcdc4bc4aeb0ab1432dadcabea8c001657db018ce7078"
+      "path": "Extras/MegaCommands.cs"
     },
     {
-      "path": "Extras/QFSW.QC.Extras.asmdef",
-      "normalizedSha256": "d17b0c06d161c72b79ff829822893e986e5d61bedfb0320cc24d8ce232e2ff13"
+      "path": "Extras/QFSW.QC.Extras.asmdef"
     },
     {
-      "path": "Extras/SceneCommands.cs",
-      "normalizedSha256": "497bacb5318facdbfedeca1b8dc1a765aa17bdc88269689b9f9d20e308cc6df5"
+      "path": "Extras/SceneCommands.cs"
     },
     {
-      "path": "Extras/ScreenCommands.cs",
-      "normalizedSha256": "1d7c5d06e1daf9d462f13a7a69b6f87c42cde41cb76730aa10cb8aee32992e81"
+      "path": "Extras/ScreenCommands.cs"
     },
     {
-      "path": "Extras/TimeCommands.cs",
-      "normalizedSha256": "1f37096e3c08e2ad3ae4a8ea53101c26ffc61d98ca965d6354298a5d8eaabbb4"
+      "path": "Extras/TimeCommands.cs"
     },
     {
-      "path": "Extras/TypeCommands.cs",
-      "normalizedSha256": "daf284f40747840b43f747dd84627ceb303650d922093f3c720caf5a9ab706a0"
+      "path": "Extras/TypeCommands.cs"
     },
     {
-      "path": "Extras/UtilCommands.cs",
-      "normalizedSha256": "1db6260d3503018156b10eb5eb1efbbbfd4e6b0f416dda45530dfc07f091f432"
+      "path": "Extras/UtilCommands.cs"
     },
     {
-      "path": "Extras/exec/CSharpCompiler/CodeCompiler.cs",
-      "normalizedSha256": "50ac961adc92bb665823e8676449685df919ec482da49ea5411e91c9eb09a792"
+      "path": "Extras/exec/CSharpCompiler/CodeCompiler.cs"
     },
     {
-      "path": "Extras/exec/CSharpCompiler/CustomDynamicDriver.cs",
-      "normalizedSha256": "8d41fc520e53e551823774e11b6897f734c7a73b3deaa6fa0cf47656ac896d8c"
+      "path": "Extras/exec/CSharpCompiler/CustomDynamicDriver.cs"
     },
     {
-      "path": "Extras/exec/CSharpCompiler/CustomReportPrinter.cs",
-      "normalizedSha256": "c7e277bca9377928adff982a3711cad1caf37ce2e9781b587de9d738b4de5a02"
+      "path": "Extras/exec/CSharpCompiler/CustomReportPrinter.cs"
     },
     {
-      "path": "Extras/exec/CSharpCompiler/DeferredSynchronizeInvoke.cs",
-      "normalizedSha256": "c02dea12f01a1f939cbd932aa7abca9e563b9a64ceeb499ee712ef73789ee486"
+      "path": "Extras/exec/CSharpCompiler/DeferredSynchronizeInvoke.cs"
     },
     {
-      "path": "Extras/exec/CSharpCompiler/ScriptBundleLoader.cs",
-      "normalizedSha256": "ee3801171aa7f611d4c244ad24221dab4621c84bfcead735d1a0a32bf26e82a3"
+      "path": "Extras/exec/CSharpCompiler/ScriptBundleLoader.cs"
     },
     {
-      "path": "Extras/exec/DynamicCodeCommands.cs",
-      "normalizedSha256": "ae55c105f645ebaa9119d2fb3d0e64bdf836850d6dbe9a44cb81e83edd04892f"
+      "path": "Extras/exec/DynamicCodeCommands.cs"
     },
     {
-      "path": "Scripts/Actions/Async.cs",
-      "normalizedSha256": "e3dfd3170cd557cf4a51590bda6778476289c5c472732d9703a09ef7a15a523b"
+      "path": "Scripts/Actions/Async.cs"
     },
     {
-      "path": "Scripts/Actions/Choice.cs",
-      "normalizedSha256": "d357e58da33bc378ef5923bceb86cf37218077fc654bc76d0026a8dda14f842e"
+      "path": "Scripts/Actions/Choice.cs"
     },
     {
-      "path": "Scripts/Actions/Composite.cs",
-      "normalizedSha256": "66ef6da2b6798d981510d3fbe65296a8e7a5b457558c1119b221fd132322689a"
+      "path": "Scripts/Actions/Composite.cs"
     },
     {
-      "path": "Scripts/Actions/Core/ActionContext.cs",
-      "normalizedSha256": "7bc12f74e7909009e9af3aefac73bf812b36ac67ec932e9645f7d5a46c03d193"
+      "path": "Scripts/Actions/Core/ActionContext.cs"
     },
     {
-      "path": "Scripts/Actions/Core/ActionExecuter.cs",
-      "normalizedSha256": "c50110da6316eda4b399ce3d3ad5b6062c7978c81143bf6e9a7f76fe1604798c"
+      "path": "Scripts/Actions/Core/ActionExecuter.cs"
     },
     {
-      "path": "Scripts/Actions/Core/ActionState.cs",
-      "normalizedSha256": "3f0d358415fd45b40e10534a60487c1a8657e2d7eee8e0b187fbbd01b2adc898"
+      "path": "Scripts/Actions/Core/ActionState.cs"
     },
     {
-      "path": "Scripts/Actions/Core/ICommandAction.cs",
-      "normalizedSha256": "b324dbc1aad7094ecc70653926d4056ecf81478d0d5588436609046bce63cea9"
+      "path": "Scripts/Actions/Core/ICommandAction.cs"
     },
     {
-      "path": "Scripts/Actions/Custom.cs",
-      "normalizedSha256": "454bc0765411611df9473084093e6824bee2129760ff53b671435d8d219ea448"
+      "path": "Scripts/Actions/Custom.cs"
     },
     {
-      "path": "Scripts/Actions/GetContext.cs",
-      "normalizedSha256": "5bc9591e2572b0997f9167e04b8a04ae563d604e549e8f3b1c8be579fbedadb3"
+      "path": "Scripts/Actions/GetContext.cs"
     },
     {
-      "path": "Scripts/Actions/GetKey.cs",
-      "normalizedSha256": "23e6ee537021fb52c3a99c97d712c08f23a31d314d9fd7ea54a3730d5d21ba2f"
+      "path": "Scripts/Actions/GetKey.cs"
     },
     {
-      "path": "Scripts/Actions/ReadLine.cs",
-      "normalizedSha256": "824d60c73c529dc00761855c7464e288b2217701958de55d9ba9e06974e1c814"
+      "path": "Scripts/Actions/ReadLine.cs"
     },
     {
-      "path": "Scripts/Actions/ReadValue.cs",
-      "normalizedSha256": "fad03adf0903f045d2989107b5bec24902b198793ec624faa144f206e4c1b6e6"
+      "path": "Scripts/Actions/ReadValue.cs"
     },
     {
-      "path": "Scripts/Actions/RemoveLog.cs",
-      "normalizedSha256": "86b15851f1bd4b515e4f102e03c38d848dee7e68f57ca25a17cd2a1431f6b7c1"
+      "path": "Scripts/Actions/RemoveLog.cs"
     },
     {
-      "path": "Scripts/Actions/Typewriter.cs",
-      "normalizedSha256": "dfc457bc48cb963a6baf03d3dbf5fe321536c4032390733af2ac1d4a057ce147"
+      "path": "Scripts/Actions/Typewriter.cs"
     },
     {
-      "path": "Scripts/Actions/Value.cs",
-      "normalizedSha256": "6433ddf1193477808ccdcd67512f8d4eef57a98b25838c4071c68b1997d596f7"
+      "path": "Scripts/Actions/Value.cs"
     },
     {
-      "path": "Scripts/Actions/Wait.cs",
-      "normalizedSha256": "b067abd5d209e3d8b30502cf1759e1897e1fecfb847d01c4504cfcb1ff751c56"
+      "path": "Scripts/Actions/Wait.cs"
     },
     {
-      "path": "Scripts/Actions/WaitFrame.cs",
-      "normalizedSha256": "3e5d17a7072ff40dfe2c54df429c5042baaf541ae9eaa7e5afd3a8fb077b5090"
+      "path": "Scripts/Actions/WaitFrame.cs"
     },
     {
-      "path": "Scripts/Actions/WaitKey.cs",
-      "normalizedSha256": "6272aa59a248852e57bcd4e2ebd55219f2dc515812c5e404ae1a51a39a7c422d"
+      "path": "Scripts/Actions/WaitKey.cs"
     },
     {
-      "path": "Scripts/Actions/WaitRealtime.cs",
-      "normalizedSha256": "d9a1db0b62b5c0493be94faa1c66ca861939ccd642e2adade32d915cf8def348"
+      "path": "Scripts/Actions/WaitRealtime.cs"
     },
     {
-      "path": "Scripts/Actions/WaitUntil.cs",
-      "normalizedSha256": "d96e5f8368ad6d61daf0d6159ffa60e942fc029b9801010a5e5e83268b3f5d48"
+      "path": "Scripts/Actions/WaitUntil.cs"
     },
     {
-      "path": "Scripts/Actions/WaitWhile.cs",
-      "normalizedSha256": "5a889a9724144c191e222e10fc1531aeb322ce730129ee54b3c91335757cc3d8"
+      "path": "Scripts/Actions/WaitWhile.cs"
     },
     {
-      "path": "Scripts/Attributes/CommandAttribute.cs",
-      "normalizedSha256": "e7fe94fb7742a2074496dc5c3761fe295e881faf916cdeb684b0bd68db1bc5c2"
+      "path": "Scripts/Attributes/CommandAttribute.cs"
     },
     {
-      "path": "Scripts/Attributes/CommandDescriptionAttribute.cs",
-      "normalizedSha256": "9df43be66339be79ab392008abc9f9f93746b48b3377f2cf14b1316702aeb6c9"
+      "path": "Scripts/Attributes/CommandDescriptionAttribute.cs"
     },
     {
-      "path": "Scripts/Attributes/CommandParameterDescriptionAttribute.cs",
-      "normalizedSha256": "45659133b94d2c3271c4db63dc0826cb1e750136cfc7d056eac9539eb5294f33"
+      "path": "Scripts/Attributes/CommandParameterDescriptionAttribute.cs"
     },
     {
-      "path": "Scripts/Attributes/CommandPlatformAttribute.cs",
-      "normalizedSha256": "3ee5c457631805542eaea629c0421e255f6335b08543dcb29e6ef9fba0926157"
+      "path": "Scripts/Attributes/CommandPlatformAttribute.cs"
     },
     {
-      "path": "Scripts/Attributes/CommandPrefixAttribute.cs",
-      "normalizedSha256": "1fdbf8bc01367203136cd7e049cec787832a445d034aefffac7ca1e149791643"
+      "path": "Scripts/Attributes/CommandPrefixAttribute.cs"
     },
     {
-      "path": "Scripts/Attributes/QcIgnoreAttribute.cs",
-      "normalizedSha256": "8d5eb65972b54c7882493af957c6386b28707a4125067d7ed2570c29e4a923be"
+      "path": "Scripts/Attributes/QcIgnoreAttribute.cs"
     },
     {
-      "path": "Scripts/AutoScrollOptions.cs",
-      "normalizedSha256": "f54798cf78d8197f350005654f3c1b139fb6c0f69d3fd650117b996047e6a3c3"
+      "path": "Scripts/AutoScrollOptions.cs"
     },
     {
-      "path": "Scripts/CommandData.cs",
-      "normalizedSha256": "27c398466fac5d6794e45d68a9bd3ed34bdda48bf8f97e4aa4ef04ec13413bcc"
+      "path": "Scripts/CommandData.cs"
     },
     {
-      "path": "Scripts/Comparators/AlphanumComparator.cs",
-      "normalizedSha256": "861f27fd31d6417c3fb351b5d43d9db960a301313a3a9838b89adc2343be6210"
+      "path": "Scripts/Comparators/AlphanumComparator.cs"
     },
     {
-      "path": "Scripts/Containers/ArraySingle.cs",
-      "normalizedSha256": "b2403d6352c4b59f0adfb3c29aaef579c9020ad7ab510b88d61fa398a692851e"
+      "path": "Scripts/Containers/ArraySingle.cs"
     },
     {
-      "path": "Scripts/Containers/StringContainer.cs",
-      "normalizedSha256": "671fc170c1460952f95dbad8106f0f1b1716c05624058534f5fe9c27530132b8"
+      "path": "Scripts/Containers/StringContainer.cs"
     },
     {
-      "path": "Scripts/Editor/DataEntryPopup.cs",
-      "normalizedSha256": "6882f1d6f6ab73ac76ed025883706791f99f1da25864fff3d5d631d7b16d34b6"
+      "path": "Scripts/Editor/DataEntryPopup.cs"
     },
     {
-      "path": "Scripts/Editor/EditorHelpers.cs",
-      "normalizedSha256": "dc4a518e1f4193966affaf4f068395b920db36319daeded7ea78b4b15e2c9a86"
+      "path": "Scripts/Editor/EditorHelpers.cs"
     },
     {
-      "path": "Scripts/Editor/ModifierKeyComboEditor.cs",
-      "normalizedSha256": "d44819f096865efaa21c787f212959da968736fb08f7c474397e87b488796fa7"
+      "path": "Scripts/Editor/ModifierKeyComboEditor.cs"
     },
     {
-      "path": "Scripts/Editor/QCInspectorBase.cs",
-      "normalizedSha256": "8e30844f94c92e5d0e467ed3db53d8a7fd1f64b862efde094733fba0944e5bc5"
+      "path": "Scripts/Editor/QCInspectorBase.cs"
     },
     {
-      "path": "Scripts/Editor/QFSW.QC.Editor.asmdef",
-      "normalizedSha256": "91f914f57547d64cef3aaff023d92e7c6890c19aee16f3aaab8dde3ada5cfbe5"
+      "path": "Scripts/Editor/QFSW.QC.Editor.asmdef"
     },
     {
-      "path": "Scripts/Editor/QGUI/IGUIItem.cs",
-      "normalizedSha256": "58c4bfca04c3982ba24c884ca204f362010926dc000243d60c441f2e4927e454"
+      "path": "Scripts/Editor/QGUI/IGUIItem.cs"
     },
     {
-      "path": "Scripts/Editor/QGUI/LayoutController.cs",
-      "normalizedSha256": "91f724d21495851d96386a54e1c8b2f7e9ca3956851cb24d341abaee9ae611b5"
+      "path": "Scripts/Editor/QGUI/LayoutController.cs"
     },
     {
-      "path": "Scripts/Editor/QGUI/QFSW.QC.QGUI.asmdef",
-      "normalizedSha256": "54314c41eccf7b6874de23733e639a9ab5071a6ab9e0412853384196951c82e9"
+      "path": "Scripts/Editor/QGUI/QFSW.QC.QGUI.asmdef"
     },
     {
-      "path": "Scripts/Editor/QGUI/QGUILayout.cs",
-      "normalizedSha256": "ae77a3d32f08066cd5830e2987671a0c36cb4fba1f4f58d149541cbb98b11cd5"
+      "path": "Scripts/Editor/QGUI/QGUILayout.cs"
     },
     {
-      "path": "Scripts/Editor/QuantumConsoleInspector.cs",
-      "normalizedSha256": "32805e986e0bf7a5d1ed0cb1d79cc6e2f23c74762c6da36e57886a60c640cba7"
+      "path": "Scripts/Editor/QuantumConsoleInspector.cs"
     },
     {
-      "path": "Scripts/Editor/QuantumKeyConfigInspector.cs",
-      "normalizedSha256": "951695fbfd88baa9e167b9e5089850311c66ee1ce433155d5cb6f8718d4fb67e"
+      "path": "Scripts/Editor/QuantumKeyConfigInspector.cs"
     },
     {
-      "path": "Scripts/Editor/QuantumLocalizationInspector.cs",
-      "normalizedSha256": "fcc0782688b25f1cc7b4ef0b4e46b81469b4834e30b2429d1402f03b74c2435f"
+      "path": "Scripts/Editor/QuantumLocalizationInspector.cs"
     },
     {
-      "path": "Scripts/Editor/QuantumThemeInspector.cs",
-      "normalizedSha256": "7dcce870ca88ab4ebfbf4bdbd541d28baf30095287aaa41ce97bb0ccef265325"
+      "path": "Scripts/Editor/QuantumThemeInspector.cs"
     },
     {
-      "path": "Scripts/Editor/Tools/PrefabUtil.cs",
-      "normalizedSha256": "00c207238af026de909befb33cea69869f43abaa60359496577a51c5487e8d90"
+      "path": "Scripts/Editor/Tools/PrefabUtil.cs"
     },
     {
-      "path": "Scripts/Editor/Tools/QFSW.QC.Editor.Tools.asmdef",
-      "normalizedSha256": "6c82360a1092d69cc3a3410910698eb5e76d488b6a1aa35cc0eefd7c29d57d63"
+      "path": "Scripts/Editor/Tools/QFSW.QC.Editor.Tools.asmdef"
     },
     {
-      "path": "Scripts/InjectionLoader.cs",
-      "normalizedSha256": "a33b9108fed354812efe31a6ae530c81b45ee009fa3a76064e8b7b51ea1556a9"
+      "path": "Scripts/InjectionLoader.cs"
     },
     {
-      "path": "Scripts/InputHelper.cs",
-      "normalizedSha256": "a70317779f16febcb97eb3234c7e64b0ec4831f466ce1f51038085b92289a2a4"
+      "path": "Scripts/InputHelper.cs"
     },
     {
-      "path": "Scripts/Internal/CustomParameter.cs",
-      "normalizedSha256": "5e9cfd5d7f926fda3b2f9c7b54680d45250a437a7397c747e455c9dfd05dfbd8"
+      "path": "Scripts/Internal/CustomParameter.cs"
     },
     {
-      "path": "Scripts/Internal/DummyParameter.cs",
-      "normalizedSha256": "ec289efd437f7939f1e8d2024a7d12c4b70688ea682250dbc97aabd5e3fafe97"
+      "path": "Scripts/Internal/DummyParameter.cs"
     },
     {
-      "path": "Scripts/Internal/FieldAutoMethod.cs",
-      "normalizedSha256": "b78d7b0c27337dba794f715f68f61606b875e30c4d4f943eeb95c3a287911a7b"
+      "path": "Scripts/Internal/FieldAutoMethod.cs"
     },
     {
-      "path": "Scripts/Internal/FieldDelegateMethod.cs",
-      "normalizedSha256": "326efa037dfaf62056a20434510aeea2bb863c5170577c3f689685909a4c1b2f"
+      "path": "Scripts/Internal/FieldDelegateMethod.cs"
     },
     {
-      "path": "Scripts/Internal/FieldMethod.cs",
-      "normalizedSha256": "732a788f6dbdd9bd6fd82657a03e002abd943e27f3f53f1145d88e6da0f17959"
+      "path": "Scripts/Internal/FieldMethod.cs"
     },
     {
-      "path": "Scripts/InvocationTargetFactory.cs",
-      "normalizedSha256": "75e7a22dfeaecbd1457d2500b22833d35a4ec7ad44aa71464036d693d8f9f681"
+      "path": "Scripts/InvocationTargetFactory.cs"
     },
     {
-      "path": "Scripts/LambdaCommandData.cs",
-      "normalizedSha256": "18f44a8e204c9d08ba7253cee05438685e4b2841b9deaf69636b4fdfd7b6e5e8"
+      "path": "Scripts/LambdaCommandData.cs"
     },
     {
-      "path": "Scripts/Logging/ILog.cs",
-      "normalizedSha256": "19eba2d7161ae133886fa6451bc6557943d5290dfd9ae58d73a575306378d026"
+      "path": "Scripts/Logging/ILog.cs"
     },
     {
-      "path": "Scripts/Logging/ILogQueue.cs",
-      "normalizedSha256": "9c5a4e53430e2f277cc5f3b3a499d0b44dc5da331c63f8d5f374b492a8cbc0ff"
+      "path": "Scripts/Logging/ILogQueue.cs"
     },
     {
-      "path": "Scripts/Logging/ILogStorage.cs",
-      "normalizedSha256": "d5a00aced46e6ab164074c91b72b06d479b1d45d842c1e478d0d7ca202fe34f4"
+      "path": "Scripts/Logging/ILogStorage.cs"
     },
     {
-      "path": "Scripts/Logging/Log.cs",
-      "normalizedSha256": "70969d4974c09d3c77719b4202c5012ac4c81869f6f7a8bf0505f029db625e77"
+      "path": "Scripts/Logging/Log.cs"
     },
     {
-      "path": "Scripts/Logging/LogQueue.cs",
-      "normalizedSha256": "806f83a1c55f81958c09d56879dd035004047f6103d3ab0c445084b9dbb3a078"
+      "path": "Scripts/Logging/LogQueue.cs"
     },
     {
-      "path": "Scripts/Logging/LogStorage.cs",
-      "normalizedSha256": "ef3c7e20c386ed7cce652f5091a20a0a1578557e98294c9b322ca2a9b03d1b3c"
+      "path": "Scripts/Logging/LogStorage.cs"
     },
     {
-      "path": "Scripts/LoggingThreshold.cs",
-      "normalizedSha256": "c9f4412b8208e6867571fcbc941ba7b66eb6ba0b8b076fa7dbee2f7c1e4ac209"
+      "path": "Scripts/LoggingThreshold.cs"
     },
     {
-      "path": "Scripts/ModifierKeyCombo.cs",
-      "normalizedSha256": "50997c82626ab76998b7b50664cf36f8825d6ccfb04e892d100fbc62139f2539"
+      "path": "Scripts/ModifierKeyCombo.cs"
     },
     {
-      "path": "Scripts/MonoTargetType.cs",
-      "normalizedSha256": "14570e87aa5cf2f3229962b3d09d51fb43d030590328120378e927f6864d450c"
+      "path": "Scripts/MonoTargetType.cs"
     },
     {
-      "path": "Scripts/Parsing/BasicCachedQcParser.cs",
-      "normalizedSha256": "861df2b99b213a873c69a85e989a88cd81218b229e56018853eb7efd01d4f50e"
+      "path": "Scripts/Parsing/BasicCachedQcParser.cs"
     },
     {
-      "path": "Scripts/Parsing/BasicQcParser.cs",
-      "normalizedSha256": "bddd94a90d59537d48ca1927055f03afe16d0c08fdf106f7d32069c788e45c62"
+      "path": "Scripts/Parsing/BasicQcParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Exceptions/ParserException.cs",
-      "normalizedSha256": "6c52ac63061885336b4fab1ee82323a2346be867350559b8ed884c1f07097af4"
+      "path": "Scripts/Parsing/Exceptions/ParserException.cs"
     },
     {
-      "path": "Scripts/Parsing/Exceptions/ParserInputException.cs",
-      "normalizedSha256": "593c3a8fd3dfb979b0e1d4a793f2bb27b4e753965af23a903577144dc014d74f"
+      "path": "Scripts/Parsing/Exceptions/ParserInputException.cs"
     },
     {
-      "path": "Scripts/Parsing/GenericCachedQcParser.cs",
-      "normalizedSha256": "996cc495a8e3084391cab1089a7a12676c94402a697f233fd94c59039b52995b"
+      "path": "Scripts/Parsing/GenericCachedQcParser.cs"
     },
     {
-      "path": "Scripts/Parsing/GenericQcParser.cs",
-      "normalizedSha256": "f87b2b8b415701a8516703752ae8f76f00056c9fc3ef01c1a74d0df069d09c82"
+      "path": "Scripts/Parsing/GenericQcParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/AdditionOperatorGrammar.cs",
-      "normalizedSha256": "5ff509593b0d85310111202a9052d04e1f7a7c36ed0beb9cb4e8e4c814a32006"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/AdditionOperatorGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/BinaryAndUnaryOperatorGrammar.cs",
-      "normalizedSha256": "2ab35dc154186fc827774e73b267e2f3d1dda7d114f6ed9602ee446e056e131a"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/BinaryAndUnaryOperatorGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/BinaryOperatorData.cs",
-      "normalizedSha256": "d583d1deba148d712962e6280238d5cd996b9691348a6cd1562e2ad93f0d9dc7"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/BinaryOperatorData.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/BinaryOperatorGrammar.cs",
-      "normalizedSha256": "867e63e5c7158678b4d348722fe22a2ac8aac6ae8bddf5307396a1c6a32c170b"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/BinaryOperatorGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/BitwiseAndOperatorGrammar.cs",
-      "normalizedSha256": "270f9c3eee8bb353a7f346e214cace9cd738fc93600088ec92a1e1b512e8d22e"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/BitwiseAndOperatorGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/BitwiseOrOperatorGrammar.cs",
-      "normalizedSha256": "a036cbb13cee5d6d89de284bc7c0e7f90293d662d7d5e6ffac3c7eaabf21d577"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/BitwiseOrOperatorGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/DivisionOperatorGrammar.cs",
-      "normalizedSha256": "7e7e3d7921c01263b9185e88e03c5bd5db7f84e1652a803bfa5f8b0e44301710"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/DivisionOperatorGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/DynamicBinaryOperator.cs",
-      "normalizedSha256": "1a9b9ba348aa9ce18591e0a165dbe7cc89eb66f0184242c622a4a161a39c5c10"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/DynamicBinaryOperator.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/ExclusiveOrOperatorGrammar.cs",
-      "normalizedSha256": "54aa7c03137c2e01001cc419f41562af8d4c1decb2941328a99e80a920ad1fc0"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/ExclusiveOrOperatorGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/IBinaryOperator.cs",
-      "normalizedSha256": "bdd91810f2bf35de1de0ffd22e48297fca0fc20761ec304f9899c32eeae93b71"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/IBinaryOperator.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/ModulusOperatorGrammar.cs",
-      "normalizedSha256": "1e97eb5a3c3a960c33365e57ec3de26924e4bd7aab3c9d9232a989c1b5b8ffa2"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/ModulusOperatorGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/MultiplyOperatorGrammar.cs",
-      "normalizedSha256": "621482f73e3cec128fa25f181ca3dcacd9948f8d9d8c93e82663cee0e57227c5"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/MultiplyOperatorGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/Binary Operators/SubtractionOperatorGrammar.cs",
-      "normalizedSha256": "7f84c74f04f4dfaaaa6ebbc86b8683ef4ea844f5b1abdaec86ae31c4a5321ac4"
+      "path": "Scripts/Parsing/Grammar/Binary Operators/SubtractionOperatorGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/BooleanNegationGrammar.cs",
-      "normalizedSha256": "83a86aa56e0d05978651f8d0042a02337ca0b13df7f8eb82b891fe7b8b023395"
+      "path": "Scripts/Parsing/Grammar/BooleanNegationGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/ExpressionBodyGrammar.cs",
-      "normalizedSha256": "da1697d7173f520fd22d05343094760d6ce15b8844b93a8bc2fbb9c2eed76198"
+      "path": "Scripts/Parsing/Grammar/ExpressionBodyGrammar.cs"
     },
     {
-      "path": "Scripts/Parsing/Grammar/QFSW.QC.Grammar.asmdef",
-      "normalizedSha256": "2960a9fe76eaa454e6bc675d78f4ccf1154ecb1baa719ad55d9e2f0d946330e6"
+      "path": "Scripts/Parsing/Grammar/QFSW.QC.Grammar.asmdef"
     },
     {
-      "path": "Scripts/Parsing/IQcGrammarConstruct.cs",
-      "normalizedSha256": "9c94e2de342d21d0eae91fe8b2d8ad03248271ef6f53fbb9d79fc7b1cb812a4d"
+      "path": "Scripts/Parsing/IQcGrammarConstruct.cs"
     },
     {
-      "path": "Scripts/Parsing/IQcParser.cs",
-      "normalizedSha256": "a756e233a6a81bc4d3d3e6246bb0a42052113ed122e2699bd84ab9d32bcf1023"
+      "path": "Scripts/Parsing/IQcParser.cs"
     },
     {
-      "path": "Scripts/Parsing/MassGenericQcParser.cs",
-      "normalizedSha256": "611fdd3aa94ddc6dbe8c28243415ef5df79501b501cdb0fcff8cff7c6385d626"
+      "path": "Scripts/Parsing/MassGenericQcParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/ArrayParser.cs",
-      "normalizedSha256": "280768a4c348298e133b1f24f2d27f6a099c32ba431cbdb94894d94b02d96a88"
+      "path": "Scripts/Parsing/Parsers/ArrayParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/BoolParser.cs",
-      "normalizedSha256": "fec9783c6c753ee5d2da5d3238edce681942107b6d38b94333429ebc38c8f76d"
+      "path": "Scripts/Parsing/Parsers/BoolParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/CollectionParser.cs",
-      "normalizedSha256": "60dc4611c14b6803fecf430c8c2d9086d0f1bcf03bed579cdbed7f0bcd764d90"
+      "path": "Scripts/Parsing/Parsers/CollectionParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/ColorParser.cs",
-      "normalizedSha256": "928cf164dee2c19027fec4f9d21c003c0aee5a989c188408ec9413a4eef35b0d"
+      "path": "Scripts/Parsing/Parsers/ColorParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/ComponentParser.cs",
-      "normalizedSha256": "2c2cfbc9938f2f3f8328aea59d2337ef9fcccae37bb6749eada9160c1f06bc67"
+      "path": "Scripts/Parsing/Parsers/ComponentParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/EnumParser.cs",
-      "normalizedSha256": "9a42f93cde67533570786c19eb533ef10d5cd247566b73041bb9eb5d0ff0961e"
+      "path": "Scripts/Parsing/Parsers/EnumParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/EnumerableParser.cs",
-      "normalizedSha256": "e8acf6d54242ea1583576d9ffb92a75ba696d4ec36df82390a3a42084f6720d0"
+      "path": "Scripts/Parsing/Parsers/EnumerableParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/GameObjectParser.cs",
-      "normalizedSha256": "62e0a5fec81aaa973c697dd97f7e89c0a7a61367d2e03425d20edea74fad26e5"
+      "path": "Scripts/Parsing/Parsers/GameObjectParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/NullableParser.cs",
-      "normalizedSha256": "31989053bd1faf9a271470c42de27dc17b743223fbfa87eee5ef68ba877dcb26"
+      "path": "Scripts/Parsing/Parsers/NullableParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/PrimitiveParser.cs",
-      "normalizedSha256": "a3a33bc20268489410278649ded4c41dcd128efdcc132855ade5317478258422"
+      "path": "Scripts/Parsing/Parsers/PrimitiveParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/QFSW.QC.Parsers.asmdef",
-      "normalizedSha256": "5ea677f99d28c10d6e4d648286d2d7c9b8215f5aae73d36dac4b5ebf0ce4e052"
+      "path": "Scripts/Parsing/Parsers/QFSW.QC.Parsers.asmdef"
     },
     {
-      "path": "Scripts/Parsing/Parsers/QuaternionParser.cs",
-      "normalizedSha256": "2cc7b1ed5c040ecd71088099741a40f9f040057d51d5c1867944ce11ad314086"
+      "path": "Scripts/Parsing/Parsers/QuaternionParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/StringParser.cs",
-      "normalizedSha256": "77d24f868ef33796433e92553d74a866dfab0b7e266b0e4eba51050bf9d80838"
+      "path": "Scripts/Parsing/Parsers/StringParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/TupleParser.cs",
-      "normalizedSha256": "8e6ca841986d81719c6db4e7b582a030eac66c87eff855d9594bc9523efd6ebd"
+      "path": "Scripts/Parsing/Parsers/TupleParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/TypeParser.cs",
-      "normalizedSha256": "160df7d9a47d57628b3958517c2e2fdeae9e2373d32986736ebbf167b1699237"
+      "path": "Scripts/Parsing/Parsers/TypeParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/Vector2IntParser.cs",
-      "normalizedSha256": "644dec04e750eb3991397892a3d4c65ee56c9e8f6a7c9db7a6459f5110585578"
+      "path": "Scripts/Parsing/Parsers/Vector2IntParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/Vector2Parser.cs",
-      "normalizedSha256": "c9f2491bb642b4556b5a8d2e406c4cf7b16eb33b5e9439de17fa0cd447f8acec"
+      "path": "Scripts/Parsing/Parsers/Vector2Parser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/Vector3IntParser.cs",
-      "normalizedSha256": "163444efe881cdb2e3729d1778d7335f630b08fdbb7e36030a7f16d22c75a01b"
+      "path": "Scripts/Parsing/Parsers/Vector3IntParser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/Vector3Parser.cs",
-      "normalizedSha256": "82e41eb62b037328c5ecf5dfbb0bc362bd0efbfb8daeb60cd5627dc1f221540b"
+      "path": "Scripts/Parsing/Parsers/Vector3Parser.cs"
     },
     {
-      "path": "Scripts/Parsing/Parsers/Vector4Parser.cs",
-      "normalizedSha256": "202dbbeb54f1608f2fa47cf88fb8ce484bbaa24d7d4d261f846af87f3b81c641"
+      "path": "Scripts/Parsing/Parsers/Vector4Parser.cs"
     },
     {
-      "path": "Scripts/Parsing/PolymorphicCachedQcParser.cs",
-      "normalizedSha256": "58a96c7d4efc722052657aeee512ecb749bdc1f6840526f64c608c536f11a7db"
+      "path": "Scripts/Parsing/PolymorphicCachedQcParser.cs"
     },
     {
-      "path": "Scripts/Parsing/PolymorphicQcParser.cs",
-      "normalizedSha256": "b1dc6f106fc7e420d81b5f95d691757d8870f605da63ec559c82d32833660ee1"
+      "path": "Scripts/Parsing/PolymorphicQcParser.cs"
     },
     {
-      "path": "Scripts/Parsing/QuantumParser.cs",
-      "normalizedSha256": "72de08cd4bb3a1d34ec4c4e22d271b01ceda59993d4ed7f0d786ef3d5feee954"
+      "path": "Scripts/Parsing/QuantumParser.cs"
     },
     {
-      "path": "Scripts/Platform.cs",
-      "normalizedSha256": "0de014a5b63bf5bf68eb0fedab33bac9250ddbdb2a9a8d3fdf22b80b8e4d4b7e"
+      "path": "Scripts/Platform.cs"
     },
     {
-      "path": "Scripts/Pooling/ConcurrentPool.cs",
-      "normalizedSha256": "0308bd5ee83d05b14d22fb1bcb248dc587d4416860c351d40cb648abcfe7974b"
+      "path": "Scripts/Pooling/ConcurrentPool.cs"
     },
     {
-      "path": "Scripts/Pooling/IPool.cs",
-      "normalizedSha256": "1a07b0aef52e65a4dd4b2ac80f952b9af2f280c002b739321c4b4637f743381c"
+      "path": "Scripts/Pooling/IPool.cs"
     },
     {
-      "path": "Scripts/Pooling/Pool.cs",
-      "normalizedSha256": "c3ade1b3531850cc22609ae1d879d6ed631cb29251585dfab045f157dc713cf0"
+      "path": "Scripts/Pooling/Pool.cs"
     },
     {
-      "path": "Scripts/Pooling/StringBuilderPool.cs",
-      "normalizedSha256": "fabf8678dc93156261f9478569e61926324eb11b443712d656fddbedd7e4f3de"
+      "path": "Scripts/Pooling/StringBuilderPool.cs"
     },
     {
-      "path": "Scripts/Preprocessing/IQcPreprocessor.cs",
-      "normalizedSha256": "b1bfe4025bcda9fc6e18e634d513f718ee7aa06708a5250df0418a0f8c0493ed"
+      "path": "Scripts/Preprocessing/IQcPreprocessor.cs"
     },
     {
-      "path": "Scripts/Preprocessing/QuantumPreprocessor.cs",
-      "normalizedSha256": "3f5699cced8019abacfdb6ef869caa4f7da86f949b3f5f4b0882388ecb64e012"
+      "path": "Scripts/Preprocessing/QuantumPreprocessor.cs"
     },
     {
-      "path": "Scripts/QFSW.QC.asmdef",
-      "normalizedSha256": "913b23533e7cf58578ef57251f9cc159f498816d241f83d11a0be8a617f1a68e"
+      "path": "Scripts/QFSW.QC.asmdef"
     },
     {
-      "path": "Scripts/QuantumConsole.cs",
-      "normalizedSha256": "7bffb3987abc0fd3eb914d499a98f135514657b8fc95c8700df89cc435132227"
+      "path": "Scripts/QuantumConsole.cs"
     },
     {
-      "path": "Scripts/QuantumConsoleCommands.cs",
-      "normalizedSha256": "8a53e91310fb03abfcde481e4ca59fb2867aa539c95a421615fea15fb50864c7"
+      "path": "Scripts/QuantumConsoleCommands.cs"
     },
     {
-      "path": "Scripts/QuantumConsoleProcessor.cs",
-      "normalizedSha256": "bef91766e3e1c2e972338fea014100ffe077342ee7348a1ec39d8323144ab934"
+      "path": "Scripts/QuantumConsoleProcessor.cs"
     },
     {
-      "path": "Scripts/QuantumKeyConfig.cs",
-      "normalizedSha256": "a4ec2eb1bd5771dbc08de7dba10694c2c63053edb943d7e44c1621b1b1089d2f"
+      "path": "Scripts/QuantumKeyConfig.cs"
     },
     {
-      "path": "Scripts/QuantumLocalization.cs",
-      "normalizedSha256": "f44e30bdcd31db80dfacd114860ec26812a13f2d99fc8ddd373f7c047d84206a"
+      "path": "Scripts/QuantumLocalization.cs"
     },
     {
-      "path": "Scripts/QuantumMacros.cs",
-      "normalizedSha256": "54bc031ba16437ed6fd69c85a334f1956b1cf9d7ad08a9a758e9eaaeb618dc1e"
+      "path": "Scripts/QuantumMacros.cs"
     },
     {
-      "path": "Scripts/QuantumRegistry.cs",
-      "normalizedSha256": "8cb46ead3d269d28cfe77039c449ad661330fdc0cccb0b40dec6f342fbec09a1"
+      "path": "Scripts/QuantumRegistry.cs"
     },
     {
-      "path": "Scripts/QuantumTheme.cs",
-      "normalizedSha256": "440ed3801320ae28fc3e35984f4038009780c736a69425ad37d3cb5cc2db1dd4"
+      "path": "Scripts/QuantumTheme.cs"
     },
     {
-      "path": "Scripts/ResponseConfig.cs",
-      "normalizedSha256": "408360c7ea0bad7e4c6f1d097e8a046b1b3104559024684071126389447d96ab"
+      "path": "Scripts/ResponseConfig.cs"
     },
     {
-      "path": "Scripts/Scan Rules/IQcScanRule.cs",
-      "normalizedSha256": "c1c87c499e7e161268fd5c7f448461f9551b1c50296f8aebe65ecbca79407928"
+      "path": "Scripts/Scan Rules/IQcScanRule.cs"
     },
     {
-      "path": "Scripts/Scan Rules/QuantumScanRuleset.cs",
-      "normalizedSha256": "ea6971ba4870ce3e8bffc75e6f8c3a675dda71ab681c285a53be57cd06af0787"
+      "path": "Scripts/Scan Rules/QuantumScanRuleset.cs"
     },
     {
-      "path": "Scripts/Scan Rules/Rules/AssemblyExclusionScanRule.cs",
-      "normalizedSha256": "593178935d69350782d3a3554d85b7f51269560d443de656e3bc39626053cbf9"
+      "path": "Scripts/Scan Rules/Rules/AssemblyExclusionScanRule.cs"
     },
     {
-      "path": "Scripts/Scan Rules/Rules/QFSW.QC.ScanRules.asmdef",
-      "normalizedSha256": "b6c60b14d08cef5ebca821972b71cd066cb8cb028d201371c6ecb1bd08ccb3b4"
+      "path": "Scripts/Scan Rules/Rules/QFSW.QC.ScanRules.asmdef"
     },
     {
-      "path": "Scripts/Scan Rules/Rules/QcIgnoreScanRule.cs",
-      "normalizedSha256": "b5d3d4a17dd7592e92f0bf5ac515dde79a2d814d30c14058201a3db88c17e33e"
+      "path": "Scripts/Scan Rules/Rules/QcIgnoreScanRule.cs"
     },
     {
-      "path": "Scripts/Scan Rules/ScanRuleResult.cs",
-      "normalizedSha256": "dad1481d217ac3a0332bb3dea5e107d762d2a786da9b401f3e56c6df5649103f"
+      "path": "Scripts/Scan Rules/ScanRuleResult.cs"
     },
     {
-      "path": "Scripts/Serialization/BasicQcSerializer.cs",
-      "normalizedSha256": "a4d493587bfcd7647fdbaf83428448ea1c4b8dd2522a7eaa77dd4c51b105628f"
+      "path": "Scripts/Serialization/BasicQcSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/GenericQcSerializer.cs",
-      "normalizedSha256": "f460c6656c51b525d451d898a1c7d3f58c0392f751111c906e7a8f5a297801ef"
+      "path": "Scripts/Serialization/GenericQcSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/IQcSerializer.cs",
-      "normalizedSha256": "e8e40211d338497231c9f02efce548f850d3d685923264fc9cc966113e5d5592"
+      "path": "Scripts/Serialization/IQcSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/PolymorphicQcSerializer.cs",
-      "normalizedSha256": "b4d0f4b088bb528799962aceb81d2c2c729661c6ba00aa3c314cc4ed71f65260"
+      "path": "Scripts/Serialization/PolymorphicQcSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/QuantumSerializer.cs",
-      "normalizedSha256": "62916dabef75b3490c762926a68902512ff5e838aebec0b3603cdaadee49c399"
+      "path": "Scripts/Serialization/QuantumSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/DictionaryEntrySerializer.cs",
-      "normalizedSha256": "1d33458f65510a3d6e38f2e9360ac6a3e1872cccab2b5b36af9829e50f0cffcf"
+      "path": "Scripts/Serialization/Serializers/DictionaryEntrySerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/IDictionarySerializer.cs",
-      "normalizedSha256": "cd9af5c5650bcb6ef5cd37128664be811eafbb41d105aac7ac49e321fe7bb3a8"
+      "path": "Scripts/Serialization/Serializers/IDictionarySerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/IEnumerableSerializer.cs",
-      "normalizedSha256": "a55d762f0125e8c980de5fcde686d71bb41afcdf86827eadd6ee8e31a04fc47c"
+      "path": "Scripts/Serialization/Serializers/IEnumerableSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/ITupleSerializer.cs",
-      "normalizedSha256": "3d199a17e52d158959f6427003f37959233b2ba30f954fc1d63a897ddd8cba2a"
+      "path": "Scripts/Serialization/Serializers/ITupleSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/KeyValuePairSerializer.cs",
-      "normalizedSha256": "d29ec496d6adf6a34b535a96abf0debcef324fe0445dc8b38f5e02b60bd66791"
+      "path": "Scripts/Serialization/Serializers/KeyValuePairSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/QFSW.QC.Serializers.asmdef",
-      "normalizedSha256": "d9c872fb2bfdbcfd7e04573250296a731062dcc4099c5009db27fd99c58c9133"
+      "path": "Scripts/Serialization/Serializers/QFSW.QC.Serializers.asmdef"
     },
     {
-      "path": "Scripts/Serialization/Serializers/StringSerializer.cs",
-      "normalizedSha256": "9f39b7ee4476a74a8dab5d58513e7559b013e6193059e2606d3b03ebfd9f62a5"
+      "path": "Scripts/Serialization/Serializers/StringSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/TypeSerializer.cs",
-      "normalizedSha256": "dbf0b80b1cc5a3882b0f9a2aa20340c2af460230d6002681c560c4e39c8e2ced"
+      "path": "Scripts/Serialization/Serializers/TypeSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/UnityObjectSerializer.cs",
-      "normalizedSha256": "1de916ec49fa76b63081f42c5dbd16f66800e729c5e5c109f407cfd6d60caa45"
+      "path": "Scripts/Serialization/Serializers/UnityObjectSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/Vector2IntSerializer.cs",
-      "normalizedSha256": "b6dca72e1b029e2238d3fdd18ccf3caf4b59ebad801f46fe294aa56b20efc961"
+      "path": "Scripts/Serialization/Serializers/Vector2IntSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/Vector2Serializer.cs",
-      "normalizedSha256": "cbc07621efd8bba113419818bd8e4dd728abdea238683704a03733c1a9c7606d"
+      "path": "Scripts/Serialization/Serializers/Vector2Serializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/Vector3IntSerializer.cs",
-      "normalizedSha256": "4fbfc7a8c0b4d6e6a9c14e2784eddfe1195f28c6c303177ee5054c4fadded1b2"
+      "path": "Scripts/Serialization/Serializers/Vector3IntSerializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/Vector3Serializer.cs",
-      "normalizedSha256": "de0d195aa6d8a62ef64e155e6d43e9b8c8392c50a2ce666cf123bd403aec6d75"
+      "path": "Scripts/Serialization/Serializers/Vector3Serializer.cs"
     },
     {
-      "path": "Scripts/Serialization/Serializers/Vector4Serializer.cs",
-      "normalizedSha256": "8d14f6d7643f999813ea6594795aaef5e8c33c56b1c2725019472a55ecbed533"
+      "path": "Scripts/Serialization/Serializers/Vector4Serializer.cs"
     },
     {
-      "path": "Scripts/SortOrder.cs",
-      "normalizedSha256": "aa639b9a83b2900d2e55f8307fd28353dfeefce88cc15fd6e0eeb11cf56888a5"
+      "path": "Scripts/SortOrder.cs"
     },
     {
-      "path": "Scripts/SuggestionDisplay.cs",
-      "normalizedSha256": "61f4ab582c9de82ea947b1f525bcf77fc71e68ba839cb915bfdb3762e800b4a7"
+      "path": "Scripts/SuggestionDisplay.cs"
     },
     {
-      "path": "Scripts/Suggestions/BasicCachedQcSuggestor.cs",
-      "normalizedSha256": "59e80a132b5efd139456337905393754ba04983ceaee7bda5e1c72b175147f97"
+      "path": "Scripts/Suggestions/BasicCachedQcSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/IQcSuggestion.cs",
-      "normalizedSha256": "9d115d1b94a87dc24c62da7ccf3e61151f00e510c41cc0e30840df8c5dd0cf4a"
+      "path": "Scripts/Suggestions/IQcSuggestion.cs"
     },
     {
-      "path": "Scripts/Suggestions/IQcSuggestionFilter.cs",
-      "normalizedSha256": "7beba5cc7b93cb7cd292d64d2ba6c86b023b94ad7dc9ebe2216b0b6f4f509937"
+      "path": "Scripts/Suggestions/IQcSuggestionFilter.cs"
     },
     {
-      "path": "Scripts/Suggestions/IQcSuggestor.cs",
-      "normalizedSha256": "56f9a18416ae85b7fb6146afb48bfec169bd03f2472feaca17ae1cd2469c1b90"
+      "path": "Scripts/Suggestions/IQcSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/IQcSuggestorTag.cs",
-      "normalizedSha256": "05223f0d1e657c99a681eba40ffce7b6efc4df9feadbefa6154b28bf0842de2c"
+      "path": "Scripts/Suggestions/IQcSuggestorTag.cs"
     },
     {
-      "path": "Scripts/Suggestions/QuantumSuggestor.cs",
-      "normalizedSha256": "40dea68d13f055f74816ec65e4c485476e31e0cf6a74a8ef63164d5f98c25b9f"
+      "path": "Scripts/Suggestions/QuantumSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/RawSuggestion.cs",
-      "normalizedSha256": "ee74fea0201e61693bf178a5bea0e022ad9409863ef15e527e6c383dce439db5"
+      "path": "Scripts/Suggestions/RawSuggestion.cs"
     },
     {
-      "path": "Scripts/Suggestions/SuggestionContext.cs",
-      "normalizedSha256": "0c8425ff7cc4cf14d6c92860765d6e60ecba80afdeaf57f48fcf503fab39cd91"
+      "path": "Scripts/Suggestions/SuggestionContext.cs"
     },
     {
-      "path": "Scripts/Suggestions/SuggestionSet.cs",
-      "normalizedSha256": "054da64f03751f3f12e00e3e67ab81b2d7712011aaef4b702ee5c58505f7f60d"
+      "path": "Scripts/Suggestions/SuggestionSet.cs"
     },
     {
-      "path": "Scripts/Suggestions/SuggestionStack.cs",
-      "normalizedSha256": "43ed4f880f879bdda157df54d3a004568cf7e9d5ea58e5d6d82c034b181b3f59"
+      "path": "Scripts/Suggestions/SuggestionStack.cs"
     },
     {
-      "path": "Scripts/Suggestions/SuggestorOptions.cs",
-      "normalizedSha256": "9a5442303573d86d937dd7d8e9b00df9e9fb44018eee64181129c62030981b11"
+      "path": "Scripts/Suggestions/SuggestorOptions.cs"
     },
     {
-      "path": "Scripts/Suggestions/SuggestorTagAttribute.cs",
-      "normalizedSha256": "a2759312136f6bb9455151fb6e24efe987487e2f14038792f82372f1f6a866d5"
+      "path": "Scripts/Suggestions/SuggestorTagAttribute.cs"
     },
     {
-      "path": "Scripts/Suggestions/SuggestorUtilities.cs",
-      "normalizedSha256": "5b2d15596cb15ed6f79d44bf385c2770c81f412bd817177e762a7e90eeaa80db"
+      "path": "Scripts/Suggestions/SuggestorUtilities.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/BoolSuggestor.cs",
-      "normalizedSha256": "a6ccc46c45f9bac1834f13d18ca385317d73d5fce8dcd28b1b6d3f8ec38ba2d0"
+      "path": "Scripts/Suggestions/Suggestors/BoolSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/BuiltInCommandFilter.cs",
-      "normalizedSha256": "48eba23ddec25fe99ace13e1dd6334a8a1df43939e072975a0002cb7651df275"
+      "path": "Scripts/Suggestions/Suggestors/BuiltInCommandFilter.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/CommandNameSuggestor.cs",
-      "normalizedSha256": "75260473985f9f5a38865271e5dd744ed557d026e675ef4b127e6523711855dc"
+      "path": "Scripts/Suggestions/Suggestors/CommandNameSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/CommandSuggestion.cs",
-      "normalizedSha256": "33b51fb7124e4edfb81f4128895e88d7591ee777efb131f36cd6b8b6004b697b"
+      "path": "Scripts/Suggestions/Suggestors/CommandSuggestion.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/CommandSuggestor.cs",
-      "normalizedSha256": "bdc37b9ec284fd9715d3e1d0f6392572a176b04fa791b1c747ea2c420213351e"
+      "path": "Scripts/Suggestions/Suggestors/CommandSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/ComponentSuggestor.cs",
-      "normalizedSha256": "9bccf9e331042a4dcc89293ca61d01d7fdb3428130274eefa7ea2db22a8767da"
+      "path": "Scripts/Suggestions/Suggestors/ComponentSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/EnumSuggestor.cs",
-      "normalizedSha256": "24a7721bbd339154cd4b679810d1d02f4497bcae4c1ed3dd4a3ee9c9fa0c01c7"
+      "path": "Scripts/Suggestions/Suggestors/EnumSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/GameObjectSuggestor.cs",
-      "normalizedSha256": "c054668e027000158e00a56dd8e213d1967f64caca2ca4601946e89f7857959b"
+      "path": "Scripts/Suggestions/Suggestors/GameObjectSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/InlineSuggestor.cs",
-      "normalizedSha256": "ddb12d727f956888511d3d7f07944b08ab58cda7a328906fb1720b4c38b2dcf1"
+      "path": "Scripts/Suggestions/Suggestors/InlineSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/MacroSuggestor.cs",
-      "normalizedSha256": "0d00f4a86c3db5b5af9dabdbb807faa2f589742d0074cf42ba1019db33bcd1b7"
+      "path": "Scripts/Suggestions/Suggestors/MacroSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/QFSW.QC.Suggestors.asmdef",
-      "normalizedSha256": "a70f988d53c49b83a3ea148cae35d4810d038d79eb1d7913b533c73c25e46ec2"
+      "path": "Scripts/Suggestions/Suggestors/QFSW.QC.Suggestors.asmdef"
     },
     {
-      "path": "Scripts/Suggestions/Suggestors/SceneNameSuggestor.cs",
-      "normalizedSha256": "82714ed82523e895b04d4fabc912ca8771e0cb9bd45c759f94a5f16e4e1ef052"
+      "path": "Scripts/Suggestions/Suggestors/SceneNameSuggestor.cs"
     },
     {
-      "path": "Scripts/Suggestions/Tags/CommandNameTag.cs",
-      "normalizedSha256": "537dd4a7f510b087c625b04e73539f6c3ee7e058d8595cc714c082e595ae5395"
+      "path": "Scripts/Suggestions/Tags/CommandNameTag.cs"
     },
     {
-      "path": "Scripts/Suggestions/Tags/InlineSuggestionsTag.cs",
-      "normalizedSha256": "eaa9cb77f373563d12aa6d1a65600239f92e6e2f434a4d40f07f402313dafd1a"
+      "path": "Scripts/Suggestions/Tags/InlineSuggestionsTag.cs"
     },
     {
-      "path": "Scripts/Suggestions/Tags/SceneNameTag.cs",
-      "normalizedSha256": "aae7286e61559c4a0050515130d6ff28b38e6b7ceea7ff1637254771c90e588c"
+      "path": "Scripts/Suggestions/Tags/SceneNameTag.cs"
     },
     {
-      "path": "Scripts/SupportedState.cs",
-      "normalizedSha256": "c60cda5e3f5499dfffb644bfd28bf1072de5214f82e44af6d4ad8adf4be4cf5e"
+      "path": "Scripts/SupportedState.cs"
     },
     {
-      "path": "Scripts/TypeFormatter.cs",
-      "normalizedSha256": "a81d97976989635bec54e5fc2f57f401f794c74b3a15de96c558cfce3765986a"
+      "path": "Scripts/TypeFormatter.cs"
     },
     {
-      "path": "Scripts/UI/BlurShaderController.cs",
-      "normalizedSha256": "2a25203e766ac21e6135db1826f0cc4b604dd1a71dea3f3aa59870c94e1ffbf7"
+      "path": "Scripts/UI/BlurShaderController.cs"
     },
     {
-      "path": "Scripts/UI/DraggableUI.cs",
-      "normalizedSha256": "2d1150d25b91c8890df60fef20dc0707d4fbcf32c7f1319ae4d81e63990ab045"
+      "path": "Scripts/UI/DraggableUI.cs"
     },
     {
-      "path": "Scripts/UI/DynamicCanvasScaler.cs",
-      "normalizedSha256": "a417e5ac0c7618ce730e6fd6ce3981117a3d61ad0329a747745c774a1b7c5b24"
+      "path": "Scripts/UI/DynamicCanvasScaler.cs"
     },
     {
-      "path": "Scripts/UI/QFSW.QC.UI.asmdef",
-      "normalizedSha256": "10a93aaf4e54acf398944a43a7266bf9fcc120bfdd1ea28f5a24b9599b5e80e8"
+      "path": "Scripts/UI/QFSW.QC.UI.asmdef"
     },
     {
-      "path": "Scripts/UI/ResizableUI.cs",
-      "normalizedSha256": "8eb48e623e24f779e4f47a43c397e2a7eebdb9f356ffcf42ceb99dfbced4bd45"
+      "path": "Scripts/UI/ResizableUI.cs"
     },
     {
-      "path": "Scripts/UI/ZoomUIController.cs",
-      "normalizedSha256": "11a60750742dfc739731cb9014f0cf053dac1a81e7e85ef6e1ff728accab20b4"
+      "path": "Scripts/UI/ZoomUIController.cs"
     },
     {
-      "path": "Scripts/Utilities/CollectionExtensions.cs",
-      "normalizedSha256": "e04c16907c22df7c887968e51ced8f846afcf9019f80aa2071a5df0ae78a4a9e"
+      "path": "Scripts/Utilities/CollectionExtensions.cs"
     },
     {
-      "path": "Scripts/Utilities/ColorExtensions.cs",
-      "normalizedSha256": "75021253bced176fd419a4ad350d56f3ff45b23241122ca88811203524476970"
+      "path": "Scripts/Utilities/ColorExtensions.cs"
     },
     {
-      "path": "Scripts/Utilities/GameObjectExtensions.cs",
-      "normalizedSha256": "5375ce5a26ce246dcda8b95cbfdfa00916bfed3a9e9565e0054973fa0ffd4dfe"
+      "path": "Scripts/Utilities/GameObjectExtensions.cs"
     },
     {
-      "path": "Scripts/Utilities/LogTypeExtensions.cs",
-      "normalizedSha256": "300a1e623dd3d619e18aceaeb5d4113f75cbd8c395ea86a41a821cca360ab7db"
+      "path": "Scripts/Utilities/LogTypeExtensions.cs"
     },
     {
-      "path": "Scripts/Utilities/ReflectionExtensions.cs",
-      "normalizedSha256": "efe09a591dc31dab7f672d4b0a55fe62bc06b6a338c29229d79817de5340e23a"
+      "path": "Scripts/Utilities/ReflectionExtensions.cs"
     },
     {
-      "path": "Scripts/Utilities/SceneUtilities.cs",
-      "normalizedSha256": "83d7f347a2df1e5035cd6eecb060357cc3f32098bb9da1032b8adc5e5948e9cf"
+      "path": "Scripts/Utilities/SceneUtilities.cs"
     },
     {
-      "path": "Scripts/Utilities/StringExtensions.cs",
-      "normalizedSha256": "2d8bb4eea956795661ac4dc6a06727476cc6e5c01ab3d4304c546f04467f236d"
+      "path": "Scripts/Utilities/StringExtensions.cs"
     },
     {
-      "path": "Scripts/Utilities/TextProcessing.cs",
-      "normalizedSha256": "714efab213e55a88d1f558ffaf0bf945bed5763248c5b6c147b9fcd57bb5b1c0"
+      "path": "Scripts/Utilities/TextProcessing.cs"
     },
     {
-      "path": "changelog.txt",
-      "normalizedSha256": "09a542bd393ac72f662fb9287b80ca813ebfad1b3c4be16b00e53d7da01d740c"
+      "path": "changelog.txt"
     }
-  ]
+  ],
+  "sourceVersion": "2.6.7"
 }
