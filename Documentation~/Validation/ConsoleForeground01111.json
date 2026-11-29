@@ -1,0 +1,156 @@
+{
+  "comparedReleasedCommit": "ce371bbfe31523f4e1e2fdb7db9101acf1a9d792",
+  "testedSourceCommit": "078b68ce01f36ef7399ae2c3fd49b85a9a199df1",
+  "documentationAuthorityCommit": "312f73cbc83563e8f077647cc2ed41a38f84553f",
+  "unityVersion": "6000.6.10f1",
+  "unitySceneLookupObservation": {
+    "emptyByName": "False",
+    "sceneName": "DontDestroyOnLoad",
+    "scenePath": "DontDestroyOnLoad",
+    "loaded": "True",
+    "named": "False",
+    "byPath": "False",
+    "objects": "True",
+    "ordinaryEnumeration": "False",
+    "sceneCount": "1",
+    "loadedSceneCount": "1"
+  },
+  "passedPlayMode": [
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ForegroundWinsLateGameUiRaycastsAndReleasesOnClose",
+    "LegacyUiForegroundProbe.MeasuresOrdinaryAndObservedSceneTraversal",
+    "LegacyUiForegroundProbe.ReordersLateLegacyUiAndPreservesOwnership"
+  ],
+  "scope": "Real Unity canvases and both Toolkit paths. Batch-mode checks cover same-callback discovery, temporary order, pointer priority on the ordinary retained path, scene identity, close and provider-level teardown.",
+  "measurement": "Three alternating pairs of 64 warmed foreground callbacks per workload in Unity Editor Play Mode. Stopwatch measures the refresh body, not frame rate. A calibrated GC.Alloc recorder counts only current-thread managed allocation events.",
+  "tradeOff": "While no legacy scene is observed, three typed native lookups avoid traversing unrelated scene roots and allocate three arrays per refresh. After observing legacy UI, both scene classes use existing reusable traversal lists.",
+  "benchmark": {
+    "passes": 64,
+    "positiveControlEvents": 1,
+    "frequency": 10000000,
+    "scenarios": [
+      {
+        "name": "8 UI roots",
+        "released": [
+          {
+            "ticks": 12452,
+            "allocationEvents": 0
+          },
+          {
+            "ticks": 12736,
+            "allocationEvents": 0
+          },
+          {
+            "ticks": 15256,
+            "allocationEvents": 0
+          }
+        ],
+        "candidate": [
+          {
+            "ticks": 19613,
+            "allocationEvents": 192
+          },
+          {
+            "ticks": 13528,
+            "allocationEvents": 192
+          },
+          {
+            "ticks": 13467,
+            "allocationEvents": 192
+          }
+        ],
+        "medianReleasedMicrosecondsPerRefresh": 19.9,
+        "medianCandidateMicrosecondsPerRefresh": 21.14
+      },
+      {
+        "name": "8 UI roots and 768 unrelated roots",
+        "released": [
+          {
+            "ticks": 334832,
+            "allocationEvents": 0
+          },
+          {
+            "ticks": 311607,
+            "allocationEvents": 0
+          },
+          {
+            "ticks": 309697,
+            "allocationEvents": 0
+          }
+        ],
+        "candidate": [
+          {
+            "ticks": 13824,
+            "allocationEvents": 192
+          },
+          {
+            "ticks": 16250,
+            "allocationEvents": 192
+          },
+          {
+            "ticks": 17104,
+            "allocationEvents": 192
+          }
+        ],
+        "medianReleasedMicrosecondsPerRefresh": 486.89,
+        "medianCandidateMicrosecondsPerRefresh": 25.39
+      },
+      {
+        "name": "8 UI roots, 768 unrelated roots and 1 legacy canvas",
+        "released": [
+          {
+            "ticks": 321396,
+            "allocationEvents": 0
+          },
+          {
+            "ticks": 337438,
+            "allocationEvents": 0
+          },
+          {
+            "ticks": 308922,
+            "allocationEvents": 0
+          }
+        ],
+        "candidate": [
+          {
+            "ticks": 332483,
+            "allocationEvents": 0
+          },
+          {
+            "ticks": 323539,
+            "allocationEvents": 0
+          },
+          {
+            "ticks": 330547,
+            "allocationEvents": 0
+          }
+        ],
+        "medianReleasedMicrosecondsPerRefresh": 502.18,
+        "medianCandidateMicrosecondsPerRefresh": 516.48
+      }
+    ]
+  },
+  "windowsReleasePlayers": [
+    {
+      "backend": "Mono",
+      "result": "Mono2x / Windows x64 / release / 6000.6.10f1 / 0 build warnings",
+      "identicalOutputs": 256,
+      "foregroundPassed": true,
+      "buildWarnings": []
+    },
+    {
+      "backend": "IL2CPP",
+      "result": "IL2CPP / Windows x64 / release / 6000.6.10f1 / 3 build warnings",
+      "identicalOutputs": 256,
+      "foregroundPassed": true,
+      "buildWarnings": [
+        "[Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile",
+        "[Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile",
+        "[Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+      ]
+    }
+  ],
+  "upstreamIssue": "https://issuetracker-mig.prd.it.unity3d.com/issues/textmeshpro-warnings-are-thrown-after-building-ar-mobile-vr-and-mixed-reality-projects",
+  "limits": [
+    "No visual checks were performed or required. The measured workload does not establish overall frame rate or game-specific UI behavior."
+  ]
+}
