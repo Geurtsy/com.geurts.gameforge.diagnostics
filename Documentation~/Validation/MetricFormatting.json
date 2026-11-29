@@ -1,0 +1,45 @@
+{
+  "baselineSourceCommit": "ce371bbfe31523f4e1e2fdb7db9101acf1a9d792",
+  "testedSourceCommit": "355a8ae80d51e8ef76600526318c740bd53ac8c7",
+  "parityChecks": 256,
+  "controlEvents": 1,
+  "capacity": 65536,
+  "iterations": 128,
+  "disabled": {
+    "before": 256,
+    "after": 0
+  },
+  "enabled": {
+    "before": 4224,
+    "after": 2432
+  },
+  "windowsReleasePlayers": [
+    {
+      "backend": "Mono",
+      "result": "Mono2x / Windows x64 / release / 6000.6.10f1 / 0 build warnings",
+      "identicalOutputs": 256,
+      "buildWarnings": []
+    },
+    {
+      "backend": "IL2CPP",
+      "result": "IL2CPP / Windows x64 / release / 6000.6.10f1 / 3 build warnings",
+      "identicalOutputs": 256,
+      "buildWarnings": [
+        "[Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile",
+        "[Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile",
+        "[Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+      ]
+    }
+  ],
+  "coldIl2CppBaseline": {
+    "backend": "IL2CPP",
+    "result": "IL2CPP / Windows x64 / release / 6000.6.10f1 / 3 build warnings",
+    "identicalOutputs": 256,
+    "buildWarnings": [
+      "[Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile",
+      "[Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile",
+      "[Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+    ],
+    "sourceCommit": "ce371bbfe31523f4e1e2fdb7db9101acf1a9d792"
+  }
+}
