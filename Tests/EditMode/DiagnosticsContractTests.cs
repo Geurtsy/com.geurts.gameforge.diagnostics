@@ -1,5 +1,6 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -282,6 +283,44 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(DiagnosticsPerformance.EngineIdentity("pid_1_luid_0x1_phys_0_eng_4_engtype_3D"), Is.Not.EqualTo(DiagnosticsPerformance.EngineIdentity("pid_1_luid_0x1_phys_0_eng_3_engtype_3D")));
             Assert.That(DiagnosticsPerformance.EngineIdentity("_Total"), Is.Null);
         }
+        /// <summary>Verifies independently enabled metrics, numeric culture and the original stale and unavailable text.</summary>
+        [TestCase("en-US", ".")]
+        [TestCase("fr-FR", ",")]
+        public void OverlayMetricsPreserveSelectedValuesAndStatus(string culture, string separator)
+        {
+            var previous = CultureInfo.CurrentCulture;
+            try
+            {
+                CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(culture);
+                using var performance = new DiagnosticsPerformance();
+                var preferences = new DiagnosticsPreferences();
+                var snapshot = performance.Snapshot;
+                snapshot.Utc = new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+                Assert.That(performance.Format(preferences), Is.Empty);
+
+                snapshot.ProcessAvailable = true;
+                snapshot.ProcessBytes = 1572864;
+                snapshot.GpuAvailable = true;
+                snapshot.GpuPercent = 0.5;
+                snapshot.Error = "Counter unavailable  ";
+                preferences.FramesPerSecond = preferences.ProcessMemory = preferences.SystemMemory = true;
+                preferences.GpuUtilization = preferences.GraphicsMemory = preferences.Ping = true;
+                performance.Tick(0.5f);
+
+                Assert.That(performance.Format(preferences), Is.EqualTo(string.Join(Environment.NewLine, new[] {
+                    "FPS  2" + separator + "0", "Game RAM (working set)  1" + separator + "5 MiB", "PC RAM  Unavailable",
+                    "GPU (PC busiest engine)  0" + separator + "5%", "Graphics memory (PC)  Counter unavailable  ",
+                    "Ping  0 ms", "Windows metrics are stale."
+                })));
+
+                preferences.FramesPerSecond = preferences.ProcessMemory = preferences.SystemMemory = false;
+                preferences.GpuUtilization = preferences.Ping = false;
+                snapshot.Utc = default;
+                Assert.That(performance.Format(preferences), Is.EqualTo("Graphics memory (PC)  Counter unavailable"));
+            }
+            finally { CultureInfo.CurrentCulture = previous; }
+        }
+
         /// <summary>Asserts overlay Layout Clamps Manual Size And Position Inside Canvas using isolated fixture state.</summary>
         [Test] public void OverlayLayoutClampsManualSizeAndPositionInsideCanvas()
         {

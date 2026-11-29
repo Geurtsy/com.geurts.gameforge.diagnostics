@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.11
+
+- Keep the disabled runtime metrics formatting path allocation-free and reduce temporary strings when metrics are selected.
+- Document the Diagnostics Editor window and its selection-test helpers.
+
 ## 0.11.10
 
 - Use declared library versions, the required inventory and unique edit contexts for the explicit QC and TMP host repairs. Retain originals and validate that unrelated edits and Unity metadata are preserved.

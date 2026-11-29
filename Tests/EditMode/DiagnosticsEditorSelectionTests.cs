@@ -200,14 +200,19 @@ namespace Geurts.GameForge.Diagnostics.Tests
             finally { GUIUtility.systemCopyBuffer = clipboard; }
         }
 
+        /// <summary>Reads one owned window field for a selection assertion.</summary>
         private T Get<T>(string name) => (T)typeof(DiagnosticsWindow).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(_window);
+        /// <summary>Captures a fixture Player record and drains the owning service queue.</summary>
         private void Capture(string message)
         {
             _service.Capture(new ForgeLogMessage(message, FORGE_SEVERITY.WARNING, FORGE_AUDIENCE.PLAYER, new[] { "Selection" }));
             _service.Tick();
         }
+        /// <summary>Normalizes clipboard line endings for the existing snapshot comparison.</summary>
         private static string NormalizeLines(string text) => text.Replace("\r\n", "\n");
+        /// <summary>Supplies a controlled window field value for the test scenario.</summary>
         private void Set<T>(string name, T value) => typeof(DiagnosticsWindow).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(_window, value);
+        /// <summary>Runs a private window lifecycle action under the isolated test owner.</summary>
         private void Invoke(string name) => typeof(DiagnosticsWindow).GetMethod(name, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_window, null);
     }
 }

@@ -42,28 +42,68 @@ namespace Geurts.GameForge.Diagnostics
         /// <param name="unscaledDeltaTime">Caller-supplied float input selecting the unscaled delta time for this operation.</param>
         public void Tick(float unscaledDeltaTime) { _frames++; _elapsed += unscaledDeltaTime; if (_elapsed >= .5f) { _fps = _frames / _elapsed; _frames = 0; _elapsed = 0; } }
         /// <summary>Formats only individually selected metrics, with truthful unavailable/stale labels.</summary>
-        /// <param name="p">Caller-supplied DiagnosticsPreferences input selecting the p for this operation.</param>
-        /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
+        /// <param name="p">The active overlay preferences selecting which metrics to display.</param>
+        /// <returns>The formatted metric text, or an empty string when no metrics are enabled.</returns>
         public string Format(DiagnosticsPreferences p)
         {
-            var s = Snapshot; var text = new StringBuilder(); bool stale = s.Utc != default && (DateTime.UtcNow - s.Utc).TotalSeconds > 4;
-            if (p.FramesPerSecond) text.AppendLine("FPS  " + _fps.ToString("0.0"));
-            if (p.ProcessMemory) text.AppendLine("Game RAM (working set)  " + (s.ProcessAvailable ? MiB(s.ProcessBytes) : "Unavailable"));
-            if (p.SystemMemory) text.AppendLine("PC RAM  " + (s.SystemAvailable ? MiB(s.SystemUsedBytes) + " / " + MiB(s.SystemTotalBytes) : "Unavailable"));
-            if (p.GpuUtilization) text.AppendLine("GPU (PC busiest engine)  " + (s.GpuAvailable ? s.GpuPercent.ToString("0.0") + "%" : s.Error));
-            if (p.GraphicsMemory) text.AppendLine("Graphics memory (PC)  " + (s.GraphicsMemoryAvailable ? MiB(s.DedicatedBytes) + " dedicated / " + MiB(s.SharedBytes) + " shared" : s.Error));
+            if (!(p.FramesPerSecond || p.ProcessMemory || p.SystemMemory || p.GpuUtilization || p.GraphicsMemory || p.Ping)) return string.Empty;
+
+            var s = Snapshot;
+            var text = new StringBuilder();
+            bool stale = s.Utc != default && (DateTime.UtcNow - s.Utc).TotalSeconds > 4;
+            if (p.FramesPerSecond) text.Append("FPS  ").AppendLine(_fps.ToString("0.0"));
+            if (p.ProcessMemory)
+            {
+                text.Append("Game RAM (working set)  ");
+                if (s.ProcessAvailable) AppendMebibytes(text, s.ProcessBytes).AppendLine();
+                else text.AppendLine("Unavailable");
+            }
+            if (p.SystemMemory)
+            {
+                text.Append("PC RAM  ");
+                if (s.SystemAvailable)
+                {
+                    AppendMebibytes(text, s.SystemUsedBytes).Append(" / ");
+                    AppendMebibytes(text, s.SystemTotalBytes).AppendLine();
+                }
+                else text.AppendLine("Unavailable");
+            }
+            if (p.GpuUtilization)
+            {
+                text.Append("GPU (PC busiest engine)  ");
+                if (s.GpuAvailable) text.Append(s.GpuPercent.ToString("0.0")).AppendLine("%");
+                else text.AppendLine(s.Error);
+            }
+            if (p.GraphicsMemory)
+            {
+                text.Append("Graphics memory (PC)  ");
+                if (s.GraphicsMemoryAvailable)
+                {
+                    AppendMebibytes(text, s.DedicatedBytes).Append(" dedicated / ");
+                    AppendMebibytes(text, s.SharedBytes).AppendLine(" shared");
+                }
+                else text.AppendLine(s.Error);
+            }
             if (p.Ping)
             {
-                try { var network = ForgeDiagnostics.Network; text.AppendLine("Ping  " + (network == null || !network.IsConnected ? "0 ms" : Math.Max(0, network.PingMilliseconds) + " ms")); }
-                catch (Exception error) { text.AppendLine("Ping unavailable: " + error.Message); }
+                try
+                {
+                    var network = ForgeDiagnostics.Network;
+                    int milliseconds = network == null || !network.IsConnected ? 0 : Math.Max(0, network.PingMilliseconds);
+                    text.Append("Ping  ").Append(milliseconds).AppendLine(" ms");
+                }
+                catch (Exception error) { text.Append("Ping unavailable: ").AppendLine(error.Message); }
             }
             if (stale && text.Length > 0) text.AppendLine("Windows metrics are stale.");
-            return text.ToString().TrimEnd();
+            // Trim the buffer before producing the one final string for the overlay.
+            while (text.Length > 0 && char.IsWhiteSpace(text[text.Length - 1])) text.Length--;
+            return text.ToString();
         }
-        /// <summary>Formats a byte count as mebibytes with one decimal place.</summary>
+        /// <summary>Appends a byte count as mebibytes with one decimal place.</summary>
+        /// <param name="text">The buffer receiving the formatted size.</param>
         /// <param name="bytes">The byte count to format.</param>
-        /// <returns>The formatted size with its MiB unit.</returns>
-        private static string MiB(ulong bytes) => (bytes / 1048576d).ToString("0.0") + " MiB";
+        /// <returns>The same buffer for appending subsequent text.</returns>
+        private static StringBuilder AppendMebibytes(StringBuilder text, ulong bytes) => text.Append((bytes / 1048576d).ToString("0.0")).Append(" MiB");
         /// <summary>Samples process memory and Windows performance counters until the worker is stopped.</summary>
         private void SampleLoop()
         {
