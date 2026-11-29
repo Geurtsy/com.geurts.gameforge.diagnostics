@@ -85,11 +85,12 @@ namespace Geurts.GameForge.Diagnostics
             // Unity does not report the legacy scene in the ordinary scene list. Existing objects
             // can reveal it without creating anything there. Query only UI component types, only
             // while open, and use reusable hierarchy lists once the legacy scene is known.
-            foreach (Canvas canvas in Resources.FindObjectsOfTypeAll<Canvas>())
+            // The type-based overload returns the engine array without a second typed copy.
+            foreach (Canvas canvas in Resources.FindObjectsOfTypeAll(typeof(Canvas)))
                 if (canvas.isActiveAndEnabled && ObserveScene(canvas.gameObject.scene)) ReserveCanvas(canvas);
-            foreach (UIDocument document in Resources.FindObjectsOfTypeAll<UIDocument>())
+            foreach (UIDocument document in Resources.FindObjectsOfTypeAll(typeof(UIDocument)))
                 if (document.isActiveAndEnabled && ObserveScene(document.gameObject.scene)) ReservePanel(document.panelSettings);
-            foreach (PanelRenderer renderer in Resources.FindObjectsOfTypeAll<PanelRenderer>())
+            foreach (PanelRenderer renderer in Resources.FindObjectsOfTypeAll(typeof(PanelRenderer)))
                 if (renderer.enabled && renderer.gameObject.activeInHierarchy && ObserveScene(renderer.gameObject.scene))
                     ReservePanel(renderer.panelSettings);
         }
