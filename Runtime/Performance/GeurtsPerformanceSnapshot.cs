@@ -141,6 +141,11 @@ namespace Geurts.GameForge.Diagnostics
             return $"FPS {FramesPerSecond:0.##}, Memory {UsedMemoryMegabytes:0.##} MB, {networkText}";
         }
 
+        /// <summary>Restricts a performance value to its inclusive bounds.</summary>
+        /// <param name="value">The value to constrain.</param>
+        /// <param name="minimum">The lower bound.</param>
+        /// <param name="maximum">The upper bound.</param>
+        /// <returns>The value constrained to those bounds.</returns>
         private static float Clamp(float value, float minimum, float maximum)
         {
             if (value < minimum)

@@ -32,7 +32,15 @@ namespace Geurts.GameForge.Diagnostics.Tests
             // Only this test's fresh GUID directory; no project settings or user saves are used.
             Directory.Delete(_directory, true);
         }
+        /// <summary>Creates and registers a Diagnostics service backed by this test's temporary history.</summary>
+        /// <returns>The service owned by this fixture.</returns>
         private DiagnosticsService Service() { _service = new DiagnosticsService(new BrickSettingsStore(_directory), _history); DiagnosticsService.Current = _service; return _service; }
+        /// <summary>Builds a session history record using the supplied test fields.</summary>
+        /// <param name="message">The recorded message.</param>
+        /// <param name="audience">The record's visibility classification.</param>
+        /// <param name="severity">The severity used for filtering.</param>
+        /// <param name="topics">The record's topic labels.</param>
+        /// <returns>The initialized test record.</returns>
         private static DiagnosticsRecord Record(string message, FORGE_AUDIENCE audience = FORGE_AUDIENCE.DEVELOPER, FORGE_SEVERITY severity = FORGE_SEVERITY.INFO, params string[] topics)
             => new DiagnosticsRecord { UtcTicks = DateTime.UtcNow.Ticks, Message = message, Details = "source", Audience = audience, Severity = severity, Topics = topics };
         /// <summary>Asserts defaults Audience Overrides And Or Topics using isolated fixture state.</summary>
@@ -63,6 +71,12 @@ namespace Geurts.GameForge.Diagnostics.Tests
             var paused = _history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 1000, pausedAt: 10);
             Assert.That(paused.Count, Is.EqualTo(11)); Assert.That(paused.Last().Record.Response, Is.True);
             Assert.That(_history.Read(filter, FORGE_AUDIENCE.DEVELOPER, -1).Count, Is.EqualTo(2201));
+            var boundary = _history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 3, before: 258, group: true).Single();
+            Assert.That(boundary.Record.Sequence, Is.EqualTo(255));
+            Assert.That(boundary.Count, Is.EqualTo(3));
+            var pausedPage = _history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 16, before: 257, pausedAt: 1);
+            Assert.That(pausedPage.Single().Record.Sequence, Is.EqualTo(1));
+            Assert.That(_history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 1, before: long.MinValue), Is.Empty);
         }
         /// <summary>Asserts non Matching Hundred Thousand Records Skip Deserialization using isolated fixture state.</summary>
         [Test] public void NonMatchingHundredThousandRecordsSkipDeserialization()
@@ -247,9 +261,19 @@ namespace Geurts.GameForge.Diagnostics.Tests
             DiagnosticsCommandRouter.InvokeForResult("GGF.Tests.Field 9"); Assert.That(_field, Is.EqualTo(9));
         }
         [Command("GGF.Tests.Field"), ForgeCommand(FORGE_AUDIENCE.PLAYER)] private static int _field;
+        /// <summary>Echoes text and records the execution of the test's Player command.</summary>
+        /// <param name="text">The argument to echo.</param>
+        /// <returns>The unchanged text.</returns>
         [Command("GGF.Tests.PlayerEcho"), ForgeCommand(FORGE_AUDIENCE.PLAYER)] private static string PlayerEcho(string text) { _executions++; return text; }
+        /// <summary>Echoes text and records the execution of the test's Developer command.</summary>
+        /// <param name="text">The argument to echo.</param>
+        /// <returns>The unchanged text.</returns>
         [Command("GGF.Tests.DeveloperEcho"), ForgeCommand(FORGE_AUDIENCE.DEVELOPER)] private static string DeveloperEcho(string text) { _executions++; return text; }
+        /// <summary>Records execution if a command without an audience policy reaches its handler.</summary>
+        /// <returns>A sentinel used to detect unwanted execution.</returns>
         [Command("GGF.Tests.Unclassified")] private static string Unclassified() { _executions++; return "unsafe"; }
+        /// <summary>Exercises explicit cheat authorization in a classified Developer command.</summary>
+        /// <returns>The success response after authorization.</returns>
         [Command("GGF.Tests.Cheat"), ForgeCommand(FORGE_AUDIENCE.DEVELOPER, Cheat = true)] private static string Cheat() { DiagnosticsService.Current.Session.RequireCheat(); return "cheat"; }
         /// <summary>Asserts gpu Engine Grouping Keeps Physical Engine Identity using isolated fixture state.</summary>
         [Test] public void GpuEngineGroupingKeepsPhysicalEngineIdentity()
@@ -343,6 +367,7 @@ namespace Geurts.GameForge.Diagnostics.Tests
             preferences.Validate();
             Assert.That(preferences.OverlayBackgroundTransparency, Is.EqualTo(expected));
         }
+        /// <summary>Supplies mutable connection and host state for isolated multiplayer policy tests.</summary>
         private sealed class Network : IForgeNetworkContext { public bool Host, Connected; public bool IsConnected => Connected; public bool HasHostAuthority => Host; public int PingMilliseconds => 47; }
     }
 }

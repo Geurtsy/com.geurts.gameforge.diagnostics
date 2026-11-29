@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.8",
+  "packageVersion": "0.11.9",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -91,8 +91,8 @@
     }
   ],
   "validation": {
-    "unityVersion": "6000.6.3f1",
-    "scope": "Editor APIs, owner source rules, metadata and supported examples. See matching release evidence.",
+    "unityVersion": "6000.6.10f1",
+    "scope": "Strict Editor compilation, native history and console text tests, and the supported integration example. See matching release evidence.",
     "unverified": [
       "Interactive desktop and physical input acceptance.",
       "Declared runtime features have not been exercised by merely capturing a report."

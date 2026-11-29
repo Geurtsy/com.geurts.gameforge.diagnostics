@@ -13,6 +13,11 @@ namespace Geurts.GameForge.Diagnostics
         public string Field { get; }
         public string Message { get; }
         public bool Warning { get; }
+        /// <summary>Creates a preference validation issue for an affected field.</summary>
+        /// <param name="section">The affected preferences section.</param>
+        /// <param name="field">The affected field.</param>
+        /// <param name="message">The validation message.</param>
+        /// <param name="warning">Whether the issue is a warning.</param>
         internal DiagnosticsPreferenceIssue(string section, string field, string message, bool warning = false)
         { Section = section; Field = field; Message = message; Warning = warning; }
     }
@@ -68,6 +73,10 @@ namespace Geurts.GameForge.Diagnostics
                 issues.Add(new DiagnosticsPreferenceIssue("Performance overlay", "OverlayBackgroundTransparency", "Choose a finite transparency from 0 to 100 percent."));
             return issues.AsReadOnly();
         }
+        /// <summary>Validates a saved diagnostics filter and appends any issues to the caller's collection.</summary>
+        /// <param name="value">The filter to validate.</param>
+        /// <param name="owner">The name used to identify the affected filter in issue messages.</param>
+        /// <param name="issues">Receives any filter validation issues.</param>
         private static void Filter(DiagnosticsFilter value, string owner, List<DiagnosticsPreferenceIssue> issues)
         {
             if (value == null || value.Topics == null) issues.Add(new DiagnosticsPreferenceIssue("Filters", owner, "Restore the " + owner + " filter and its topics list. Runtime normalization restores missing collections."));

@@ -20,7 +20,7 @@ namespace Geurts.GameForge.Diagnostics
         private GameObject _owner;
         public string Id => PackageId;
         public string DisplayName => "Geurts Game Forge Diagnostics";
-        public string Version => "0.11.8";
+        public string Version => "0.11.9";
         public string[] Dependencies => new[] { BrickHost.GodId };
         public object Settings => _service?.Preferences;
         /// <summary>Acquires the optional capability and capture hooks; creates a persistent pump only in a running game.</summary>
@@ -67,6 +67,7 @@ namespace Geurts.GameForge.Diagnostics
         public static DiagnosticsSession Session => _session;
         /// <summary>Closes session resources when the app or Editor execution context ends.</summary>
         public static void Close() { BrickHost.Shutdown(); _history?.Dispose(); _history = null; _session = new DiagnosticsSession(); }
+        /// <summary>Resets Diagnostics session resources and registers one shutdown callback for the new execution context.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset() { Close(); Application.quitting -= Close; Application.quitting += Close; }
     }

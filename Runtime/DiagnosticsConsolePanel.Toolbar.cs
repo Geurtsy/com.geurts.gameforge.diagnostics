@@ -29,6 +29,7 @@ namespace Geurts.GameForge.Diagnostics
         private Image _containerBackground;
         private Color _containerBackgroundColour;
 
+        /// <summary>Creates the owned console toolbar, its action groups and native fullscreen support.</summary>
         private void BuildToolbar()
         {
             _fullscreen = new DiagnosticsConsoleFullscreen(_container);
@@ -68,6 +69,9 @@ namespace Geurts.GameForge.Diagnostics
             RefreshToolbarLayout(true);
         }
 
+        /// <summary>Creates a toolbar group with its heading and background.</summary>
+        /// <param name="name">The description of the group and its controls.</param>
+        /// <returns>The new group transform.</returns>
         private RectTransform ToolbarGroup(string name)
         {
             var group = Rect(name, _header); Background(group, _panel).raycastTarget = false;
@@ -77,6 +81,11 @@ namespace Geurts.GameForge.Diagnostics
             return group;
         }
 
+        /// <summary>Adds a toolbar action and its active selection marker.</summary>
+        /// <param name="group">The parent toolbar group.</param>
+        /// <param name="id">The stable control lookup key.</param>
+        /// <param name="label">The label shown to the user.</param>
+        /// <param name="action">The action invoked when selected.</param>
         private void ToolbarButton(RectTransform group, string id, string label, Action action)
         {
             var button = AddButton(group, id, action); button.GetComponentInChildren<TextMeshProUGUI>().text = label;
@@ -85,6 +94,9 @@ namespace Geurts.GameForge.Diagnostics
             Background(mark, _accent).raycastTarget = false; mark.gameObject.SetActive(false); _selectionMarks[id] = mark.gameObject;
         }
 
+        /// <summary>Builds native button colors for the selected or ordinary toolbar state.</summary>
+        /// <param name="selected">Whether the toolbar action is active.</param>
+        /// <returns>The color settings for the button.</returns>
         private static ColorBlock ButtonColours(bool selected)
         {
             var colours = ColorBlock.defaultColorBlock;
@@ -97,6 +109,7 @@ namespace Geurts.GameForge.Diagnostics
             return colours;
         }
 
+        /// <summary>Updates toolbar selection, enabled actions and capture status from the current view.</summary>
         private void UpdateToolbarState()
         {
             if (!_header || _service == null) return;
@@ -128,6 +141,9 @@ namespace Geurts.GameForge.Diagnostics
             RefreshToolbarLayout(true);
         }
 
+        /// <summary>Describes the selected console view for the toolbar help line.</summary>
+        /// <param name="view">The active internal view name.</param>
+        /// <returns>A short explanation of that view.</returns>
         private static string ViewDescription(string view)
         {
             switch (view)
@@ -143,6 +159,8 @@ namespace Geurts.GameForge.Diagnostics
             }
         }
 
+        /// <summary>Fits toolbar groups and log viewport insets to the current console width.</summary>
+        /// <param name="force">Whether to lay out controls even when their width is unchanged.</param>
         private void RefreshToolbarLayout(bool force = false)
         {
             if (!_header) return;
@@ -175,6 +193,13 @@ namespace Geurts.GameForge.Diagnostics
             _toolbarHeight = top;
         }
 
+        /// <summary>Places a toolbar group and its controls in evenly spaced rows.</summary>
+        /// <param name="group">The group to lay out.</param>
+        /// <param name="ids">The control keys in display order.</param>
+        /// <param name="columns">The number of button columns.</param>
+        /// <param name="width">The available group width.</param>
+        /// <param name="top">The group's vertical offset.</param>
+        /// <returns>The next available vertical offset.</returns>
         private float ArrangeGroup(RectTransform group, string[] ids, int columns, float width, float top)
         {
             const float caption = 70, gap = 4, rowHeight = 30;
@@ -186,18 +211,26 @@ namespace Geurts.GameForge.Diagnostics
             return top + rows * (rowHeight + gap) + 4;
         }
 
+        /// <summary>Positions a toolbar transform from its top left corner.</summary>
+        /// <param name="rect">The transform to position.</param>
+        /// <param name="left">The horizontal offset.</param>
+        /// <param name="top">The vertical offset.</param>
+        /// <param name="width">The assigned width.</param>
+        /// <param name="height">The assigned height.</param>
         private static void Place(RectTransform rect, float left, float top, float width, float height)
         {
             rect.anchorMin = rect.anchorMax = new Vector2(0, 1); rect.pivot = new Vector2(0, 1);
             rect.anchoredPosition = new Vector2(left, -top); rect.sizeDelta = new Vector2(width, height);
         }
 
+        /// <summary>Restores the console surface styling and requests a refresh when the console opens.</summary>
         private void ConsoleActivated()
         {
             if (_containerBackground) _containerBackground.color = _surface;
             _dirty = true;
         }
 
+        /// <summary>Keeps fullscreen, metrics stacking and toolbar bounds in sync with native presentation changes.</summary>
         private void LateUpdate()
         {
             _fullscreen?.Refresh();
@@ -214,6 +247,7 @@ namespace Geurts.GameForge.Diagnostics
             if (_selectingText && !ValidateSelectionSize()) UpdateToolbarState();
         }
 
+        /// <summary>Keeps the history viewport usable around native console controls and zoom.</summary>
         private void EnsureHistoryRoom()
         {
             if (_fullscreen.IsFullscreen || !(_container.parent is RectTransform parent)) return;
@@ -242,6 +276,7 @@ namespace Geurts.GameForge.Diagnostics
             if (top > limit) _container.anchoredPosition -= new Vector2(0, top - limit);
         }
 
+        /// <summary>Disposes fullscreen ownership, restores the background and detaches toolbar events.</summary>
         private void ReleaseToolbar()
         {
             _fullscreen?.Dispose(); _fullscreen = null;

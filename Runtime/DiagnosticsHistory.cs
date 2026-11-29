@@ -16,16 +16,21 @@ namespace Geurts.GameForge.Diagnostics
         private readonly BinaryWriter _writer;
         private readonly BinaryReader _reader;
         private readonly List<Block> _blocks = new List<Block>();
+        /// <summary>Stores a history block's file offset and per-audience filter summaries.</summary>
         private sealed class Block
         {
             public long Offset;
             public readonly Summary Player = new Summary(), Developer = new Summary();
         }
+        /// <summary>Records which topics, severities and command responses occur in one audience's block.</summary>
         private sealed class Summary
         {
             public int Severities;
             public bool Response;
             public readonly HashSet<string> Topics = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            /// <summary>Checks whether the block can contain a row that passes the selected filter.</summary>
+            /// <param name="filter">The severity and topic filter for the requested audience.</param>
+            /// <returns>Whether the block needs a record-level scan.</returns>
             public bool Matches(DiagnosticsFilter filter)
             {
                 if (Response || (filter.Info && (Severities & 1) != 0) || (filter.Warning && (Severities & 2) != 0) || (filter.Error && (Severities & 4) != 0)) return true;
@@ -69,16 +74,20 @@ namespace Geurts.GameForge.Diagnostics
         public List<DiagnosticsRow> Read(DiagnosticsFilter filter, Geurts.GameForge.God.FORGE_AUDIENCE tab, int limit, long before = long.MaxValue, long pausedAt = long.MaxValue, bool group = false)
         {
             _writer.Flush();
-            long end = Math.Min(Count, before - 1);
+            long end = before > 1 ? Math.Min(Count, before - 1) : 0;
             var records = new List<DiagnosticsRecord>();
+            List<DiagnosticsRecord> section = null;
             for (int block = (int)((end - 1) / BlockSize); end > 0 && block >= 0; block--)
             {
                 var index = _blocks[block];
                 // Cheap in-memory block summaries avoid repeatedly deserializing a whole session with no matching logs.
                 if (!index.Player.Matches(filter) && (tab == FORGE_AUDIENCE.PLAYER || !index.Developer.Matches(filter))) continue;
                 _stream.Position = index.Offset;
-                var section = new List<DiagnosticsRecord>(BlockSize);
-                for (long i = (long)block * BlockSize; i < Math.Min(Count, ((long)block + 1) * BlockSize); i++)
+                section ??= new List<DiagnosticsRecord>(BlockSize);
+                section.Clear();
+                // The newest eligible block may end mid-block. Later sequences belong to a newer page.
+                long blockEnd = Math.Min(end, ((long)block + 1) * BlockSize);
+                for (long i = (long)block * BlockSize; i < blockEnd; i++)
                 {
                     var record = JsonUtility.FromJson<DiagnosticsRecord>(_reader.ReadString());
                     if (record.Sequence < before && (record.Sequence <= pausedAt || record.Response) && filter.Allows(record, tab)) section.Add(record);
@@ -101,6 +110,10 @@ namespace Geurts.GameForge.Diagnostics
             }
             return rows;
         }
+        /// <summary>Compares original record content for consecutive grouping within a page.</summary>
+        /// <param name="a">The first captured record.</param>
+        /// <param name="b">The next sequence's record.</param>
+        /// <returns>Whether the records share the grouping fields.</returns>
         private static bool Same(DiagnosticsRecord a, DiagnosticsRecord b) => a.Message == b.Message && a.Details == b.Details && a.ContextName == b.ContextName && a.Severity == b.Severity && a.Audience == b.Audience && a.Response == b.Response && string.Join("\u001f", a.Topics) == string.Join("\u001f", b.Topics);
         /// <summary>Closes and removes this exact temporary session file at application exit.</summary>
         public void Dispose() { if (_disposed) return; _disposed = true; _writer.Dispose(); _reader.Dispose(); _stream.Dispose(); }

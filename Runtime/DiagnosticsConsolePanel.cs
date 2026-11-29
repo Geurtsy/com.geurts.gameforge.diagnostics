@@ -42,6 +42,7 @@ namespace Geurts.GameForge.Diagnostics
         private bool _dirty = true, _movingPage, _resetScroll;
         private float _lastWidth;
         private string _view = "Logs", _colourTopic;
+        /// <summary>Represents one measured row and its optional action in a virtualized console view.</summary>
         private sealed class Entry { public string Text; public float Top, Height; public Action Click; public bool Transparency; }
         private struct ConsoleRecord { public string Text; public LogType Type; public bool Response; public FORGE_AUDIENCE Audience; }
         public bool Configured => _console && _container && _scroll && _nativeText;
@@ -107,19 +108,25 @@ namespace Geurts.GameForge.Diagnostics
             _service = null; _content = null; _header = null; _overlay = null;
             _transparencyRow = null; _transparencySlider = null; _transparencyLabel = null; _overlayBackground = null;
         }
+        /// <summary>Detaches the Diagnostics view when Unity destroys its presentation component.</summary>
         private void OnDestroy() { Detach(); }
+        /// <summary>Queues ordinary Quantum Console output as Developer capture without implying a command response.</summary>
+        /// <param name="log">The emitted native console log.</param>
         private void CaptureConsole(ILog log)
         {
             // Responses are captured explicitly by the QC dispatcher. This public callback represents ordinary
             // external console output (including input echoes), never implicit Player content.
             _incoming.Enqueue(new ConsoleRecord { Text = log.Text, Type = log.Type, Response = false, Audience = FORGE_AUDIENCE.DEVELOPER });
         }
+        /// <summary>Routes a queued console record to the explicit response or ordinary capture path.</summary>
+        /// <param name="item">The retained console record and audience.</param>
         private void StoreConsole(ConsoleRecord item)
         {
             if (string.IsNullOrEmpty(item.Text)) return;
             if (item.Response) _service.Response(item.Text, item.Audience);
             else _service.Capture(new ForgeLogMessage(item.Text, item.Type == LogType.Log ? FORGE_SEVERITY.INFO : item.Type == LogType.Warning ? FORGE_SEVERITY.WARNING : FORGE_SEVERITY.ERROR, FORGE_AUDIENCE.DEVELOPER, new[] { "QuantumConsole" }));
         }
+        /// <summary>Drains queued console records and refreshes active presentation on the unscaled cadence.</summary>
         private void Update()
         {
             if (_service == null) return;
@@ -140,13 +147,24 @@ namespace Geurts.GameForge.Diagnostics
             if (Mathf.Abs(_lastWidth - _scroll.viewport.rect.width) > .5f) { _lastWidth = _scroll.viewport.rect.width; _dirty = true; }
             if (_revision != _service.Revision || _dirty || _view == "Inspect" || (_view == "Health" && _service.Checking)) Rebuild();
         }
+        /// <summary>Marks the view dirty and closes text selection if its filter scope changed.</summary>
         private void Changed() { if (_selectingText && !_selectionScope.Matches(_service.Preferences)) EndTextSelection(false); _dirty = true; }
+        /// <summary>Returns the console to its latest log page when a response needs attention.</summary>
         private void ShowResponse() { Show("Logs"); Latest(); _scroll.verticalNormalizedPosition = 0; }
+        /// <summary>Selects a new audience and resets paging and native input for the active view.</summary>
+        /// <param name="tab">The requested log and command audience.</param>
         private void Switch(FORGE_AUDIENCE tab) { EndTextSelection(false); _service.SelectTab(tab); _console.OverrideConsoleInput(""); if (_view == "Health") _view = "Logs"; Latest(); }
+        /// <summary>Selects a console view and resets its scroll and text-selection state.</summary>
+        /// <param name="view">The supported view to show.</param>
         private void Show(string view) { EndTextSelection(false); _selectionNotice = null; _view = view; _colourTopic = null; _dirty = true; _resetScroll = true; }
+        /// <summary>Clears the pagination stack and requests the latest eligible logs.</summary>
         private void Latest() { EndTextSelection(false); _before = long.MaxValue; _newer.Clear(); _movingPage = false; _dirty = true; }
+        /// <summary>Stores the current cursor and requests a page ending before its first visible record.</summary>
         private void Older() { if (_view != "Logs" || _first <= 1) return; EndTextSelection(false); _newer.Push(_before); _before = _first; _dirty = true; _movingPage = true; }
+        /// <summary>Restores the preceding newer cursor or returns to the latest logs.</summary>
         private void Newer() { EndTextSelection(false); if (_newer.Count == 0) { Latest(); return; } _before = _newer.Pop(); _dirty = true; _movingPage = true; }
+        /// <summary>Updates the visible row pool and pages at scroll-wheel boundaries.</summary>
+        /// <param name="value">The current normalized scroll position.</param>
         private void Scrolled(Vector2 value)
         {
             if (_selectingText) return;
@@ -156,6 +174,7 @@ namespace Geurts.GameForge.Diagnostics
             if (!_dirty && _view == "Logs" && Mathf.Abs(wheel) > 0)
             { if (value.y > .999f && wheel > 0) Older(); else if (value.y < .001f && wheel < 0 && _before != long.MaxValue) Newer(); }
         }
+        /// <summary>Rebuilds the active view from its service data and restores the intended scroll position.</summary>
         private void Rebuild()
         {
             bool atLatest = _scroll.verticalNormalizedPosition < .03f;
@@ -254,8 +273,17 @@ namespace Geurts.GameForge.Diagnostics
             UpdateToolbarState();
             DrawVisible();
         }
+        /// <summary>Executes a view action, reports failures through the service and requests a refresh.</summary>
+        /// <param name="action">The selected view operation.</param>
         private void Try(Action action) { try { action(); } catch (Exception error) { _service.Response(error.Message); } _dirty = true; }
+        /// <summary>Adds a toggle row whose action updates and saves the supplied preference.</summary>
+        /// <param name="label">The setting label.</param>
+        /// <param name="enabled">The displayed state.</param>
+        /// <param name="change">The callback applying the selected toggle.</param>
         private void Option(string label, bool enabled, Action change) => EntryText((enabled ? "[x] " : "[ ] ") + label, () => { change(); _service.Save(); });
+        /// <summary>Measures a text row and appends it at the next virtual offset.</summary>
+        /// <param name="text">The formatted row text.</param>
+        /// <param name="click">The optional activation action.</param>
         private void EntryText(string text, Action click = null)
         {
             float width = Mathf.Max(100, _scroll.viewport.rect.width - 24);
@@ -263,6 +291,7 @@ namespace Geurts.GameForge.Diagnostics
             float top = _entries.Count == 0 ? 0 : _entries[_entries.Count - 1].Top + _entries[_entries.Count - 1].Height;
             _entries.Add(new Entry { Text = text, Top = top, Height = height, Click = click });
         }
+        /// <summary>Reuses native row controls for the currently visible entries and hides unused controls.</summary>
         private void DrawVisible()
         {
             if (!_content || _selectingText) return;
@@ -310,19 +339,39 @@ namespace Geurts.GameForge.Diagnostics
         /// <param name="text">Caller-supplied string input selecting the text for this operation.</param>
         /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public static string Escape(string text) => (text ?? "").Replace("<", "<\u200b");
+        /// <summary>Builds a named Diagnostics visual object identifier from a readable description.</summary>
+        /// <param name="name">The description to normalize.</param>
+        /// <returns>The registry-style presentation object name.</returns>
         private static string ObjectName(string name)
         {
             string description = string.Concat(System.Text.RegularExpressions.Regex.Split(name ?? "", "[^A-Za-z0-9]+")
                 .Where(word => word.Length > 0).Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1)));
             return "UI_Diagnostics_" + (description.Length == 0 ? "Element" : description);
         }
+        /// <summary>Creates and parents an owned RectTransform for one console element.</summary>
+        /// <param name="name">The readable name used to derive the object name.</param>
+        /// <param name="parent">The parent receiving the new transform.</param>
+        /// <returns>The new child transform.</returns>
         private static RectTransform Rect(string name, Transform parent) { var rect = new GameObject(ObjectName(name), typeof(RectTransform)).GetComponent<RectTransform>(); rect.SetParent(parent, false); return rect; }
+        /// <summary>Adds a colored background image to an owned transform.</summary>
+        /// <param name="rect">The transform receiving the image.</param>
+        /// <param name="colour">The background color.</param>
+        /// <returns>The new image component.</returns>
         private static Image Background(RectTransform rect, Color colour) { var image = rect.gameObject.AddComponent<Image>(); image.color = colour; return image; }
+        /// <summary>Creates a TMP label using the retained native console font and default text styling.</summary>
+        /// <param name="parent">The transform receiving the label.</param>
+        /// <param name="text">The label's initial text.</param>
+        /// <returns>The new label component.</returns>
         private TextMeshProUGUI Label(RectTransform parent, string text)
         {
             var rect = Rect("Label", parent); rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = new Vector2(6, 3); rect.offsetMax = new Vector2(-6, -3);
             var label = rect.gameObject.AddComponent<TextMeshProUGUI>(); label.font = _nativeText.font; label.fontSize = 15; label.text = text; label.color = _text; label.richText = true; label.raycastTarget = false; label.isOrthographic = true; label.textWrappingMode = TextWrappingModes.Normal; label.alignment = TextAlignmentOptions.MidlineLeft; return label;
         }
+        /// <summary>Creates a native console button with its optional action and named-control registration.</summary>
+        /// <param name="parent">The transform receiving the button.</param>
+        /// <param name="title">The displayed caption and optional control key.</param>
+        /// <param name="action">The callback to invoke when clicked.</param>
+        /// <returns>The new native button.</returns>
         private Button AddButton(RectTransform parent, string title, Action action)
         {
             var rect = Rect(title.Length == 0 ? "Virtual row" : title, parent); Background(rect, Color.white); var button = rect.gameObject.AddComponent<Button>();
@@ -331,6 +380,8 @@ namespace Geurts.GameForge.Diagnostics
             if (title.Length > 0) { _controls[title] = button; label.enableAutoSizing = true; label.fontSizeMin = 12; label.fontSizeMax = 16; label.alignment = TextAlignmentOptions.Center; }
             if (action != null) button.onClick.AddListener(() => Try(action)); return button;
         }
+        /// <summary>Adds a reusable log row to the content view and widens row names at numeric boundaries.</summary>
+        /// <returns>The newly created row button.</returns>
         private Button CreateVirtualRow()
         {
             int number = _pool.Count + 1;
@@ -342,7 +393,21 @@ namespace Geurts.GameForge.Diagnostics
             }
             var button = AddButton(_content, "", null); button.name = VirtualRowName(number); return button;
         }
+        /// <summary>Formats a stable virtual row number using the current shared width.</summary>
+        /// <param name="number">The one-based row index.</param>
+        /// <returns>The row's Diagnostics presentation name.</returns>
         private string VirtualRowName(int number) => ObjectName("VirtualRow" + number.ToString("D" + _virtualRowNameWidth, System.Globalization.CultureInfo.InvariantCulture));
+        /// <summary>Creates a native pointer handle for metrics overlay movement or resizing.</summary>
+        /// <param name="name">The human-readable handle identity.</param>
+        /// <param name="parent">The containing overlay transform.</param>
+        /// <param name="anchorMin">The handle's minimum anchor.</param>
+        /// <param name="anchorMax">The handle's maximum anchor.</param>
+        /// <param name="offsetMin">The lower inset.</param>
+        /// <param name="offsetMax">The upper inset.</param>
+        /// <param name="colour">The handle's background color.</param>
+        /// <param name="label">The displayed handle label.</param>
+        /// <param name="begin">The action invoked when a drag starts.</param>
+        /// <param name="drag">The callback receiving pointer movement.</param>
         private void AddOverlayHandle(string name, RectTransform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax,
             Color colour, string label, Action begin, Action<Vector2> drag)
         {
@@ -351,13 +416,18 @@ namespace Geurts.GameForge.Diagnostics
             var text = Label(rect, label); text.alignment = TextAlignmentOptions.Center; text.fontSize = 12;
             rect.gameObject.AddComponent<DiagnosticsOverlayHandle>().Configure(begin, drag, SaveOverlayLayout);
         }
+        /// <summary>Switches the overlay to a manual size as the user begins resizing.</summary>
         private void BeginResize() { _service.Preferences.OverlayAutoSize = false; _overlayAutoSize = false; }
+        /// <summary>Moves the metrics overlay within its available parent bounds.</summary>
+        /// <param name="delta">The pointer movement in canvas coordinates.</param>
         private void MoveOverlay(Vector2 delta)
         {
             _overlay.anchoredPosition += delta;
             ClampOverlay();
             _service.Preferences.OverlayPosition = _overlay.anchoredPosition;
         }
+        /// <summary>Resizes the metrics overlay within its allowed minimum and parent bounds.</summary>
+        /// <param name="delta">The pointer movement in canvas coordinates.</param>
         private void ResizeOverlay(Vector2 delta)
         {
             _overlay.sizeDelta = ClampOverlaySize(_overlay.sizeDelta + new Vector2(-delta.x, -delta.y), ParentSize());
@@ -365,12 +435,14 @@ namespace Geurts.GameForge.Diagnostics
             _service.Preferences.OverlaySize = _overlay.sizeDelta;
             _service.Preferences.OverlayPosition = _overlay.anchoredPosition;
         }
+        /// <summary>Persists the current metrics overlay position and size.</summary>
         private void SaveOverlayLayout()
         {
             _service.Preferences.OverlayPosition = _overlay.anchoredPosition;
             _service.Preferences.OverlaySize = _overlay.sizeDelta;
             _service.Save();
         }
+        /// <summary>Restores the metrics overlay's default placement, size and automatic layout.</summary>
         private void ResetOverlayLayout()
         {
             var preferences = _service.Preferences;
@@ -381,6 +453,8 @@ namespace Geurts.GameForge.Diagnostics
             ApplyOverlayLayout(true);
             _service.Save();
         }
+        /// <summary>Applies automatic or manual metrics overlay sizing and keeps its final bounds reachable.</summary>
+        /// <param name="contentChanged">Whether the overlay text needs a new preferred-size measurement.</param>
         private void ApplyOverlayLayout(bool contentChanged)
         {
             if (!_overlay || !_overlayText || _service == null) return;
@@ -398,15 +472,27 @@ namespace Geurts.GameForge.Diagnostics
             _overlayLayoutText = _overlayText.text; _overlayParentSize = parentSize; _overlayAutoSize = preferences.OverlayAutoSize;
             ClampOverlay();
         }
+        /// <summary>Reads the overlay parent's size, using screen dimensions when no transform is supplied.</summary>
+        /// <returns>The available width and height for the overlay.</returns>
         private Vector2 ParentSize() => _overlay.parent is RectTransform parent ? parent.rect.size : new Vector2(Screen.width, Screen.height);
+        /// <summary>Clamps a requested overlay size against its minimums and available area.</summary>
+        /// <param name="size">The requested overlay dimensions.</param>
+        /// <param name="parentSize">The available dimensions.</param>
+        /// <returns>The reachable overlay dimensions.</returns>
         internal static Vector2 ClampOverlaySize(Vector2 size, Vector2 parentSize)
         {
             float maxWidth = Mathf.Max(1, parentSize.x - 16), maxHeight = Mathf.Max(1, parentSize.y - 16);
             return new Vector2(Mathf.Clamp(size.x, Mathf.Min(220, maxWidth), maxWidth), Mathf.Clamp(size.y, Mathf.Min(60, maxHeight), maxHeight));
         }
+        /// <summary>Clamps the overlay position within its parent in the retained upper-right coordinate space.</summary>
+        /// <param name="position">The requested overlay position.</param>
+        /// <param name="size">The overlay dimensions.</param>
+        /// <param name="parentSize">The available parent dimensions.</param>
+        /// <returns>The reachable overlay position.</returns>
         internal static Vector2 ClampOverlayPosition(Vector2 position, Vector2 size, Vector2 parentSize) => new Vector2(
             Mathf.Clamp(position.x, -parentSize.x + size.x + 8, -8),
             Mathf.Clamp(position.y, -parentSize.y + size.y + 8, -8));
+        /// <summary>Clamps the current metrics overlay position and retains it in its preferences.</summary>
         private void ClampOverlay()
         {
             _overlay.anchoredPosition = ClampOverlayPosition(_overlay.anchoredPosition, _overlay.sizeDelta, ParentSize());

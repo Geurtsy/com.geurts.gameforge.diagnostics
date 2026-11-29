@@ -29,8 +29,11 @@ namespace Geurts.GameForge.Diagnostics
         /// <param name="gameplayInput">Caller-supplied InputActionAsset[] input selecting the gameplay input for this operation.</param>
         public void Configure(QuantumConsole console, InputActionAsset[] gameplayInput)
         { _console = console; _gameplayInput = (InputActionAsset[])(gameplayInput ?? Array.Empty<InputActionAsset>()).Clone(); BindingsChanged?.Invoke(); }
+        /// <summary>Notifies the runtime owner that this authored console binding became active.</summary>
         private void OnEnable() => BindingsChanged?.Invoke();
+        /// <summary>Notifies the runtime owner that this authored console binding became inactive.</summary>
         private void OnDisable() => BindingsChanged?.Invoke();
+        /// <summary>Clears retained console-binding observers before a new Unity execution context.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetExecutionContext() { BindingsChanged = null; }
     }
@@ -54,6 +57,9 @@ namespace Geurts.GameForge.Diagnostics
             SceneManager.sceneLoaded += SceneLoaded;
             if (console.IsActive) PauseInput();
         }
+        /// <summary>Updates the input pause lease for an open console after the scene load completes.</summary>
+        /// <param name="scene">The scene that finished loading.</param>
+        /// <param name="mode">The native scene load mode.</param>
         private void SceneLoaded(Scene scene, LoadSceneMode mode) { if (Console && Console.IsActive) PauseInput(); }
         /// <summary>Acquires a separate lease so a concurrent scene transition cannot restore input while the console is open.</summary>
         public void PauseInput()
@@ -63,6 +69,8 @@ namespace Geurts.GameForge.Diagnostics
             if (_lease == null || _lease.IsDisposed) _lease = ForgeInputSuspension.Acquire(Maps());
             else _lease.Add(Maps());
         }
+        /// <summary>Enumerates current player maps and explicitly configured gameplay maps for the lease.</summary>
+        /// <returns>The maps to suspend while the console owns input.</returns>
         private IEnumerable<InputActionMap> Maps()
         {
             foreach (var player in PlayerInput.all) yield return player.currentActionMap;
@@ -88,6 +96,8 @@ namespace Geurts.GameForge.Diagnostics
         private IDisposable _accessor;
         private readonly DiagnosticsService _service;
         private bool _disposed;
+        /// <summary>Observes bootstrap console bindings and exposes the active console through God.</summary>
+        /// <param name="service">The Diagnostics service receiving console status.</param>
         internal DiagnosticsConsoleOwner(DiagnosticsService service)
         {
             _service = service;
@@ -96,8 +106,14 @@ namespace Geurts.GameForge.Diagnostics
             SceneManager.sceneLoaded += SceneLoaded; SceneManager.sceneUnloaded += SceneUnloaded;
             Rebind();
         }
+        /// <summary>Refreshes ownership when a scene loads.</summary>
+        /// <param name="scene">The scene that finished loading.</param>
+        /// <param name="mode">The native scene load mode.</param>
         private void SceneLoaded(Scene scene, LoadSceneMode mode) => Rebind();
+        /// <summary>Refreshes ownership after Unity unloads a scene.</summary>
+        /// <param name="scene">The scene that finished unloading.</param>
         private void SceneUnloaded(Scene scene) => Rebind();
+        /// <summary>Re-resolves the unique authored or legacy bootstrap console and replaces stale input bindings.</summary>
         private void Rebind()
         {
             if (_disposed) return;
@@ -122,12 +138,14 @@ namespace Geurts.GameForge.Diagnostics
             }
             catch (Exception error) { ReleaseBinding(); _service.SetConsoleError("Console binding unavailable: " + error.Message); }
         }
+        /// <summary>Releases the current console connection and reports failures through the owner.</summary>
         private void ReleaseBinding()
         {
             var previous = _connection; _connection = null; _inputs = Array.Empty<InputActionAsset>();
             try { previous?.Dispose(); }
             catch (Exception error) { _service.SetConsoleError("Console cleanup failed: " + error.Message); }
         }
+        /// <summary>Unsubscribes from bootstrap and scene notifications and releases the owned connection and God accessor.</summary>
         public void Dispose()
         {
             if (_disposed) return;

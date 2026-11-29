@@ -34,6 +34,8 @@ namespace Geurts.GameForge.Diagnostics
         /// <summary>Logging-provider failure retained independently of the failed logging route.</summary>
         public string CaptureError => ForgeLog.CaptureFailure;
         public string ConsoleError { get; private set; }
+        /// <summary>Updates the console error and notifies observers when its value changes.</summary>
+        /// <param name="reason">The current console error, or null when cleared.</param>
         internal void SetConsoleError(string reason) { if (ConsoleError == reason) return; ConsoleError = reason; Notify(); }
         public int Revision { get; private set; }
         public int ContractVersion => 1;
@@ -66,6 +68,10 @@ namespace Geurts.GameForge.Diagnostics
         /// <summary>Queues a record from any thread; serialization and Unity context inspection happen on the main thread.</summary>
         /// <param name="message">Caller-supplied ForgeLogMessage input selecting the message for this operation.</param>
         public void Capture(ForgeLogMessage message) { lock (_captureGate) if (_accepting) _pending.Enqueue(message); }
+        /// <summary>Converts a Unity log callback into a pending developer Diagnostics record with the current Unity context.</summary>
+        /// <param name="message">The Unity log message.</param>
+        /// <param name="trace">The Unity stack trace.</param>
+        /// <param name="type">The Unity log category.</param>
         private void UnityLog(string message, string trace, LogType type)
         {
             if (!ForgeLog.CaptureAvailable || ForgeLog.IsForwarding) return;
@@ -90,6 +96,8 @@ namespace Geurts.GameForge.Diagnostics
             if (changed && (!DisplayPaused || response)) Notify();
             if (response) NotifyObservers(ResponseReceived);
         }
+        /// <summary>Appends a record to session history and records storage failures for Diagnostics to expose.</summary>
+        /// <param name="record">The captured record to store.</param>
         private void Append(DiagnosticsRecord record)
         {
             try { History.Append(record); }
@@ -137,6 +145,7 @@ namespace Geurts.GameForge.Diagnostics
         /// <param name="name">Caller-supplied string input selecting the name for this operation.</param>
         /// <returns>The Color result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public Color TopicColour(string name) => Preferences.TopicColours.Find(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase))?.Colour ?? Color.gray;
+        /// <summary>Assigns distinguishable default colours to newly discovered log topics and marks the preferences dirty.</summary>
         private void SynchronizeTopics()
         {
             foreach (var topic in ForgeLog.Topics)
@@ -174,7 +183,10 @@ namespace Geurts.GameForge.Diagnostics
             }
             finally { Checking = false; Stage = "Completed " + CheckResults.Count + " requested checks."; Notify(); }
         }
+        /// <summary>Advances the Diagnostics revision and notifies change subscribers.</summary>
         private void Notify() { Revision++; NotifyObservers(Changed); }
+        /// <summary>Invokes each subscriber independently and records failures from observer callbacks.</summary>
+        /// <param name="observers">The subscribers to notify.</param>
         private void NotifyObservers(Action observers)
         {
             if (observers == null) return;
@@ -192,15 +204,26 @@ namespace Geurts.GameForge.Diagnostics
             try { do { Tick(); } while (!_pending.IsEmpty); }
             finally { _disposed = true; Changed = null; ResponseReceived = null; PreferencesChanged = null; }
         }
+        /// <summary>Wraps Unity's log handler to preserve the object context for the active thread during log callbacks.</summary>
         private sealed class ContextLogHandler : ILogHandler
         {
             [ThreadStatic] private static UnityEngine.Object _context;
             public static UnityEngine.Object Context => _context;
             public readonly ILogHandler Previous;
             public bool Active = true;
+            /// <summary>Wraps an existing Unity log handler.</summary>
+            /// <param name="previous">The handler that receives forwarded calls.</param>
             public ContextLogHandler(ILogHandler previous) { Previous = previous; }
+            /// <summary>Forwards a formatted Unity log and restores the prior thread context after logging.</summary>
+            /// <param name="type">The Unity log category.</param>
+            /// <param name="context">The Unity object associated with the log.</param>
+            /// <param name="format">The message format string.</param>
+            /// <param name="args">The arguments for the format string.</param>
             public void LogFormat(LogType type, UnityEngine.Object context, string format, params object[] args)
             { var old = _context; if (Active) _context = context; try { Previous.LogFormat(type, context, format, args); } finally { _context = old; } }
+            /// <summary>Forwards a Unity exception and restores the prior thread context after logging.</summary>
+            /// <param name="exception">The exception to log.</param>
+            /// <param name="context">The Unity object associated with the exception.</param>
             public void LogException(Exception exception, UnityEngine.Object context)
             { var old = _context; if (Active) _context = context; try { Previous.LogException(exception, context); } finally { _context = old; } }
         }

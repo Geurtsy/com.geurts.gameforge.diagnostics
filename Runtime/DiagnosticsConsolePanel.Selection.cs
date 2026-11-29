@@ -17,6 +17,7 @@ namespace Geurts.GameForge.Diagnostics
         private Vector2 _selectionViewportSize, _selectionContainerSize;
         internal const int MaximumSelectionLines = 12000;
 
+        /// <summary>Switches between virtualized log rows and the selectable text view for the current page.</summary>
         private void ToggleTextSelection()
         {
             if (_selectingText) { EndTextSelection(true); return; }
@@ -43,6 +44,7 @@ namespace Geurts.GameForge.Diagnostics
             UpdateToolbarState();
         }
 
+        /// <summary>Creates the read-only text field and its selection controls for the current history page.</summary>
         private void BuildSelectionInput()
         {
             _selectionRoot = Rect("Diagnostics selectable output", _scroll.viewport);
@@ -82,6 +84,8 @@ namespace Geurts.GameForge.Diagnostics
             _selectionInput.verticalScrollbar = scrollbar;
         }
 
+        /// <summary>Releases text selection and optionally returns input to the command entry.</summary>
+        /// <param name="focusCommand">Whether to restore command-field focus.</param>
         private void EndTextSelection(bool focusCommand)
         {
             if (!_selectingText) return;
@@ -100,8 +104,11 @@ namespace Geurts.GameForge.Diagnostics
             if (focusCommand && _console.IsActive) _console.FocusConsoleInput();
         }
 
+        /// <summary>Closes text selection when Quantum Console deactivates.</summary>
         private void ConsoleDeactivated() { EndTextSelection(false); }
 
+        /// <summary>Checks whether the currently loaded page can be copied within the selection limits.</summary>
+        /// <returns>Whether text selection can proceed.</returns>
         private bool ValidateSelectionSize()
         {
             if (!_selectingText) return false;

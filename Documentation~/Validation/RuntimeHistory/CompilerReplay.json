@@ -1,0 +1,354 @@
+{
+  "unityVersion": "6000.6.10f1",
+  "profile": "Windows batch-mode Editor test fixture",
+  "scope": "Complete native Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
+  "diagnostics": 0,
+  "compilerSha256": "c60b9ab07f8462b53bb4eaa0072f4d53dcffab421af654cf302b111979e25371",
+  "verifiedInputCount": 1900,
+  "sourceCount": 1520,
+  "assemblies": [
+    {
+      "assembly": "UnityEngine.TestRunner",
+      "sourceCount": 148,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "6a9694bbb2d21ab0037bfa7d67707d586310d777d6963cd63d0b08ca28a784b4",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "UnityEngine.UI",
+      "sourceCount": 89,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "6ef2c948bc13b35b5f4fe6c16db7314af428c8d672e98bd100dd20fc3088eea3",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "UnityEditor.TestRunner",
+      "sourceCount": 247,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "a8f4a0f95fd748cbc7488fd8e295bdf333e0b4572c57f0db04592fe40862d8ce",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "UnityEditor.UI",
+      "sourceCount": 42,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "be14a7a4d5552479303fc6906ffc6201d137325ea031e8013f6cddb407c57863",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.Compatibility.Editor",
+      "sourceCount": 7,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "c4d3ff475055c4a50e106ce8956d7da89c118f8a3efa3df3651fb1bc40c20103",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.Editor.Tools",
+      "sourceCount": 1,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "17acc6867e0aec552a27c03202cf08a939b8de983bc3daf1abf2fecad29568af",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.QGUI",
+      "sourceCount": 3,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "b2a570556d816dea9944d7d60b6f69795ae3cf85efccde77ffc19dca159507ad",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Unity.InputSystem",
+      "sourceCount": 428,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "39d624ab2f604d82890f8d89d00f0e657bf05e25c808b2e3c524b8f80f90b4ae",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Unity.InternalAPIEngineBridge.004",
+      "sourceCount": 3,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "9f7f5e8fd238e77db6fbf40e75e42fd8dcdce58663c6a62e2cd2c91a0c32e381",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.Compatibility.Editor.Tests",
+      "sourceCount": 1,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "fbc9b5d502457e48aa762a0e0039aa1b7365e36c71abd73bbf9ed4fd61f5d8f3",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Unity.InputSystem.DocCodeSamples",
+      "sourceCount": 3,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "a0ef2b54d49af1950657b393894423f4cb3b165296c1ce4348d7010a6ac30c4a",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Unity.InputSystem.ForUI",
+      "sourceCount": 2,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "4748b38646d00f41d12abfb711c40d4dd92e5ab1003a517beedf1a8193ffbe9b",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Unity.InputSystem.TestFramework",
+      "sourceCount": 7,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "b65b43f3b2be2a2688cb646702d96ae29a27128aa494d2393f18fc38feea4b05",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Unity.TextMeshPro",
+      "sourceCount": 59,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "e6edeafb4ecab341143eb86b65add2fc4961a4a02016f2ba449d28596f94bd65",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC",
+      "sourceCount": 114,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "91f1c8c561e73d50e6e04ed1d6fc02dc8e51066072fc35ad5b0dc44c15012b8f",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Unity.InputSystem.ForUI.Editor",
+      "sourceCount": 2,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "9afb3d6a36638ec8f9a0083b382cb1605bc9bb2dca12e719a98e5c47642cabd4",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Unity.TextMeshPro.Editor",
+      "sourceCount": 55,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "5a47ae7929c47befdc60cce14ee41366453a1bdefff23180599e0fbd0649e744",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "UnityEditor.UI.Analytics",
+      "sourceCount": 3,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "dfccba0c7873db6424e647de315f2b01c024721ad01b6f942c65979b25fbef9b",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.God",
+      "sourceCount": 27,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "fd037f4165c78038727c91c4f0000066bcf3b9bce9084a126239bc03bdbbb324",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.Demo",
+      "sourceCount": 4,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "fb76cfbf208a59d602cf1e5906575b333b83f46ca0dbd84086ddaf2de659c103",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.Editor",
+      "sourceCount": 8,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "5e3bfc356f36cec7a275322f0437ba56fba16f41271ef0c32d8014b85ac9e996",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.Extras",
+      "sourceCount": 19,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "4a7566d2ee112dc14f5b2d7a9ffb321638f6c1a4b57601cd43e763dd61f69b5f",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.Grammar",
+      "sourceCount": 15,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "b2c0aecbfd85cfa1cf7bbe8c9e113c603407549cd5b9c19ac71575144b8383a5",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.Parsers",
+      "sourceCount": 19,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "5b4b696f536860a8684423681ad42d9f331580bc346478f5fd237d5d61d023b6",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.ScanRules",
+      "sourceCount": 2,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "ae67a203380559e298d387a293e65ab69d983f57d59aa7e9767b836ac3aa482b",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.Serializers",
+      "sourceCount": 13,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "846ba74bf39137d8e617d443c918a03a8b329507003e406d1598924719a633b7",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.Suggestors",
+      "sourceCount": 11,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "67e4e53f5eb74d060b8aa1022ad849a8089dfe94a2f52f6a9e3120ca4c80035d",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "QFSW.QC.UI",
+      "sourceCount": 5,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "fa945960c34e5d71bdec9f58d259ab52ed8f536f1b617c950032b996e4df7970",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.Diagnostics.Runtime",
+      "sourceCount": 30,
+      "ownedSourceHashes": {
+        "Runtime/AssemblyInfo.cs": "7e66bd7cb0ccbd9e074ba938a0c17e41c12d44ee51a3557e731f56e5588e265c",
+        "Runtime/Configuration/GeurtsDiagnosticsSettings.cs": "17711d21fcfd3c93fadc18450961c68a4f40150ae1408e97645b40b1137d77e2",
+        "Runtime/Core/GeurtsDiagnosticsManager.cs": "2cc106480dee6ad06cfd4a8e0c95820a953d95b487246432f36862eccfb83ff1",
+        "Runtime/DiagnosticsBrick.cs": "4ba8010656c9e56e07f4478ff7c52abb30ef09807ad6767b5a0f0c26d53eef3a",
+        "Runtime/DiagnosticsCommandRouter.cs": "d88217fff30c40a38dc7320d4fc90edfd8000a7be50bdd0551ce532c53916912",
+        "Runtime/DiagnosticsCommands.cs": "ebab81d58022426fe6568b48fb7754f8b95d891569bcf54cd8a43c377bb6ab28",
+        "Runtime/DiagnosticsConsoleBridge.cs": "d4a2feea524826c2a668c494e6ada7908a27a50722e532398acbd27f22afe512",
+        "Runtime/DiagnosticsConsoleForeground.cs": "2d28c988c006cef20372b14fe068aab72b9f7b035b1d191b55cf52edcf28b19d",
+        "Runtime/DiagnosticsConsoleFullscreen.cs": "572b2bc71027e60bfb16ff5789bf0705bb628f15b34621a7a74c06e6ad55379e",
+        "Runtime/DiagnosticsConsolePanel.Selection.cs": "c60ec53354fe5e7e894fdeab2c71130c3776d24a572ac017f6e95d84f2c5539c",
+        "Runtime/DiagnosticsConsolePanel.Toolbar.cs": "d64e1265f2e12a711516b0e90ab12a3c9248bc8c3b6c626139c334ce1160b3b6",
+        "Runtime/DiagnosticsConsolePanel.Transparency.cs": "0891430496dfe7223756b86cfc6b2daf8cdc6bfbd85996a7c735dc6656224084",
+        "Runtime/DiagnosticsConsolePanel.cs": "59579983c3eb75414c7b7777dc0b3a225a37b416e7e59142dd71f2f8318734a5",
+        "Runtime/DiagnosticsConsoleText.cs": "46a0add9089670cbf19b932381fc3b0356e1c6b7086d52c61711e6be45bf25bd",
+        "Runtime/DiagnosticsHistory.cs": "3d2ba03b5b3a9ba2a63f2e634030728c7dae4310f3acaecdb23ba91642426d83",
+        "Runtime/DiagnosticsModels.cs": "922a28fbfd31a555dce68fab42ab79c2d8949e4e259f3fbbf0e1b900db8ee983",
+        "Runtime/DiagnosticsOverlayHandle.cs": "b569311851411f773d4d6e02fce2e50b680d85dd0011c7e9d8a4e31cb742cd50",
+        "Runtime/DiagnosticsPerformance.cs": "64abd3423feb7526f8a89fb007c5a097c41b5c4dbcf4e613050639ccd047cf65",
+        "Runtime/DiagnosticsPreferenceRules.cs": "43005b459ea96baab14e3061a8604c71ec223906f7d64be776582dec0713c7b6",
+        "Runtime/DiagnosticsRuntime.cs": "018940e9cdf82cb200e48a13f0717712f385ac6a835a8af2b0fb8a8da81e5f60",
+        "Runtime/DiagnosticsSelectionFocus.cs": "e741f89fee9d43ed1b627a68d3f69175d5d826c7452af860d271daa9e3123554",
+        "Runtime/DiagnosticsService.cs": "9d89a54b3976c0eff7b74a406b5717777224793359e33baa6dfebfb27eed5540",
+        "Runtime/DiagnosticsSession.cs": "3f96eed48fe0c25aa4fca01772c3bece6830f58701ec53f08e4a7b28d145cffd",
+        "Runtime/Logging/GeurtsLogCategory.cs": "369147380ffa8279d200232106f6c66c2d0c8b3c763b844986eb7dbe8d31680f",
+        "Runtime/Logging/GeurtsLogEntry.cs": "9ecaadacc7a36274e33ec7b0217fd454c21494a9b18455b540ac6da4ee71b4d3",
+        "Runtime/Logging/GeurtsLogFormatter.cs": "4828cb9ef0b482cf1d1f09d043175e126ca52c7fa3a7192e7db481d4faed88aa",
+        "Runtime/Logging/GeurtsLogSeverity.cs": "0a7b9cf6bc796508372630b7b8af11aa1985017305898bacd2c6f2913ff22a68",
+        "Runtime/Logging/GeurtsLogger.cs": "ef9d696010ae780b4020f98b5b46a917632e0f2a57924388c5d74565a486f54b",
+        "Runtime/Logging/GeurtsQuantumConsoleLogSink.cs": "cebba9e32ca695a6dbf5968f6bee53adc85b4af31ab460289fe5950427487392",
+        "Runtime/Performance/GeurtsPerformanceSnapshot.cs": "67e67f787ea5f56dcb2d841201f1b5c8b136f526d0851d7796298d85a902cc57"
+      },
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "d4cdea4fae7329d1eb889ca7bc64a32bc0d25f785c0920843777e31058408a38",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.God.Editor",
+      "sourceCount": 76,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "c27bb5979b0b7dcded9730cbc8c8c9805b17eb1a545ba84a6dca96bd47660233",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.Diagnostics.Editor",
+      "sourceCount": 11,
+      "ownedSourceHashes": {
+        "Editor/AssemblyInfo.cs": "6482d59f5b86106532099fbed63a6358967192fc3f0ee386bbb9e1b00b1a187b",
+        "Editor/ConsoleSetupConfirmation.cs": "bdc14d656938623cc0d892c5ae6f5e5ceba9930297c05417d570a6175d812c7e",
+        "Editor/DiagnosticsAuthoringRules.cs": "9f65fbed3f48129611200e02974fe313ad92bd59ea007cdf6eee28e7b9dee28d",
+        "Editor/DiagnosticsAutomationProvider.cs": "e23696002ccc92c9651cbdbaefde00fb941359362ea9d7cf094b57e1fe3588ad",
+        "Editor/DiagnosticsConsoleAuthoring.cs": "178f4e036aa86cef647efbac9e73f3ec6628d45686cac65e6734d84fb20df663",
+        "Editor/DiagnosticsConsoleInstaller.cs": "14e35256818d4d30e169d3851bbe2059fe02b57643c630d77cea93167d54c8fb",
+        "Editor/DiagnosticsConsoleSetupWindow.cs": "0fab1e5b5eb2d645fc5feb75fbe1dc3af38354e87f3a99e32b5c93553115413d",
+        "Editor/DiagnosticsSetup.cs": "8af2e7eea9c25dc2f3d423a015261ca9aeac971df4902e53bf1ab9e4f8f88470",
+        "Editor/DiagnosticsSetupProvider.cs": "955c5bf58793cc249ceee3cd28430eef0aa9067bd7fae03de5eb519b2f610bb4",
+        "Editor/DiagnosticsThemedEditors.cs": "1cc1c56e1023e7e736bfad39283e6d4d3fa64455c5e96e2e1abdcf8cbf29d3ec",
+        "Editor/DiagnosticsWindow.cs": "e125b517f3d28957a67eb14c50b4833f8941592a3784d23dab7eaf6178fc9c21"
+      },
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "b6b2dd1f482d685042e157bb06cd73f8beaba2532bdbeea352ecac256a86041d",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.Diagnostics.PlayModeTests",
+      "sourceCount": 1,
+      "ownedSourceHashes": {
+        "Tests/PlayMode/DiagnosticsConsolePresentationTests.cs": "ae641f7010621fa9daa0c3ac679e39bc8d7768623a4e777bb5f2de5b67121f20"
+      },
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "ae03b2bce63b1265ff9b5cc9654d424a183120306292920e86b8470fb5593e39",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.God.Editor.Tests",
+      "sourceCount": 51,
+      "ownedSourceHashes": {},
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "d1c75079f3e10910225b200a1888acb2586b3de672e73fcd44be2e20a750f641",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.Diagnostics.EditModeTests",
+      "sourceCount": 10,
+      "ownedSourceHashes": {
+        "Tests/EditMode/DiagnosticsAuthoringTests.cs": "a8bdfe9b016b0527d4fa6d11b82273578d5f67521442612cc8b42718ee773d68",
+        "Tests/EditMode/DiagnosticsConsoleForegroundTests.cs": "941993e7ac49feae8ba05ff7ff8b42e0b30208b21904f1b68be1a33675be2958",
+        "Tests/EditMode/DiagnosticsConsoleFullscreenTests.cs": "2ec1a5486d2f74e6f4eb6b2d79efd5ed502501e7fcda768039c2acc1ccdd96de",
+        "Tests/EditMode/DiagnosticsConsoleInstallerTests.cs": "7be689176e512f1648414346d2cb0df7a60ee4c5eabdc2d24d98889b55d43707",
+        "Tests/EditMode/DiagnosticsConsoleTextTests.cs": "0c0f627830e07495b0ccda5749600b82c9aa9965dbf2977208e3d68e308111e2",
+        "Tests/EditMode/DiagnosticsContractTests.cs": "2f1a7992dff8f0efb516b62cd8ff1111ed43a9e400c95c660cd9a0ab707d2164",
+        "Tests/EditMode/DiagnosticsEditorSelectionTests.cs": "642048db8a081e438b78c91c469a054a7ed65ebe017d371e924fa92b200c6e2b",
+        "Tests/EditMode/DiagnosticsEditorWindowTests.cs": "b1426a2a82c135d0afc84f6edd57f04e612f4e1dbc61036d1dd49c9d83fd22a3",
+        "Tests/EditMode/DiagnosticsInputFocusTests.cs": "0f185eab940ad0b49d61d0b5c964205ef50d7d48d46166853fb3ffa4d6419662",
+        "Tests/EditMode/DiagnosticsPlayTransitionTests.cs": "b43582067419909f8de76906465cf7fe701bd4f7ef4bc28302e9e000dcbab30b"
+      },
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "a3054aa115f6f3568c758ffae03469937d3e3b6253cf84165538ad2bc6b0e3fe",
+      "diagnostics": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.Diagnostics.NativeValidation",
+      "sourceCount": 4,
+      "ownedSourceHashes": {
+        "Tools~/Examples/AutomationExample.cs": "dcc04a91048b6a81a6bcb3b7a6a9dd6685ca0b5d1a0f30925207535aa26d69a8",
+        "Tools~/Examples/GameIntegrationRecipe.cs": "aab2f450b2cbc46528ee3f128329bed6fb7a02a188ec8176166fd18a8eb08fdc",
+        "Tools~/Examples/GameIntegrationRecipeTests.cs": "b317645210a9fe1be20de7188c43316c36a2bd20d1a8307814f1a45630481867"
+      },
+      "nativeWarningOverridesOmitted": [],
+      "responseSha256": "cdb1e5415d3e70027afddb5b8575fcd5b1274a6cbb6e768dd26edda6c4656107",
+      "diagnostics": 0
+    }
+  ],
+  "diagnosticPolicy": "default-diagnostics-warnings-as-errors",
+  "testedCandidateCommit": "6ee266ab88e5cfcfb76f18799a0dc0432b453c3b",
+  "sourceFingerprint": "5ba88938d0ee9f268ebed712c5af55bf58457f44e36909437d4974784cc7013d"
+}

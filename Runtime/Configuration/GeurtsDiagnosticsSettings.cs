@@ -366,6 +366,10 @@ namespace Geurts.GameForge.Diagnostics
 
         // Retained migration assets are inspected without automatic normalization or save side effects.
 
+        /// <summary>Checks whether a legacy category appears in the configured selection.</summary>
+        /// <param name="categories">The configured legacy categories.</param>
+        /// <param name="category">The category to find.</param>
+        /// <returns>Whether the category is present.</returns>
         private static bool ContainsCategory(IReadOnlyList<GEURTS_LOG_CATEGORY> categories, GEURTS_LOG_CATEGORY category)
         {
             if (categories == null)
@@ -384,6 +388,8 @@ namespace Geurts.GameForge.Diagnostics
             return false;
         }
 
+        /// <summary>Builds the default category selection for the Developer audience.</summary>
+        /// <returns>An independent list of developer categories.</returns>
         private static List<GEURTS_LOG_CATEGORY> CreateDeveloperDefaultCategories()
         {
             return new List<GEURTS_LOG_CATEGORY>
@@ -404,6 +410,8 @@ namespace Geurts.GameForge.Diagnostics
             };
         }
 
+        /// <summary>Builds the default category selection for the Player audience.</summary>
+        /// <returns>An independent list of player categories.</returns>
         private static List<GEURTS_LOG_CATEGORY> CreatePlayerDefaultCategories()
         {
             return new List<GEURTS_LOG_CATEGORY>
@@ -413,6 +421,8 @@ namespace Geurts.GameForge.Diagnostics
             };
         }
 
+        /// <summary>Removes duplicate legacy category selections from the supplied list.</summary>
+        /// <param name="categories">The mutable category selection.</param>
         private static void RemoveDuplicateCategories(List<GEURTS_LOG_CATEGORY> categories)
         {
             if (categories == null)

@@ -1,0 +1,27 @@
+{
+  "Scope": "All 30 Diagnostics Runtime C# files and the changed EditMode contract test under Windows Editor symbols. Covers classes, constructors and methods. XML is well-formed.",
+  "Packages": [
+    {
+      "Owner": "com.geurts.gameforge.diagnostics",
+      "Version": "0.11.9",
+      "Commit": "6ee266ab88e5cfcfb76f18799a0dc0432b453c3b",
+      "Files": 31,
+      "Declarations": {
+        "class": {
+          "Count": 44,
+          "MissingSummary": 0
+        },
+        "method": {
+          "Count": 273,
+          "MissingSummary": 0
+        },
+        "constructor": {
+          "Count": 12,
+          "MissingSummary": 0
+        }
+      }
+    }
+  ],
+  "ParseErrors": [],
+  "Findings": []
+}
