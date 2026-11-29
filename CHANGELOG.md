@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.10
+
+- Use declared library versions, the required inventory and unique edit contexts for the explicit QC and TMP host repairs. Retain originals and validate that unrelated edits and Unity metadata are preserved.
+- Require the exact Git-resolved candidate, default compiler diagnostics and functional evidence for Diagnostics releases.
+
 ## 0.11.9 - 2026-11-29
 
 - Skip records newer than the requested history cursor and reuse one block buffer per read. Preserve audience, filters, pause behaviour, grouping and retained history.

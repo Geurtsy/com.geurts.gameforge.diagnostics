@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.diagnostics",
+  "packageVersion": "0.11.9",
+  "publicationReady": true,
+  "sourceFingerprint": "5ba88938d0ee9f268ebed712c5af55bf58457f44e36909437d4974784cc7013d",
+  "sourceFingerprintAlgorithm": "Owning Tools~/Validate-Release.ps1 normalized C# hashes",
+  "sourceKind": "Embedded disposable package verified against the Git candidate",
+  "testedCandidateCommit": "6ee266ab88e5cfcfb76f18799a0dc0432b453c3b",
+  "documentationAuthorityCommit": "0711b537cdc3c20b554290e9957f8f52c6824662",
+  "unityVersion": "6000.6.10f1",
+  "recordedUtc": "2026-11-29T09:59:48.229189+00:00",
+  "scope": "Windows Editor focused nonvisual qualification. The strict compiler replay covers the resolved Editor graph and the copied usage examples.",
+  "testedPackagePins": {
+    "com.geurts.gameforge.diagnostics": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#6ee266ab88e5cfcfb76f18799a0dc0432b453c3b",
+    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#4af362a990f66b431184805f4e3715afa6b32ea6",
+    "com.geurts.gameforge.compatibility": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#40af5122a2ba1a9702eae44ae89484848fed94ee"
+  },
+  "localUnityDependencies": {
+    "com.unity.ugui": "2.6.3-geurts.1",
+    "com.unity.inputsystem": "1.20.3-geurts.1",
+    "com.unity.test-framework": "1.8.1-geurts.1"
+  },
+  "licensedDependencies": {
+    "Odin Inspector": "4.1.0.0",
+    "Quantum Console": "2.6.7",
+    "diagnosticsProfileFilesMatchingRepairedBytes": 8,
+    "remainingProfileInputsMatchingStockBytes": 217,
+    "additionalCompatibility061QcRepairNormalizedSha256": {
+      "Extras/exec/CSharpCompiler/ScriptBundleLoader.cs": "30715b4dc5cc45bdd5928d84208bef1cde01908729b9c9edc2f621417aadd610",
+      "Extras/exec/DynamicCodeCommands.cs": "d620d0be3f9e85502367e874eff9e6a9c35da8b4a6c42461ad492ec3e3875bed"
+    }
+  },
+  "compatibilityProfile": {
+    "id": "quantum_console_267_unity_66",
+    "version": "1.0.0",
+    "toolNormalizedSha256": "968482fe1ef52657623eae71ad82c30149a7d386df03943fc4564087dc98f89a",
+    "manifestNormalizedSha256": "8284077862d48f01522971da0c62d99a4bb6d8432c9d4a797150ba375d7d7f94",
+    "stockThenRepairVerified": true,
+    "preservationAndIdempotencyVerified": true,
+    "repairEvidence": {
+      "file": "Evidence~/ConsoleForeground/Release-0.11.4/RepairPreservation.json",
+      "sha256": "ffbf0b2d51eb4ad01195422943adf552290b4a27c26e29008dca0f1ccf43307d"
+    },
+    "knownInputs": 227,
+    "changedFiles": 8
+  },
+  "resourceCompatibilityProfile": {
+    "id": "text_mesh_pro_ugui_260_unity_66",
+    "version": "1.0.0",
+    "manifestNormalizedSha256": "416753658d0dc746e3f2d7fa37355edaf2f027ebac88f4015ef9677edc04bd6a",
+    "changedFiles": 2
+  },
+  "historicalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.8.json",
+  "foregroundEvidence": "Documentation~/ConsoleForegroundReleaseValidation.json",
+  "compatibilityEvidenceScope": "Repair and TMP profiles carry their original stock-input provenance. Imported TMP Essential Resources and Windows player builds were outside this Editor fixture.",
+  "passed": 48,
+  "failed": 0,
+  "skipped": 0,
+  "passedTests": [
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"add topic\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"channel\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"error\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"group\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"info\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"limit\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"replace topic\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"warning\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.EmptyAndLargeSnapshotsHaveNoImplicitCharacterTruncation",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.SnapshotPreservesLiteralTextAndOnlyExpandedDetails",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.UnrelatedPreferencesAndEquivalentTopicCaseKeepSnapshotValid",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ActualQcRouterCapturesResponsesAndErrorsWithExplicitAudience",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.AttributedFieldCommandsUseSafeMetadata",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.CheatFlagIsStickySavedAndScenePreflightDoesNotCommit",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.DefaultsAudienceOverridesAndOrTopics",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ExplicitDeferredResponseSurvivesDisplayPauseAndRespectsAudience",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ForgeDoesNotMirrorAndExternalUnityLogsAreCapturedOnce",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.FullHistoryPagesGroupingAndPausedResponses",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.GpuEngineGroupingKeepsPhysicalEngineIdentity",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.HealthChecksAreOnDemandAndGameplayChangesAreExplicit",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.InvalidPoliciesFailClosed",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.LegacyOverlaySettingsKeepDefaultTransparencyThroughGodStore(False)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.LegacyOverlaySettingsKeepDefaultTransparencyThroughGodStore(True)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.MalformedNestedPreferencesAreRetainedWithoutLeakingProvider",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.NonMatchingHundredThousandRecordsSkipDeserialization",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayLayoutClampsManualSizeAndPositionInsideCanvas",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayPreferencesRepairInvalidPersistedLayoutWithoutOverwritingValidManualChoice",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayResizeGripUsesFontSafeBasicAscii",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(0.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(100.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(37.5f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(-10.0f,0.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(110.0f,100.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.NaN,12.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.NegativeInfinity,12.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.PositiveInfinity,12.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.PreferencesPersistTopicsBeforeLoggingAndIndependentTabs",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.RealQcExecutionAndHelpRespectPolicyAndRejectNestedCommands",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.StoppedPolicyPreservesReadOnlyGodFallback",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.StoppedServiceCannotAdvancePreviouslyYieldedHealthWork",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TemporaryHistoryDeletesOnlyItsOwnFile",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TestingOverrideNeverBypassesHostAuthority",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.WorkerBurstLargerThanTickBudgetFullyDrainsOnDispose",
+    "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(1)",
+    "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(128)",
+    "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(256)",
+    "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(32)",
+    "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
+  ],
+  "nativeResult": {
+    "resultSha256": "eb289b5271028e349d44b1e0dfffac9449c8fa22c1f2d716a63970ef820c8b22",
+    "passed": 48,
+    "failed": 0,
+    "skipped": 0,
+    "startUtc": "2026-11-29 09:53:22Z",
+    "endUtc": "2026-11-29 09:53:28Z"
+  },
+  "examplesCompiled": true,
+  "exampleSources": [
+    "Tools~/Examples/AutomationExample.cs",
+    "Tools~/Examples/GameIntegrationRecipe.cs"
+  ],
+  "integrationRecipes": [
+    {
+      "source": "Tools~/Examples/GameIntegrationRecipe.cs",
+      "testSource": "Tools~/Examples/GameIntegrationRecipeTests.cs",
+      "compiled": true,
+      "compiledSourceSha256": "aab2f450b2cbc46528ee3f128329bed6fb7a02a188ec8176166fd18a8eb08fdc",
+      "passedTests": [
+        "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
+      ],
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "compilerReport": {
+    "path": "Documentation~/Validation/RuntimeHistory/CompilerReplay.json",
+    "normalizedSha256": "3e60d9ce1f5c8d1d754fb6b67c66d777cb6b4c949375eba933711b3003bb553d"
+  },
+  "summaryCoverage": "Documentation~/Validation/RuntimeHistory/SummaryCoverage.json",
+  "historyBenchmark": "Documentation~/Validation/RuntimeHistory/HistoryBenchmark.json",
+  "scopeLimits": [
+    "Current qualification covers the Windows Editor and its resolved graph.",
+    "Previous Windows and cold IL2CPP findings retain their original source scope.",
+    "No package was installed in a live consumer; licensed libraries and local Unity package sources stayed local."
+  ]
+}
