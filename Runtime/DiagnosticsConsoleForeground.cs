@@ -17,7 +17,7 @@ namespace Geurts.GameForge.Diagnostics
         private readonly Canvas _canvas;
         private readonly Transform _consoleTransform;
         private readonly int _layer;
-        private readonly HashSet<Scene> _loadedScenes = new HashSet<Scene>();
+        private readonly List<Scene> _loadedScenes = new List<Scene>();
         private readonly List<GameObject> _roots = new List<GameObject>();
         private readonly List<Canvas> _canvases = new List<Canvas>();
         private readonly List<UIDocument> _documents = new List<UIDocument>();
@@ -99,7 +99,10 @@ namespace Geurts.GameForge.Diagnostics
         /// <returns>Whether the component is in the loaded game UI scope.</returns>
         private bool ObserveScene(Scene scene)
         {
-            if (_loadedScenes.Contains(scene)) return true;
+            // Compare scene handles directly so Unity's object-based Scene.Equals does not
+            // box a scene for each component in the discovery path.
+            foreach (Scene loadedScene in _loadedScenes)
+                if (scene == loadedScene) return true;
             if (!scene.IsValid() || !scene.isLoaded) return false;
             if (scene == _legacyScene) return true;
             // A real authored scene with this name has already been classified by its scene identity.
@@ -114,6 +117,7 @@ namespace Geurts.GameForge.Diagnostics
         {
             if (!scene.IsValid() || !scene.isLoaded) return;
             int rootCount = scene.rootCount;
+            if (rootCount == 0) return;
             if (_roots.Capacity <= rootCount) _roots.Capacity = rootCount + 1;
             scene.GetRootGameObjects(_roots);
             foreach (GameObject root in _roots)
