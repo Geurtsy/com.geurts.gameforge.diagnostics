@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.14
+
+- Remove the temporary persistent GameObject from Diagnostics console foreground handling.
+- Query loaded UI components directly while preserving priority enforcement, pointer routing, restoration and ordinary bootstrap ownership.
+
 ## 0.11.13
 
 - Replace screenshot-dependent console probes with JSON outcomes backed by priority, pointer, selection and ownership checks. Keep the temporary competing panel in the retained bootstrap.

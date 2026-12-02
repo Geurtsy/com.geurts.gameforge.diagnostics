@@ -56,14 +56,15 @@ namespace Geurts.GameForge.Diagnostics.Tests
             var panelSettings = ScriptableObject.CreateInstance<UnityEngine.UIElements.PanelSettings>(); panelSettings.sortingOrder = 50000;
             var theme = ScriptableObject.CreateInstance<UnityEngine.UIElements.ThemeStyleSheet>(); panelSettings.themeStyleSheet = theme;
             var toolkit = new GameObject("UI_Validation_GameToolkit"); toolkit.SetActive(false);
-            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(toolkit, content);
+            // Keep this competitor in the fixture's retained scene while the additive canvas unloads.
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(toolkit, originalScene);
             toolkit.AddComponent<UnityEngine.UIElements.UIDocument>().panelSettings = panelSettings;
             var connection = new DiagnosticsConsoleConnection(_console, null);
             try
             {
                 toolkit.SetActive(true);
-                Object.DontDestroyOnLoad(toolkit);
-                Object.DontDestroyOnLoad(game);
+                Assert.That(toolkit.scene, Is.EqualTo(originalScene));
+                Assert.That(game.scene, Is.EqualTo(content));
                 yield return Settle();
                 // This fixture starts with a fixed 1000x600 world-space window; fit it to the
                 // actual batch Game view before testing a screen-space pointer target.
@@ -91,10 +92,14 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 yield return UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(content);
                 yield return Settle();
                 Assert.That(_console.gameObject.scene, Is.EqualTo(originalScene));
+                Assert.That(game == null, Is.True, "The outgoing scene owns the rival canvas.");
+                Assert.That(toolkit.scene, Is.EqualTo(originalScene));
                 Assert.That(canvas.sortingOrder, Is.EqualTo(short.MaxValue));
+                Assert.That(panelSettings.sortingOrder, Is.LessThan(canvas.sortingOrder));
                 connection.Dispose();
                 yield return Settle();
                 Assert.That(canvas.sortingOrder, Is.EqualTo(originalOrder));
+                Assert.That(panelSettings.sortingOrder, Is.EqualTo(50000));
             }
             finally
             {

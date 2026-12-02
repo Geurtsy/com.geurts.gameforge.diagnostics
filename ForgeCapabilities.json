@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.13",
+  "packageVersion": "0.11.14",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -92,7 +92,7 @@
   ],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Git-resolved Editor compilation, console contract and integration recipe checks, including source qualification for both standalone probes.",
+    "scope": "Git-resolved console priority, pointer routing, scene ownership and integration recipe checks with measured scoped foreground refresh and default compiler diagnostics.",
     "unverified": [
       "Interactive desktop and physical input acceptance.",
       "Declared runtime features have not been exercised by merely capturing a report."
