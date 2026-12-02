@@ -1,0 +1,98 @@
+{
+  "frequency": 10000000,
+  "samples": [
+    {
+      "gameplayRoots": 0,
+      "canvases": 13,
+      "repetitions": 32,
+      "allocationPasses": 12,
+      "control": 1,
+      "baselineEvents": 0,
+      "candidateEvents": 36,
+      "baselineTicks": [
+        15912,
+        15567,
+        15258,
+        15471,
+        15425,
+        15040,
+        14960
+      ],
+      "candidateTicks": [
+        8683,
+        8515,
+        8670,
+        8438,
+        8580,
+        8494,
+        7875
+      ],
+      "baselineMedianMicroseconds": 48.2,
+      "candidateMedianMicroseconds": 26.61
+    },
+    {
+      "gameplayRoots": 128,
+      "canvases": 13,
+      "repetitions": 32,
+      "allocationPasses": 12,
+      "control": 1,
+      "baselineEvents": 0,
+      "candidateEvents": 36,
+      "baselineTicks": [
+        47524,
+        53935,
+        55655,
+        39813,
+        43736,
+        48632,
+        47705
+      ],
+      "candidateTicks": [
+        6000,
+        5850,
+        9125,
+        8500,
+        7943,
+        8093,
+        7491
+      ],
+      "baselineMedianMicroseconds": 149.08,
+      "candidateMedianMicroseconds": 24.82
+    },
+    {
+      "gameplayRoots": 512,
+      "canvases": 13,
+      "repetitions": 32,
+      "allocationPasses": 12,
+      "control": 1,
+      "baselineEvents": 0,
+      "candidateEvents": 36,
+      "baselineTicks": [
+        151116,
+        164516,
+        148653,
+        162742,
+        151867,
+        160566,
+        184461
+      ],
+      "candidateTicks": [
+        7198,
+        5835,
+        6053,
+        5628,
+        8469,
+        5420,
+        7744
+      ],
+      "baselineMedianMicroseconds": 501.77,
+      "candidateMedianMicroseconds": 18.92
+    }
+  ],
+  "baselineVersion": "0.11.13",
+  "baselineCommit": "f096b92ced65c6266cf89835a4d4a74eb1d111bb",
+  "measuredSourceCommit": "a0991369b6fd82702f0bf3e636cc2c48536ef02d",
+  "publishedCandidateCommit": "f234e5a67592724025cc405445cf2f22a75e9660",
+  "scope": "Seven alternating samples of 32 synchronous warmed foreground Refresh calls in an isolated Editor Play Mode scene. Each workload has 13 canvases and the stated number of ordinary roots with two children each. The baseline reuses its released Refresh method with the foreground activated without allocating a legacy probe. Times omit render, input, scene setup and frame costs. Current-thread GC.Alloc recorder used a managed positive control.",
+  "tradeOff": "The new typed resource queries use three managed allocation events per refresh. Values are local operation cost and do not establish whole-frame performance."
+}
