@@ -434,7 +434,7 @@
     ]
   },
   "publicationReady": false,
-  "publicationBlocker": "Cold Windows x64 IL2CPP builds in both Unity code-generation modes reported the same three TextMesh Pro warnings. The default mode reproduced them on 0.11.10. The OptimizeSize player matched all 256 outputs, while the zero-warning publication requirement remains open.",
+  "publicationBlocker": "Cold Windows x64 IL2CPP builds in both Unity code-generation modes reported the same three TextMesh Pro warnings. The default mode reproduced them on 0.11.10. The OptimizeSize player matched all 256 outputs, while the zero-warning publication requirement remains open. A fresh control with bundled uGUI 2.6.0 and no Forge packages reproduced all three warnings.",
   "hostRepairs": [
     {
       "profile": "quantum_console_267_unity_66",
@@ -507,5 +507,15 @@
   "documentedDeclarations": {
     "closedExistingGaps": 31,
     "remainingSummaryGapsInFourScannedFiles": 0
+  },
+  "candidateCodeSummaryAudit": {
+    "commit": "fda95ecba47b1c4c807f11be13ce9cc4a4a612c2",
+    "publishedBaseline": "ce371bbfe31523f4e1e2fdb7db9101acf1a9d792",
+    "publishedBaselineMissing": 121,
+    "candidateFiles": 53,
+    "candidateMissing": 0,
+    "candidateSyntaxErrors": 0,
+    "closedInLatestEditorAndFixturePass": 90,
+    "scope": "Checks summary presence in first-party declarations under Runtime, Editor and Tests. At the audited revision the most recent twelve edited C# files differ from the prior candidate only in XML comments and three brace-line splits. No new behavior, player, or visual test is claimed for those comments."
   }
 }

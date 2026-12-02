@@ -60,5 +60,36 @@
     "identicalOutputs": 256,
     "strictReleaseAdmission": "Blocked by the same three TextMesh Pro code-generation warnings as the default mode.",
     "officialIssue": "https://issuetracker.unity3d.com/issues/textmeshpro-warnings-are-thrown-after-building-ar-mobile-vr-and-mixed-reality-projects"
+  },
+  "coldBundledUnityControl": {
+    "unityVersion": "6000.6.10f1",
+    "backend": "IL2CPP",
+    "codeGeneration": "OptimizeSpeed",
+    "target": "Windows x64 release",
+    "packageId": "com.unity.ugui",
+    "packageSource": "builtin",
+    "packageVersion": "2.6.0",
+    "cleanBuildCache": true,
+    "containedForgePackages": false,
+    "containedPreparedUnityPackages": false,
+    "retainedTypes": [
+      "TMPro.TMP_TextParsingUtilities",
+      "TMPro.TextMeshPro",
+      "TMPro.TextMeshProUGUI"
+    ],
+    "buildExit": 0,
+    "buildErrors": 0,
+    "buildWarnings": [
+      "[Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile",
+      "[Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile",
+      "[Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+    ],
+    "warningSourceFilesIdenticalToPreparedCopy": [
+      "Runtime/TMP/TMP_TextParsingUtilities.cs",
+      "Runtime/TMP/TextMeshPro.cs",
+      "Runtime/TMP/TextMeshProUGUI.cs"
+    ],
+    "scope": "Cold build with an empty scene and a test linker descriptor retaining the reported types. This corroborates the upstream warning set without Forge packages or Compatibility repairs.",
+    "officialIssue": "https://issuetracker.unity3d.com/issues/textmeshpro-warnings-are-thrown-after-building-ar-mobile-vr-and-mixed-reality-projects"
   }
 }
