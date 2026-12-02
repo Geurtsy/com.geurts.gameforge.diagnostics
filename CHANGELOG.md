@@ -4,6 +4,7 @@
 
 - Remove the temporary persistent GameObject from Diagnostics console foreground handling.
 - Query loaded UI components directly while preserving priority enforcement, pointer routing, restoration and ordinary bootstrap ownership.
+- Use Unity's supported asset-package importer for the standalone foreground validation tool.
 
 ## 0.11.13
 

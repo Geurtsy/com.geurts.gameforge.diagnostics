@@ -31,7 +31,7 @@ namespace Geurts.GameForge.Diagnostics.Editor.Tests
                 AssetDatabase.importPackageFailed += ImportFailed;
                 AssetDatabase.importPackageCancelled += ImportCancelled;
                 EditorApplication.update += ImportTimeout;
-                AssetDatabase.ImportPackage(package, false);
+                UnityEditor.AssetPackage.Package.Import(package, false);
             }
             catch (Exception error) { Finish(error); }
         }
