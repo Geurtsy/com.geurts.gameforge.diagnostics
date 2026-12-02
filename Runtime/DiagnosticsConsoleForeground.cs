@@ -15,16 +15,14 @@ namespace Geurts.GameForge.Diagnostics
         private const int GameOrder = ConsoleOrder - 1;
         private readonly Canvas _canvas;
         private readonly int _layer;
-        private readonly List<GameObject> _roots = new List<GameObject>();
-        private readonly List<Canvas> _canvases = new List<Canvas>();
-        private readonly List<UIDocument> _documents = new List<UIDocument>();
-        private readonly List<PanelRenderer> _renderers = new List<PanelRenderer>();
+        private const string LegacySceneName = "DontDestroyOnLoad";
+        private readonly HashSet<Scene> _loadedScenes = new HashSet<Scene>();
         private readonly Dictionary<Canvas, CanvasState> _owned = new Dictionary<Canvas, CanvasState>();
         private readonly Dictionary<Canvas, bool> _children = new Dictionary<Canvas, bool>();
         private readonly Dictionary<Canvas, int> _gameCanvases = new Dictionary<Canvas, int>();
         private readonly Dictionary<PanelSettings, float> _panels = new Dictionary<PanelSettings, float>();
         private bool _open;
-        private Scene _persistentScene;
+        private Scene _legacyScene;
 
         /// <summary>Remembers the existing console canvas without creating another UI or changing serialized assets.</summary>
         /// <param name="canvas">The existing Quantum Console root canvas in the retained bootstrap scene.</param>
@@ -40,15 +38,6 @@ namespace Geurts.GameForge.Diagnostics
         internal void Open()
         {
             if (_open || !_canvas) return;
-            if (Application.isPlaying && !_persistentScene.IsValid())
-            {
-                // Unity excludes DontDestroyOnLoad from SceneManager.sceneCount. Resolve its
-                // scene once without retaining another runtime service or scanning all Objects.
-                var probe = new GameObject("CTRL_ConsoleForegroundSceneProbe") { hideFlags = HideFlags.HideAndDontSave };
-                UnityEngine.Object.DontDestroyOnLoad(probe);
-                _persistentScene = probe.scene;
-                UnityEngine.Object.Destroy(probe);
-            }
             _open = true;
             Canvas.preWillRenderCanvases += Refresh;
             Refresh();
@@ -64,52 +53,69 @@ namespace Geurts.GameForge.Diagnostics
             if (_canvas.sortingLayerID != _layer) _canvas.sortingLayerID = _layer;
             if (_canvas.sortingOrder != ConsoleOrder) _canvas.sortingOrder = ConsoleOrder;
 
-            // Arbitrary game code can create or reprioritize UI without a notification. A render callback,
-            // rather than a timed coroutine, is required for same-frame enforcement. Reuse collection storage
-            // and scan only while open; do not perform allocating global Object discovery every frame.
-            for (int index = 0; index <= SceneManager.sceneCount; index++)
+            // UI can be created or reprioritized without a scene event. Query the three UI
+            // component types directly instead of traversing every gameplay root three times.
+            _loadedScenes.Clear();
+            int count = SceneManager.sceneCount;
+            for (int index = 0; index < count; index++)
             {
-                Scene scene = index == SceneManager.sceneCount ? _persistentScene : SceneManager.GetSceneAt(index);
-                if (!scene.IsValid() || !scene.isLoaded) continue;
-                if (_roots.Capacity <= scene.rootCount) _roots.Capacity = scene.rootCount + 1;
-                scene.GetRootGameObjects(_roots);
-                foreach (GameObject root in _roots)
+                Scene scene = SceneManager.GetSceneAt(index);
+                if (scene.isLoaded) _loadedScenes.Add(scene);
+            }
+            bool playing = Application.isPlaying;
+            int display = _canvas.targetDisplay;
+
+            foreach (Canvas canvas in Resources.FindObjectsOfTypeAll(typeof(Canvas)))
+            {
+                if (!canvas.isActiveAndEnabled || canvas == _canvas) continue;
+                if (canvas.transform.IsChildOf(_canvas.transform))
                 {
-                    root.GetComponentsInChildren(false, _canvases);
-                    foreach (Canvas canvas in _canvases)
-                    {
-                        if (!canvas.isActiveAndEnabled || canvas == _canvas) continue;
-                        if (canvas.transform.IsChildOf(_canvas.transform))
-                        {
-                            if (!_children.ContainsKey(canvas)) _children.Add(canvas, canvas.overrideSorting);
-                            if (canvas.overrideSorting) canvas.overrideSorting = false;
-                        }
-                        else if (canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay &&
-                            canvas.rootCanvas.targetDisplay == _canvas.targetDisplay && canvas.sortingOrder == ConsoleOrder)
-                        {
-                            _gameCanvases[canvas] = canvas.sortingOrder;
-                            canvas.sortingOrder = GameOrder;
-                        }
-                    }
-                    root.GetComponentsInChildren(false, _documents);
-                    foreach (UIDocument document in _documents)
-                    {
-                        if (document.isActiveAndEnabled) ReservePanel(document.panelSettings);
-                    }
-                    // Unity 6.6's native renderer is independent of the legacy UIDocument component.
-                    root.GetComponentsInChildren(false, _renderers);
-                    foreach (PanelRenderer renderer in _renderers)
-                        if (renderer.enabled) ReservePanel(renderer.panelSettings);
+                    if (!_children.ContainsKey(canvas)) _children.Add(canvas, canvas.overrideSorting);
+                    if (canvas.overrideSorting) canvas.overrideSorting = false;
+                }
+                else if (canvas.sortingOrder == ConsoleOrder)
+                {
+                    if (!IsLoadedUi(canvas, playing)) continue;
+                    Canvas root = canvas.rootCanvas;
+                    if (!root || root.renderMode != RenderMode.ScreenSpaceOverlay || root.targetDisplay != display) continue;
+                    _gameCanvases[canvas] = canvas.sortingOrder;
+                    canvas.sortingOrder = GameOrder;
                 }
             }
+            foreach (UIDocument document in Resources.FindObjectsOfTypeAll(typeof(UIDocument)))
+                if (document.isActiveAndEnabled) ReservePanel(document, document.panelSettings, display, playing);
+            foreach (PanelRenderer renderer in Resources.FindObjectsOfTypeAll(typeof(PanelRenderer)))
+                if (renderer.enabled && renderer.gameObject.activeInHierarchy)
+                    ReservePanel(renderer, renderer.panelSettings, display, playing);
+        }
+
+        /// <summary>Admits loaded UI and recognizes an existing legacy vendor scene without changing ownership.</summary>
+        /// <param name="component">The active UI component to consider.</param>
+        /// <param name="playing">Whether the current runtime permits legacy vendor UI.</param>
+        /// <returns>Whether the component is part of the active application.</returns>
+        private bool IsLoadedUi(Component component, bool playing)
+        {
+            Scene scene = component.gameObject.scene;
+            if (_loadedScenes.Contains(scene)) return true;
+            // The legacy scene is omitted from SceneManager's ordinary list. Detect it
+            // only through an actual loaded UI component, including one created after Open.
+            if (!playing || !scene.IsValid() || !scene.isLoaded) return false;
+            if (_legacyScene == scene) return true;
+            if (!string.IsNullOrEmpty(scene.path) || scene.name != LegacySceneName) return false;
+            _legacyScene = scene;
+            return true;
         }
 
         /// <summary>Temporarily lowers conflicting screen panels shared by either supported Toolkit component.</summary>
-        /// <param name="panel">The component's runtime panel settings; other displays and render textures remain untouched.</param>
-        private void ReservePanel(PanelSettings panel)
+        /// <param name="component">The active Toolkit component which owns the panel.</param>
+        /// <param name="panel">Its runtime settings; other displays and render textures remain untouched.</param>
+        /// <param name="display">The display used by the console.</param>
+        /// <param name="playing">Whether the current runtime permits legacy vendor UI.</param>
+        private void ReservePanel(Component component, PanelSettings panel, int display, bool playing)
         {
-            if (!panel || panel.targetTexture || panel.renderMode != PanelRenderMode.ScreenSpaceOverlay ||
-                panel.targetDisplay != _canvas.targetDisplay || panel.sortingOrder < ConsoleOrder) return;
+            if (!panel || panel.sortingOrder < ConsoleOrder || panel.targetTexture ||
+                panel.renderMode != PanelRenderMode.ScreenSpaceOverlay || panel.targetDisplay != display ||
+                !IsLoadedUi(component, playing)) return;
             _panels[panel] = panel.sortingOrder;
             // This is a temporary in-memory property change, never SetDirty or an asset save.
             panel.sortingOrder = GameOrder;
@@ -133,7 +139,8 @@ namespace Geurts.GameForge.Diagnostics
             foreach (var pair in _gameCanvases) if (pair.Key && pair.Key.sortingOrder == GameOrder) pair.Key.sortingOrder = pair.Value;
             foreach (var pair in _panels) if (pair.Key && pair.Key.sortingOrder == GameOrder) pair.Key.sortingOrder = pair.Value;
             _owned.Clear(); _children.Clear(); _gameCanvases.Clear(); _panels.Clear();
-            _roots.Clear(); _canvases.Clear(); _documents.Clear(); _renderers.Clear();
+            _loadedScenes.Clear();
+            _legacyScene = default;
         }
 
         /// <summary>Original console render settings restored when its foreground lease ends.</summary>
