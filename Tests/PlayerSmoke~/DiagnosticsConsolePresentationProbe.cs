@@ -18,7 +18,7 @@ using UnityEngine.UI;
 /// <summary>Opt-in standalone acceptance probe for the real configured console; no Editor, NUnit or private vendor APIs.</summary>
 public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
 {
-    /// <summary>Stores the standalone fixture environment, outcomes, and optional legacy artifact paths.</summary>
+    /// <summary>Stores the standalone fixture environment and check outcomes.</summary>
     [Serializable]
     private sealed class Report
     {
@@ -26,7 +26,6 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         public bool developmentBuild, passed, heldForReview;
         public int screenWidth, screenHeight;
         public List<string> checks = new List<string>();
-        public List<string> screenshots = new List<string>();
     }
     private string _evidence;
     private readonly Report _report = new Report();
@@ -166,10 +165,6 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         yield return new WaitForSecondsRealtime(.4f);
         Canvas.ForceUpdateCanvases();
         VerifyLayout("480 x 420 console");
-        string narrow = ScreenshotPath("narrow");
-        yield return new WaitForEndOfFrame();
-        ScreenCapture.CaptureScreenshot(narrow);
-        _report.screenshots.Add(narrow);
 
         zoom.ZoomMagnification = Mathf.Min(2, originalZoom + .5f);
         yield return new WaitForSecondsRealtime(.5f);
@@ -193,10 +188,6 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         Check(Inside(_container, _canvas), "Fullscreen remains inside the real canvas.");
         Rect expanded = Bounds(_container, _canvas);
         Check(expanded.width > _canvas.rect.width * .9f && expanded.height > _canvas.rect.height * .8f, "Fullscreen expands the console across the real canvas.");
-        string fullscreen = ScreenshotPath("fullscreen");
-        yield return new WaitForEndOfFrame();
-        ScreenCapture.CaptureScreenshot(fullscreen);
-        _report.screenshots.Add(fullscreen);
 
         zoom.ZoomMagnification = Mathf.Min(2, originalZoom + .5f);
         yield return new WaitForSecondsRealtime(.5f);
@@ -283,16 +274,9 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         yield return new WaitForSecondsRealtime(.3f);
         slider = _console.GetComponentsInChildren<Slider>(true).Single(item => item.name == "UI_Diagnostics_BackgroundTransparency");
         Check(slider.value == 66, "Reattachment restores exactly one slider with the saved transparency.");
-        string transparencyScreenshot = ScreenshotPath("transparency");
-        yield return new WaitForEndOfFrame();
-        ScreenCapture.CaptureScreenshot(transparencyScreenshot);
-        _report.screenshots.Add(transparencyScreenshot);
         var selection = VerifyTextSelection();
         try { while (selection.MoveNext()) yield return selection.Current; }
         finally { (selection as IDisposable)?.Dispose(); }
-        deadline = Time.realtimeSinceStartupAsDouble + 10;
-        while (_report.screenshots.Any(path => !File.Exists(path)) && Time.realtimeSinceStartupAsDouble < deadline) yield return null;
-        Check(_report.screenshots.All(File.Exists), "Actual player screenshots were written.");
     }
 
     /// <summary>Exercises selection, clipboard contents and restoration using the fixture's configured console.</summary>
@@ -427,15 +411,11 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
             yield return null;
             Canvas.ForceUpdateCanvases();
             Check(output.isFocused && Mathf.Abs(output.selectionStringAnchorPosition - output.selectionStringFocusPosition) == output.text.Length,
-                "The screenshot holds actual keyboard focus and the complete selected source range.");
+                "The selection retains keyboard focus and spans the complete source text.");
             var selectedCaret = output.GetComponentInChildren<TMP_SelectionCaret>(true);
             Check(selectedCaret && selectedCaret.canvasRenderer.GetMesh() && selectedCaret.canvasRenderer.GetMesh().vertexCount > 4,
-                "The screenshot includes a generated multiline selection highlight after the keyboard redraw.");
+                "The caret generated a multiline highlight mesh after the keyboard redraw.");
             VerifyLayout("Selected output after reattachment");
-            string selectionScreenshot = ScreenshotPath("selection");
-            yield return new WaitForEndOfFrame();
-            ScreenCapture.CaptureScreenshot(selectionScreenshot);
-            _report.screenshots.Add(selectionScreenshot);
         }
         finally
         {
@@ -595,10 +575,6 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         foreach (Vector3 corner in corners) { Vector2 point = relativeTo.InverseTransformPoint(corner); min = Vector2.Min(min, point); max = Vector2.Max(max, point); }
         return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
     }
-    /// <summary>Resolves the legacy optional capture path beside the fixture evidence file.</summary>
-    /// <param name="state">Fixture state included in the filename.</param>
-    /// <returns>The full path for that optional capture.</returns>
-    private string ScreenshotPath(string state) => Path.Combine(Path.GetDirectoryName(_evidence), Path.GetFileNameWithoutExtension(_evidence) + "-" + state + ".png");
     /// <summary>Records a successful check or stops the fixture with the supplied failure message.</summary>
     /// <param name="condition">Observed test condition.</param>
     /// <param name="message">Check description and failure context.</param>

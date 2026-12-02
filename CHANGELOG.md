@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.13
+
+- Replace screenshot-dependent console probes with JSON outcomes backed by priority, pointer, selection and ownership checks. Keep the temporary competing panel in the retained bootstrap.
+
 ## 0.11.12
 
 - Document Diagnostics window, console setup, authoring, and verification declarations.
