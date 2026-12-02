@@ -60,7 +60,7 @@ public static class GeurtsGameForgeDiagnosticsAutomationExample
 
 Use the explicit [QC Unity 6.6 compatibility guide](QuantumConsoleUnity66Compatibility.md) when a licensed QC 2.6.7 installation cannot compile. The [foreground release evidence](ConsoleForegroundReleaseValidation.json) records the actual accepted source and test scope; the earlier [private candidate record](ConsoleForegroundValidation.json) is historical and grants no deployment authority.
 
-Diagnostics 0.11.12 documents the Editor and console declarations on the published runtime behavior. The release retains the existing Console, configuration, logging and metric contracts.
+Diagnostics 0.11.12 documents the Editor and console declarations on the published runtime behavior. The release retains the existing Console, configuration, logging and metric contracts. See the [declaration audit and compiled syntax comparison](Validation/DeclarationCoverage.json).
 
 Run `Tools~/Validate-Release.ps1 -RequireUnityEvidence` before publication. The check rejects stale identity/version/dependencies, unsupported operation claims, unclassified documentation, broken local links and Git source or compiler and functional results that do not match Unity evidence. `ReleaseDocumentation.json` identifies current guides and historical records. See `AIUsabilityValidation.json` for actual results and limits; a plan is not validation evidence.
 

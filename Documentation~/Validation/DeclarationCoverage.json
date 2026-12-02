@@ -1,0 +1,47 @@
+{
+  "baseline": "ce371bbfe31523f4e1e2fdb7db9101acf1a9d792",
+  "candidate": "511339b1d9be2b45a881048216b18e881c2f73cc",
+  "compared": [
+    "Editor/DiagnosticsAuthoringRules.cs",
+    "Editor/DiagnosticsAutomationProvider.cs",
+    "Editor/DiagnosticsConsoleAuthoring.cs",
+    "Editor/DiagnosticsConsoleInstaller.cs",
+    "Editor/DiagnosticsConsoleSetupWindow.cs",
+    "Editor/DiagnosticsSetup.cs",
+    "Editor/DiagnosticsThemedEditors.cs",
+    "Editor/DiagnosticsWindow.cs",
+    "Runtime/DiagnosticsBrick.cs",
+    "Tests/EditMode/DiagnosticsAuthoringTests.cs",
+    "Tests/EditMode/DiagnosticsConsoleFullscreenTests.cs",
+    "Tests/EditMode/DiagnosticsEditorSelectionTests.cs",
+    "Tests/EditMode/DiagnosticsPlayTransitionTests.cs",
+    "Tests/PlayMode/DiagnosticsConsolePresentationTests.cs",
+    "Tests/PlayerSmoke~/DiagnosticsConsolePresentationProbe.cs"
+  ],
+  "profiles": [
+    [],
+    [
+      "UNITY_EDITOR",
+      "UNITY_EDITOR_WIN",
+      "UNITY_STANDALONE_WIN",
+      "UNITY_INCLUDE_TESTS",
+      "ENABLE_MONO"
+    ],
+    [
+      "UNITY_STANDALONE_WIN",
+      "ENABLE_IL2CPP"
+    ],
+    [
+      "UNITY_STANDALONE_WIN",
+      "ENABLE_MONO",
+      "GGF_INTERNAL_TESTS"
+    ]
+  ],
+  "sameCompiledSyntaxExceptVersionStamp": true,
+  "sameDirectives": true,
+  "versionOnlyRuntimeFile": "Runtime/DiagnosticsBrick.cs",
+  "auditedFiles": 53,
+  "missingDeclarationSummariesBefore": 121,
+  "missingDeclarationSummariesAfter": 0,
+  "syntaxErrors": 0
+}
