@@ -434,7 +434,7 @@
     ]
   },
   "publicationReady": false,
-  "publicationBlocker": "The cold Windows x64 IL2CPP build reported three TextMesh Pro code-generation warnings, reproduced on 0.11.10. The zero-warning publication requirement remains open.",
+  "publicationBlocker": "Cold Windows x64 IL2CPP builds in both Unity code-generation modes reported the same three TextMesh Pro warnings. The default mode reproduced them on 0.11.10. The OptimizeSize player matched all 256 outputs, while the zero-warning publication requirement remains open.",
   "hostRepairs": [
     {
       "profile": "quantum_console_267_unity_66",

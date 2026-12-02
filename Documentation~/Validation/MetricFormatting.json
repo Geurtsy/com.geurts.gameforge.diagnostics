@@ -41,5 +41,24 @@
       "[Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
     ],
     "sourceCommit": "ce371bbfe31523f4e1e2fdb7db9101acf1a9d792"
+  },
+  "coldIl2CppOptimizeSize": {
+    "unityVersion": "6000.6.10f1",
+    "testedSourceCommit": "355a8ae80d51e8ef76600526318c740bd53ac8c7",
+    "backend": "IL2CPP",
+    "codeGeneration": "OptimizeSize",
+    "target": "Windows x64 release",
+    "projectCachePresentAtStart": false,
+    "cleanBuildCache": true,
+    "buildExit": 0,
+    "buildWarnings": [
+      "[Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile",
+      "[Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile",
+      "[Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+    ],
+    "playerExit": 0,
+    "identicalOutputs": 256,
+    "strictReleaseAdmission": "Blocked by the same three TextMesh Pro code-generation warnings as the default mode.",
+    "officialIssue": "https://issuetracker.unity3d.com/issues/textmeshpro-warnings-are-thrown-after-building-ar-mobile-vr-and-mixed-reality-projects"
   }
 }
