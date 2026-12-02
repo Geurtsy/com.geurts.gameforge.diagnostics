@@ -62,17 +62,20 @@ namespace Geurts.GameForge.Diagnostics.Editor
     {
         private static IDisposable _registration;
         private static DiagnosticsService _service;
+        /// <summary>Registers the preference validator and observes service changes until reload or shutdown.</summary>
         static DiagnosticsSettingsValidation()
         {
             Register(); EditorApplication.update += ObserveOwner;
             AssemblyReloadEvents.beforeAssemblyReload += Dispose; EditorApplication.quitting += Dispose;
         }
+        /// <summary>Replaces the current God settings validation registration with one for Diagnostics preferences.</summary>
         private static void Register()
         {
             var previous = _registration;
             _registration = ForgeSettingsValidationRegistry.Register<DiagnosticsPreferences>(value => DiagnosticsAuthoringRules.Preferences(value));
             previous?.Dispose();
         }
+        /// <summary>Moves the preference-change subscription when God changes the active Diagnostics service.</summary>
         private static void ObserveOwner()
         {
             var current = DiagnosticsService.Current;
@@ -82,6 +85,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             if (_service != null) _service.PreferencesChanged += Register;
             Register();
         }
+        /// <summary>Detaches Editor and service callbacks and releases the validation registration.</summary>
         private static void Dispose()
         {
             EditorApplication.update -= ObserveOwner;

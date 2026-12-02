@@ -18,6 +18,7 @@ using UnityEngine.UI;
 /// <summary>Opt-in standalone acceptance probe for the real configured console; no Editor, NUnit or private vendor APIs.</summary>
 public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
 {
+    /// <summary>Stores the standalone fixture environment, outcomes, and optional legacy artifact paths.</summary>
     [Serializable]
     private sealed class Report
     {
@@ -36,6 +37,7 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
     private ScrollRect _scroll;
     private TMP_InputField _input;
 
+    /// <summary>Starts the standalone fixture only when its command line supplies an evidence destination.</summary>
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void BeginWhenRequested()
     {
@@ -63,6 +65,8 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         owner.StartCoroutine(owner.Guard(args.Contains("-ggfConsoleOwnershipOnly") ? owner.RunOwnershipOnly() : owner.Run()));
     }
 
+    /// <summary>Checks bootstrap ownership for the probe and its temporary target, then releases the target.</summary>
+    /// <returns>The coroutine for the ownership checks.</returns>
     private IEnumerator RunOwnershipOnly()
     {
         Check(gameObject.name == "DBG_Diagnostics_ConsolePresentationProbe", "The opt-in probe retains its diagnostic authored role.");
@@ -73,6 +77,9 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         Check(!owned, "The owner releases its exact temporary target without persistent Unity scene state.");
     }
 
+    /// <summary>Advances the scenario and records a terminal outcome if it throws.</summary>
+    /// <param name="work">Selected fixture scenario.</param>
+    /// <returns>A coroutine driving the scenario until completion or failure.</returns>
     private IEnumerator Guard(IEnumerator work)
     {
         while (true)
@@ -86,6 +93,8 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         }
     }
 
+    /// <summary>Runs the standalone console fixture through its configured presentation and behavior checks.</summary>
+    /// <returns>The standalone console scenario coroutine.</returns>
     private IEnumerator Run()
     {
         double deadline = Time.realtimeSinceStartupAsDouble + 30;
@@ -286,6 +295,8 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         Check(_report.screenshots.All(File.Exists), "Actual player screenshots were written.");
     }
 
+    /// <summary>Exercises selection, clipboard contents and restoration using the fixture's configured console.</summary>
+    /// <returns>The selection scenario coroutine.</returns>
     private IEnumerator VerifyTextSelection()
     {
         string clipboard = GUIUtility.systemCopyBuffer;
@@ -433,12 +444,19 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         }
     }
 
+    /// <summary>Finds the owned selectable output under the console.</summary>
+    /// <returns>The selectable output field.</returns>
     private TMP_InputField SelectionInput() => _console.GetComponentsInChildren<TMP_InputField>(true).Single(item => item.name == "UI_Diagnostics_DiagnosticsSelectableOutput");
+    /// <summary>Verifies that selection cleared and native state returned after the supplied action.</summary>
+    /// <param name="originalKeys">Native keys before selection.</param>
+    /// <param name="cause">Action that ended selection.</param>
     private void CheckSelectionEnded(QuantumKeyConfig originalKeys, string cause)
     {
         Check(!SelectionInput().gameObject.activeSelf && _console.KeyConfig == originalKeys && _scroll.enabled && _scroll.content.gameObject.activeSelf,
             cause + " exits selection and restores the original command keys and history rows.");
     }
+    /// <summary>Verifies which native command keys are masked while text is selected.</summary>
+    /// <param name="originalKeys">Native keys before selection.</param>
     private void CheckSelectionKeys(QuantumKeyConfig originalKeys)
     {
         var keys = _console.KeyConfig;
@@ -449,6 +467,10 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
             keys.ToggleConsoleVisibilityKey.Equals(originalKeys.ToggleConsoleVisibilityKey) && keys.ZoomInKey.Equals(originalKeys.ZoomInKey) && keys.ZoomOutKey.Equals(originalKeys.ZoomOutKey),
             "Selection preserves the existing console visibility and zoom shortcuts.");
     }
+    /// <summary>Dispatches pointer input between two character positions in the selectable output.</summary>
+    /// <param name="output">Selectable text field.</param>
+    /// <param name="startIndex">Source index of the first character.</param>
+    /// <param name="length">Number of characters in the requested range.</param>
     private void DragSelection(TMP_InputField output, int startIndex, int length)
     {
         var text = output.textComponent;
@@ -475,12 +497,19 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         ExecuteEvents.Execute(output.gameObject, pointer, ExecuteEvents.pointerUpHandler);
     }
 
+    /// <summary>Refreshes the fixture's references to the current console controls.</summary>
     private void RefreshOwnedReferences()
     {
         _header = _console.GetComponentsInChildren<RectTransform>(true).Single(item => item.name == "UI_Diagnostics_DiagnosticsControls");
         _container = (RectTransform)_scroll.transform.parent;
     }
+    /// <summary>Finds the Diagnostics button whose owned name is derived from the supplied key.</summary>
+    /// <param name="key">Control key under test.</param>
+    /// <returns>The matching Diagnostics button.</returns>
     private Button Control(string key) => _header.GetComponentsInChildren<Button>(true).Single(item => item.name == "UI_Diagnostics_" + string.Concat(System.Text.RegularExpressions.Regex.Split(key, "[^A-Za-z0-9]+").Where(word => word.Length > 0).Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1))));
+    /// <summary>Records whether the metrics overlay has the expected order relative to the console.</summary>
+    /// <param name="behind">Whether the overlay must be behind the console.</param>
+    /// <param name="description">Scenario label for the check.</param>
     private void CheckOverlayLayer(bool behind, string description)
     {
         var overlay = _console.GetComponentsInChildren<RectTransform>(true).Single(item => item.name == "UI_Diagnostics_DiagnosticsPerformanceOverlay");
@@ -488,12 +517,15 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
             description + (behind ? ": the performance overlay is behind QC so it cannot cover fullscreen controls."
                 : ": the performance overlay and its handles are above the closed or windowed container."));
     }
+    /// <summary>Invokes the matching Diagnostics control after checking that it is available.</summary>
+    /// <param name="key">Key identifying the Diagnostics button.</param>
     private void Click(string key)
     {
         Button button = Control(key);
         Check(button.interactable, key + " is enabled when requested.");
         button.onClick.Invoke();
     }
+    /// <summary>Checks that channel, window, view and log controls stay in their owned groups.</summary>
     private void VerifyGroups()
     {
         CheckGroup("Channel", "Player", "Developer");
@@ -502,10 +534,15 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         CheckGroup("Log actions", "Pause/resume", "Older", "Newer", "Latest", "Select text", "Help");
         Check(Control("Player").transform.parent.GetComponentsInChildren<Button>(true).Length == 2, "Channel contains only Player and Developer.");
     }
+    /// <summary>Records whether the named controls belong to the supplied Diagnostics group.</summary>
+    /// <param name="group">Expected owner group.</param>
+    /// <param name="controls">Controls expected under the group.</param>
     private void CheckGroup(string group, params string[] controls)
     {
         Check(controls.All(id => Control(id).GetComponentsInParent<Transform>(true).Any(item => item.name == "UI_Diagnostics_" + string.Concat(System.Text.RegularExpressions.Regex.Split(group, "[^A-Za-z0-9]+").Where(word => word.Length > 0).Select(word => char.ToUpperInvariant(word[0]) + word.Substring(1))))), group + " has the correct controls.");
     }
+    /// <summary>Checks the owned header, native input and log viewport bounds for the named fixture state.</summary>
+    /// <param name="description">Scenario label used in recorded checks.</param>
     private void VerifyLayout(string description)
     {
         Canvas.ForceUpdateCanvases();
@@ -525,17 +562,32 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         }
         Check(true, description + ": all control labels and explanations are complete.");
     }
+    /// <summary>Checks whether green exceeds the red and blue channels by the fixture margin.</summary>
+    /// <param name="color">Colour taken from the control property.</param>
+    /// <returns>True when the green-accent condition is met.</returns>
     private static bool IsGreen(Color color) => color.g > color.r + .1f && color.g > color.b + .1f;
+    /// <summary>Checks for separated control bounds in the shared canvas coordinates.</summary>
+    /// <param name="first">First control rectangle.</param>
+    /// <param name="second">Second control rectangle.</param>
+    /// <returns>True when the rectangles do not overlap beyond the fixture tolerance.</returns>
     private bool Disjoint(RectTransform first, RectTransform second)
     {
         Rect a = Bounds(first, _canvas), b = Bounds(second, _canvas);
         return Mathf.Min(a.xMax, b.xMax) - Mathf.Max(a.xMin, b.xMin) <= .5f || Mathf.Min(a.yMax, b.yMax) - Mathf.Max(a.yMin, b.yMin) <= .5f;
     }
+    /// <summary>Checks that a control fits within its expected owner's rectangle.</summary>
+    /// <param name="item">Control rectangle to check.</param>
+    /// <param name="parent">Expected containing rectangle.</param>
+    /// <returns>True when the rectangle is contained within the fixture tolerance.</returns>
     private static bool Inside(RectTransform item, RectTransform parent)
     {
         Rect bounds = Bounds(item, parent), allowed = parent.rect;
         return bounds.xMin >= allowed.xMin - 1 && bounds.yMin >= allowed.yMin - 1 && bounds.xMax <= allowed.xMax + 1 && bounds.yMax <= allowed.yMax + 1;
     }
+    /// <summary>Projects the control's corners into the reference transform's coordinates.</summary>
+    /// <param name="item">Control to measure.</param>
+    /// <param name="relativeTo">Coordinate reference.</param>
+    /// <returns>The enclosing bounds in the reference coordinates.</returns>
     private static Rect Bounds(RectTransform item, RectTransform relativeTo)
     {
         var corners = new Vector3[4]; item.GetWorldCorners(corners);
@@ -543,12 +595,20 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
         foreach (Vector3 corner in corners) { Vector2 point = relativeTo.InverseTransformPoint(corner); min = Vector2.Min(min, point); max = Vector2.Max(max, point); }
         return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
     }
+    /// <summary>Resolves the legacy optional capture path beside the fixture evidence file.</summary>
+    /// <param name="state">Fixture state included in the filename.</param>
+    /// <returns>The full path for that optional capture.</returns>
     private string ScreenshotPath(string state) => Path.Combine(Path.GetDirectoryName(_evidence), Path.GetFileNameWithoutExtension(_evidence) + "-" + state + ".png");
+    /// <summary>Records a successful check or stops the fixture with the supplied failure message.</summary>
+    /// <param name="condition">Observed test condition.</param>
+    /// <param name="message">Check description and failure context.</param>
     private void Check(bool condition, string message)
     {
         if (!condition) throw new InvalidOperationException(message);
         _report.checks.Add(message);
     }
+    /// <summary>Writes the final report and exits unless the standalone fixture is held open.</summary>
+    /// <param name="error">Terminal fixture error, or null after success.</param>
     private void Finish(Exception error)
     {
         _report.passed = error == null;
@@ -563,7 +623,12 @@ public sealed class DiagnosticsConsolePresentationProbe : MonoBehaviour
     {
         private readonly Vector2 _min, _max, _pivot, _offsetMin, _offsetMax;
         private readonly Vector3 _scale;
+        /// <summary>Captures anchors, pivot, offsets and scale for a later restore check.</summary>
+        /// <param name="rect">Rectangle whose geometry is captured.</param>
         internal Geometry(RectTransform rect) { _min = rect.anchorMin; _max = rect.anchorMax; _pivot = rect.pivot; _offsetMin = rect.offsetMin; _offsetMax = rect.offsetMax; _scale = rect.localScale; }
+        /// <summary>Compares a rectangle with the captured window geometry.</summary>
+        /// <param name="rect">Rectangle after the restore action.</param>
+        /// <returns>True when the captured properties match.</returns>
         internal bool Matches(RectTransform rect) => rect.anchorMin == _min && rect.anchorMax == _max && rect.pivot == _pivot && rect.offsetMin == _offsetMin && rect.offsetMax == _offsetMax && rect.localScale == _scale;
     }
 }
