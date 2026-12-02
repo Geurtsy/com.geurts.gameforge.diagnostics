@@ -1,4 +1,4 @@
-# Diagnostics 0.11.10 command reference
+# Diagnostics 0.11.12 command reference
 
 Prefix every Diagnostics command below with `GeurtsGameForge.Diagnostics.`. They use the real QC parser. Player commands work in either tab. Developer commands require switching tabs, including when manually typed; this is not authentication.
 
@@ -39,7 +39,7 @@ New commands need real QC [Command] and God [ForgeCommand] metadata. Unclassifie
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.10",
+  "packageVersion": "0.11.12",
   "dependencies": {
     "com.geurts.gameforge.god": "0.38.3",
     "com.unity.modules.uielements": "1.0.0"

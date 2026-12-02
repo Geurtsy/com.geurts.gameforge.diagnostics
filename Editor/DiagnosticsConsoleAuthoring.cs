@@ -23,9 +23,12 @@ namespace Geurts.GameForge.Diagnostics.Editor
             return null;
         }
     }
+    /// <summary>Validates scene ownership and authored input references for selected console bridges.</summary>
     [CustomEditor(typeof(DiagnosticsConsoleBridge)), CanEditMultipleObjects]
     internal sealed class DiagnosticsConsoleBridgeEditor : ForgeThemedEditor
     {
+        /// <summary>Checks each selected bridge for a usable console, matching ownership scene, and assigned input references.</summary>
+        /// <returns>One authoring result per selected bridge.</returns>
         protected override IEnumerable<ForgeAuthoringObjectResult> EvaluateAuthoring()
         {
             foreach (DiagnosticsConsoleBridge bridge in targets)

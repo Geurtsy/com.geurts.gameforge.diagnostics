@@ -19,6 +19,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
         /// <summary>Opens the owning Editor tool through its supported route; configuration changes remain explicit.</summary>
         [MenuItem("Tools/Geurts Game Forge/Diagnostics Console Setup", priority = 21)]
         public static void Open() { var window = ForgeEditorTheme.OpenWindow<DiagnosticsConsoleSetupWindow>(new Vector2(520, 420)); window.titleContent = new GUIContent("Diagnostics Console Setup"); }
+        /// <summary>Subscribes the console setup window to project, Commandments and play-mode changes.</summary>
         private void OnEnable()
         {
             CommandmentsIntegration.Changed += ScheduleRefresh;
@@ -26,6 +27,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             EditorApplication.playModeStateChanged += PlayStateChanged;
             BindRegistry();
         }
+        /// <summary>Detaches refresh subscriptions and removes the window's pending refresh.</summary>
         private void OnDisable()
         {
             CommandmentsIntegration.Changed -= ScheduleRefresh;
@@ -34,6 +36,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             if (_registry != null) _registry.Changed -= ScheduleRefresh;
             _registry = null; EditorApplication.delayCall -= Refresh;
         }
+        /// <summary>Rebinds the refresh callback when the owning God registry changes.</summary>
         private void BindRegistry()
         {
             if (_registry == BrickHost.Current) return;
@@ -42,7 +45,10 @@ namespace Geurts.GameForge.Diagnostics.Editor
             if (_registry != null) _registry.Changed += ScheduleRefresh;
             ScheduleRefresh();
         }
+        /// <summary>Schedules a fresh readiness check after a play-mode transition.</summary>
+        /// <param name="_">Unity play-mode event.</param>
         private void PlayStateChanged(PlayModeStateChange _) => ScheduleRefresh();
+        /// <summary>Coalesces pending readiness checks into one deferred refresh.</summary>
         private void ScheduleRefresh() { EditorApplication.delayCall -= Refresh; EditorApplication.delayCall += Refresh; }
         /// <summary>Constructs this owner&apos;s Editor controls and binds their supported explicit actions and current status.</summary>
         public void CreateGUI()
@@ -64,6 +70,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             _result = new Label(); _result.style.whiteSpace = WhiteSpace.Normal; page.Add(_result);
             Refresh();
         }
+        /// <summary>Refreshes the setup status when an owning operation completes or its result changes.</summary>
         private void OnInspectorUpdate()
         {
             BindRegistry();
@@ -71,6 +78,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             string result = DiagnosticsConsoleInstaller.LastResult;
             if (_seenBusy != busy || _seenResult != result) { _seenBusy = busy; _seenResult = result; if (!busy) Refresh(); }
         }
+        /// <summary>Updates the read-only status and enables only the currently available explicit actions.</summary>
         private void Refresh()
         {
             if (_status == null) return;

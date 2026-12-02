@@ -22,6 +22,9 @@ namespace Geurts.GameForge.Diagnostics.Tests
         /// <summary>Asserts repeated Play Without Domain Reload using isolated fixture state.</summary>
         /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>
         [UnityTest] public IEnumerator RepeatedPlayWithoutDomainReload() => Run(true);
+        /// <summary>Exercises repeated Play transitions while retaining the fixture across domain reloads.</summary>
+        /// <param name="disableReload">Whether the fixture disables domain reload.</param>
+        /// <returns>The coroutine for both Play transitions.</returns>
         private static IEnumerator Run(bool disableReload)
         {
             // Unity resumes a domain-reloading test by replaying its iterator up to the last yield.
@@ -67,7 +70,10 @@ namespace Geurts.GameForge.Diagnostics.Tests
                 Assert.That(DiagnosticsService.Current.History.Path, Is.Not.EqualTo(path));
             }
         }
+        /// <summary>Serializes the original Editor scene setup for restoration after the fixture.</summary>
         [Serializable] private sealed class SceneState { public SceneSetup[] Scenes; }
+        /// <summary>Resolves the Scene Loading settings file protected by the Play fixture.</summary>
+        /// <returns>The absolute settings path in the isolated project.</returns>
         private static string StartupSettingsPath() => Path.GetFullPath(Path.Combine(Application.dataPath, "../ProjectSettings/GeurtsGameForge/com.geurts.gameforge.sceneloading.json"));
         /// <summary>Restores the test runner scene/override after successful or failed Play transitions.</summary>
         /// <returns>The yielded validation routine; enumerate it to perform and observe the isolated workflow.</returns>

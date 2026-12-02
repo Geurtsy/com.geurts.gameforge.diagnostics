@@ -1,24 +1,24 @@
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.10",
+  "packageVersion": "0.11.12",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "454cc512232a0168996b012e774bb1c81268d7a7",
-  "commandmentsVersion": "0.81.20",
-  "commandmentsCommit": "10d2edc4368589d8d41c33ca85ddd86c20365fe6",
+  "commandmentsVersion": "0.81.61",
+  "commandmentsCommit": "e2740c07ff3cf6c85b3eeca3e9de9627d53c23f6",
+  "testedSourceCommit": "511339b1d9be2b45a881048216b18e881c2f73cc",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.diagnostics",
-      "version": "0.11.10",
+      "version": "0.11.12",
       "source": "git",
-      "commit": "454cc512232a0168996b012e774bb1c81268d7a7",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#454cc512232a0168996b012e774bb1c81268d7a7"
+      "commit": "511339b1d9be2b45a881048216b18e881c2f73cc",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#511339b1d9be2b45a881048216b18e881c2f73cc"
     },
     {
       "packageId": "com.geurts.gameforge.god",
-      "version": "0.48.2",
+      "version": "0.48.17",
       "source": "git",
-      "commit": "4af362a990f66b431184805f4e3715afa6b32ea6",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#4af362a990f66b431184805f4e3715afa6b32ea6"
+      "commit": "cbd8169f6413d29dd20f48ea84c6dc8a753dee9f",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#cbd8169f6413d29dd20f48ea84c6dc8a753dee9f"
     },
     {
       "packageId": "com.geurts.gameforge.compatibility",
@@ -28,57 +28,27 @@
       "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#dae019cbc10071ccc4228791b0c1c754a0190eeb"
     }
   ],
-  "passed": 48,
+  "passed": 18,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"channel\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"limit\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"group\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"info\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"warning\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"error\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"add topic\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"replace topic\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.EmptyAndLargeSnapshotsHaveNoImplicitCharacterTruncation",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.SnapshotPreservesLiteralTextAndOnlyExpandedDetails",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.UnrelatedPreferencesAndEquivalentTopicCaseKeepSnapshotValid",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ActualQcRouterCapturesResponsesAndErrorsWithExplicitAudience",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.AttributedFieldCommandsUseSafeMetadata",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.CheatFlagIsStickySavedAndScenePreflightDoesNotCommit",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.DefaultsAudienceOverridesAndOrTopics",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ExplicitDeferredResponseSurvivesDisplayPauseAndRespectsAudience",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsAuthoringTests.SharedPreferenceRulesCollectHiddenIssuesWithoutNormalizationOrLogging",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ForgeDoesNotMirrorAndExternalUnityLogsAreCapturedOnce",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.FullHistoryPagesGroupingAndPausedResponses",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.GpuEngineGroupingKeepsPhysicalEngineIdentity",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.HealthChecksAreOnDemandAndGameplayChangesAreExplicit",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.InvalidPoliciesFailClosed",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.LegacyOverlaySettingsKeepDefaultTransparencyThroughGodStore(False)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.LegacyOverlaySettingsKeepDefaultTransparencyThroughGodStore(True)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.MalformedNestedPreferencesAreRetainedWithoutLeakingProvider",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.NonMatchingHundredThousandRecordsSkipDeserialization",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayLayoutClampsManualSizeAndPositionInsideCanvas",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayPreferencesRepairInvalidPersistedLayoutWithoutOverwritingValidManualChoice",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayResizeGripUsesFontSafeBasicAscii",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(0.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(37.5f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(100.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(-10.0f,0.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(110.0f,100.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.NaN,12.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.PositiveInfinity,12.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.NegativeInfinity,12.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.PreferencesPersistTopicsBeforeLoggingAndIndependentTabs",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.RealQcExecutionAndHelpRespectPolicyAndRejectNestedCommands",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.StoppedPolicyPreservesReadOnlyGodFallback",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.StoppedServiceCannotAdvancePreviouslyYieldedHealthWork",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TemporaryHistoryDeletesOnlyItsOwnFile",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TestingOverrideNeverBypassesHostAuthority",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.WorkerBurstLargerThanTickBudgetFullyDrainsOnDispose",
-    "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(1)",
-    "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(32)",
-    "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(128)",
-    "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(256)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.AllowedResponseExitsSelectionAndRevealsLatest(PLAYER,PLAYER)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.AllowedResponseExitsSelectionAndRevealsLatest(DEVELOPER,PLAYER)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.AllowedResponseExitsSelectionAndRevealsLatest(DEVELOPER,DEVELOPER)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"channel\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"topics\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"severity\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"limit\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"grouping\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"history\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"view\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"service\")",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ExitedSelectionDoesNotHandleLaterResponses(False)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ExitedSelectionDoesNotHandleLaterResponses(True)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.HiddenDeveloperResponsePreservesPlayerSelection",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.SnapshotSurvivesLiveCapturePauseAndUnrelatedPreferences",
     "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
   ],
   "examplesCompiled": true,
@@ -98,11 +68,11 @@
     "profile": "Windows batch-mode Editor test fixture",
     "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "testedSourceCommit": "454cc512232a0168996b012e774bb1c81268d7a7",
+    "testedSourceCommit": "511339b1d9be2b45a881048216b18e881c2f73cc",
     "diagnostics": 0,
     "inputsUnchanged": true,
-    "verifiedInputCount": 1842,
-    "sourceCount": 1468,
+    "verifiedInputCount": 1844,
+    "sourceCount": 1470,
     "assemblies": [
       {
         "assembly": "UnityEngine.TestRunner",
@@ -339,7 +309,7 @@
       },
       {
         "assembly": "Geurts.GameForge.God.Editor",
-        "sourceCount": 76,
+        "sourceCount": 79,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [
           "-warn:0"
@@ -380,7 +350,7 @@
       },
       {
         "assembly": "Geurts.GameForge.Diagnostics.EditModeTests",
-        "sourceCount": 14,
+        "sourceCount": 13,
         "ownerSources": [
           "Tools~/Examples/AutomationExample.cs",
           "Tools~/Examples/GameIntegrationRecipe.cs",
@@ -435,36 +405,25 @@
       "scope": "Two synthetic legacy shader files containing the reviewed pragma contexts. Also checked rejection of two shader sources extracted from the local TMP Essential Resources archive that already lack the older pragmas."
     }
   ],
-  "notes": [
-    "The Git-resolved Windows Editor checks use the licensed, local Odin Inspector and Quantum Console dependencies.",
-    "Strict default-diagnostic compiler replay used the native response graph from the exact candidate with warnings treated as errors.",
-    "TMP native shader compilation, player and physical-input checks were outside this change."
-  ],
-  "historyBenchmark": [
-    {
-      "test": "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(1)",
-      "observations": [
-        "DIAGNOSTICS_HISTORY 1 20116.667,20637.500,20675.000,21187.500,21620.833,21916.667,23079.167,31895.833,32925.000,35775.000,37029.167,37316.667,37408.333,40579.167,44229.167,44725.000,54308.333"
-      ]
-    },
-    {
-      "test": "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(32)",
-      "observations": [
-        "DIAGNOSTICS_HISTORY 32 269800.000,286791.667,293979.167,298587.500,298829.167,305675.000,313870.833,320712.500,362508.333,393895.833,398091.667,403550.000,416491.667,478462.500,525670.833,592045.833,637554.167"
-      ]
-    },
-    {
-      "test": "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(128)",
-      "observations": [
-        "DIAGNOSTICS_HISTORY 128 1057400.000,1146500.000,1167120.833,1184329.167,1201562.500,1246783.333,1255950.000,1317275.000,1365029.167,1365716.667,1461329.167,1488704.167,1496433.333,1534895.833,1539058.333,1641412.500,1852358.333"
-      ]
-    },
-    {
-      "test": "Geurts.GameForge.Diagnostics.Validation.HistoryCost.ReadAtMultipleBlockOffsets(256)",
-      "observations": [
-        "DIAGNOSTICS_HISTORY 256 2266616.667,2269950.000,2270300.000,2325462.500,2331704.167,2485870.833,2499179.167,2543070.833,2566845.833,2604058.333,2649733.333,2680691.667,2704687.500,2819912.500,2940104.167,3001304.167,3035362.500"
-      ]
-    }
-  ],
+  "reusedHostRepairEvidence": {
+    "releasedCommit": "ce371bbfe31523f4e1e2fdb7db9101acf1a9d792",
+    "source": "Documentation~/History/AIUsabilityValidation-0.11.10.json",
+    "matchedToolAndSampleTrees": true,
+    "matchedProfiles": true
+  },
+  "declarationCoverageEvidence": "Documentation~/Validation/DeclarationCoverage.json",
+  "fixtureLimit": "Native clipboard selection requires a graphical Editor. The preliminary batch run reported the missing device; the focused headless validation covers selection policy and lifecycle.",
+  "scope": "Declaration documentation and version identity. Exact Windows Editor Git resolution, compile evidence and focused behavioral checks.",
+  "knownPlayerEvidence": {
+    "testedUnity": "6000.6.10f1",
+    "formatterCandidateCommit": "42f8bfe634cbdfd270118f6a01ec097092fe0d4a",
+    "releasedRuntimeBaseline": "ce371bbfe31523f4e1e2fdb7db9101acf1a9d792",
+    "bundledTextMeshProControlWarnings": [
+      "[Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile",
+      "[Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile",
+      "[Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+    ],
+    "scope": "Prior cold IL2CPP results. The formatter candidate retains its separate player qualification requirement."
+  },
   "publicationReady": true
 }
