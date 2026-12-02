@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.12
+
+- Document Diagnostics window, console setup, authoring, and verification declarations.
+- Preserve the published Diagnostics runtime behavior.
+
 ## 0.11.10
 
 - Use declared library versions, the required inventory and unique edit contexts for the explicit QC and TMP host repairs. Retain originals and validate that unrelated edits and Unity metadata are preserved.

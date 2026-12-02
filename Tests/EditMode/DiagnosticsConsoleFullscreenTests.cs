@@ -125,12 +125,18 @@ namespace Geurts.GameForge.Diagnostics.Tests
             AssertFits(false);
         }
 
+        /// <summary>Creates an owned rectangular child in the fixture hierarchy.</summary>
+        /// <param name="name">Fixture object's name.</param>
+        /// <param name="parent">Fixture transform that owns the child.</param>
+        /// <returns>The new child's RectTransform.</returns>
         private static RectTransform Child(string name, Transform parent)
         {
             var child = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
             child.SetParent(parent, false); return child;
         }
 
+        /// <summary>Checks the fixture window geometry and the required fullscreen margins.</summary>
+        /// <param name="fills">Whether the console is expected to fill its available area.</param>
         private void AssertFits(bool fills)
         {
             var corners = new Vector3[4]; _container.GetWorldCorners(corners);
@@ -148,6 +154,9 @@ namespace Geurts.GameForge.Diagnostics.Tests
             }
         }
 
+        /// <summary>Compares both vector coordinates within the fixture tolerance.</summary>
+        /// <param name="actual">Observed vector.</param>
+        /// <param name="expected">Expected vector.</param>
         private static void AssertVector(Vector2 actual, Vector2 expected)
         {
             Assert.That(actual.x, Is.EqualTo(expected.x).Within(.002f)); Assert.That(actual.y, Is.EqualTo(expected.y).Within(.002f));

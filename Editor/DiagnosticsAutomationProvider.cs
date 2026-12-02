@@ -22,6 +22,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
 #pragma warning restore CS0618
             if (targets == null) yield return Owned(DiagnosticsAuthoringRules.Preferences((BrickHost.Current?.Find(OwnerPackageId)?.Brick as IBrickSettingsEditor)?.Settings as DiagnosticsPreferences));
         }
+        /// <summary>Exposes the reviewed console installation operation with its read-only inspection and confirmed execution.</summary>
+        /// <returns>The single operation owned by Diagnostics.</returns>
         protected override IEnumerable<ForgeOperation> Actions()
         {
             yield return new ForgeOperation("install_console", "Review and configure the saved bootstrap developer console through Diagnostics.",

@@ -40,6 +40,9 @@ namespace Geurts.GameForge.Diagnostics.Tests
             if (_directory != null && Path.GetFileName(_directory).StartsWith("GGF-DiagnosticsAuthoring-", StringComparison.Ordinal)) Directory.Delete(_directory, true);
         }
         private ForgeAuthoringValidation Cache => (ForgeAuthoringValidation)typeof(DiagnosticsWindow).GetField("_authoring", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(_window);
+        /// <summary>Reads the owning Diagnostics window's status for one tab.</summary>
+        /// <param name="index">Tab index.</param>
+        /// <returns>The tab's text and severity icon.</returns>
         private GUIContent Summary(int index) => (GUIContent)typeof(DiagnosticsWindow).GetMethod("TabSummary", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(_window, new object[] { index });
         /// <summary>Asserts shared Preference Rules Collect Hidden Issues Without Normalization Or Logging using isolated fixture state.</summary>
         [Test] public void SharedPreferenceRulesCollectHiddenIssuesWithoutNormalizationOrLogging()

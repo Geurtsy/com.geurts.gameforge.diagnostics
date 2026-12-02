@@ -27,6 +27,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
         public static bool IsBusy => Busy;
         public static string UnavailableReason => CanAdd() ? null : "Enable Diagnostics, exit Play Mode and wait for other Unity or Forge operations to finish.";
         public static bool ResourcesReady => Resources.Load<TMPro.TMP_Settings>("TMP Settings") != null;
+        /// <summary>Requires a running Diagnostics brick and an idle Editor before console setup can change the project.</summary>
+        /// <returns>True when the owning operation may begin.</returns>
         private static bool CanAdd() => !Busy && ForgeEditorOperations.UnavailableReason == null && !BuildForgeSetup.Busy && !EditorApplication.isPlayingOrWillChangePlaymode &&
             !EditorApplication.isCompiling && !EditorApplication.isUpdating && !EditorUtility.scriptCompilationFailed &&
             !BuildPipeline.isBuildingPlayer && !CommandmentsIntegration.IsBusy &&
@@ -62,6 +64,11 @@ namespace Geurts.GameForge.Diagnostics.Editor
             catch (Exception error) { Failed = true; LastResult = "Console setup stopped: " + error.Message + " Review any reported scene/resource changes before retrying."; return ForgeOperationResult.For(request, FORGE_OPERATION_STATUS.FAILED, LastResult); }
         }
 
+        /// <summary>Revalidates the reviewed bootstrap and console keys before applying and saving the optional console.</summary>
+        /// <param name="reviewedScene">Previously reviewed saved scene bytes, if supplied.</param>
+        /// <param name="reviewedKeys">Previously reviewed key asset and sidecar bytes, if supplied.</param>
+        /// <param name="reviewedMeta">Previously reviewed scene metadata bytes, if supplied.</param>
+        /// <returns>A completed task describing the saved change or an already configured scene.</returns>
         internal static Task<string> ImplantAsync(byte[] reviewedScene = null, byte[][][] reviewedKeys = null, byte[] reviewedMeta = null)
         {
             if (!CanAdd()) throw new InvalidOperationException("Diagnostics console setup is currently unavailable.");
@@ -135,6 +142,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
             finally { if (preview.IsValid()) EditorSceneManager.ClosePreviewScene(preview); }
         }
 
+        /// <summary>Selects the unique installed Quantum Console prefab for the active render pipeline.</summary>
+        /// <returns>The verified prefab containing exactly one Quantum Console component.</returns>
         internal static GameObject FindPrefab()
         {
             bool srp = GraphicsSettings.currentRenderPipeline != null;
@@ -152,6 +161,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(TMPro.TMP_Settings).Assembly).resolvedPath,
             "Package Resources/TMP Essential Resources.unitypackage");
 
+        /// <summary>Checks that Text Mesh Pro settings are installed or the missing resources can be imported separately.</summary>
         internal static void ValidateResources()
         {
             if (Resources.Load<TMPro.TMP_Settings>("TMP Settings")) return;
@@ -160,6 +170,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             if (!File.Exists(ResourcesPackage)) throw new InvalidOperationException("The installed Unity UI package is missing TMP Essential Resources. Repair that package before Diagnostics console setup.");
         }
 
+        /// <summary>Requires installed Text Mesh Pro resources before any console setup changes.</summary>
         private static void RequireResources()
         {
             ValidateResources();
@@ -188,6 +199,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
             finally { _adding = false; }
         }
 
+        /// <summary>Rejects consoles or EventSystems in other loaded scenes before changing the bootstrap.</summary>
+        /// <param name="scenes">Optional scene list for an isolated check.</param>
         internal static void ValidateOtherLoadedScenes(IEnumerable<Scene> scenes = null)
         {
             foreach (var scene in scenes ?? Enumerable.Range(0, SceneManager.sceneCount).Select(SceneManager.GetSceneAt))
@@ -198,6 +211,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
             }
         }
 
+        /// <summary>Imports the missing Text Mesh Pro resource package and releases its callbacks after completion.</summary>
+        /// <returns>A task that completes after settings are available or fails when import stops.</returns>
         internal static async Task EnsureResources()
         {
             if (Resources.Load<TMPro.TMP_Settings>("TMP Settings")) return;
@@ -224,6 +239,10 @@ namespace Geurts.GameForge.Diagnostics.Editor
         }
 
         private static readonly string[] _keyPaths = { "Assets/_Generated/GeurtsGameForge/ForgeConsoleKeys.asset", "Assets/_Generated/GeurtsGameForge/DATA_Diagnostics_ConsoleKeys.asset" };
+        /// <summary>Reads the reserved console key asset and metadata from regular paths for preservation checks.</summary>
+        /// <param name="root">Unity project root.</param>
+        /// <param name="key">Project-relative key asset path.</param>
+        /// <returns>Asset and sidecar bytes, with null for an absent member.</returns>
         private static byte[][] Snapshot(string root, string key)
         {
             var result = new byte[2][];
@@ -234,10 +253,20 @@ namespace Geurts.GameForge.Diagnostics.Editor
             }
             return result;
         }
+        /// <summary>Compares both key snapshot members, including absent files.</summary>
+        /// <param name="left">Original key snapshot.</param>
+        /// <param name="right">Observed key snapshot.</param>
+        /// <returns>True when both snapshots record the same files and bytes.</returns>
         private static bool SameSnapshot(byte[][] left, byte[][] right) => Enumerable.Range(0, 2).All(index => left[index] == null ? right[index] == null : right[index] != null && left[index].SequenceEqual(right[index]));
+        /// <summary>Collects components of the requested type from all scene roots, including inactive children.</summary>
+        /// <typeparam name="T">Unity component type to collect.</typeparam>
+        /// <param name="scene">Scene whose roots are inspected.</param>
+        /// <returns>The components found under that scene.</returns>
         internal static T[] Components<T>(Scene scene) where T : Component => scene.GetRootGameObjects()
             .SelectMany(root => root.GetComponentsInChildren<T>(true)).ToArray();
 
+        /// <summary>Rejects duplicate, disabled or incompatible console and input components before setup.</summary>
+        /// <param name="scene">Loaded bootstrap or preview scene being inspected.</param>
         internal static void ValidateScene(Scene scene)
         {
             if (Components<QuantumConsole>(scene).Length > 1 || Components<EventSystem>(scene).Length > 1)
@@ -254,6 +283,10 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 throw new InvalidOperationException("The EventSystem in " + scene.name + " uses another input module. Configure it with InputSystemUIInputModule before setup.");
         }
 
+        /// <summary>Adds or configures the scene-owned console, bridge, input module and reserved key asset.</summary>
+        /// <param name="scene">Saved bootstrap opened for editing.</param>
+        /// <param name="prefab">Validated Quantum Console prefab to use if the scene lacks one.</param>
+        /// <returns>True when setup changed scene content or its console configuration.</returns>
         internal static bool EnsureInScene(Scene scene, GameObject prefab)
         {
             bool changed = false;

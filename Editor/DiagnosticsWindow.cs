@@ -39,18 +39,22 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private bool _seenCheats, _seenTesting, _seenSession;
         private const string SelectionControlName = "ForgeDiagnosticsTextSelection";
         private static readonly string[] _sections = { "Logs", "Preferences", "Health", "Inspect", "Session" };
+        /// <summary>Opens the shared Diagnostics Editor window through the Forge menu.</summary>
         [MenuItem("Tools/Geurts Game Forge/Diagnostics", priority = 20)]
         private static void Open() { DiagnosticsEditorTheme.OpenWindow<DiagnosticsWindow>(new Vector2(480, 440), "Forge Diagnostics").Show(); }
+        /// <summary>Configures the Editor host and subscribes to reload and shutdown cleanup.</summary>
         protected override void OnEnable()
         {
             base.OnEnable(); _resourcesReleased = false; UseScrollView = false; minSize = new Vector2(480, 440); wantsMouseMove = true;
             EditorApplication.quitting += ReleaseResources; AssemblyReloadEvents.beforeAssemblyReload += ReleaseResources;
         }
+        /// <summary>Releases the window's subscriptions, authoring state and presentation resources.</summary>
         protected override void OnDisable()
         {
             EditorApplication.quitting -= ReleaseResources; AssemblyReloadEvents.beforeAssemblyReload -= ReleaseResources;
             ReleaseResources(); base.OnDisable();
         }
+        /// <summary>Detaches the service and disposes owned controls and styles before shutdown or reload.</summary>
         private void ReleaseResources()
         {
             _resourcesReleased = true;
@@ -58,6 +62,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             EndTextSelection();
             _theme?.Dispose(); _theme = null; _logStyle = _inspectionStyle = _inspectionTitleStyle = _selectionStyle = _sectionHeader = null;
         }
+        /// <summary>Requests a repaint when the service, session or active live view needs new presentation.</summary>
         private void OnInspectorUpdate()
         {
             if (_resourcesReleased) return;
@@ -107,6 +112,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             }
         }
 
+        /// <summary>Connects the current God-owned service and replaces the previous preference validation tree.</summary>
         private void BindService(DiagnosticsService current)
         {
             if (_resourcesReleased && current != null) return;
@@ -119,9 +125,11 @@ namespace Geurts.GameForge.Diagnostics.Editor
             _authoring = new ForgeAuthoringValidation(() => new[] { DiagnosticsAuthoringRules.Preferences(_service?.Preferences) });
             _authoring.Invalidated += Repaint; current.PreferencesChanged += PreferencesChanged;
         }
+        /// <summary>Invalidates cached authoring findings and repaints after a preference edit.</summary>
         private void PreferencesChanged() { _authoring?.Invalidate(); Repaint(); }
 
         // Adjacent summaries stay visible for every workflow; on-demand health never runs merely to draw its badge.
+        /// <summary>Builds the current tab status from owned findings, completed checks and gameplay session state.</summary>
         private GUIContent TabSummary(int index)
         {
             var severity = FORGE_AUTHORING_SEVERITY.INFORMATION; string text = "Not checked";
@@ -144,10 +152,12 @@ namespace Geurts.GameForge.Diagnostics.Editor
             { severity = FORGE_AUTHORING_SEVERITY.WARNING; text = _service.Session.TestingOverride ? "Warning · testing override" : "Warning · cheats enabled"; }
             return new GUIContent(text, ForgeAuthoringPresentation.Icon(severity));
         }
+        /// <summary>Owns a collapsible section and its Editor layout scope.</summary>
         private sealed class ContentSection : IDisposable
         {
             private readonly EditorGUILayout.VerticalScope _box;
             public bool Expanded { get; }
+            /// <summary>Draws the section's heading and restores the remembered foldout state.</summary>
             public ContentSection(DiagnosticsWindow owner, string key, string title, GUIContent summary)
             {
                 _box = new EditorGUILayout.VerticalScope(owner._theme.Card);
@@ -158,9 +168,11 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 Expanded = ForgeAuthoringPresentation.DrawFoldout(prior, heading, owner._sectionHeader);
                 if (Expanded != prior) SessionState.SetBool(state, Expanded);
             }
+            /// <summary>Closes the layout scope for this content section.</summary>
             public void Dispose() => _box.Dispose();
         }
 
+        /// <summary>Draws the Diagnostics title, capture status and retained record count.</summary>
         private void Header()
         {
             Rect rect = GUILayoutUtility.GetRect(0, 88, GUILayout.ExpandWidth(true));
@@ -181,6 +193,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             for (int i = 0; i < 7; i++) EditorGUI.DrawRect(new Rect(rect.xMax - 64 + i * 9, rect.y + 12, 5, 3), i < 4 ? DiagnosticsEditorTheme.Green : DiagnosticsEditorTheme.Border);
         }
 
+        /// <summary>Draws the two audience controls and the independent display-pause action.</summary>
         private void Channels()
         {
             GUILayout.Space(10);
@@ -202,6 +215,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             GUILayout.Space(6);
         }
 
+        /// <summary>Selects the active workflow and shows each tab's observed status.</summary>
         private void Navigation()
         {
             using (new EditorGUILayout.HorizontalScope())
@@ -219,6 +233,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             }
         }
 
+        /// <summary>Draws the owning Odin preference tree with authored settings validation.</summary>
         private void Preferences()
         {
             _theme.Heading("02", "Console preferences", "Independent channel filters. Shared topic colours. Loaded limits never delete retained history.");
@@ -237,6 +252,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             }
             EditorGUILayout.EndScrollView();
         }
+        /// <summary>Draws paging and selection controls and virtualizes records on the loaded page.</summary>
         private void Logs()
         {
             _theme.Heading("01", "Event stream", "Select a record to expand its source, context and details.");
@@ -292,6 +308,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             }
         }
 
+        /// <summary>Captures the visible page as a stable read-only text selection.</summary>
         private void BeginTextSelection()
         {
             EndTextSelection();
@@ -304,6 +321,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             _selectionScroll = Vector2.zero; _selectionWidth = -1; _focusSelection = true;
         }
 
+        /// <summary>Releases the selection snapshot and its owned response subscription.</summary>
         private void EndTextSelection()
         {
             if (_selectionText == null) return;
@@ -314,6 +332,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             if (Event.current != null) GUIUtility.keyboardControl = 0;
         }
 
+        /// <summary>Reveals the latest eligible command response without altering display pause.</summary>
         private void SelectionResponseReceived()
         {
             // The service raises this event only for responses visible to the active audience.
@@ -324,12 +343,14 @@ namespace Geurts.GameForge.Diagnostics.Editor
             Repaint();
         }
 
+        /// <summary>Closes a snapshot when its service, page, audience, filters or view changes.</summary>
         private void ValidateTextSelection()
         {
             if (_selectionText != null && (_section != 0 || !ReferenceEquals(_selectionOwner, _service) || _service == null || _service.IsDisposed ||
                 _before != _selectionBefore || !_selectionScope.Matches(_service.Preferences))) EndTextSelection();
         }
 
+        /// <summary>Draws and measures the selectable page text in a separate scroll view.</summary>
         private void DrawTextSelection()
         {
             GUILayout.Label("Read-only snapshot. Drag to select; Ctrl+A selects all and Ctrl+C copies. Paste into an editable field with Ctrl+V. Capture continues.", _theme.Body);
@@ -357,6 +378,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             GUILayout.Label(_rows.Count.ToString("N0") + " rows in snapshot  /  Exit selection to return to the current log display", _theme.Small);
         }
 
+        /// <summary>Shows on-demand Developer checks, their progress and the last owner results.</summary>
         private void Health()
         {
             _theme.Heading("03", "System health", "Run registered checks on demand. Results come from each system's owner.");
@@ -381,6 +403,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             }
             EditorGUILayout.EndScrollView();
         }
+        /// <summary>Draws selectable registered values visible to the current audience.</summary>
         private void Inspect()
         {
             _theme.Heading("04", "Live inspection", "Read-only values from registered systems. Select a value to copy it.");
@@ -402,7 +425,9 @@ namespace Geurts.GameForge.Diagnostics.Editor
             if (!any) _theme.Notice("No inspection values", "No systems have registered read-only values visible to this channel.", DiagnosticsEditorTheme.Green);
             EditorGUILayout.EndScrollView();
         }
+        /// <summary>Measures wrapped inspection text with the minimum available width and height.</summary>
         private static float InspectionHeight(string text, GUIStyle style, float width) => Mathf.Max(40, style.CalcHeight(new GUIContent(text), Mathf.Max(100, width)));
+        /// <summary>Shows game-owned session state and offers the applicable cheat and testing actions.</summary>
         private void Session()
         {
             _theme.Heading("05", "Gameplay session", "Session boundaries and permissions are owned by the game.");
@@ -419,6 +444,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             }
             EditorGUILayout.EndScrollView();
         }
+        /// <summary>Runs a requested session action and exposes any failure in the latest logs.</summary>
         private void Try(Action action) { try { action(); } catch (Exception error) { _service.Response(error.Message, null, FORGE_SEVERITY.ERROR); _section = 0; _before = long.MaxValue; _newer.Clear(); _scroll.y = float.MaxValue; } Repaint(); }
     }
 }

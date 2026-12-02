@@ -15,6 +15,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
     {
         private static System.Collections.IEnumerator _checks;
         private static DiagnosticsService _checkOwner;
+        /// <summary>Registers the Editor pump and closes Diagnostics work at reload, shutdown or play-mode transitions.</summary>
         static DiagnosticsSetup()
         {
             EditorApplication.update += Pump;
@@ -58,6 +59,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             _checkOwner = DiagnosticsService.Current;
             _checks = _checkOwner?.RunChecks(owner, deep);
         }
+        /// <summary>Ticks the active Diagnostics service in Edit Mode and advances explicitly requested health checks.</summary>
         private static void Pump()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
@@ -65,7 +67,9 @@ namespace Geurts.GameForge.Diagnostics.Editor
             DiagnosticsService.Current?.Tick();
             if (_checks != null && !_checks.MoveNext()) CancelChecks();
         }
+        /// <summary>Disposes the current health check iterator and clears its owner.</summary>
         private static void CancelChecks() { (_checks as System.IDisposable)?.Dispose(); _checks = null; _checkOwner = null; }
+        /// <summary>Cancels pending health checks and closes the Diagnostics application session.</summary>
         private static void Close() { CancelChecks(); DiagnosticsApplication.Close(); }
     }
 }
