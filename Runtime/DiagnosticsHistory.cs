@@ -39,6 +39,8 @@ namespace Geurts.GameForge.Diagnostics
             }
         }
         private bool _disposed;
+        private bool _appendCursorValid = true;
+        private long _appendOffset;
         public string Path { get; }
         public long Count { get; private set; }
         public long Bytes => _stream.Length;
@@ -54,14 +56,27 @@ namespace Geurts.GameForge.Diagnostics
         /// <param name="record">Caller-supplied DiagnosticsRecord input selecting the record for this operation.</param>
         public void Append(DiagnosticsRecord record)
         {
-            _stream.Position = _stream.Length;
-            if (Count % BlockSize == 0) _blocks.Add(new Block { Offset = _stream.Position });
             record.Sequence = Count + 1;
-            _writer.Write(JsonUtility.ToJson(record));
+            string serialized = JsonUtility.ToJson(record);
+            // Pages share this stream. Resume at the last successful write only when a read or failure moved its cursor.
+            if (!_appendCursorValid) _stream.Position = _appendOffset;
+            _appendCursorValid = false;
+            _writer.Write(serialized);
+            long nextOffset = _stream.Position;
+            if (Count % BlockSize == 0) _blocks.Add(new Block { Offset = _appendOffset });
             var summary = record.Audience == FORGE_AUDIENCE.PLAYER ? _blocks[_blocks.Count - 1].Player : _blocks[_blocks.Count - 1].Developer;
             summary.Severities |= 1 << (int)record.Severity; summary.Response |= record.Response;
             foreach (string topic in record.Topics) summary.Topics.Add(topic);
             Count++;
+            _appendOffset = nextOffset;
+            _appendCursorValid = true;
+        }
+
+        /// <summary>Flushes the bounded file buffer before reading or completing a capture batch.</summary>
+        internal void Flush()
+        {
+            try { _writer.Flush(); }
+            catch { _appendCursorValid = false; throw; }
         }
         /// <summary>Reads a bounded page of matching records before an exclusive sequence, scanning disk blocks newest first.</summary>
         /// <param name="filter">Caller-supplied DiagnosticsFilter input selecting the filter for this operation.</param>
@@ -73,7 +88,7 @@ namespace Geurts.GameForge.Diagnostics
         /// <returns>The List&lt;DiagnosticsRow&gt; result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public List<DiagnosticsRow> Read(DiagnosticsFilter filter, Geurts.GameForge.God.FORGE_AUDIENCE tab, int limit, long before = long.MaxValue, long pausedAt = long.MaxValue, bool group = false)
         {
-            _writer.Flush();
+            Flush();
             long end = before > 1 ? Math.Min(Count, before - 1) : 0;
             var rows = new List<DiagnosticsRow>();
             List<DiagnosticsRecord> section = null;
@@ -90,6 +105,7 @@ namespace Geurts.GameForge.Diagnostics
                     blockEnd = pausedAt;
                 if (blockEnd <= blockStart || (!index.Player.Matches(filter) && (playerOnly || !index.Developer.Matches(filter)))) continue;
 
+                _appendCursorValid = false;
                 _stream.Position = index.Offset;
                 section ??= new List<DiagnosticsRecord>(BlockSize);
                 section.Clear();

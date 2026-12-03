@@ -92,6 +92,7 @@ namespace Geurts.GameForge.Diagnostics
                     Severity = message.Severity, Audience = message.Audience, Topics = message.Topics, Context = message.Context, Response = message.Response }); changed = true;
                 response |= message.Response && (message.Audience == FORGE_AUDIENCE.PLAYER || Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER);
             }
+            if (changed) FlushHistory();
             SynchronizeTopics();
             if (_dirty) Save();
             if (changed && (!DisplayPaused || response)) Notify();
@@ -104,6 +105,13 @@ namespace Geurts.GameForge.Diagnostics
             try { History.Append(record); }
             catch (Exception error) when (error is System.IO.IOException || error is UnauthorizedAccessException) { StorageError = "Session history storage failed: " + error.Message; }
         }
+        /// <summary>Settles buffered history at the capture boundary and reports file failures.</summary>
+        private void FlushHistory()
+        {
+            try { History.Flush(); }
+            catch (Exception error) when (error is System.IO.IOException || error is UnauthorizedAccessException)
+            { StorageError = "Session history storage failed: " + error.Message; }
+        }
         /// <summary>Stores a direct response; responses remain readable while display is paused.</summary>
         /// <param name="message">Caller-supplied string input selecting the message for this operation.</param>
         /// <param name="audience">Caller-supplied FORGE_AUDIENCE? input selecting the audience for this operation.</param>
@@ -112,7 +120,8 @@ namespace Geurts.GameForge.Diagnostics
         public void Response(string message, FORGE_AUDIENCE? audience = null, FORGE_SEVERITY severity = FORGE_SEVERITY.INFO, string details = "Command response")
         {
             Append(new DiagnosticsRecord { UtcTicks = DateTime.UtcNow.Ticks, Message = message, Details = details, Severity = severity,
-                Audience = audience ?? Preferences.LastTab, Topics = new[] { "QuantumConsole" }, Response = true }); Notify();
+                Audience = audience ?? Preferences.LastTab, Topics = new[] { "QuantumConsole" }, Response = true });
+            FlushHistory(); Notify();
             if ((audience ?? Preferences.LastTab) == FORGE_AUDIENCE.PLAYER || Preferences.LastTab == FORGE_AUDIENCE.DEVELOPER) NotifyObservers(ResponseReceived);
         }
         /// <summary>Gets a page with current filters, retaining older records on disk.</summary>

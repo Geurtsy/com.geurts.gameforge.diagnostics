@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.20
+
+- Keep the history append cursor across capture batches and flush at the capture boundary.
+
 ## 0.11.19
 
 - Group matching records as the page is read, retaining its oldest original and paging cursor. Compare ordered topics directly so separate labels cannot merge.
