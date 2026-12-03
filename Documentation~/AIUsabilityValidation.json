@@ -1,34 +1,34 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.19",
+  "packageVersion": "0.11.20",
   "publicationReady": true,
-  "recordedUtc": "2026-12-03T08:42:00.977040+00:00",
-  "documentationAuthorityCommit": "4e71fd81b6d426124b6ae335786d62cbe15c0207",
-  "fixtureCommandmentsVersion": "0.81.104",
+  "recordedUtc": "2026-12-03T16:37:15.404385+00:00",
+  "documentationAuthorityCommit": "1d51fc9ec0ed3a9b84f70e12978284489634fa34",
+  "fixtureCommandmentsVersion": "0.81.134",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "4ceeab09b642f7dfef0d73b0b697edab7bf14aa4",
+  "testedSourceCommit": "d0c384d283636e7db5788a574a13b9f0aad5d8a5",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.compatibility",
-      "version": "0.6.3",
+      "version": "0.6.5",
       "source": "git",
-      "commit": "dae019cbc10071ccc4228791b0c1c754a0190eeb",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#dae019cbc10071ccc4228791b0c1c754a0190eeb"
+      "commit": "b71b492ec1c7299789014e7c4c99c6cdbfd40d28",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#b71b492ec1c7299789014e7c4c99c6cdbfd40d28"
     },
     {
       "packageId": "com.geurts.gameforge.diagnostics",
-      "version": "0.11.19",
+      "version": "0.11.20",
       "source": "git",
-      "commit": "4ceeab09b642f7dfef0d73b0b697edab7bf14aa4",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#4ceeab09b642f7dfef0d73b0b697edab7bf14aa4"
+      "commit": "d0c384d283636e7db5788a574a13b9f0aad5d8a5",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#d0c384d283636e7db5788a574a13b9f0aad5d8a5"
     },
     {
       "packageId": "com.geurts.gameforge.god",
-      "version": "0.50.0",
+      "version": "0.50.1",
       "source": "git",
-      "commit": "75acf7bded1e21749c9d7c2cf7c5bcfb96f58937",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#75acf7bded1e21749c9d7c2cf7c5bcfb96f58937"
+      "commit": "a88642380e1c3cfe98f0849f9f0a095d8d93f116",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#a88642380e1c3cfe98f0849f9f0a095d8d93f116"
     }
   ],
   "localDependencyProfile": {
@@ -49,22 +49,12 @@
       "source": "local prepared fixture input"
     }
   },
-  "passed": 65,
+  "passed": 38,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"channel\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"limit\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"group\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"info\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"warning\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"error\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"add topic\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.ChangedVisibleScopeInvalidatesSnapshot(\"replace topic\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.EmptyAndLargeSnapshotsHaveNoImplicitCharacterTruncation",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.SnapshotPreservesLiteralTextAndOnlyExpandedDetails",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleTextTests.UnrelatedPreferencesAndEquivalentTopicCaseKeepSnapshotValid",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ActualQcRouterCapturesResponsesAndErrorsWithExplicitAudience",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.AppendingAfterOlderPagePreservesBlockOffsets",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.AttributedFieldCommandsUseSafeMetadata",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.CheatFlagIsStickySavedAndScenePreflightDoesNotCommit",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.DefaultsAudienceOverridesAndOrTopics",
@@ -99,25 +89,8 @@
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TemporaryHistoryDeletesOnlyItsOwnFile",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TestingOverrideNeverBypassesHostAuthority",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.WorkerBurstLargerThanTickBudgetFullyDrainsOnDispose",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.AllowedResponseExitsSelectionAndRevealsLatest(PLAYER,PLAYER)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.AllowedResponseExitsSelectionAndRevealsLatest(DEVELOPER,PLAYER)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.AllowedResponseExitsSelectionAndRevealsLatest(DEVELOPER,DEVELOPER)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"channel\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"topics\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"severity\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"limit\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"grouping\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"history\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"view\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ChangedDisplayContextExitsSelection(\"service\")",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ExitedSelectionDoesNotHandleLaterResponses(False)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.ExitedSelectionDoesNotHandleLaterResponses(True)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.HiddenDeveloperResponsePreservesPlayerSelection",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.RealSelectableSnapshotCopiesAndRemainsReadOnly",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsEditorSelectionTests.SnapshotSurvivesLiveCapturePauseAndUnrelatedPreferences",
     "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture",
-    "Geurts.GameForge.Validation.HistoryGroupingProbe.GroupsRepeatedHistoryPage(1024)",
-    "Geurts.GameForge.Validation.HistoryGroupingProbe.GroupsRepeatedHistoryPage(4096)"
+    "Geurts.GameForge.Validation.HistoryAppendProbe.MeasuresBufferedHistoryAppends"
   ],
   "examplesCompiled": true,
   "integrationRecipes": [
@@ -140,7 +113,7 @@
     "inputsUnchanged": true,
     "verifiedInputCount": 2019,
     "sourceCount": 1639,
-    "testedSourceCommit": "4ceeab09b642f7dfef0d73b0b697edab7bf14aa4",
+    "testedSourceCommit": "d0c384d283636e7db5788a574a13b9f0aad5d8a5",
     "assemblies": [
       {
         "assembly": "UnityEngine.TestRunner",
@@ -526,99 +499,122 @@
       }
     ]
   },
-  "groupedHistoryBenchmark": {
-    "baselineCommit": "319835803422e5f4acd015e0a46d187e3d38447c",
-    "probeSha256": "b5012ef2217663d320949bff24bf125ec489f7405be292308cbcc157ff7ff889",
-    "callsPerTimingSample": 4,
-    "warmupReads": 3,
-    "timingSamples": 7,
-    "allocationSamples": 3,
-    "workloads": [
+  "historyAppendBenchmark": {
+    "baselineCommit": "99a6a1fea069e5de5102d3509007345e296d54f3",
+    "recordsPerSample": 8192,
+    "recordsPerFlush": 2048,
+    "warmSamples": 7,
+    "baselineMedianMilliseconds": 196.5442,
+    "candidateMedianMilliseconds": 147.9357,
+    "retainedBytes": 3692378,
+    "baselineSamples": [
       {
-        "originalsPerPage": 1024,
-        "baseline": {
-          "millisecondsPerPage": [
-            14.732175,
-            14.27325,
-            13.7372,
-            13.6629,
-            18.921125,
-            14.3073,
-            15.2846
-          ],
-          "allocationEventsPerPage": [
-            11295,
-            11295,
-            11295
-          ],
-          "medianMillisecondsPerPage": 14.3073,
-          "medianAllocationEventsPerPage": 11295
-        },
-        "candidate": {
-          "millisecondsPerPage": [
-            8.3233,
-            10.70555,
-            8.493575,
-            10.409625,
-            9.544525,
-            10.89395,
-            8.28865
-          ],
-          "allocationEventsPerPage": [
-            9239,
-            9239,
-            9239
-          ],
-          "medianMillisecondsPerPage": 9.544525,
-          "medianAllocationEventsPerPage": 9239
-        }
+        "records": 8192,
+        "sample": 0,
+        "elapsedTicks": 1883157,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
       },
       {
-        "originalsPerPage": 4096,
-        "baseline": {
-          "millisecondsPerPage": [
-            62.447425,
-            52.0015,
-            55.13695,
-            55.3543,
-            54.784,
-            50.58405,
-            55.7072
-          ],
-          "allocationEventsPerPage": [
-            45089,
-            45089,
-            45089
-          ],
-          "medianMillisecondsPerPage": 55.13695,
-          "medianAllocationEventsPerPage": 45089
-        },
-        "candidate": {
-          "millisecondsPerPage": [
-            37.450925,
-            41.578725,
-            37.6921,
-            36.161525,
-            36.767875,
-            36.969925,
-            36.346125
-          ],
-          "allocationEventsPerPage": [
-            36887,
-            36887,
-            36887
-          ],
-          "medianMillisecondsPerPage": 36.969925,
-          "medianAllocationEventsPerPage": 36887
-        }
+        "records": 8192,
+        "sample": 1,
+        "elapsedTicks": 1965442,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 2,
+        "elapsedTicks": 1910934,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 3,
+        "elapsedTicks": 2022213,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 4,
+        "elapsedTicks": 1868475,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 5,
+        "elapsedTicks": 1969160,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 6,
+        "elapsedTicks": 2010938,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
       }
     ],
-    "scope": "Matched isolated Editor reads of temporary file-backed history. Each page groups consecutive records with identical topics and verifies the original count, earliest sequence, and timestamp. Unity GC.Alloc events were recorded for individual reads outside timing samples."
+    "candidateSamples": [
+      {
+        "records": 8192,
+        "sample": 0,
+        "elapsedTicks": 2017403,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 1,
+        "elapsedTicks": 1454096,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 2,
+        "elapsedTicks": 1512562,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 3,
+        "elapsedTicks": 1479357,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 4,
+        "elapsedTicks": 1565164,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 5,
+        "elapsedTicks": 1379777,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      },
+      {
+        "records": 8192,
+        "sample": 6,
+        "elapsedTicks": 1415450,
+        "frequency": 10000000,
+        "retainedBytes": 3692378
+      }
+    ],
+    "scope": "Matched private Unity Editor temporary histories run sequentially in separate Editor processes. Each timed run writes 8,192 originals in four flushed batches and validates its oldest and newest record and retained file size."
   },
   "windowsPlayer": {
     "platform": "Windows x64 Mono",
     "unityVersion": "6000.6.10f1",
-    "testedSourceCommit": "4ceeab09b642f7dfef0d73b0b697edab7bf14aa4",
+    "testedSourceCommit": "d0c384d283636e7db5788a574a13b9f0aad5d8a5",
     "succeeded": true,
     "warnings": 0,
     "errors": 0,
@@ -628,7 +624,8 @@
       "Player and Developer response isolation",
       "exclusive older cursor",
       "resumed backlog retained",
-      "grouped backlog keeps its original cursor"
+      "grouped backlog keeps its original cursor",
+      "append after an older page preserves old and new records"
     ],
     "compiler": {
       "unityVersion": "6000.6.10f1",
@@ -639,7 +636,7 @@
       "inputsUnchanged": true,
       "verifiedInputCount": 1218,
       "sourceCount": 949,
-      "testedSourceCommit": "4ceeab09b642f7dfef0d73b0b697edab7bf14aa4",
+      "testedSourceCommit": "d0c384d283636e7db5788a574a13b9f0aad5d8a5",
       "assemblies": [
         {
           "assembly": "UnityEngine.UI",
@@ -872,7 +869,7 @@
     }
   ],
   "reusedHostRepairEvidence": {
-    "releasedCommit": "319835803422e5f4acd015e0a46d187e3d38447c",
+    "releasedCommit": "99a6a1fea069e5de5102d3509007345e296d54f3",
     "repairToolsAndSamplesIdentical": true
   },
   "summaryAudit": {
