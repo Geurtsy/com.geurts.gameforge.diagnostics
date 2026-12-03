@@ -46,7 +46,11 @@ namespace Geurts.GameForge.Diagnostics
         /// <returns>The string result of the operation described above; absence and failures retain this owner&apos;s documented contract.</returns>
         public string Format(DiagnosticsPreferences p)
         {
-            var s = Snapshot; var text = new StringBuilder(); bool stale = s.Utc != default && (DateTime.UtcNow - s.Utc).TotalSeconds > 4;
+            bool windowsMetrics = p.ProcessMemory || p.SystemMemory || p.GpuUtilization || p.GraphicsMemory;
+            if (!windowsMetrics && !p.FramesPerSecond && !p.Ping) return string.Empty;
+
+            var s = Snapshot;
+            var text = new StringBuilder();
             if (p.FramesPerSecond) text.AppendLine("FPS  " + _fps.ToString("0.0"));
             if (p.ProcessMemory) text.AppendLine("Game RAM (working set)  " + (s.ProcessAvailable ? MiB(s.ProcessBytes) : "Unavailable"));
             if (p.SystemMemory) text.AppendLine("PC RAM  " + (s.SystemAvailable ? MiB(s.SystemUsedBytes) + " / " + MiB(s.SystemTotalBytes) : "Unavailable"));
@@ -57,7 +61,8 @@ namespace Geurts.GameForge.Diagnostics
                 try { var network = ForgeDiagnostics.Network; text.AppendLine("Ping  " + (network == null || !network.IsConnected ? "0 ms" : Math.Max(0, network.PingMilliseconds) + " ms")); }
                 catch (Exception error) { text.AppendLine("Ping unavailable: " + error.Message); }
             }
-            if (stale && text.Length > 0) text.AppendLine("Windows metrics are stale.");
+            if (windowsMetrics && s.Utc != default && (DateTime.UtcNow - s.Utc).TotalSeconds > 4)
+                text.AppendLine("Windows metrics are stale.");
             return text.ToString().TrimEnd();
         }
         /// <summary>Formats a byte count as mebibytes with one decimal place.</summary>
@@ -70,6 +75,8 @@ namespace Geurts.GameForge.Diagnostics
             IntPtr query = IntPtr.Zero, engines = IntPtr.Zero, dedicated = IntPtr.Zero, shared = IntPtr.Zero;
             uint setup = 1, gpuStatus = 1, memoryStatus = 1;
             string gpuError = "Unavailable — Windows GPU counters/driver";
+            using var counters = new CounterReader();
+            var groups = new Dictionary<string, double>(StringComparer.Ordinal);
             try
             {
                 try
@@ -107,8 +114,8 @@ namespace Geurts.GameForge.Diagnostics
                         {
                             if (gpuStatus == 0)
                             {
-                                var groups = new Dictionary<string, double>();
-                                foreach (var item in ReadCounter(engines, 0x200))
+                                groups.Clear();
+                                foreach (var item in counters.Read(engines, 0x200, includeNames: true))
                                 {
                                     string engine = EngineIdentity(item.NameText);
                                     if (engine == null || double.IsNaN(item.Value.Double) || double.IsInfinity(item.Value.Double)) continue;
@@ -119,10 +126,12 @@ namespace Geurts.GameForge.Diagnostics
                             }
                             if (memoryStatus == 0)
                             {
-                                var dedicatedValues = ReadCounter(dedicated, 0x400); var sharedValues = ReadCounter(shared, 0x400);
+                                var dedicatedValues = counters.Read(dedicated, 0x400, includeNames: false);
+                                bool dedicatedAvailable = dedicatedValues.Count > 0;
                                 foreach (var item in dedicatedValues) s.DedicatedBytes += (ulong)Math.Max(0, item.Value.Large);
+                                var sharedValues = counters.Read(shared, 0x400, includeNames: false);
                                 foreach (var item in sharedValues) s.SharedBytes += (ulong)Math.Max(0, item.Value.Large);
-                                s.GraphicsMemoryAvailable = dedicatedValues.Count > 0 && sharedValues.Count > 0;
+                                s.GraphicsMemoryAvailable = dedicatedAvailable && sharedValues.Count > 0;
                             }
                         }
                         else s.Error = gpuError + "; collect 0x" + collection.ToString("X");
@@ -147,36 +156,57 @@ namespace Geurts.GameForge.Diagnostics
             if (luid < 0 || name.IndexOf("_phys_", StringComparison.Ordinal) < 0 || name.IndexOf("_eng_", StringComparison.Ordinal) < 0) return null;
             return name.Substring(luid + 1);
         }
-        /// <summary>Reads the formatted instances of a Windows performance counter and retries when the buffer size changes.</summary>
-        /// <param name="counter">The open performance counter.</param>
-        /// <param name="format">The requested PDH value format.</param>
-        /// <returns>The copied counter instances, or an empty list when unavailable.</returns>
-        private static List<CounterValue> ReadCounter(IntPtr counter, uint format)
+        /// <summary>Owns one sampler's reusable PDH buffer and decoded counter values.</summary>
+        private sealed class CounterReader : IDisposable
         {
-            const uint MoreData = 0x800007D2;
-            for (int attempt = 0; attempt < 3; attempt++)
+            private static readonly int ItemSize = Marshal.SizeOf<PdhItem>();
+            private readonly List<CounterValue> _values = new List<CounterValue>();
+            private IntPtr _buffer;
+            private uint _capacity;
+
+            /// <summary>Reads stable copies of counter values for consumption before the next read.</summary>
+            /// <param name="counter">The open performance counter.</param>
+            /// <param name="format">The requested PDH data format.</param>
+            /// <param name="includeNames">Whether the caller groups instances by their names.</param>
+            /// <returns>The reusable values list, empty when the counter is unavailable.</returns>
+            internal List<CounterValue> Read(IntPtr counter, uint format, bool includeNames)
             {
-                uint size = 0, count;
-                uint status = PdhGetFormattedCounterArrayW(counter, format, ref size, out count, IntPtr.Zero);
-                if (status != MoreData || size == 0) return new List<CounterValue>();
-                IntPtr buffer = Marshal.AllocHGlobal((int)size);
-                try
+                const uint MoreData = 0x800007D2;
+                _values.Clear();
+                for (int attempt = 0; attempt < 3; attempt++)
                 {
-                    status = PdhGetFormattedCounterArrayW(counter, format, ref size, out count, buffer);
+                    // PDH only guarantees the required size when probed with a null buffer.
+                    uint size = 0;
+                    uint status = PdhGetFormattedCounterArrayW(counter, format, ref size, out _, IntPtr.Zero);
+                    if (status != MoreData || size == 0 || size > int.MaxValue) break;
+                    if (size > _capacity)
+                    {
+                        _buffer = _buffer == IntPtr.Zero ? Marshal.AllocHGlobal((int)size) : Marshal.ReAllocHGlobal(_buffer, (IntPtr)size);
+                        _capacity = size;
+                    }
+                    size = _capacity;
+                    status = PdhGetFormattedCounterArrayW(counter, format, ref size, out uint count, _buffer);
                     if (status == MoreData) continue;
-                    var values = new List<CounterValue>();
-                    if (status != 0) return values;
+                    if (status != 0 || size > _capacity || count > size / (uint)ItemSize) break;
                     for (int i = 0; i < count; i++)
                     {
-                        var item = Marshal.PtrToStructure<PdhItem>(IntPtr.Add(buffer, i * Marshal.SizeOf<PdhItem>()));
-                        // Names reside inside the temporary buffer; copy before releasing it.
-                        if (item.Value.Status <= 1) values.Add(new CounterValue { NameText = Marshal.PtrToStringUni(item.Name), Value = item.Value });
+                        var item = Marshal.PtrToStructure<PdhItem>(IntPtr.Add(_buffer, i * ItemSize));
+                        if (item.Value.Status <= 1)
+                            _values.Add(new CounterValue { NameText = includeNames ? Marshal.PtrToStringUni(item.Name) : null, Value = item.Value });
                     }
-                    return values;
+                    break;
                 }
-                finally { Marshal.FreeHGlobal(buffer); }
+                return _values;
             }
-            return new List<CounterValue>();
+
+            /// <summary>Releases the native buffer owned by this worker.</summary>
+            public void Dispose()
+            {
+                if (_buffer == IntPtr.Zero) return;
+                Marshal.FreeHGlobal(_buffer);
+                _buffer = IntPtr.Zero;
+                _capacity = 0;
+            }
         }
         /// <summary>Stops and joins the owned worker before releasing its wait handle.</summary>
         public void Dispose()

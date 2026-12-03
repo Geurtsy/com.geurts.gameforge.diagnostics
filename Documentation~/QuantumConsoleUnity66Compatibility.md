@@ -1,6 +1,6 @@
 # Quantum Console Unity 6.6 compatibility
 
-**Version:** 0.11.14
+**Version:** 0.11.15
 
 ## Supported baseline and ownership
 
@@ -44,7 +44,7 @@ Verify the current release in a disposable Unity 6000.6.10f1 project using the s
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.14",
+  "packageVersion": "0.11.15",
   "dependencies": {
     "com.geurts.gameforge.god": "0.38.3",
     "com.unity.modules.uielements": "1.0.0"
