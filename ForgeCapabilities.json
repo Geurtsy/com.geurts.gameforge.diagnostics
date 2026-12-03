@@ -92,7 +92,7 @@
   ],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Exact Unity 6000.6.10f1 Editor contract checks, zero-diagnostic compiler replay, matched metric allocation measurements and native Windows Mono sampling. IL2CPP publication is pending the required zero-warning build.",
+    "scope": "Exact Unity 6000.6.10f1 Editor contract checks, zero-diagnostic compiler replay, matched metric allocation measurements, and successful native Windows Mono and incremental High-stripping IL2CPP metric sampling.",
     "unverified": [
       "Interactive desktop and physical input acceptance.",
       "Declared runtime features have not been exercised by merely capturing a report."

@@ -2,8 +2,8 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
   "packageVersion": "0.11.15",
-  "publicationReady": false,
-  "recordedUtc": "2026-12-03T02:23:53.426793+00:00",
+  "publicationReady": true,
+  "recordedUtc": "2026-12-03T04:17:39.232793+00:00",
   "documentationAuthorityCommit": "114fffd9d796057dc8c3d6bab4daa6da22702480",
   "unityVersion": "6000.6.10f1",
   "testedSourceCommit": "ecb255e6fd1f7f03f58f53e3e1c859ff080f30ab",
@@ -422,10 +422,22 @@
       "buildWarnings": 0,
       "buildErrors": 0,
       "exitCode": 0
+    },
+    "il2cpp": {
+      "passed": true,
+      "gpuAvailable": true,
+      "graphicsMemoryAvailable": true,
+      "completedLifetimes": 2,
+      "platform": "Windows x64 release",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "exitCode": 0
     }
   },
   "il2cppQualification": {
-    "status": "blocked",
+    "status": "passedIncremental",
+    "unityIssue": "UUM-145600",
+    "coldBuildSummary": "The first builds with default and High stripping each reported three TextMesh Pro conversion warnings. Warning-free cold-build acceptance remains open.",
     "attempts": [
       {
         "managedStripping": "default",
@@ -616,7 +628,21 @@
           "diagnostics": 0
         }
       ]
-    }
+    },
+    "acceptedProfile": "Windows x64 IL2CPP release, High managed stripping, repeat build",
+    "inputHashes": {
+      "Packages/manifest.json": "f22cbf7a2746468e09e6d71a57c61c3189ab4caf9342b6a8f14ba693a22ca44b",
+      "Packages/packages-lock.json": "a9c37c47745a0f821afd9a6434eb7ea98f765450af6b3417f5f1be04735ef171",
+      "ProjectSettings/ProjectSettings.asset": "966c2f1d16a0ec0e38600e1327838f4aff09a1da4acb56f748b710179ced04bc",
+      "Assets/_Project/Scripts/Testing/MetricPlayer/MetricPlayerProbe.cs": "d0a17ad960ee3b580b1384338c2481803aabce14e0f8dca7f620dd8a60bf375d",
+      "Assets/_Project/Scripts/Testing/MetricPlayer/Editor/MetricPlayerBuild.cs": "ccddd1eb4bfaeca0fd22957030181b7f56ce63951805e988af8bb65d942c3a81"
+    },
+    "buildExitCode": 0,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "buildLogSha256": "395ca2c8a6e51ca85719bef914587ec857442c5a2e5ed64d65a72961dc6bc3a8",
+    "gameAssemblySha256": "e52024043b0fc22c3921c47d6ada173898c7966d1ad174093cafa0b62e6d1926",
+    "playerReportSha256": "0423b73d8f5f6b835355b928a9ae8fab98218d54208f18d837389da5dc0c9b5a"
   },
   "runtimeMetricPerformance": {
     "scope": "Warmed current-thread managed allocations and separate timing samples in disposable Unity Editors. Native reads use the same Windows wildcard process working-set counter with a frozen native sample per profile; report allocations per counter instance to account for independent process counts. This isolates the production PDH reader and disabled-overlay formatting from graphics, player frame rate and full sampler cadence.",
@@ -703,6 +729,43 @@
   },
   "limits": [
     "Standalone probes use actual available Windows system and process memory on this host and report GPU availability independently.",
+    "The accepted IL2CPP player was built incrementally. The original cold attempts did not pass the zero-warning gate.",
     "No real server connection, graphics-input presentation or live game performance was measured."
-  ]
+  ],
+  "hostRepairs": [
+    {
+      "profile": "quantum_console_267_unity_66",
+      "profileVersion": "2.0.0",
+      "sourceVersion": "2.6.7",
+      "validatedInputs": 227,
+      "repairedFiles": 8,
+      "originalsRetained": true,
+      "metadataPreserved": true,
+      "unrelatedEditsPreserved": true,
+      "ambiguousContextRefused": true,
+      "wrongVersionRefused": true,
+      "missingVersionRefused": true,
+      "idempotent": true,
+      "scope": "Licensed local QC 2.6.7 from the prepared dependency fixture. The eight reviewed contexts were reconstructed in the copied fixture before running the host tool. The two additional Compatibility API repairs remained in place."
+    },
+    {
+      "profile": "text_mesh_pro_ugui_260_unity_66",
+      "profileVersion": "2.0.0",
+      "sourceVersion": "2.6.0",
+      "validatedInputs": 2,
+      "repairedFiles": 2,
+      "originalsRetained": true,
+      "metadataPreserved": true,
+      "unrelatedEditsPreserved": true,
+      "ambiguousContextRefused": true,
+      "wrongVersionRefused": true,
+      "missingVersionRefused": true,
+      "idempotent": true,
+      "scope": "Two synthetic legacy shader files containing the reviewed pragma contexts. Also checked rejection of two shader sources extracted from the local TMP Essential Resources archive that already lack the older pragmas."
+    }
+  ],
+  "reusedHostRepairEvidence": {
+    "releasedCommit": "d8e2292097e5888600db9deef5af47274b125d74",
+    "repairToolAndProfilesIdentical": true
+  }
 }
