@@ -92,7 +92,7 @@
   ],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Git-resolved console priority, pointer routing, scene ownership and integration recipe checks with measured scoped foreground refresh and default compiler diagnostics.",
+    "scope": "Exact Unity 6000.6.10f1 Editor contract checks, zero-diagnostic compiler replay, matched metric allocation measurements and native Windows Mono sampling. IL2CPP publication is pending the required zero-warning build.",
     "unverified": [
       "Interactive desktop and physical input acceptance.",
       "Declared runtime features have not been exercised by merely capturing a report."
