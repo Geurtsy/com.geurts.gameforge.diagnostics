@@ -213,6 +213,44 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(_service.Preferences.Developer.Topics, Is.Empty); Assert.That(_service.Preferences.Developer.Info, Is.True);
             Assert.That(_service.Preferences.TopicColours.Single(x => x.Name == "RegisteredBeforeFirstLog").Assigned, Is.EqualTo(colour));
         }
+        /// <summary>Verifies an idle pump still discovers late topics and notices in-place preference edits.</summary>
+        [Test] public void IdleTickSynchronizesLateRegistrationsAndDirectPreferenceEdits()
+        {
+            const string originalName = "IdleSyncOriginalTopic";
+            const string lateName = "IdleSyncLateTopic";
+            const string replacementName = "IdleSyncRenamedPreference";
+            ForgeLog.RegisterTopics(originalName);
+            var service = Service();
+            service.Tick();
+            int unchangedRevision = service.Revision;
+            service.Tick();
+            Assert.That(service.Revision, Is.EqualTo(unchangedRevision));
+
+            var colours = service.Preferences.TopicColours;
+            var original = colours.Single(topic => topic.Name == originalName);
+            original.Colour = Color.magenta;
+            service.Tick();
+            Assert.That(service.TopicColour(originalName), Is.EqualTo(Color.magenta));
+
+            original.Name = replacementName;
+            service.Tick();
+            Assert.That(service.TopicColour(replacementName), Is.EqualTo(Color.magenta));
+            Assert.That(colours.Single(topic => topic.Name == originalName), Is.Not.SameAs(original));
+
+            Task.Run(() => ForgeLog.RegisterTopics(lateName, lateName.ToLowerInvariant())).Wait();
+            service.Tick();
+            var late = colours.Single(topic => topic.Name == lateName);
+            colours.Remove(late);
+            service.Tick();
+            Assert.That(colours.Single(topic => topic.Name == lateName), Is.Not.SameAs(late));
+            Assert.That(service.History.Count, Is.Zero);
+
+            var saved = new BrickSettingsStore(_directory).Load<DiagnosticsPreferences>(DiagnosticsBrick.PackageId);
+            Assert.That(saved.TopicColours.Single(topic => topic.Name == replacementName).Colour, Is.EqualTo(Color.magenta));
+            Assert.That(saved.TopicColours.Single(topic => topic.Name == lateName).Assigned,
+                Is.EqualTo(colours.Single(topic => topic.Name == lateName).Assigned));
+        }
+
         /// <summary>Rejects malformed nested preferences before saving or attaching a provider, preserving the accepted configuration.</summary>
         [Test] public void MalformedNestedPreferencesAreRetainedWithoutLeakingProvider()
         {

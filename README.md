@@ -4,7 +4,7 @@ See [release capabilities and supported AI usage](Documentation~/AIUsability.md)
 
 This release requires **God 0.50.0**. Optional peer integrations retain their existing boundaries.
 
-Version **0.11.20** has a Unity **6000.6.3f1** package minimum and was verified on **6000.6.10f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.50.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
+Version **0.11.21** has a Unity **6000.6.3f1** package minimum and was verified on **6000.6.10f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.50.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
 Diagnostics extends the real Quantum Console with grouped Player/Developer channels, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its runtime console uses dark panels and green active states, with labelled Channel, Views and Logs groups, short explanations, and an explicit Fullscreen/Restore button. Fullscreen expands the console inside its existing canvas and restores its previous window without changing the game's screen mode. The diagonal native grip remains a resize handle.
 
@@ -37,6 +37,8 @@ ForgeLog.Info("Reward granted.", FORGE_AUDIENCE.PLAYER, item, "Inventory", "Rewa
 
 Forge messages go directly to Diagnostics capture and are never mirrored to Unity. Missing, stopped or faulted Diagnostics drops those messages without a logging fallback. Guard expensive message formatting with ForgeLog.CaptureAvailable. External Unity/vendor output keeps its native route once and can be captured as Developer records; a failed adapter is reported independently. God's read-only command-policy fallback gate remains separate from logging.
 
+Diagnostics reuses its topic-name lookup between ticks while registered names and configured entries are stable. Late registrations and direct changes to configured topic names are still picked up on the next tick.
+
 Player shows only explicitly Player-classified records; Developer shows both. Both tabs are freely switchable, not authentication boundaries. First launch selects Player with no topics, Info override off and Warning/Error on. Selected topics match ANY. Responses remain visible through filters and display pause and return runtime presentation to latest Logs.
 
 Register actual checks, read-only values and networking facts through `ForgeDiagnostics`, owning tokens with `BrickContext.Own`. Games use `IForgeGameplaySession` for explicit Begin/End, sticky cheats, pure zone preflight/commit and save provenance. The importable **Basic Diagnostics Setup** sample demonstrates real coin, zone and save state without adding frameworks.
@@ -67,7 +69,7 @@ Use the standalone Diagnostics Console Setup window for scene implantation, reso
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.20",
+  "packageVersion": "0.11.21",
   "dependencies": {
     "com.geurts.gameforge.god": "0.50.0",
     "com.unity.modules.uielements": "1.0.0"

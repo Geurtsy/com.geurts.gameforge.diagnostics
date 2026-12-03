@@ -17,6 +17,8 @@ namespace Geurts.GameForge.Diagnostics
         private bool _accepting = true;
         private readonly BrickSettingsStore _store;
         private readonly HashSet<string> _configuredTopicNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private readonly List<string> _synchronizedTopicColourNames = new List<string>();
+        private IReadOnlyList<string> _synchronizedTopics;
         private IDisposable _attachment;
         private IDisposable _commandPolicy;
         private ContextLogHandler _handler;
@@ -159,18 +161,42 @@ namespace Geurts.GameForge.Diagnostics
         private void SynchronizeTopics()
         {
             var colours = Preferences.TopicColours;
+            var topics = ForgeLog.TopicSnapshot;
+            if (ReferenceEquals(_synchronizedTopics, topics) && TopicColourNamesMatch(colours))
+                return;
+
             _configuredTopicNames.Clear();
-            // Preferences remain editable in place. Include direct list and name edits on the next tick.
             foreach (var colour in colours)
                 _configuredTopicNames.Add(colour.Name);
 
-            var topics = ForgeLog.TopicSnapshot;
             for (int index = 0; index < topics.Count; index++)
             {
                 var topic = topics[index];
                 if (!_configuredTopicNames.Contains(topic))
                     AssignTopicColour(topic, colours);
             }
+
+            _synchronizedTopicColourNames.Clear();
+            foreach (var colour in colours)
+                _synchronizedTopicColourNames.Add(colour.Name);
+            _synchronizedTopics = topics;
+        }
+
+        /// <summary>Detects direct edits to the public preference list and its entries.</summary>
+        /// <param name="colours">The current topic colour entries.</param>
+        /// <returns>Whether the names match those from the last synchronization.</returns>
+        private bool TopicColourNamesMatch(List<DiagnosticsTopic> colours)
+        {
+            if (colours.Count != _synchronizedTopicColourNames.Count)
+                return false;
+
+            for (int index = 0; index < colours.Count; index++)
+            {
+                if (!string.Equals(colours[index].Name, _synchronizedTopicColourNames[index], StringComparison.Ordinal))
+                    return false;
+            }
+
+            return true;
         }
 
         /// <summary>Assigns a colour only when the registered topic has no preference.</summary>

@@ -1,0 +1,67 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Diagnostics;
+using System.IO;
+using Geurts.GameForge.Diagnostics;
+using Geurts.GameForge.God;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Geurts.GameForge.Validation
+{
+    /// <summary>Measures stable topic registration and preferences through the Diagnostics pump.</summary>
+    public sealed class IdleTopicSyncProbe
+    {
+        private const int Iterations = 1024;
+        private const int Samples = 7;
+
+        /// <summary>Times warmed empty ticks without changing preferences or emitting log records.</summary>
+        [Test]
+        public void MeasuresStableTopicTicks()
+        {
+            string project = Path.GetDirectoryName(Application.dataPath);
+            Assert.That(File.Exists(Path.Combine(project, "IdleTopicSyncValidation.marker")), Is.True);
+            string storage = Path.Combine(project, "Temp", "IdleTopicSync", Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(storage);
+            BrickHost.Shutdown();
+            using var history = new DiagnosticsHistory(storage);
+            using var service = new DiagnosticsService(new BrickSettingsStore(storage), history);
+            int initialTopics = ForgeLog.TopicSnapshot.Count;
+            int added = 0;
+            var workloadSizes = new[] { 8, 64, 256 };
+            var timings = new long[workloadSizes.Length, Samples];
+            for (int workload = 0; workload < workloadSizes.Length; workload++)
+            {
+                int extraTopics = workloadSizes[workload];
+                var newTopics = new string[extraTopics - added];
+                for (int index = 0; index < newTopics.Length; index++)
+                    newTopics[index] = "SyntheticIdleSyncTopic" + (added + index);
+                ForgeLog.RegisterTopics(newTopics);
+                added = extraTopics;
+                service.Tick();
+                Assert.That(service.Preferences.TopicColours.Count, Is.EqualTo(initialTopics + extraTopics));
+                int revision = service.Revision;
+
+                for (int sample = -1; sample < Samples; sample++)
+                {
+                    long start = Stopwatch.GetTimestamp();
+                    for (int iteration = 0; iteration < Iterations; iteration++)
+                        service.Tick();
+                    long elapsed = Stopwatch.GetTimestamp() - start;
+                    if (sample >= 0)
+                        timings[workload, sample] = elapsed;
+                }
+
+                Assert.That(service.Revision, Is.EqualTo(revision));
+                Assert.That(history.Count, Is.Zero);
+            }
+
+            for (int workload = 0; workload < workloadSizes.Length; workload++)
+            {
+                for (int sample = 0; sample < Samples; sample++)
+                    Console.WriteLine(FormattableString.Invariant(
+                        $"forge-idle-topic-sync,{initialTopics + workloadSizes[workload]},{sample},{Iterations},{timings[workload, sample]},{Stopwatch.Frequency}"));
+            }
+        }
+    }
+}

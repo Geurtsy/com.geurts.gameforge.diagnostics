@@ -1,34 +1,34 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.20",
+  "packageVersion": "0.11.21",
   "publicationReady": true,
-  "recordedUtc": "2026-12-03T16:37:15.404385+00:00",
-  "documentationAuthorityCommit": "1d51fc9ec0ed3a9b84f70e12978284489634fa34",
-  "fixtureCommandmentsVersion": "0.81.134",
+  "recordedUtc": "2026-12-03T22:32:36.203215+00:00",
+  "documentationAuthorityCommit": "402d2916dd44a2b833723afea893985a1ab9983f",
+  "fixtureCommandmentsVersion": "0.81.155",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "d0c384d283636e7db5788a574a13b9f0aad5d8a5",
+  "testedSourceCommit": "692a811560f83f7bc02513371a80b9c1d1aa3085",
   "testedPackageSources": [
+    {
+      "packageId": "com.geurts.gameforge.diagnostics",
+      "version": "0.11.21",
+      "source": "git",
+      "commit": "692a811560f83f7bc02513371a80b9c1d1aa3085",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#692a811560f83f7bc02513371a80b9c1d1aa3085"
+    },
+    {
+      "packageId": "com.geurts.gameforge.god",
+      "version": "0.50.4",
+      "source": "git",
+      "commit": "5c43ee19291ebd958ed52d3a3ea87e9508bb7f20",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#5c43ee19291ebd958ed52d3a3ea87e9508bb7f20"
+    },
     {
       "packageId": "com.geurts.gameforge.compatibility",
       "version": "0.6.5",
       "source": "git",
       "commit": "b71b492ec1c7299789014e7c4c99c6cdbfd40d28",
       "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#b71b492ec1c7299789014e7c4c99c6cdbfd40d28"
-    },
-    {
-      "packageId": "com.geurts.gameforge.diagnostics",
-      "version": "0.11.20",
-      "source": "git",
-      "commit": "d0c384d283636e7db5788a574a13b9f0aad5d8a5",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#d0c384d283636e7db5788a574a13b9f0aad5d8a5"
-    },
-    {
-      "packageId": "com.geurts.gameforge.god",
-      "version": "0.50.1",
-      "source": "git",
-      "commit": "a88642380e1c3cfe98f0849f9f0a095d8d93f116",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#a88642380e1c3cfe98f0849f9f0a095d8d93f116"
     }
   ],
   "localDependencyProfile": {
@@ -49,48 +49,17 @@
       "source": "local prepared fixture input"
     }
   },
-  "passed": 38,
+  "passed": 7,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ActualQcRouterCapturesResponsesAndErrorsWithExplicitAudience",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.AppendingAfterOlderPagePreservesBlockOffsets",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.AttributedFieldCommandsUseSafeMetadata",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.CheatFlagIsStickySavedAndScenePreflightDoesNotCommit",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.DefaultsAudienceOverridesAndOrTopics",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ExplicitDeferredResponseSurvivesDisplayPauseAndRespectsAudience",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ForgeDoesNotMirrorAndExternalUnityLogsAreCapturedOnce",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.FullHistoryPagesGroupingAndPausedResponses",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.GpuEngineGroupingKeepsPhysicalEngineIdentity",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.GroupingKeepsTopicBoundariesAndTheOldestVisibleRecord",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.HealthChecksAreOnDemandAndGameplayChangesAreExplicit",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.InvalidPoliciesFailClosed",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.LegacyOverlaySettingsKeepDefaultTransparencyThroughGodStore(False)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.LegacyOverlaySettingsKeepDefaultTransparencyThroughGodStore(True)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.IdleTickSynchronizesLateRegistrationsAndDirectPreferenceEdits",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.MalformedNestedPreferencesAreRetainedWithoutLeakingProvider",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.NonMatchingHundredThousandRecordsSkipDeserialization",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayLayoutClampsManualSizeAndPositionInsideCanvas",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayPreferencesRepairInvalidPersistedLayoutWithoutOverwritingValidManualChoice",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayReportsStalenessOnlyWhenWindowsMetricsAreSelected",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayResizeGripUsesFontSafeBasicAscii",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(0.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(37.5f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(100.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(-10.0f,0.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(110.0f,100.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.NaN,12.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.PositiveInfinity,12.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.NegativeInfinity,12.0f)",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.PausedPagesKeepOnlyEligibleResponsesAfterThePause",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.PreferencesPersistTopicsBeforeLoggingAndIndependentTabs",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.RealQcExecutionAndHelpRespectPolicyAndRejectNestedCommands",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.StoppedPolicyPreservesReadOnlyGodFallback",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.StoppedServiceCannotAdvancePreviouslyYieldedHealthWork",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TemporaryHistoryDeletesOnlyItsOwnFile",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TestingOverrideNeverBypassesHostAuthority",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.WorkerBurstLargerThanTickBudgetFullyDrainsOnDispose",
     "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture",
-    "Geurts.GameForge.Validation.HistoryAppendProbe.MeasuresBufferedHistoryAppends"
+    "Geurts.GameForge.Validation.IdleTopicSyncProbe.MeasuresStableTopicTicks"
   ],
   "examplesCompiled": true,
   "integrationRecipes": [
@@ -113,7 +82,7 @@
     "inputsUnchanged": true,
     "verifiedInputCount": 2019,
     "sourceCount": 1639,
-    "testedSourceCommit": "d0c384d283636e7db5788a574a13b9f0aad5d8a5",
+    "testedSourceCommit": "692a811560f83f7bc02513371a80b9c1d1aa3085",
     "assemblies": [
       {
         "assembly": "UnityEngine.TestRunner",
@@ -499,342 +468,298 @@
       }
     ]
   },
-  "historyAppendBenchmark": {
-    "baselineCommit": "99a6a1fea069e5de5102d3509007345e296d54f3",
-    "recordsPerSample": 8192,
-    "recordsPerFlush": 2048,
-    "warmSamples": 7,
-    "baselineMedianMilliseconds": 196.5442,
-    "candidateMedianMilliseconds": 147.9357,
-    "retainedBytes": 3692378,
-    "baselineSamples": [
+  "idleTopicSynchronization": {
+    "baselineCommit": "e81e14e5965e88d0ee354bb725a4437d467f356a",
+    "workloads": [
       {
-        "records": 8192,
-        "sample": 0,
-        "elapsedTicks": 1883157,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
+        "registeredTopicCount": 12,
+        "ticksPerSample": 1024,
+        "samplesPerRevision": 7,
+        "baselineMedianMilliseconds": 32.8406,
+        "candidateMedianMilliseconds": 0.3878,
+        "baselineSamples": [
+          {
+            "sample": 0,
+            "iterations": 1024,
+            "elapsedTicks": 389468,
+            "frequency": 10000000
+          },
+          {
+            "sample": 1,
+            "iterations": 1024,
+            "elapsedTicks": 356454,
+            "frequency": 10000000
+          },
+          {
+            "sample": 2,
+            "iterations": 1024,
+            "elapsedTicks": 315397,
+            "frequency": 10000000
+          },
+          {
+            "sample": 3,
+            "iterations": 1024,
+            "elapsedTicks": 305928,
+            "frequency": 10000000
+          },
+          {
+            "sample": 4,
+            "iterations": 1024,
+            "elapsedTicks": 330777,
+            "frequency": 10000000
+          },
+          {
+            "sample": 5,
+            "iterations": 1024,
+            "elapsedTicks": 328406,
+            "frequency": 10000000
+          },
+          {
+            "sample": 6,
+            "iterations": 1024,
+            "elapsedTicks": 285660,
+            "frequency": 10000000
+          }
+        ],
+        "candidateSamples": [
+          {
+            "sample": 0,
+            "iterations": 1024,
+            "elapsedTicks": 3878,
+            "frequency": 10000000
+          },
+          {
+            "sample": 1,
+            "iterations": 1024,
+            "elapsedTicks": 3878,
+            "frequency": 10000000
+          },
+          {
+            "sample": 2,
+            "iterations": 1024,
+            "elapsedTicks": 3930,
+            "frequency": 10000000
+          },
+          {
+            "sample": 3,
+            "iterations": 1024,
+            "elapsedTicks": 4049,
+            "frequency": 10000000
+          },
+          {
+            "sample": 4,
+            "iterations": 1024,
+            "elapsedTicks": 3860,
+            "frequency": 10000000
+          },
+          {
+            "sample": 5,
+            "iterations": 1024,
+            "elapsedTicks": 3859,
+            "frequency": 10000000
+          },
+          {
+            "sample": 6,
+            "iterations": 1024,
+            "elapsedTicks": 7058,
+            "frequency": 10000000
+          }
+        ]
       },
       {
-        "records": 8192,
-        "sample": 1,
-        "elapsedTicks": 1965442,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
+        "registeredTopicCount": 68,
+        "ticksPerSample": 1024,
+        "samplesPerRevision": 7,
+        "baselineMedianMilliseconds": 191.0558,
+        "candidateMedianMilliseconds": 1.8137,
+        "baselineSamples": [
+          {
+            "sample": 0,
+            "iterations": 1024,
+            "elapsedTicks": 1914342,
+            "frequency": 10000000
+          },
+          {
+            "sample": 1,
+            "iterations": 1024,
+            "elapsedTicks": 2095371,
+            "frequency": 10000000
+          },
+          {
+            "sample": 2,
+            "iterations": 1024,
+            "elapsedTicks": 1877979,
+            "frequency": 10000000
+          },
+          {
+            "sample": 3,
+            "iterations": 1024,
+            "elapsedTicks": 1861904,
+            "frequency": 10000000
+          },
+          {
+            "sample": 4,
+            "iterations": 1024,
+            "elapsedTicks": 2053962,
+            "frequency": 10000000
+          },
+          {
+            "sample": 5,
+            "iterations": 1024,
+            "elapsedTicks": 1910558,
+            "frequency": 10000000
+          },
+          {
+            "sample": 6,
+            "iterations": 1024,
+            "elapsedTicks": 1875230,
+            "frequency": 10000000
+          }
+        ],
+        "candidateSamples": [
+          {
+            "sample": 0,
+            "iterations": 1024,
+            "elapsedTicks": 17796,
+            "frequency": 10000000
+          },
+          {
+            "sample": 1,
+            "iterations": 1024,
+            "elapsedTicks": 18137,
+            "frequency": 10000000
+          },
+          {
+            "sample": 2,
+            "iterations": 1024,
+            "elapsedTicks": 22421,
+            "frequency": 10000000
+          },
+          {
+            "sample": 3,
+            "iterations": 1024,
+            "elapsedTicks": 20072,
+            "frequency": 10000000
+          },
+          {
+            "sample": 4,
+            "iterations": 1024,
+            "elapsedTicks": 21887,
+            "frequency": 10000000
+          },
+          {
+            "sample": 5,
+            "iterations": 1024,
+            "elapsedTicks": 17926,
+            "frequency": 10000000
+          },
+          {
+            "sample": 6,
+            "iterations": 1024,
+            "elapsedTicks": 17829,
+            "frequency": 10000000
+          }
+        ]
       },
       {
-        "records": 8192,
-        "sample": 2,
-        "elapsedTicks": 1910934,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      },
-      {
-        "records": 8192,
-        "sample": 3,
-        "elapsedTicks": 2022213,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      },
-      {
-        "records": 8192,
-        "sample": 4,
-        "elapsedTicks": 1868475,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      },
-      {
-        "records": 8192,
-        "sample": 5,
-        "elapsedTicks": 1969160,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      },
-      {
-        "records": 8192,
-        "sample": 6,
-        "elapsedTicks": 2010938,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
+        "registeredTopicCount": 260,
+        "ticksPerSample": 1024,
+        "samplesPerRevision": 7,
+        "baselineMedianMilliseconds": 735.4616,
+        "candidateMedianMilliseconds": 6.5884,
+        "baselineSamples": [
+          {
+            "sample": 0,
+            "iterations": 1024,
+            "elapsedTicks": 7699407,
+            "frequency": 10000000
+          },
+          {
+            "sample": 1,
+            "iterations": 1024,
+            "elapsedTicks": 7389038,
+            "frequency": 10000000
+          },
+          {
+            "sample": 2,
+            "iterations": 1024,
+            "elapsedTicks": 7335520,
+            "frequency": 10000000
+          },
+          {
+            "sample": 3,
+            "iterations": 1024,
+            "elapsedTicks": 7141843,
+            "frequency": 10000000
+          },
+          {
+            "sample": 4,
+            "iterations": 1024,
+            "elapsedTicks": 7354616,
+            "frequency": 10000000
+          },
+          {
+            "sample": 5,
+            "iterations": 1024,
+            "elapsedTicks": 7413720,
+            "frequency": 10000000
+          },
+          {
+            "sample": 6,
+            "iterations": 1024,
+            "elapsedTicks": 7250294,
+            "frequency": 10000000
+          }
+        ],
+        "candidateSamples": [
+          {
+            "sample": 0,
+            "iterations": 1024,
+            "elapsedTicks": 76839,
+            "frequency": 10000000
+          },
+          {
+            "sample": 1,
+            "iterations": 1024,
+            "elapsedTicks": 65695,
+            "frequency": 10000000
+          },
+          {
+            "sample": 2,
+            "iterations": 1024,
+            "elapsedTicks": 66369,
+            "frequency": 10000000
+          },
+          {
+            "sample": 3,
+            "iterations": 1024,
+            "elapsedTicks": 64668,
+            "frequency": 10000000
+          },
+          {
+            "sample": 4,
+            "iterations": 1024,
+            "elapsedTicks": 65884,
+            "frequency": 10000000
+          },
+          {
+            "sample": 5,
+            "iterations": 1024,
+            "elapsedTicks": 70069,
+            "frequency": 10000000
+          },
+          {
+            "sample": 6,
+            "iterations": 1024,
+            "elapsedTicks": 65017,
+            "frequency": 10000000
+          }
+        ]
       }
     ],
-    "candidateSamples": [
-      {
-        "records": 8192,
-        "sample": 0,
-        "elapsedTicks": 2017403,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      },
-      {
-        "records": 8192,
-        "sample": 1,
-        "elapsedTicks": 1454096,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      },
-      {
-        "records": 8192,
-        "sample": 2,
-        "elapsedTicks": 1512562,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      },
-      {
-        "records": 8192,
-        "sample": 3,
-        "elapsedTicks": 1479357,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      },
-      {
-        "records": 8192,
-        "sample": 4,
-        "elapsedTicks": 1565164,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      },
-      {
-        "records": 8192,
-        "sample": 5,
-        "elapsedTicks": 1379777,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      },
-      {
-        "records": 8192,
-        "sample": 6,
-        "elapsedTicks": 1415450,
-        "frequency": 10000000,
-        "retainedBytes": 3692378
-      }
-    ],
-    "scope": "Matched private Unity Editor temporary histories run sequentially in separate Editor processes. Each timed run writes 8,192 originals in four flushed batches and validates its oldest and newest record and retained file size."
-  },
-  "windowsPlayer": {
-    "platform": "Windows x64 Mono",
-    "unityVersion": "6000.6.10f1",
-    "testedSourceCommit": "d0c384d283636e7db5788a574a13b9f0aad5d8a5",
-    "succeeded": true,
-    "warnings": 0,
-    "errors": 0,
-    "exitCode": 0,
-    "checks": [
-      "worker capture while paused",
-      "Player and Developer response isolation",
-      "exclusive older cursor",
-      "resumed backlog retained",
-      "grouped backlog keeps its original cursor",
-      "append after an older page preserves old and new records"
-    ],
-    "compiler": {
-      "unityVersion": "6000.6.10f1",
-      "profile": "Windows x64 Mono release player",
-      "scope": "Complete resolved Unity Roslyn response closure with checked exact God and Diagnostics source bytes.",
-      "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-      "diagnostics": 0,
-      "inputsUnchanged": true,
-      "verifiedInputCount": 1218,
-      "sourceCount": 949,
-      "testedSourceCommit": "d0c384d283636e7db5788a574a13b9f0aad5d8a5",
-      "assemblies": [
-        {
-          "assembly": "UnityEngine.UI",
-          "sourceCount": 89,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "com.rlabrecque.steamworks.net",
-          "sourceCount": 108,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "Unity.InputSystem",
-          "sourceCount": 428,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "Unity.InternalAPIEngineBridge.004",
-          "sourceCount": 3,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "Unity.InputSystem.ForUI",
-          "sourceCount": 2,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "Unity.TextMeshPro",
-          "sourceCount": 59,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "QFSW.QC",
-          "sourceCount": 114,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "Geurts.GameForge.God",
-          "sourceCount": 27,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+",
-            "-warn:0"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "QFSW.QC.Demo",
-          "sourceCount": 4,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "QFSW.QC.Extras",
-          "sourceCount": 19,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "QFSW.QC.Grammar",
-          "sourceCount": 15,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "QFSW.QC.Parsers",
-          "sourceCount": 19,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "QFSW.QC.ScanRules",
-          "sourceCount": 2,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "QFSW.QC.Serializers",
-          "sourceCount": 13,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "QFSW.QC.Suggestors",
-          "sourceCount": 11,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "QFSW.QC.UI",
-          "sourceCount": 5,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "Geurts.GameForge.Diagnostics.Runtime",
-          "sourceCount": 30,
-          "ownerSources": [
-            "Runtime/AssemblyInfo.cs",
-            "Runtime/Configuration/GeurtsDiagnosticsSettings.cs",
-            "Runtime/Core/GeurtsDiagnosticsManager.cs",
-            "Runtime/DiagnosticsBrick.cs",
-            "Runtime/DiagnosticsCommandRouter.cs",
-            "Runtime/DiagnosticsCommands.cs",
-            "Runtime/DiagnosticsConsoleBridge.cs",
-            "Runtime/DiagnosticsConsoleForeground.cs",
-            "Runtime/DiagnosticsConsoleFullscreen.cs",
-            "Runtime/DiagnosticsConsolePanel.Selection.cs",
-            "Runtime/DiagnosticsConsolePanel.Toolbar.cs",
-            "Runtime/DiagnosticsConsolePanel.Transparency.cs",
-            "Runtime/DiagnosticsConsolePanel.cs",
-            "Runtime/DiagnosticsConsoleText.cs",
-            "Runtime/DiagnosticsHistory.cs",
-            "Runtime/DiagnosticsModels.cs",
-            "Runtime/DiagnosticsOverlayHandle.cs",
-            "Runtime/DiagnosticsPerformance.cs",
-            "Runtime/DiagnosticsPreferenceRules.cs",
-            "Runtime/DiagnosticsRuntime.cs",
-            "Runtime/DiagnosticsSelectionFocus.cs",
-            "Runtime/DiagnosticsService.cs",
-            "Runtime/DiagnosticsSession.cs",
-            "Runtime/Logging/GeurtsLogCategory.cs",
-            "Runtime/Logging/GeurtsLogEntry.cs",
-            "Runtime/Logging/GeurtsLogFormatter.cs",
-            "Runtime/Logging/GeurtsLogSeverity.cs",
-            "Runtime/Logging/GeurtsLogger.cs",
-            "Runtime/Logging/GeurtsQuantumConsoleLogSink.cs",
-            "Runtime/Performance/GeurtsPerformanceSnapshot.cs"
-          ],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+",
-            "-warn:0"
-          ],
-          "diagnostics": 0
-        },
-        {
-          "assembly": "Assembly-CSharp",
-          "sourceCount": 1,
-          "ownerSources": [],
-          "nativeWarningOverridesOmitted": [
-            "-warnaserror+"
-          ],
-          "diagnostics": 0
-        }
-      ]
-    }
+    "probeSource": "Documentation~/Validation/IdleTopicSynchronizationProbe.cs.txt",
+    "scope": "Matched batch-mode Unity Editor processes run one at a time. Each warmed sample measures 1,024 public DiagnosticsService.Tick calls on an empty capture queue with stable registrations and preferences. The fixtures assert no history records or preference revisions are added during the timed calls.",
+    "firstAttempt": "The initial baseline probe was refused because Editor bootstrap already owned logging. The isolated probe now shuts down its fixture BrickHost before creating its own provider. The first long benchmark exceeded the fixture runner timeout. Both successful profiles use the same 1,024-tick workload."
   },
   "hostRepairs": [
     {
@@ -868,16 +793,12 @@
       "scope": "Two synthetic legacy shader files containing the reviewed pragma contexts. Also checked rejection of two shader sources extracted from the local TMP Essential Resources archive that already lack the older pragmas."
     }
   ],
-  "reusedHostRepairEvidence": {
-    "releasedCommit": "99a6a1fea069e5de5102d3509007345e296d54f3",
-    "repairToolsAndSamplesIdentical": true
-  },
-  "summaryAudit": {
-    "files": 55,
-    "missingSummaries": 0,
-    "syntaxErrors": 0
+  "hostRepairEvidenceReuse": {
+    "sourceCommit": "e81e14e5965e88d0ee354bb725a4437d467f356a",
+    "originalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.20.json",
+    "scope": "Both host repair implementations and profiles are byte-identical. This repeat used the same prepared input fixture. The recorded historical host-tool regressions retain their original provenance."
   },
   "limits": [
-    "Whole-game frame time, rendered console presentation, physical inputs, and consumer adoption are outside this qualification."
+    "No whole-game frame time, Windows player, native metrics, presentation, physical input or installed consumer acceptance was exercised in this qualification."
   ]
 }

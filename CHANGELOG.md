@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.21
+
+- Skip rebuilding the topic-name lookup on idle ticks with unchanged registrations and preferences. Late registrations and direct preference edits still synchronize on the next tick.
+
 ## 0.11.20
 
 - Keep the history append cursor across capture batches and flush at the capture boundary.
