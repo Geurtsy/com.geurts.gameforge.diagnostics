@@ -2,7 +2,7 @@
 
 ## 0.11.16
 
-- Skip repeated writes to unchanged fullscreen dimensions and metrics overlay order. Preserve native zoom, display resize, and overlay stacking as the canvas changes.
+- Skip repeated writes to unchanged fullscreen geometry while preserving native zoom, display resize, and window restoration.
 
 ## 0.11.15
 
