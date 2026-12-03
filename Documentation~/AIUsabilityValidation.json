@@ -1,12 +1,13 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.16",
+  "packageVersion": "0.11.17",
   "publicationReady": true,
-  "recordedUtc": "2026-12-03T04:36:06.425404+00:00",
-  "documentationAuthorityCommit": "20c781b56b4a709369c4b15fa5b3eab928844c1e",
+  "recordedUtc": "2026-12-03T05:46:55.046699+00:00",
+  "documentationAuthorityCommit": "a9a0af5a7dd7844424dd8f7aabafadda53e71b24",
+  "fixtureCommandmentsVersion": "0.81.91",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "dbcd8615293483084873474bf69c50f8cfbbde18",
+  "testedSourceCommit": "db2af67cec2fe43a187f2a2b64b294975dad5347",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.compatibility",
@@ -17,40 +18,78 @@
     },
     {
       "packageId": "com.geurts.gameforge.diagnostics",
-      "version": "0.11.16",
+      "version": "0.11.17",
       "source": "git",
-      "commit": "dbcd8615293483084873474bf69c50f8cfbbde18",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#dbcd8615293483084873474bf69c50f8cfbbde18"
+      "commit": "db2af67cec2fe43a187f2a2b64b294975dad5347",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#db2af67cec2fe43a187f2a2b64b294975dad5347"
     },
     {
       "packageId": "com.geurts.gameforge.god",
-      "version": "0.49.0",
+      "version": "0.50.0",
       "source": "git",
-      "commit": "93f20e354820331be2a2670d1f32f17609ece239",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#93f20e354820331be2a2670d1f32f17609ece239"
+      "commit": "75acf7bded1e21749c9d7c2cf7c5bcfb96f58937",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#75acf7bded1e21749c9d7c2cf7c5bcfb96f58937"
     }
   ],
   "localDependencyProfile": {
-    "com.unity.inputsystem": "1.20.3-geurts.1",
-    "com.unity.test-framework": "1.8.1-geurts.1",
-    "com.unity.ugui": "2.6.3-geurts.1"
+    "com.rlabrecque.steamworks.net": {
+      "version": "2025.165.1-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.inputsystem": {
+      "version": "1.20.3-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.test-framework": {
+      "version": "1.8.1-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.ugui": {
+      "version": "2.6.3-geurts.1",
+      "source": "local prepared fixture input"
+    }
   },
-  "passed": 12,
+  "passed": 37,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.DisposeRestoresExactSnapshotEvenAfterDisplayShrinksAndIsIdempotent",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.FullscreenFitsScaledContainerAndRestoresUserLayoutAndNativeControls",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RefreshFitsAfterDisplayResizeAndNativeZoomOffsetChanges",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RestoreKeepsWindowReachableWhenDisplayBecameSmaller",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsoleFullscreenTests.RestoreRepairsStretchedWindowWhenDisplayIsSmallerThanSavedInsets",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ActualQcRouterCapturesResponsesAndErrorsWithExplicitAudience",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.AttributedFieldCommandsUseSafeMetadata",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.CheatFlagIsStickySavedAndScenePreflightDoesNotCommit",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.DefaultsAudienceOverridesAndOrTopics",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ExplicitDeferredResponseSurvivesDisplayPauseAndRespectsAudience",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ForgeDoesNotMirrorAndExternalUnityLogsAreCapturedOnce",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.FullHistoryPagesGroupingAndPausedResponses",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.GpuEngineGroupingKeepsPhysicalEngineIdentity",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.HealthChecksAreOnDemandAndGameplayChangesAreExplicit",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.InvalidPoliciesFailClosed",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.LegacyOverlaySettingsKeepDefaultTransparencyThroughGodStore(False)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.LegacyOverlaySettingsKeepDefaultTransparencyThroughGodStore(True)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.MalformedNestedPreferencesAreRetainedWithoutLeakingProvider",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.NonMatchingHundredThousandRecordsSkipDeserialization",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayLayoutClampsManualSizeAndPositionInsideCanvas",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayPreferencesRepairInvalidPersistedLayoutWithoutOverwritingValidManualChoice",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayReportsStalenessOnlyWhenWindowsMetricsAreSelected",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayResizeGripUsesFontSafeBasicAscii",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(0.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(37.5f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(100.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(-10.0f,0.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(110.0f,100.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.NaN,12.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.PositiveInfinity,12.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyRepairsInvalidValues(float.NegativeInfinity,12.0f)",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.PreferencesPersistTopicsBeforeLoggingAndIndependentTabs",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.RealQcExecutionAndHelpRespectPolicyAndRejectNestedCommands",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.StoppedPolicyPreservesReadOnlyGodFallback",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.StoppedServiceCannotAdvancePreviouslyYieldedHealthWork",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TemporaryHistoryDeletesOnlyItsOwnFile",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TestingOverrideNeverBypassesHostAuthority",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.WorkerBurstLargerThanTickBudgetFullyDrainsOnDispose",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsPlayTransitionTests.RepeatedPlayWithDomainReload",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsPlayTransitionTests.RepeatedPlayWithoutDomainReload",
     "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture",
-    "Geurts.GameForge.Validation.ConsoleLayoutProbe.StableFullscreenAndOverlay",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.DetachRestoresNativePresentationAcrossRepeatedAttachment",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ForegroundWinsLateGameUiRaycastsAndReleasesOnClose",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.MetricsTransparencySliderChangesOnlyBackgroundWithPointerAndKeyboard",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ResponsiveHeaderAndFullscreenKeepControlsReachable",
-    "Geurts.GameForge.Validation.PairedFullscreenProbe.StableGeometry"
+    "Geurts.GameForge.Validation.TopicLookupProbe.RegistrationAndColourEditsStayLive"
   ],
   "examplesCompiled": true,
   "integrationRecipes": [
@@ -67,13 +106,13 @@
   "compilerQualification": {
     "unityVersion": "6000.6.10f1",
     "profile": "Windows batch-mode Editor test fixture",
-    "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
+    "scope": "Complete resolved Unity Roslyn response closure with checked exact God and Diagnostics source bytes.",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "testedSourceCommit": "dbcd8615293483084873474bf69c50f8cfbbde18",
     "diagnostics": 0,
     "inputsUnchanged": true,
-    "verifiedInputCount": 1845,
-    "sourceCount": 1471,
+    "verifiedInputCount": 2019,
+    "sourceCount": 1639,
+    "testedSourceCommit": "db2af67cec2fe43a187f2a2b64b294975dad5347",
     "assemblies": [
       {
         "assembly": "UnityEngine.TestRunner",
@@ -99,6 +138,13 @@
       {
         "assembly": "UnityEditor.UI",
         "sourceCount": 42,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "com.rlabrecque.steamworks.net",
+        "sourceCount": 108,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [],
         "diagnostics": 0
@@ -136,6 +182,13 @@
       {
         "assembly": "Unity.InternalAPIEngineBridge.004",
         "sourceCount": 3,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [],
+        "diagnostics": 0
+      },
+      {
+        "assembly": "com.rlabrecque.steamworks.net.editor",
+        "sourceCount": 5,
         "ownerSources": [],
         "nativeWarningOverridesOmitted": [],
         "diagnostics": 0
@@ -350,6 +403,15 @@
         "diagnostics": 0
       },
       {
+        "assembly": "Geurts.GameForge.God.Editor.Tests",
+        "sourceCount": 55,
+        "ownerSources": [],
+        "nativeWarningOverridesOmitted": [
+          "-warn:0"
+        ],
+        "diagnostics": 0
+      },
+      {
         "assembly": "Geurts.GameForge.Diagnostics.EditModeTests",
         "sourceCount": 14,
         "ownerSources": [
@@ -374,172 +436,328 @@
       }
     ]
   },
-  "windowsCompilerQualification": {
-    "unityVersion": "6000.6.10f1",
-    "profile": "Windows x64 IL2CPP release player",
-    "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
-    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "testedSourceCommit": "dbcd8615293483084873474bf69c50f8cfbbde18",
-    "diagnostics": 0,
-    "inputsUnchanged": true,
-    "verifiedInputCount": 1108,
-    "sourceCount": 841,
-    "assemblies": [
+  "topicSynchronizationBenchmark": {
+    "scope": "Matched Unity Editor fixtures timing the actual warmed service topic synchronization method; no log enqueues or preference saves in counted calls.",
+    "timing": "Seven batches per topic count, 1024 calls per batch.",
+    "allocation": "Unity GC.Alloc events on the calling thread for 16 warmed calls per count, with an actual allocation positive control.",
+    "baselineCommits": {
+      "god": "93f20e354820331be2a2670d1f32f17609ece239",
+      "diagnostics": "0ddd5ba1f66b7f3805b137b05d220ea97e4f1662"
+    },
+    "candidateCommits": {
+      "god": "2b4cb016e864fa3d2854eb9b06a7f1fd7e0bf34c",
+      "diagnostics": "db2af67cec2fe43a187f2a2b64b294975dad5347"
+    },
+    "probeSha256": "402aa167b988b69576235eb7beb5ad1d9b2921ba65fd07185b774d401c95eba1",
+    "workloads": [
       {
-        "assembly": "UnityEngine.UI",
-        "sourceCount": 89,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
+        "baseline": {
+          "topics": 38,
+          "callsPerBatch": 1024,
+          "frequency": 10000000,
+          "allocationCalls": 16,
+          "allocationEvents": 1968,
+          "elapsedTicks": [
+            5544075,
+            5057298,
+            4734562,
+            4581918,
+            4433694,
+            4431541,
+            4556020
+          ]
+        },
+        "candidate": {
+          "topics": 38,
+          "callsPerBatch": 1024,
+          "frequency": 10000000,
+          "allocationCalls": 16,
+          "allocationEvents": 0,
+          "elapsedTicks": [
+            1030724,
+            1361553,
+            987304,
+            1070566,
+            1028645,
+            979290,
+            932689
+          ]
+        },
+        "baselineMedianMicroseconds": 447.45,
+        "candidateMedianMicroseconds": 100.45,
+        "medianReductionPercent": 77.55
       },
       {
-        "assembly": "Unity.InputSystem",
-        "sourceCount": 428,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "Unity.InternalAPIEngineBridge.004",
-        "sourceCount": 3,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "Unity.InputSystem.ForUI",
-        "sourceCount": 2,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "Unity.TextMeshPro",
-        "sourceCount": 59,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "QFSW.QC",
-        "sourceCount": 114,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "Geurts.GameForge.God",
-        "sourceCount": 27,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [
-          "-warn:0"
-        ],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "QFSW.QC.Demo",
-        "sourceCount": 4,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "QFSW.QC.Extras",
-        "sourceCount": 19,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "QFSW.QC.Grammar",
-        "sourceCount": 15,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "QFSW.QC.Parsers",
-        "sourceCount": 19,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "QFSW.QC.ScanRules",
-        "sourceCount": 2,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "QFSW.QC.Serializers",
-        "sourceCount": 13,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "QFSW.QC.Suggestors",
-        "sourceCount": 11,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "QFSW.QC.UI",
-        "sourceCount": 5,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "Geurts.GameForge.Diagnostics.Runtime",
-        "sourceCount": 30,
-        "ownerSources": [
-          "Runtime/AssemblyInfo.cs",
-          "Runtime/Configuration/GeurtsDiagnosticsSettings.cs",
-          "Runtime/Core/GeurtsDiagnosticsManager.cs",
-          "Runtime/DiagnosticsBrick.cs",
-          "Runtime/DiagnosticsCommandRouter.cs",
-          "Runtime/DiagnosticsCommands.cs",
-          "Runtime/DiagnosticsConsoleBridge.cs",
-          "Runtime/DiagnosticsConsoleForeground.cs",
-          "Runtime/DiagnosticsConsoleFullscreen.cs",
-          "Runtime/DiagnosticsConsolePanel.Selection.cs",
-          "Runtime/DiagnosticsConsolePanel.Toolbar.cs",
-          "Runtime/DiagnosticsConsolePanel.Transparency.cs",
-          "Runtime/DiagnosticsConsolePanel.cs",
-          "Runtime/DiagnosticsConsoleText.cs",
-          "Runtime/DiagnosticsHistory.cs",
-          "Runtime/DiagnosticsModels.cs",
-          "Runtime/DiagnosticsOverlayHandle.cs",
-          "Runtime/DiagnosticsPerformance.cs",
-          "Runtime/DiagnosticsPreferenceRules.cs",
-          "Runtime/DiagnosticsRuntime.cs",
-          "Runtime/DiagnosticsSelectionFocus.cs",
-          "Runtime/DiagnosticsService.cs",
-          "Runtime/DiagnosticsSession.cs",
-          "Runtime/Logging/GeurtsLogCategory.cs",
-          "Runtime/Logging/GeurtsLogEntry.cs",
-          "Runtime/Logging/GeurtsLogFormatter.cs",
-          "Runtime/Logging/GeurtsLogSeverity.cs",
-          "Runtime/Logging/GeurtsLogger.cs",
-          "Runtime/Logging/GeurtsQuantumConsoleLogSink.cs",
-          "Runtime/Performance/GeurtsPerformanceSnapshot.cs"
-        ],
-        "nativeWarningOverridesOmitted": [
-          "-warn:0"
-        ],
-        "diagnostics": 0
-      },
-      {
-        "assembly": "Assembly-CSharp",
-        "sourceCount": 1,
-        "ownerSources": [],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
+        "baseline": {
+          "topics": 262,
+          "callsPerBatch": 1024,
+          "frequency": 10000000,
+          "allocationCalls": 16,
+          "allocationEvents": 12720,
+          "elapsedTicks": [
+            97351731,
+            98125849,
+            100253331,
+            96885334,
+            102119196,
+            102747212,
+            97938957
+          ]
+        },
+        "candidate": {
+          "topics": 262,
+          "callsPerBatch": 1024,
+          "frequency": 10000000,
+          "allocationCalls": 16,
+          "allocationEvents": 0,
+          "elapsedTicks": [
+            7131887,
+            7242701,
+            6612527,
+            6468881,
+            6417404,
+            6602604,
+            6568861
+          ]
+        },
+        "baselineMedianMicroseconds": 9582.6,
+        "candidateMedianMicroseconds": 644.79,
+        "medianReductionPercent": 93.27
       }
     ]
+  },
+  "summaryAudit": {
+    "files": 55,
+    "missingSummaries": 0,
+    "syntaxErrors": 0
+  },
+  "limits": [
+    "Performance covers topic synchronization in isolated Unity Editor fixtures.",
+    "Whole-game frame time, actual device behavior, and consumer adoption are outside this qualification.",
+    "Native scope covers Diagnostics without an installed runtime console in a silent Windows Mono fixture."
+  ],
+  "windowsPlayer": {
+    "platform": "Windows x64 Mono",
+    "unityVersion": "6000.6.10f1",
+    "testedSourceCommit": "db2af67cec2fe43a187f2a2b64b294975dad5347",
+    "succeeded": true,
+    "warnings": 0,
+    "errors": 0,
+    "exitCode": 0,
+    "checks": [
+      "worker registration",
+      "colour before first log",
+      "player capture",
+      "provider restart retains colour"
+    ],
+    "compiler": {
+      "unityVersion": "6000.6.10f1",
+      "profile": "Windows x64 Mono release player",
+      "scope": "Complete resolved Unity Roslyn response closure with checked exact God and Diagnostics source bytes.",
+      "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+      "diagnostics": 0,
+      "inputsUnchanged": true,
+      "verifiedInputCount": 1218,
+      "sourceCount": 949,
+      "testedSourceCommit": "db2af67cec2fe43a187f2a2b64b294975dad5347",
+      "assemblies": [
+        {
+          "assembly": "UnityEngine.UI",
+          "sourceCount": 89,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "com.rlabrecque.steamworks.net",
+          "sourceCount": 108,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "Unity.InputSystem",
+          "sourceCount": 428,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "Unity.InternalAPIEngineBridge.004",
+          "sourceCount": 3,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "Unity.InputSystem.ForUI",
+          "sourceCount": 2,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "Unity.TextMeshPro",
+          "sourceCount": 59,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "QFSW.QC",
+          "sourceCount": 114,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "Geurts.GameForge.God",
+          "sourceCount": 27,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+",
+            "-warn:0"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "QFSW.QC.Demo",
+          "sourceCount": 4,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "QFSW.QC.Extras",
+          "sourceCount": 19,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "QFSW.QC.Grammar",
+          "sourceCount": 15,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "QFSW.QC.Parsers",
+          "sourceCount": 19,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "QFSW.QC.ScanRules",
+          "sourceCount": 2,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "QFSW.QC.Serializers",
+          "sourceCount": 13,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "QFSW.QC.Suggestors",
+          "sourceCount": 11,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "QFSW.QC.UI",
+          "sourceCount": 5,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "Geurts.GameForge.Diagnostics.Runtime",
+          "sourceCount": 30,
+          "ownerSources": [
+            "Runtime/AssemblyInfo.cs",
+            "Runtime/Configuration/GeurtsDiagnosticsSettings.cs",
+            "Runtime/Core/GeurtsDiagnosticsManager.cs",
+            "Runtime/DiagnosticsBrick.cs",
+            "Runtime/DiagnosticsCommandRouter.cs",
+            "Runtime/DiagnosticsCommands.cs",
+            "Runtime/DiagnosticsConsoleBridge.cs",
+            "Runtime/DiagnosticsConsoleForeground.cs",
+            "Runtime/DiagnosticsConsoleFullscreen.cs",
+            "Runtime/DiagnosticsConsolePanel.Selection.cs",
+            "Runtime/DiagnosticsConsolePanel.Toolbar.cs",
+            "Runtime/DiagnosticsConsolePanel.Transparency.cs",
+            "Runtime/DiagnosticsConsolePanel.cs",
+            "Runtime/DiagnosticsConsoleText.cs",
+            "Runtime/DiagnosticsHistory.cs",
+            "Runtime/DiagnosticsModels.cs",
+            "Runtime/DiagnosticsOverlayHandle.cs",
+            "Runtime/DiagnosticsPerformance.cs",
+            "Runtime/DiagnosticsPreferenceRules.cs",
+            "Runtime/DiagnosticsRuntime.cs",
+            "Runtime/DiagnosticsSelectionFocus.cs",
+            "Runtime/DiagnosticsService.cs",
+            "Runtime/DiagnosticsSession.cs",
+            "Runtime/Logging/GeurtsLogCategory.cs",
+            "Runtime/Logging/GeurtsLogEntry.cs",
+            "Runtime/Logging/GeurtsLogFormatter.cs",
+            "Runtime/Logging/GeurtsLogSeverity.cs",
+            "Runtime/Logging/GeurtsLogger.cs",
+            "Runtime/Logging/GeurtsQuantumConsoleLogSink.cs",
+            "Runtime/Performance/GeurtsPerformanceSnapshot.cs"
+          ],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+",
+            "-warn:0"
+          ],
+          "diagnostics": 0
+        },
+        {
+          "assembly": "Assembly-CSharp",
+          "sourceCount": 1,
+          "ownerSources": [],
+          "nativeWarningOverridesOmitted": [
+            "-warnaserror+"
+          ],
+          "diagnostics": 0
+        }
+      ]
+    }
   },
   "hostRepairs": [
     {
@@ -574,110 +792,7 @@
     }
   ],
   "reusedHostRepairEvidence": {
-    "releasedCommit": "c07f38003bb2fc239556a5bb672861da7c7b13e6",
-    "repairToolAndProfilesIdentical": true
-  },
-  "summaryAudit": {
-    "files": 55,
-    "missing": 0,
-    "syntaxErrors": 0
-  },
-  "fullscreenPerformance": {
-    "frequency": 10000000,
-    "calls": 65536,
-    "released": [
-      749614,
-      686469,
-      729133,
-      745683,
-      695581,
-      748838,
-      703700,
-      707963,
-      680071,
-      697527,
-      682470
-    ],
-    "candidate": [
-      638687,
-      650438,
-      670256,
-      654258,
-      697970,
-      690639,
-      645078,
-      660449,
-      675246,
-      647588,
-      644220
-    ],
-    "medianBeforeMicroseconds": 1.073760986328125,
-    "medianAfterMicroseconds": 0.9983184814453125,
-    "medianPairedReductionPercent": 7.1594361221859515,
-    "fasterPairs": 10,
-    "releasedImplementationSha256": "dbc36580172842cc53bbe35ac209df71a67c83c27746e5dd8f62ba2587d282f0",
-    "probeSha256": "48cdf9b8ddcc049c8e1f8bf0858a3e97c4aa69124c0e6a21bb322553c60c52ed",
-    "scope": "Alternating batches of stable geometry in one managed Editor process. The released implementation is compiled from the exact Git blob with a fixture-only type name change; the candidate is the exact Git-resolved package. This isolates refresh calls on matching native transforms rather than measuring overall frame rate.",
-    "releasedCommit": "c07f38003bb2fc239556a5bb672861da7c7b13e6",
-    "stableGeometryWritesAvoided": 4
-  },
-  "windowsFullscreenPlayers": {
-    "mono": {
-      "profile": "Windows x64 release",
-      "attempts": [
-        {
-          "result": "Succeeded",
-          "warnings": 0,
-          "errors": 0,
-          "exitCode": 0,
-          "logSha256": "2896b9766f3b3e1569217b0865cf620f574e30ce80a0f722a4d0f8ea2e72dc3e"
-        }
-      ],
-      "checks": [
-        "fullscreen geometry",
-        "native zoom",
-        "overlay order after external reorder and close",
-        "window restoration"
-      ],
-      "exitCode": 0,
-      "reusedBuildCache": false,
-      "probeSha256": "e785925e6cc5c35d17cea5f43bf4a3c338b88bf7c85e155e3b40adbaec5e220a"
-    },
-    "il2cpp": {
-      "profile": "Windows x64 release",
-      "attempts": [
-        {
-          "result": "Succeeded",
-          "warnings": 3,
-          "errors": 0,
-          "exitCode": 1,
-          "logSha256": "fdfb98ac18a9dc791d4c98163189821185afee544fa19c859c72265854bb5a20",
-          "warningMessages": [
-            "Warning: [Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile",
-            "Warning: [Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile",
-            "Warning: [Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
-          ]
-        },
-        {
-          "result": "Succeeded",
-          "warnings": 0,
-          "errors": 0,
-          "exitCode": 0,
-          "logSha256": "b138d88dc61fa1d7ee524e8da80c578c23d7e837828d7bba76e91756bbb07fef"
-        }
-      ],
-      "checks": [
-        "fullscreen geometry",
-        "native zoom",
-        "overlay order after external reorder and close",
-        "window restoration"
-      ],
-      "exitCode": 0,
-      "reusedBuildCache": true,
-      "probeSha256": "e785925e6cc5c35d17cea5f43bf4a3c338b88bf7c85e155e3b40adbaec5e220a"
-    }
-  },
-  "limits": [
-    "The Editor Play Mode and headless standalone checks cover geometry and supported UI callbacks. They do not measure production game frame rates, rendered appearance or physical input. The archived 0.11.15 evidence retains its exact metrics acceptance."
-  ]
+    "releasedCommit": "0ddd5ba1f66b7f3805b137b05d220ea97e4f1662",
+    "repairToolsAndSamplesIdentical": true
+  }
 }

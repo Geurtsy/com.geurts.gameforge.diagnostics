@@ -92,7 +92,7 @@
   ],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Exact Unity 6000.6.10f1 fullscreen console behavior, paired stable geometry timing, and zero-warning Windows Mono and IL2CPP release checks.",
+    "scope": "Exact Git-resolved Unity 6000.6.10f1 topic registration, saved colours, bounded Editor measurements, and a silent Windows Mono Diagnostics lifecycle with default compiler diagnostics.",
     "unverified": [
       "Interactive desktop and physical input acceptance.",
       "Declared runtime features have not been exercised by merely capturing a report."
