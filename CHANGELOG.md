@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.15
+
+- Reuse the Windows metrics sampler's counter buffer and working collections across samples.
+- Skip formatting when all overlay metrics are off and show Windows staleness only when a Windows metric is selected.
+
 ## 0.11.14
 
 - Remove the temporary persistent GameObject from Diagnostics console foreground handling.

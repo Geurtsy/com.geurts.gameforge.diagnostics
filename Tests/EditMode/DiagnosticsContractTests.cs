@@ -43,6 +43,28 @@ namespace Geurts.GameForge.Diagnostics.Tests
         /// <returns>The initialized test record.</returns>
         private static DiagnosticsRecord Record(string message, FORGE_AUDIENCE audience = FORGE_AUDIENCE.DEVELOPER, FORGE_SEVERITY severity = FORGE_SEVERITY.INFO, params string[] topics)
             => new DiagnosticsRecord { UtcTicks = DateTime.UtcNow.Ticks, Message = message, Details = "source", Audience = audience, Severity = severity, Topics = topics };
+
+        /// <summary>Only Windows metric selections include the Windows sampler's stale state.</summary>
+        [Test]
+        public void OverlayReportsStalenessOnlyWhenWindowsMetricsAreSelected()
+        {
+            using var performance = new DiagnosticsPerformance();
+            performance.Snapshot.Utc = DateTime.UtcNow.AddMinutes(-1);
+            var preferences = new DiagnosticsPreferences();
+            Assert.That(performance.Format(preferences), Is.Empty);
+
+            preferences.FramesPerSecond = true;
+            performance.Tick(0.5f);
+            Assert.That(performance.Format(preferences), Does.StartWith("FPS  ").And.Not.Contain("Windows metrics are stale."));
+
+            preferences.ProcessMemory = true;
+            Assert.That(performance.Format(preferences), Does.Contain("Game RAM (working set)  Unavailable").And.Contain("Windows metrics are stale."));
+
+            preferences.ProcessMemory = false;
+            preferences.FramesPerSecond = false;
+            Assert.That(performance.Format(preferences), Is.Empty);
+        }
+
         /// <summary>Asserts defaults Audience Overrides And Or Topics using isolated fixture state.</summary>
         [Test] public void DefaultsAudienceOverridesAndOrTopics()
         {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.14",
+  "packageVersion": "0.11.15",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -92,7 +92,7 @@
   ],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Git-resolved console priority, pointer routing, scene ownership and integration recipe checks with measured scoped foreground refresh and default compiler diagnostics.",
+    "scope": "Exact Unity 6000.6.10f1 Editor contract checks, zero-diagnostic compiler replay, matched metric allocation measurements, and successful native Windows Mono and incremental High-stripping IL2CPP metric sampling.",
     "unverified": [
       "Interactive desktop and physical input acceptance.",
       "Declared runtime features have not been exercised by merely capturing a report."

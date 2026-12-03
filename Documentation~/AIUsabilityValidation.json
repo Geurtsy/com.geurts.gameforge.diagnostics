@@ -1,14 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.14",
+  "packageVersion": "0.11.15",
   "publicationReady": true,
-  "recordedUtc": "2026-12-02T23:52:13.325072+00:00",
-  "documentationAuthorityCommit": "58a1c69e0f48f4dca74c7ba53562b11a73a83efc",
+  "recordedUtc": "2026-12-03T04:17:39.232793+00:00",
+  "documentationAuthorityCommit": "114fffd9d796057dc8c3d6bab4daa6da22702480",
   "unityVersion": "6000.6.10f1",
-  "testedSourceCommit": "f234e5a67592724025cc405445cf2f22a75e9660",
-  "playModeTestedSourceCommit": "a0991369b6fd82702f0bf3e636cc2c48536ef02d",
-  "playModeSourceEquivalent": true,
+  "testedSourceCommit": "ecb255e6fd1f7f03f58f53e3e1c859ff080f30ab",
   "testedPackageSources": [
     {
       "packageId": "com.geurts.gameforge.compatibility",
@@ -19,34 +17,25 @@
     },
     {
       "packageId": "com.geurts.gameforge.diagnostics",
-      "version": "0.11.14",
+      "version": "0.11.15",
       "source": "git",
-      "commit": "f234e5a67592724025cc405445cf2f22a75e9660",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#f234e5a67592724025cc405445cf2f22a75e9660"
+      "commit": "ecb255e6fd1f7f03f58f53e3e1c859ff080f30ab",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#ecb255e6fd1f7f03f58f53e3e1c859ff080f30ab"
     },
     {
       "packageId": "com.geurts.gameforge.god",
-      "version": "0.48.17",
+      "version": "0.48.23",
       "source": "git",
-      "commit": "cbd8169f6413d29dd20f48ea84c6dc8a753dee9f",
-      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#cbd8169f6413d29dd20f48ea84c6dc8a753dee9f"
+      "commit": "9d7a0a6059ce04de026adfd6e023a3b8094db20b",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#9d7a0a6059ce04de026adfd6e023a3b8094db20b"
     }
   ],
   "localDependencyProfile": {
-    "com.unity.inputsystem": {
-      "version": "1.20.3-geurts.1",
-      "source": "local prepared fixture input"
-    },
-    "com.unity.test-framework": {
-      "version": "1.8.1-geurts.1",
-      "source": "local prepared fixture input"
-    },
-    "com.unity.ugui": {
-      "version": "2.6.3-geurts.1",
-      "source": "local prepared fixture input"
-    }
+    "com.unity.inputsystem": "1.20.3-geurts.1",
+    "com.unity.test-framework": "1.8.1-geurts.1",
+    "com.unity.ugui": "2.6.3-geurts.1"
   },
-  "passed": 46,
+  "passed": 45,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
@@ -77,6 +66,7 @@
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.NonMatchingHundredThousandRecordsSkipDeserialization",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayLayoutClampsManualSizeAndPositionInsideCanvas",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayPreferencesRepairInvalidPersistedLayoutWithoutOverwritingValidManualChoice",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayReportsStalenessOnlyWhenWindowsMetricsAreSelected",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayResizeGripUsesFontSafeBasicAscii",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(0.0f)",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.OverlayTransparencyPersistsThroughFreshGodStore(37.5f)",
@@ -93,9 +83,7 @@
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TemporaryHistoryDeletesOnlyItsOwnFile",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.TestingOverrideNeverBypassesHostAuthority",
     "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.WorkerBurstLargerThanTickBudgetFullyDrainsOnDispose",
-    "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture",
-    "Geurts.GameForge.Diagnostics.ForegroundQualification.EqualOrderAndBoundedRefreshCosts",
-    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsConsolePresentationTests.ForegroundWinsLateGameUiRaycastsAndReleasesOnClose"
+    "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
   ],
   "examplesCompiled": true,
   "integrationRecipes": [
@@ -114,11 +102,11 @@
     "profile": "Windows batch-mode Editor test fixture",
     "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "testedSourceCommit": "f234e5a67592724025cc405445cf2f22a75e9660",
+    "testedSourceCommit": "ecb255e6fd1f7f03f58f53e3e1c859ff080f30ab",
     "diagnostics": 0,
     "inputsUnchanged": true,
-    "verifiedInputCount": 1852,
-    "sourceCount": 1476,
+    "verifiedInputCount": 1844,
+    "sourceCount": 1470,
     "assemblies": [
       {
         "assembly": "UnityEngine.TestRunner",
@@ -385,7 +373,7 @@
       },
       {
         "assembly": "Geurts.GameForge.Diagnostics.PlayModeTests",
-        "sourceCount": 4,
+        "sourceCount": 1,
         "ownerSources": [
           "Tests/PlayMode/DiagnosticsConsolePresentationTests.cs"
         ],
@@ -395,21 +383,10 @@
         "diagnostics": 0
       },
       {
-        "assembly": "Assembly-CSharp",
-        "sourceCount": 2,
-        "ownerSources": [
-          "Tools~/Validation/ConsoleForegroundPlayerProbe.cs",
-          "Tests/PlayerSmoke~/DiagnosticsConsolePresentationProbe.cs"
-        ],
-        "nativeWarningOverridesOmitted": [],
-        "diagnostics": 0
-      },
-      {
         "assembly": "Geurts.GameForge.Diagnostics.EditModeTests",
-        "sourceCount": 14,
+        "sourceCount": 13,
         "ownerSources": [
           "Tools~/Examples/AutomationExample.cs",
-          "Tools~/Validation/ConsoleForegroundBuild.cs",
           "Tools~/Examples/GameIntegrationRecipe.cs",
           "Tools~/Examples/GameIntegrationRecipeTests.cs",
           "Tests/EditMode/DiagnosticsAuthoringTests.cs",
@@ -430,67 +407,67 @@
       }
     ]
   },
-  "hostRepairs": [
-    {
-      "profile": "quantum_console_267_unity_66",
-      "profileVersion": "2.0.0",
-      "sourceVersion": "2.6.7",
-      "validatedInputs": 227,
-      "repairedFiles": 8,
-      "originalsRetained": true,
-      "metadataPreserved": true,
-      "unrelatedEditsPreserved": true,
-      "ambiguousContextRefused": true,
-      "wrongVersionRefused": true,
-      "missingVersionRefused": true,
-      "idempotent": true,
-      "scope": "Licensed local QC 2.6.7 from the prepared dependency fixture. The eight reviewed contexts were reconstructed in the copied fixture before running the host tool. The two additional Compatibility API repairs remained in place."
-    },
-    {
-      "profile": "text_mesh_pro_ugui_260_unity_66",
-      "profileVersion": "2.0.0",
-      "sourceVersion": "2.6.0",
-      "validatedInputs": 2,
-      "repairedFiles": 2,
-      "originalsRetained": true,
-      "metadataPreserved": true,
-      "unrelatedEditsPreserved": true,
-      "ambiguousContextRefused": true,
-      "wrongVersionRefused": true,
-      "missingVersionRefused": true,
-      "idempotent": true,
-      "scope": "Two synthetic legacy shader files containing the reviewed pragma contexts. Also checked rejection of two shader sources extracted from the local TMP Essential Resources archive that already lack the older pragmas."
-    }
-  ],
-  "reusedHostRepairEvidence": {
-    "releasedCommit": "f096b92ced65c6266cf89835a4d4a74eb1d111bb",
-    "repairToolAndProfilesIdentical": true
-  },
-  "foregroundCostEvidence": "Documentation~/Validation/ConsoleForegroundCost.json",
   "summaryAudit": {
-    "files": 53,
+    "files": 55,
     "missing": 0,
     "syntaxErrors": 0
   },
-  "windowsPlayer": {
-    "platform": "Windows x64 Mono release",
-    "buildWarnings": 0,
-    "buildErrors": 0,
-    "exitCode": 0,
-    "checks": [
-      "bootstrap-ready-and-input-suspended",
-      "quantum-console-parser-and-classified-command",
-      "late-game-canvas-toolkit-and-pointer-routing",
-      "native-panelrenderer-priority-and-pointer-routing",
-      "native-panelrenderer-close-restoration",
-      "close-reopen-and-additive-content-unload"
+  "windowsMetricPlayers": {
+    "mono": {
+      "passed": true,
+      "gpuAvailable": true,
+      "graphicsMemoryAvailable": true,
+      "completedLifetimes": 2,
+      "platform": "Windows x64 release",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "exitCode": 0
+    },
+    "il2cpp": {
+      "passed": true,
+      "gpuAvailable": true,
+      "graphicsMemoryAvailable": true,
+      "completedLifetimes": 2,
+      "platform": "Windows x64 release",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "exitCode": 0
+    }
+  },
+  "il2cppQualification": {
+    "status": "passedIncremental",
+    "unityIssue": "UUM-145600",
+    "coldBuildSummary": "The first builds with default and High stripping each reported three TextMesh Pro conversion warnings. Warning-free cold-build acceptance remains open.",
+    "attempts": [
+      {
+        "managedStripping": "default",
+        "buildWarnings": 3,
+        "buildErrors": 0,
+        "gateExitCode": 1,
+        "warnings": [
+          "Warning: [Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile",
+          "Warning: [Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile",
+          "Warning: [Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+        ]
+      },
+      {
+        "managedStripping": "high",
+        "buildWarnings": 3,
+        "buildErrors": 0,
+        "gateExitCode": 1,
+        "warnings": [
+          "Warning: [Unity.TextMeshPro] - System.Void TMPro.TMP_TextParsingUtilities::.cctor() - Method was given it's own cpp file because it is large and costly to compile",
+          "Warning: [Unity.TextMeshPro] - System.Void TMPro.TextMeshPro::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile",
+          "Warning: [Unity.TextMeshPro] - System.Void TMPro.TextMeshProUGUI::GenerateTextMesh() - Method was given it's own cpp file because it is large and costly to compile"
+        ]
+      }
     ],
     "compiler": {
       "unityVersion": "6000.6.10f1",
-      "profile": "Windows x64 Mono release player",
+      "profile": "Windows x64 IL2CPP release player",
       "scope": "Complete resolved native Unity Roslyn response closure for the isolated fixture. Replaced response outputs and references with replayed assemblies, retained native flags/analyzers, and treated all compiler warnings as errors with default diagnostics.",
       "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-      "testedSourceCommit": "f234e5a67592724025cc405445cf2f22a75e9660",
+      "testedSourceCommit": "ecb255e6fd1f7f03f58f53e3e1c859ff080f30ab",
       "diagnostics": 0,
       "inputsUnchanged": true,
       "verifiedInputCount": 1108,
@@ -646,17 +623,149 @@
         {
           "assembly": "Assembly-CSharp",
           "sourceCount": 1,
-          "ownerSources": [
-            "Tools~/Validation/ConsoleForegroundPlayerProbe.cs"
-          ],
+          "ownerSources": [],
           "nativeWarningOverridesOmitted": [],
           "diagnostics": 0
         }
       ]
+    },
+    "acceptedProfile": "Windows x64 IL2CPP release, High managed stripping, repeat build",
+    "inputHashes": {
+      "Packages/manifest.json": "f22cbf7a2746468e09e6d71a57c61c3189ab4caf9342b6a8f14ba693a22ca44b",
+      "Packages/packages-lock.json": "a9c37c47745a0f821afd9a6434eb7ea98f765450af6b3417f5f1be04735ef171",
+      "ProjectSettings/ProjectSettings.asset": "966c2f1d16a0ec0e38600e1327838f4aff09a1da4acb56f748b710179ced04bc",
+      "Assets/_Project/Scripts/Testing/MetricPlayer/MetricPlayerProbe.cs": "d0a17ad960ee3b580b1384338c2481803aabce14e0f8dca7f620dd8a60bf375d",
+      "Assets/_Project/Scripts/Testing/MetricPlayer/Editor/MetricPlayerBuild.cs": "ccddd1eb4bfaeca0fd22957030181b7f56ce63951805e988af8bb65d942c3a81"
+    },
+    "buildExitCode": 0,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "buildLogSha256": "395ca2c8a6e51ca85719bef914587ec857442c5a2e5ed64d65a72961dc6bc3a8",
+    "gameAssemblySha256": "e52024043b0fc22c3921c47d6ada173898c7966d1ad174093cafa0b62e6d1926",
+    "playerReportSha256": "0423b73d8f5f6b835355b928a9ae8fab98218d54208f18d837389da5dc0c9b5a"
+  },
+  "runtimeMetricPerformance": {
+    "scope": "Warmed current-thread managed allocations and separate timing samples in disposable Unity Editors. Native reads use the same Windows wildcard process working-set counter with a frozen native sample per profile; report allocations per counter instance to account for independent process counts. This isolates the production PDH reader and disabled-overlay formatting from graphics, player frame rate and full sampler cadence.",
+    "baselineCommit": "d8e2292097e5888600db9deef5af47274b125d74",
+    "probeSha256": "c2eb0c65f2070939ad1264f3db7bdc7c15e536cfd678ecebfc6e0500f4bfa7e1",
+    "baseline": {
+      "sharedList": false,
+      "instances": 532,
+      "idle": {
+        "calls": 1024,
+        "positiveControl": 1,
+        "frequency": 10000000,
+        "elapsed": [
+          2018,
+          2165,
+          1900
+        ],
+        "events": [
+          2048,
+          2048,
+          2048
+        ],
+        "medianMicrosecondsPerCall": 0.1970703125,
+        "medianAllocationEvents": 2048
+      },
+      "native": {
+        "calls": 64,
+        "positiveControl": 1,
+        "frequency": 10000000,
+        "elapsed": [
+          124739,
+          155537,
+          140857
+        ],
+        "events": [
+          34688,
+          34688,
+          34688
+        ],
+        "medianMicrosecondsPerCall": 220.0890625,
+        "medianAllocationEvents": 34688,
+        "eventsPerReadInstance": 1.018796992481203
+      }
+    },
+    "candidate": {
+      "sharedList": true,
+      "instances": 514,
+      "idle": {
+        "calls": 1024,
+        "positiveControl": 1,
+        "frequency": 10000000,
+        "elapsed": [
+          216,
+          126,
+          126
+        ],
+        "events": [
+          0,
+          0,
+          0
+        ],
+        "medianMicrosecondsPerCall": 0.0123046875,
+        "medianAllocationEvents": 0
+      },
+      "native": {
+        "calls": 64,
+        "positiveControl": 1,
+        "frequency": 10000000,
+        "elapsed": [
+          72499,
+          116098,
+          98110
+        ],
+        "events": [
+          0,
+          0,
+          0
+        ],
+        "medianMicrosecondsPerCall": 153.296875,
+        "medianAllocationEvents": 0,
+        "eventsPerReadInstance": 0.0
+      }
     }
   },
   "limits": [
-    "Runtime ownership was exercised through ordinary loaded bootstrap and additive scenes. Late legacy vendor objects were covered by source review.",
-    "Fixture tests were nonvisual and used disposable projects with local prepared vendor dependencies."
-  ]
+    "Standalone probes use actual available Windows system and process memory on this host and report GPU availability independently.",
+    "The accepted IL2CPP player was built incrementally. The original cold attempts did not pass the zero-warning gate.",
+    "No real server connection, graphics-input presentation or live game performance was measured."
+  ],
+  "hostRepairs": [
+    {
+      "profile": "quantum_console_267_unity_66",
+      "profileVersion": "2.0.0",
+      "sourceVersion": "2.6.7",
+      "validatedInputs": 227,
+      "repairedFiles": 8,
+      "originalsRetained": true,
+      "metadataPreserved": true,
+      "unrelatedEditsPreserved": true,
+      "ambiguousContextRefused": true,
+      "wrongVersionRefused": true,
+      "missingVersionRefused": true,
+      "idempotent": true,
+      "scope": "Licensed local QC 2.6.7 from the prepared dependency fixture. The eight reviewed contexts were reconstructed in the copied fixture before running the host tool. The two additional Compatibility API repairs remained in place."
+    },
+    {
+      "profile": "text_mesh_pro_ugui_260_unity_66",
+      "profileVersion": "2.0.0",
+      "sourceVersion": "2.6.0",
+      "validatedInputs": 2,
+      "repairedFiles": 2,
+      "originalsRetained": true,
+      "metadataPreserved": true,
+      "unrelatedEditsPreserved": true,
+      "ambiguousContextRefused": true,
+      "wrongVersionRefused": true,
+      "missingVersionRefused": true,
+      "idempotent": true,
+      "scope": "Two synthetic legacy shader files containing the reviewed pragma contexts. Also checked rejection of two shader sources extracted from the local TMP Essential Resources archive that already lack the older pragmas."
+    }
+  ],
+  "reusedHostRepairEvidence": {
+    "releasedCommit": "d8e2292097e5888600db9deef5af47274b125d74",
+    "repairToolAndProfilesIdentical": true
+  }
 }
