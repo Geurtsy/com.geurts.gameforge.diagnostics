@@ -77,17 +77,21 @@ namespace Geurts.GameForge.Diagnostics
             long end = before > 1 ? Math.Min(Count, before - 1) : 0;
             var records = new List<DiagnosticsRecord>();
             List<DiagnosticsRecord> section = null;
+            bool playerOnly = tab == FORGE_AUDIENCE.PLAYER;
             for (int block = (int)((end - 1) / BlockSize); end > 0 && block >= 0; block--)
             {
                 var index = _blocks[block];
-                // Cheap in-memory block summaries avoid repeatedly deserializing a whole session with no matching logs.
-                if (!index.Player.Matches(filter) && (tab == FORGE_AUDIENCE.PLAYER || !index.Developer.Matches(filter))) continue;
+                long blockStart = (long)block * BlockSize;
+                long blockEnd = Math.Min(end, blockStart + BlockSize);
+                // Only audience-eligible responses can make records after the pause visible.
+                if (blockEnd > pausedAt && !index.Player.Response && (playerOnly || !index.Developer.Response))
+                    blockEnd = pausedAt;
+                if (blockEnd <= blockStart || (!index.Player.Matches(filter) && (playerOnly || !index.Developer.Matches(filter)))) continue;
+
                 _stream.Position = index.Offset;
                 section ??= new List<DiagnosticsRecord>(BlockSize);
                 section.Clear();
-                // The newest eligible block may end mid-block. Later sequences belong to a newer page.
-                long blockEnd = Math.Min(end, ((long)block + 1) * BlockSize);
-                for (long i = (long)block * BlockSize; i < blockEnd; i++)
+                for (long i = blockStart; i < blockEnd; i++)
                 {
                     var record = JsonUtility.FromJson<DiagnosticsRecord>(_reader.ReadString());
                     if (record.Sequence < before && (record.Sequence <= pausedAt || record.Response) && filter.Allows(record, tab)) section.Add(record);

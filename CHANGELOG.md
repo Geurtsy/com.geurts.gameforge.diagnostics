@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.18
+
+- Use the history block index to skip ordinary records after display pause while keeping allowed responses and paging intact. Compare selected topics directly during filtering.
+
 ## 0.11.17
 
 - Reuse God's registered-topic snapshot and a case-insensitive colour index to remove per-tick topic allocations.
