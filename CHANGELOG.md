@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.17
+
+- Reuse God's registered-topic snapshot and a case-insensitive colour index to remove per-tick topic allocations.
+
 ## 0.11.16
 
 - Skip repeated writes to unchanged fullscreen geometry while preserving native zoom, display resize, and window restoration.
