@@ -100,6 +100,34 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(pausedPage.Single().Record.Sequence, Is.EqualTo(1));
             Assert.That(_history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 1, before: long.MinValue), Is.Empty);
         }
+        /// <summary>Reads paused history across block and cursor boundaries without hiding permitted responses.</summary>
+        [Test]
+        public void PausedPagesKeepOnlyEligibleResponsesAfterThePause()
+        {
+            var filter = new DiagnosticsFilter { Warning = false, Error = false };
+            filter.Topics.Add("Game");
+            for (int sequence = 1; sequence <= 1048; sequence++)
+            {
+                var audience = sequence == 521 ? FORGE_AUDIENCE.DEVELOPER : FORGE_AUDIENCE.PLAYER;
+                var record = Record("message", audience, FORGE_SEVERITY.INFO, "game");
+                record.Response = sequence == 521 || sequence == 791;
+                if (record.Response) record.Topics = Array.Empty<string>();
+                _history.Append(record);
+            }
+
+            var player = _history.Read(filter, FORGE_AUDIENCE.PLAYER, 8, pausedAt: 2, group: true);
+            Assert.That(player.Select(row => row.Record.Sequence), Is.EqualTo(new long[] { 1, 791 }));
+            Assert.That(player[0].Count, Is.EqualTo(2));
+            Assert.That(player[1].Record.Response, Is.True);
+
+            var developer = _history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 8, pausedAt: 2);
+            Assert.That(developer.Select(row => row.Record.Sequence), Is.EqualTo(new long[] { 1, 2, 521, 791 }));
+            var older = _history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 8, before: 791, pausedAt: 2);
+            Assert.That(older.Select(row => row.Record.Sequence), Is.EqualTo(new long[] { 1, 2, 521 }));
+            Assert.That(_history.Read(filter, FORGE_AUDIENCE.PLAYER, 4).Last().Record.Sequence, Is.EqualTo(1048));
+            Assert.That(_history.Count, Is.EqualTo(1048));
+        }
+
         /// <summary>Asserts non Matching Hundred Thousand Records Skip Deserialization using isolated fixture state.</summary>
         [Test] public void NonMatchingHundredThousandRecordsSkipDeserialization()
         {

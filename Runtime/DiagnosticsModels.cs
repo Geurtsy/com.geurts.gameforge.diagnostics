@@ -41,7 +41,9 @@ namespace Geurts.GameForge.Diagnostics
             if (tab == FORGE_AUDIENCE.PLAYER && record.Audience != FORGE_AUDIENCE.PLAYER) return false;
             if (record.Response) return true;
             if (record.Severity == FORGE_SEVERITY.INFO ? Info : record.Severity == FORGE_SEVERITY.WARNING ? Warning : Error) return true;
-            foreach (string topic in record.Topics) if (Topics.Exists(x => string.Equals(x, topic, StringComparison.OrdinalIgnoreCase))) return true;
+            foreach (string topic in record.Topics)
+                foreach (string selected in Topics)
+                    if (string.Equals(selected, topic, StringComparison.OrdinalIgnoreCase)) return true;
             return false;
         }
     }

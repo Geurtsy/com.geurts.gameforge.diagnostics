@@ -55,7 +55,7 @@ This update does not add runtime scripts, cloud logging, crash reporting, or adv
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.17",
+  "packageVersion": "0.11.18",
   "dependencies": {
     "com.geurts.gameforge.god": "0.50.0",
     "com.unity.modules.uielements": "1.0.0"
