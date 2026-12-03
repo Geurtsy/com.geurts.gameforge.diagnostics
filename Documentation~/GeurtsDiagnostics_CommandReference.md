@@ -25,7 +25,7 @@ Prefix every Diagnostics command below with `GeurtsGameForge.Diagnostics.`. They
 
 ## Help with session history
 
-`HistoryLimit` counts matching original occurrences before grouping. Use **Older**, **Newer** or **Latest** in Logs to move between pages. Pausing the display keeps capture active and preserves ordinary displayed records at the pause boundary; command responses stay visible through the live response path. Grouped rows describe consecutive matching occurrences on the loaded page.
+`HistoryLimit` counts matching original occurrences before grouping. Use **Older**, **Newer** or **Latest** in Logs to move between pages. Pausing the display keeps capture active and preserves ordinary displayed records at the pause boundary; command responses stay visible through the live response path. Grouped rows describe consecutive identical occurrences on the loaded page. The row keeps the oldest occurrence in the group, and ordered topic labels are compared individually.
 
 Overlay names: FramesPerSecond, ProcessMemory, SystemMemory, GpuUtilization, GraphicsMemory, Ping. Quote topics containing spaces. Topic matches are ANY; severity overrides never reveal Developer messages in Player.
 
@@ -39,7 +39,7 @@ New commands need real QC [Command] and God [ForgeCommand] metadata. Unclassifie
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.18",
+  "packageVersion": "0.11.19",
   "dependencies": {
     "com.geurts.gameforge.god": "0.50.0",
     "com.unity.modules.uielements": "1.0.0"

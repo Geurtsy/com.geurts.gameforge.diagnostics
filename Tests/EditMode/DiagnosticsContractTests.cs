@@ -100,6 +100,27 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(pausedPage.Single().Record.Sequence, Is.EqualTo(1));
             Assert.That(_history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 1, before: long.MinValue), Is.Empty);
         }
+        /// <summary>Groups only adjacent records with identical ordered topics and keeps the first occurrence's timestamp.</summary>
+        [Test]
+        public void GroupingKeepsTopicBoundariesAndTheOldestVisibleRecord()
+        {
+            var first = Record("repeat", FORGE_AUDIENCE.PLAYER, FORGE_SEVERITY.INFO, "Scene", "Metrics");
+            first.UtcTicks = 100;
+            _history.Append(first);
+            var second = Record("repeat", FORGE_AUDIENCE.PLAYER, FORGE_SEVERITY.INFO, "Scene", "Metrics");
+            second.UtcTicks = 200;
+            _history.Append(second);
+            _history.Append(Record("repeat", FORGE_AUDIENCE.PLAYER, FORGE_SEVERITY.INFO, "Scene\u001fMetrics"));
+            _history.Append(Record("repeat", FORGE_AUDIENCE.PLAYER, FORGE_SEVERITY.INFO, "Scene", "Metrics"));
+            _history.Append(Record("repeat", FORGE_AUDIENCE.DEVELOPER, FORGE_SEVERITY.INFO, "Scene", "Metrics"));
+            _history.Append(Record("repeat", FORGE_AUDIENCE.PLAYER, FORGE_SEVERITY.INFO, "Scene", "Metrics"));
+            _history.Append(Record("repeat", FORGE_AUDIENCE.PLAYER, FORGE_SEVERITY.INFO, "Metrics", "Scene"));
+
+            var rows = _history.Read(new DiagnosticsFilter { Info = true }, FORGE_AUDIENCE.PLAYER, -1, group: true);
+            Assert.That(rows.Select(row => row.Record.Sequence), Is.EqualTo(new long[] { 1, 3, 4, 6, 7 }));
+            Assert.That(rows.Select(row => row.Count), Is.EqualTo(new[] { 2, 1, 1, 1, 1 }));
+            Assert.That(rows[0].Record.UtcTicks, Is.EqualTo(100));
+        }
         /// <summary>Reads paused history across block and cursor boundaries without hiding permitted responses.</summary>
         [Test]
         public void PausedPagesKeepOnlyEligibleResponsesAfterThePause()

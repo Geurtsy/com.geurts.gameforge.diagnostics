@@ -75,8 +75,10 @@ namespace Geurts.GameForge.Diagnostics
         {
             _writer.Flush();
             long end = before > 1 ? Math.Min(Count, before - 1) : 0;
-            var records = new List<DiagnosticsRecord>();
+            var rows = new List<DiagnosticsRow>();
             List<DiagnosticsRecord> section = null;
+            DiagnosticsRow currentRow = null;
+            int loaded = 0;
             bool playerOnly = tab == FORGE_AUDIENCE.PLAYER;
             for (int block = (int)((end - 1) / BlockSize); end > 0 && block >= 0; block--)
             {
@@ -98,27 +100,32 @@ namespace Geurts.GameForge.Diagnostics
                 }
                 for (int i = section.Count - 1; i >= 0; i--)
                 {
-                    records.Add(section[i]);
-                    if (limit > 0 && records.Count >= limit) break;
+                    var record = section[i];
+                    // Descending matches are adjacent only when there was no filtered record between them.
+                    if (group && currentRow != null && currentRow.Record.Sequence - 1 == record.Sequence && Same(currentRow.Record, record))
+                    {
+                        currentRow.Record = record;
+                        currentRow.Count++;
+                    }
+                    else
+                    {
+                        currentRow = new DiagnosticsRow { Record = record };
+                        rows.Add(currentRow);
+                    }
+                    if (limit > 0 && ++loaded == limit) break;
                 }
-                if (limit > 0 && records.Count >= limit) break;
+                if (limit > 0 && loaded == limit) break;
             }
-            records.Reverse();
-            var rows = new List<DiagnosticsRow>();
-            foreach (var record in records)
-            {
-                var previous = rows.Count == 0 ? null : rows[rows.Count - 1];
-                // Adjacent in stored sequence, not merely adjacent after filtering.
-                if (group && previous != null && previous.Record.Sequence + previous.Count == record.Sequence && Same(previous.Record, record)) previous.Count++;
-                else rows.Add(new DiagnosticsRow { Record = record });
-            }
+            rows.Reverse();
             return rows;
         }
         /// <summary>Compares original record content for consecutive grouping within a page.</summary>
         /// <param name="a">The first captured record.</param>
         /// <param name="b">The next sequence's record.</param>
         /// <returns>Whether the records share the grouping fields.</returns>
-        private static bool Same(DiagnosticsRecord a, DiagnosticsRecord b) => a.Message == b.Message && a.Details == b.Details && a.ContextName == b.ContextName && a.Severity == b.Severity && a.Audience == b.Audience && a.Response == b.Response && string.Join("\u001f", a.Topics) == string.Join("\u001f", b.Topics);
+        private static bool Same(DiagnosticsRecord a, DiagnosticsRecord b)
+            => a.Message == b.Message && a.Details == b.Details && a.ContextName == b.ContextName && a.Severity == b.Severity
+                && a.Audience == b.Audience && a.Response == b.Response && a.Topics.AsSpan().SequenceEqual(b.Topics.AsSpan());
         /// <summary>Closes and removes this exact temporary session file at application exit.</summary>
         public void Dispose() { if (_disposed) return; _disposed = true; _writer.Dispose(); _reader.Dispose(); _stream.Dispose(); }
     }
