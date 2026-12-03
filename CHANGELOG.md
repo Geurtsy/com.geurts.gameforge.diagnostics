@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.16
+
+- Skip repeated writes to unchanged fullscreen dimensions and metrics overlay order. Preserve native zoom, display resize, and overlay stacking as the canvas changes.
+
 ## 0.11.15
 
 - Reuse the Windows metrics sampler's counter buffer and working collections across samples.

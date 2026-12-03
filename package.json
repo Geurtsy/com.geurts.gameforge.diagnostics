@@ -1,6 +1,6 @@
 {
   "name": "com.geurts.gameforge.diagnostics",
-  "version": "0.11.15",
+  "version": "0.11.16",
   "displayName": "Geurts Game Forge Diagnostics",
   "description": "God-managed diagnostics, session history, Quantum Console policy, health checks and Windows performance metrics. Requires licensed Quantum Console and Odin Inspector.",
   "unity": "6000.6",

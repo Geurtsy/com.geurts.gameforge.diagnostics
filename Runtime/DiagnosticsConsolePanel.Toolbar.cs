@@ -236,10 +236,10 @@ namespace Geurts.GameForge.Diagnostics
             _fullscreen?.Refresh();
             // A manually enlarged metrics overlay must not cover Fullscreen/Restore or channel controls.
             // Keep its saved layout intact; it regains the foreground when the console closes or restores.
-            if (_overlay)
+            if (_overlay && _overlay.parent is Transform overlayParent)
             {
-                if (_fullscreen.IsFullscreen && _console.IsActive) _overlay.SetAsFirstSibling();
-                else _overlay.SetAsLastSibling();
+                int targetIndex = _fullscreen.IsFullscreen && _console.IsActive ? 0 : overlayParent.childCount - 1;
+                if (_overlay.GetSiblingIndex() != targetIndex) _overlay.SetSiblingIndex(targetIndex);
             }
             if (_service == null || !_console.IsActive) return;
             RefreshToolbarLayout();
