@@ -11,6 +11,8 @@ Select the latest compatible released package and its exact immutable Git source
 
 Expected result: target absence reports FAIL and a remedy, live recovery reports PASS, and teardown removes only the target registrations. The test executes the real registered callbacks and checks cleanup independently of capture/console. Interactive console input, presentation and logging-device acceptance remain separate.
 
+Diagnostics reads the God 0.50.0 registry snapshot during each service tick. New labels are available to the filter even before their first log. Their colours are persisted through the existing preferences, and case-insensitive matches retain user choices. The service reuses a name lookup across ticks and observes direct preference-list edits on the next tick.
+
 ## Checked source and fixture
 
 This standalone example is outside normal package import. For a deliberate custom extension, adapt the source into the game's existing Scripts location, with the owning package assembly reference. For Editor-only workflows use its Editor subfolder. Create only missing folder-template paths; reuse existing ones and keep foreseeable absolute/generated paths below 260 characters. No example installs optional peers, rewrites scenes or invents game policy. Test source belongs only in a disposable test assembly, never in shipped game code.
@@ -64,9 +66,9 @@ Run the installed `Unity.exe` with `-batchmode -nographics -disable-audio -proje
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.16",
+  "packageVersion": "0.11.17",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.38.3",
+    "com.geurts.gameforge.god": "0.50.0",
     "com.unity.modules.uielements": "1.0.0"
   }
 }

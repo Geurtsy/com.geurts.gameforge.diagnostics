@@ -1,6 +1,6 @@
 # Diagnostics setup
 
-Use Unity 6000.6.10f1, the verified Editor for this release, with licensed Odin Inspector and Quantum Console imported. For QC 2.6.7 on Unity 6.6, apply the explicit [Geurts compatibility repair](QuantumConsoleUnity66Compatibility.md) before expecting a zero-warning compile. Historical isolated validation used Odin4.0.2.4 and QC2.6.7; older Unity6000.3 results are historical evidence. In Unity Package Manager, use **Install package from git URL** to install God first and Diagnostics second, selecting their compatible immutable sources from the [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). Diagnostics requires God 0.38.3 or newer; historical naming validation used God 0.33.3; use the authoritative catalogue's immutable sources for specific releases. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions. See [Authoring Validation](AuthoringValidation.md) for exact checks and limitations.
+Use Unity 6000.6.10f1, the verified Editor for this release, with licensed Odin Inspector and Quantum Console imported. For QC 2.6.7 on Unity 6.6, apply the explicit [Geurts compatibility repair](QuantumConsoleUnity66Compatibility.md) before expecting a zero-warning compile. Historical isolated validation used Odin4.0.2.4 and QC2.6.7; older Unity6000.3 results are historical evidence. In Unity Package Manager, use **Install package from git URL** to install God first and Diagnostics second, selecting their compatible immutable sources from the [current Commandments catalogue](https://github.com/Geurtsy/GeurtsGameForge_Commandments/blob/main/GeurtsTechniques/GeurtsBrickCatalogue.json). Diagnostics requires God 0.50.0 or newer; historical naming validation used God 0.33.3; use the authoritative catalogue's immutable sources for specific releases. Git sources belong in the consuming project's manifest; package dependency versions stay semantic versions. See [Authoring Validation](AuthoringValidation.md) for exact checks and limitations.
 
 The performance overlay fits enabled metric content automatically. Drag its top bar to reposition it or drag the bottom-left grip to choose a manual size. Manual layout persists; use the Metrics view's auto-fit toggle or reset action to return to content-sized defaults. In **Metrics**, move **Background transparency** from **0% solid** to **100% clear** for an immediate preview. It saves across launches and is also available in the Editor's Performance overlay preferences. The default 12% preserves the previous background; text and drag/resize handles retain their opacity. Resetting size and position does not reset transparency.
 
@@ -46,9 +46,9 @@ For example, complete God bootstrap, acquire compatible Commandments, then impor
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.16",
+  "packageVersion": "0.11.17",
   "dependencies": {
-    "com.geurts.gameforge.god": "0.38.3",
+    "com.geurts.gameforge.god": "0.50.0",
     "com.unity.modules.uielements": "1.0.0"
   }
 }

@@ -16,6 +16,7 @@ namespace Geurts.GameForge.Diagnostics
         private readonly object _captureGate = new object();
         private bool _accepting = true;
         private readonly BrickSettingsStore _store;
+        private readonly HashSet<string> _configuredTopicNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private IDisposable _attachment;
         private IDisposable _commandPolicy;
         private ContextLogHandler _handler;
@@ -148,17 +149,36 @@ namespace Geurts.GameForge.Diagnostics
         /// <summary>Assigns distinguishable default colours to newly discovered log topics and marks the preferences dirty.</summary>
         private void SynchronizeTopics()
         {
-            foreach (var topic in ForgeLog.Topics)
+            var colours = Preferences.TopicColours;
+            _configuredTopicNames.Clear();
+            // Preferences remain editable in place. Include direct list and name edits on the next tick.
+            foreach (var colour in colours)
+                _configuredTopicNames.Add(colour.Name);
+
+            var topics = ForgeLog.TopicSnapshot;
+            for (int index = 0; index < topics.Count; index++)
             {
-                if (Preferences.TopicColours.Exists(x => string.Equals(x.Name, topic, StringComparison.OrdinalIgnoreCase))) continue;
-                var random = new System.Random(Guid.NewGuid().GetHashCode()); Color colour = Color.white;
-                for (int attempt = 0; attempt < 64; attempt++)
-                {
-                    colour = Color.HSVToRGB((float)random.NextDouble(), .45f + (float)random.NextDouble() * .25f, .9f + (float)random.NextDouble() * .1f);
-                    if (Preferences.TopicColours.All(x => Vector3.Distance(new Vector3(x.Colour.r, x.Colour.g, x.Colour.b), new Vector3(colour.r, colour.g, colour.b)) > .18f)) break;
-                }
-                Preferences.TopicColours.Add(new DiagnosticsTopic { Name = topic, Assigned = colour, Colour = colour }); _dirty = true;
+                var topic = topics[index];
+                if (!_configuredTopicNames.Contains(topic))
+                    AssignTopicColour(topic, colours);
             }
+        }
+
+        /// <summary>Assigns a colour only when the registered topic has no preference.</summary>
+        /// <param name="topic">The registered topic name.</param>
+        /// <param name="colours">The current preference entries used to avoid similar colours.</param>
+        private void AssignTopicColour(string topic, List<DiagnosticsTopic> colours)
+        {
+            var random = new System.Random(Guid.NewGuid().GetHashCode());
+            Color colour = Color.white;
+            for (int attempt = 0; attempt < 64; attempt++)
+            {
+                colour = Color.HSVToRGB((float)random.NextDouble(), .45f + (float)random.NextDouble() * .25f, .9f + (float)random.NextDouble() * .1f);
+                if (colours.All(entry => Vector3.Distance(new Vector3(entry.Colour.r, entry.Colour.g, entry.Colour.b), new Vector3(colour.r, colour.g, colour.b)) > .18f))
+                    break;
+            }
+            colours.Add(new DiagnosticsTopic { Name = topic, Assigned = colour, Colour = colour });
+            _dirty = true;
         }
         /// <summary>Runs only explicitly requested checks, one check per yielded stage; gameplay-changing deep checks require cheat policy.</summary>
         /// <param name="owner">Caller-supplied string input selecting the owner for this operation.</param>
