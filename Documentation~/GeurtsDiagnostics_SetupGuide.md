@@ -46,7 +46,7 @@ For example, complete God bootstrap, acquire compatible Commandments, then impor
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.18",
+  "packageVersion": "0.11.19",
   "dependencies": {
     "com.geurts.gameforge.god": "0.50.0",
     "com.unity.modules.uielements": "1.0.0"

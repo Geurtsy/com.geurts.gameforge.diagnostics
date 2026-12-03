@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.19
+
+- Group matching records as the page is read, retaining its oldest original and paging cursor. Compare ordered topics directly so separate labels cannot merge.
+
 ## 0.11.18
 
 - Use the history block index to skip ordinary records after display pause while keeping allowed responses and paging intact. Compare selected topics directly during filtering.
