@@ -100,6 +100,25 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(pausedPage.Single().Record.Sequence, Is.EqualTo(1));
             Assert.That(_history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 1, before: long.MinValue), Is.Empty);
         }
+        /// <summary>Preserves old records and block offsets when appending after an older history page.</summary>
+        [Test]
+        public void AppendingAfterOlderPagePreservesBlockOffsets()
+        {
+            var filter = new DiagnosticsFilter { Info = true };
+            for (int index = 1; index <= 512; index++) _history.Append(Record("entry " + index));
+            Assert.That(_history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 2, before: 256)
+                .Select(row => row.Record.Sequence), Is.EqualTo(new long[] { 254, 255 }));
+            _history.Append(Record("entry 513"));
+            _history.Append(Record("entry 514"));
+
+            var latest = _history.Read(filter, FORGE_AUDIENCE.DEVELOPER, 4);
+            Assert.That(latest.Select(row => row.Record.Message),
+                Is.EqualTo(new[] { "entry 511", "entry 512", "entry 513", "entry 514" }));
+            var entries = _history.Read(filter, FORGE_AUDIENCE.DEVELOPER, -1);
+            Assert.That(entries.Select(row => row.Record.Sequence), Is.EqualTo(Enumerable.Range(1, 514).Select(index => (long)index)));
+            Assert.That(entries.Select(row => row.Record.Message), Is.EqualTo(Enumerable.Range(1, 514).Select(index => "entry " + index)));
+        }
+
         /// <summary>Groups only adjacent records with identical ordered topics and keeps the first occurrence's timestamp.</summary>
         [Test]
         public void GroupingKeepsTopicBoundariesAndTheOldestVisibleRecord()
