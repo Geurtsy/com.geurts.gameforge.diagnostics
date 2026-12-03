@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.15",
+  "packageVersion": "0.11.16",
   "maturity": "pre_release",
   "prerequisites": [
     {
@@ -92,7 +92,7 @@
   ],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Exact Unity 6000.6.10f1 Editor contract checks, zero-diagnostic compiler replay, matched metric allocation measurements, and successful native Windows Mono and incremental High-stripping IL2CPP metric sampling.",
+    "scope": "Exact Unity 6000.6.10f1 fullscreen console behavior, paired stable geometry timing, and zero-warning Windows Mono and IL2CPP release checks.",
     "unverified": [
       "Interactive desktop and physical input acceptance.",
       "Declared runtime features have not been exercised by merely capturing a report."

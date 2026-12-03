@@ -303,6 +303,11 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Control("Fullscreen").onClick.Invoke();
             yield return Settle();
             AssertOverlayLayer(true);
+            var overlay = Field<RectTransform>("_overlay");
+            overlay.SetAsLastSibling();
+            AssertOverlayLayer(false);
+            yield return Settle();
+            AssertOverlayLayer(true);
             Assert.That(Control("Fullscreen").GetComponentInChildren<TextMeshProUGUI>().text, Does.Contain("Restore"));
             AssertUsableLayout();
             AssertInside(_container, _canvas, "Fullscreen console");
@@ -315,6 +320,10 @@ namespace Geurts.GameForge.Diagnostics.Tests
             AssertUsableLayout();
             _console.Deactivate();
             yield return null;
+            AssertOverlayLayer(false);
+            overlay.SetAsFirstSibling();
+            AssertOverlayLayer(true);
+            yield return Settle();
             AssertOverlayLayer(false);
             _console.Activate(false);
             yield return Settle();

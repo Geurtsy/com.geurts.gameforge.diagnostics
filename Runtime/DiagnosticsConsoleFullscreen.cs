@@ -52,15 +52,19 @@ namespace Geurts.GameForge.Diagnostics
         internal void Refresh()
         {
             if (!IsFullscreen || !_container || !(_container.parent is RectTransform parent)) return;
-            Rect bounds = AvailableRect(parent);
+            Rect parentBounds = parent.rect;
+            Rect bounds = AvailableRect(parentBounds);
             Vector3 scale = _container.localScale;
             Vector2 pivot = _container.pivot;
             Vector2 physicalPivot = new Vector2(scale.x < 0 ? 1 - pivot.x : pivot.x, scale.y < 0 ? 1 - pivot.y : pivot.y);
-            _container.anchorMin = Vector2.zero;
-            _container.anchorMax = Vector2.one;
-            _container.sizeDelta = new Vector2(bounds.width / Mathf.Max(.0001f, Mathf.Abs(scale.x)), bounds.height / Mathf.Max(.0001f, Mathf.Abs(scale.y))) - parent.rect.size;
-            Vector2 position = bounds.min + Vector2.Scale(bounds.size, physicalPivot);
-            _container.anchoredPosition = position - parent.rect.min - Vector2.Scale(parent.rect.size, pivot);
+            Vector2 size = new Vector2(bounds.width / Mathf.Max(.0001f, Mathf.Abs(scale.x)),
+                bounds.height / Mathf.Max(.0001f, Mathf.Abs(scale.y))) - parentBounds.size;
+            Vector2 position = bounds.min + Vector2.Scale(bounds.size, physicalPivot) - parentBounds.min - Vector2.Scale(parentBounds.size, pivot);
+
+            if (!_container.anchorMin.Equals(Vector2.zero)) _container.anchorMin = Vector2.zero;
+            if (!_container.anchorMax.Equals(Vector2.one)) _container.anchorMax = Vector2.one;
+            if (!_container.sizeDelta.Equals(size)) _container.sizeDelta = size;
+            if (!_container.anchoredPosition.Equals(position)) _container.anchoredPosition = position;
         }
 
         /// <summary>Captures one native interaction state before disabling it for fullscreen.</summary>
@@ -91,11 +95,10 @@ namespace Geurts.GameForge.Diagnostics
         }
 
         /// <summary>Computes a reachable region that leaves room for the native console controls.</summary>
-        /// <param name="parent">The parent canvas transform.</param>
+        /// <param name="rect">The parent canvas bounds in local coordinates.</param>
         /// <returns>The usable rectangle in parent coordinates.</returns>
-        private static Rect AvailableRect(RectTransform parent)
+        private static Rect AvailableRect(Rect rect)
         {
-            Rect rect = parent.rect;
             float horizontal = Mathf.Min(8, Mathf.Max(0, (rect.width - 1) / 2));
             float bottom = Mathf.Min(8, Mathf.Max(0, (rect.height - 1) / 2));
             // QC's native zoom tab extends 43 canvas units above the container.
@@ -125,7 +128,7 @@ namespace Geurts.GameForge.Diagnostics
             // Stretched anchors with saved insets can produce an inverted rect on a much smaller display.
             if (_container.rect.width <= 0) _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, Mathf.Max(1, _windowed.Size.x));
             if (_container.rect.height <= 0) _container.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(1, _windowed.Size.y));
-            Rect available = AvailableRect(parent), current = BoundsIn(parent);
+            Rect available = AvailableRect(parent.rect), current = BoundsIn(parent);
             if (current.width > available.width || current.height > available.height)
             {
                 // Preserve the previous size whenever it fits; only shrink dimensions made impossible by a smaller display.

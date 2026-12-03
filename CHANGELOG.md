@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.16
+
+- Skip repeated writes to unchanged fullscreen geometry while preserving native zoom, display resize, and window restoration.
+
 ## 0.11.15
 
 - Reuse the Windows metrics sampler's counter buffer and working collections across samples.
