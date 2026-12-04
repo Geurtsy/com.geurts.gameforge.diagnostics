@@ -20,7 +20,7 @@ The runtime toolbar separates **Channel** (Player / Developer), **Views** (Logs,
 
 **Tools â†’ Geurts Game Forge â†’ Diagnostics** opens the dark sci-fi Odin window with green accents. Its Logs, Preferences, Health, Inspect and Session sections share the existing Diagnostics service and settings. Opening it never starts another service. Edit Mode checks inspect actual saved project setup read-only; runtime-only checks identify their Play Mode requirement.
 
-Read the always-visible summary below each Editor workflow tab. Preferences report actual cached numeric/collection findings, including an unlimited-history warning; failed preference saves and active cheat/testing states remain visible while their workflows are inactive. Expand a boxed section to inspect its values and corrections. Health reports only the last explicitly requested results; skipped checks are **Unavailable**, and a scope with no results is **Not checked**. Incoming log records do not rerun preference rules. Actual preference saves, edits, Undo, selection and relevant owner changes refresh findings; closing/reloading/quitting disposes owned resources. Existing Runtime Validate/Save normalization remains explicit, separate from these read-only rules.
+Expand **Help** above the Editor controls for setup, log navigation and health checks. Read the always-visible summary below each Editor workflow tab. Preferences report actual cached numeric/collection findings, including an unlimited-history warning; failed preference saves and active cheat/testing states remain visible while their workflows are inactive. Expand a boxed section to inspect its values and corrections. Health reports only the last explicitly requested results; skipped checks are **Unavailable**, and a scope with no results is **Not checked**. Incoming log records do not rerun preference rules. Actual preference saves, edits, Undo, selection and relevant owner changes refresh findings; closing/reloading/quitting disposes owned resources. Existing Runtime Validate/Save normalization remains explicit, separate from these read-only rules.
 
 In God, Diagnostics preferences use the same owner rules. The standalone and embedded windows keep independent property trees/caches, and Back to God closes only the embedded view. Logs actions and selection exit remain outside collapsed content, while health progress/failures and gameplay operation controls retain their explanations. Legacy settings/managers are migration surfaces: their closed headers identify that scope, validation does not change their saved values, and explicit Reset of an old settings asset supports Undo.
 
@@ -46,7 +46,7 @@ For example, complete God bootstrap, acquire compatible Commandments, then impor
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.23",
+  "packageVersion": "0.11.24",
   "dependencies": {
     "com.geurts.gameforge.god": "0.50.0",
     "com.unity.modules.uielements": "1.0.0"
