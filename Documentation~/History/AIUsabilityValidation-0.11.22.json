@@ -1,0 +1,455 @@
+{
+  "packageId": "com.geurts.gameforge.diagnostics",
+  "packageVersion": "0.11.22",
+  "testedSourceCommit": "e24b823ebfab9fe7fa4b0971d15ad7268603376a",
+  "unityVersion": "6000.6.10f1",
+  "publicationReady": true,
+  "testedPackageSources": [
+    {
+      "packageId": "com.geurts.gameforge.compatibility",
+      "version": "0.6.5",
+      "source": "git",
+      "commit": "b71b492ec1c7299789014e7c4c99c6cdbfd40d28",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#b71b492ec1c7299789014e7c4c99c6cdbfd40d28"
+    },
+    {
+      "packageId": "com.geurts.gameforge.diagnostics",
+      "version": "0.11.22",
+      "source": "git",
+      "commit": "e24b823ebfab9fe7fa4b0971d15ad7268603376a",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.diagnostics.git#e24b823ebfab9fe7fa4b0971d15ad7268603376a"
+    },
+    {
+      "packageId": "com.geurts.gameforge.god",
+      "version": "0.50.4",
+      "source": "git",
+      "commit": "5c43ee19291ebd958ed52d3a3ea87e9508bb7f20",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#5c43ee19291ebd958ed52d3a3ea87e9508bb7f20"
+    },
+    {
+      "packageId": "com.geurts.gameforge.objectpooling",
+      "version": "0.9.9",
+      "source": "git",
+      "commit": "97e7c64d846ca660bd73b26afcfb8fbe3430038d",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.objectpooling.git#97e7c64d846ca660bd73b26afcfb8fbe3430038d"
+    },
+    {
+      "packageId": "com.geurts.gameforge.saveload",
+      "version": "0.6.13",
+      "source": "git",
+      "commit": "6df81f43c6f0c0807d849a76693e961b8d5255b2",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.saveload.git#6df81f43c6f0c0807d849a76693e961b8d5255b2"
+    }
+  ],
+  "localDependencyProfile": {
+    "com.rlabrecque.steamworks.net": {
+      "version": "2025.165.1-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.inputsystem": {
+      "version": "1.20.3-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.test-framework": {
+      "version": "1.8.1-geurts.1",
+      "source": "local prepared fixture input"
+    },
+    "com.unity.ugui": {
+      "version": "2.6.3-geurts.1",
+      "source": "local prepared fixture input"
+    }
+  },
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "passedTests": [
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.ForgeDoesNotMirrorAndExternalUnityLogsAreCapturedOnce",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.IdleTickSynchronizesLateRegistrationsAndDirectPreferenceEdits",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.MalformedNestedPreferencesAreRetainedWithoutLeakingProvider",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.PreferencesPersistTopicsBeforeLoggingAndIndependentTabs",
+    "Geurts.GameForge.Diagnostics.Tests.DiagnosticsContractTests.WorkerBurstLargerThanTickBudgetFullyDrainsOnDispose",
+    "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
+  ],
+  "examplesCompiled": true,
+  "integrationRecipes": [
+    {
+      "source": "Tools~/Examples/GameIntegrationRecipe.cs",
+      "compiled": true,
+      "failed": 0,
+      "skipped": 0,
+      "passedTests": [
+        "Geurts.GameForge.Examples.Tests.DiagnosticsIntegrationRecipeTests.TargetReadinessAndTeardownRemainIndependentOfCapture"
+      ]
+    }
+  ],
+  "compilerQualification": {
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "unityVersion": "6000.6.10f1",
+    "testedSourceCommit": "e24b823ebfab9fe7fa4b0971d15ad7268603376a",
+    "diagnostics": 0,
+    "inputsUnchanged": true,
+    "assemblies": [
+      {
+        "assembly": "com.rlabrecque.steamworks.net.editor",
+        "sourceCount": 5,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "com.rlabrecque.steamworks.net",
+        "sourceCount": 108,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Geurts.GameForge.Compatibility.Editor",
+        "sourceCount": 7,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Geurts.GameForge.Diagnostics.EditModeTests",
+        "sourceCount": 13,
+        "diagnostics": 0,
+        "ownerSources": [
+          "Tests/EditMode/DiagnosticsAuthoringTests.cs",
+          "Tests/EditMode/DiagnosticsConsoleForegroundTests.cs",
+          "Tests/EditMode/DiagnosticsConsoleFullscreenTests.cs",
+          "Tests/EditMode/DiagnosticsConsoleInstallerTests.cs",
+          "Tests/EditMode/DiagnosticsConsoleTextTests.cs",
+          "Tests/EditMode/DiagnosticsContractTests.cs",
+          "Tests/EditMode/DiagnosticsEditorSelectionTests.cs",
+          "Tests/EditMode/DiagnosticsEditorWindowTests.cs",
+          "Tests/EditMode/DiagnosticsInputFocusTests.cs",
+          "Tests/EditMode/DiagnosticsPlayTransitionTests.cs",
+          "Tools~/Examples/AutomationExample.cs",
+          "Tools~/Examples/GameIntegrationRecipe.cs",
+          "Tools~/Examples/GameIntegrationRecipeTests.cs"
+        ]
+      },
+      {
+        "assembly": "Geurts.GameForge.Diagnostics.Editor",
+        "sourceCount": 11,
+        "diagnostics": 0,
+        "ownerSources": [
+          "Editor/AssemblyInfo.cs",
+          "Editor/ConsoleSetupConfirmation.cs",
+          "Editor/DiagnosticsAuthoringRules.cs",
+          "Editor/DiagnosticsAutomationProvider.cs",
+          "Editor/DiagnosticsConsoleAuthoring.cs",
+          "Editor/DiagnosticsConsoleInstaller.cs",
+          "Editor/DiagnosticsConsoleSetupWindow.cs",
+          "Editor/DiagnosticsSetup.cs",
+          "Editor/DiagnosticsSetupProvider.cs",
+          "Editor/DiagnosticsThemedEditors.cs",
+          "Editor/DiagnosticsWindow.cs"
+        ]
+      },
+      {
+        "assembly": "Geurts.GameForge.Diagnostics.PlayModeTests",
+        "sourceCount": 1,
+        "diagnostics": 0,
+        "ownerSources": [
+          "Tests/PlayMode/DiagnosticsConsolePresentationTests.cs"
+        ]
+      },
+      {
+        "assembly": "Geurts.GameForge.Diagnostics.Runtime",
+        "sourceCount": 30,
+        "diagnostics": 0,
+        "ownerSources": [
+          "Runtime/AssemblyInfo.cs",
+          "Runtime/Configuration/GeurtsDiagnosticsSettings.cs",
+          "Runtime/Core/GeurtsDiagnosticsManager.cs",
+          "Runtime/DiagnosticsBrick.cs",
+          "Runtime/DiagnosticsCommandRouter.cs",
+          "Runtime/DiagnosticsCommands.cs",
+          "Runtime/DiagnosticsConsoleBridge.cs",
+          "Runtime/DiagnosticsConsoleForeground.cs",
+          "Runtime/DiagnosticsConsoleFullscreen.cs",
+          "Runtime/DiagnosticsConsolePanel.Selection.cs",
+          "Runtime/DiagnosticsConsolePanel.Toolbar.cs",
+          "Runtime/DiagnosticsConsolePanel.Transparency.cs",
+          "Runtime/DiagnosticsConsolePanel.cs",
+          "Runtime/DiagnosticsConsoleText.cs",
+          "Runtime/DiagnosticsHistory.cs",
+          "Runtime/DiagnosticsModels.cs",
+          "Runtime/DiagnosticsOverlayHandle.cs",
+          "Runtime/DiagnosticsPerformance.cs",
+          "Runtime/DiagnosticsPreferenceRules.cs",
+          "Runtime/DiagnosticsRuntime.cs",
+          "Runtime/DiagnosticsSelectionFocus.cs",
+          "Runtime/DiagnosticsService.cs",
+          "Runtime/DiagnosticsSession.cs",
+          "Runtime/Logging/GeurtsLogCategory.cs",
+          "Runtime/Logging/GeurtsLogEntry.cs",
+          "Runtime/Logging/GeurtsLogFormatter.cs",
+          "Runtime/Logging/GeurtsLogSeverity.cs",
+          "Runtime/Logging/GeurtsLogger.cs",
+          "Runtime/Logging/GeurtsQuantumConsoleLogSink.cs",
+          "Runtime/Performance/GeurtsPerformanceSnapshot.cs"
+        ]
+      },
+      {
+        "assembly": "Geurts.GameForge.God.Editor",
+        "sourceCount": 79,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Geurts.GameForge.God",
+        "sourceCount": 27,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Geurts.GameForge.ObjectPooling.Editor",
+        "sourceCount": 5,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Geurts.GameForge.ObjectPooling.Editor.Tests",
+        "sourceCount": 7,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Geurts.GameForge.ObjectPooling",
+        "sourceCount": 11,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Geurts.GameForge.ObjectPooling.TestHooks",
+        "sourceCount": 2,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Geurts.GameForge.SaveLoad.Editor",
+        "sourceCount": 3,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Geurts.GameForge.SaveLoad.Editor.Tests",
+        "sourceCount": 6,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Geurts.GameForge.SaveLoad",
+        "sourceCount": 12,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.Demo",
+        "sourceCount": 4,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.Editor",
+        "sourceCount": 8,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.Editor.Tools",
+        "sourceCount": 1,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.Extras",
+        "sourceCount": 19,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.Grammar",
+        "sourceCount": 15,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.Parsers",
+        "sourceCount": 19,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.QGUI",
+        "sourceCount": 3,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC",
+        "sourceCount": 114,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.ScanRules",
+        "sourceCount": 2,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.Serializers",
+        "sourceCount": 13,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.Suggestors",
+        "sourceCount": 11,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "QFSW.QC.UI",
+        "sourceCount": 5,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Unity.InputSystem.DocCodeSamples",
+        "sourceCount": 3,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Unity.InputSystem.ForUI.Editor",
+        "sourceCount": 2,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Unity.InputSystem.ForUI",
+        "sourceCount": 2,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Unity.InputSystem",
+        "sourceCount": 428,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Unity.InputSystem.TestFramework",
+        "sourceCount": 7,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.004",
+        "sourceCount": 3,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Unity.TextMeshPro.Editor",
+        "sourceCount": 55,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "Unity.TextMeshPro",
+        "sourceCount": 59,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "UnityEditor.TestRunner",
+        "sourceCount": 247,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "UnityEditor.UI.Analytics",
+        "sourceCount": 3,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "UnityEditor.UI",
+        "sourceCount": 42,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "UnityEngine.TestRunner",
+        "sourceCount": 148,
+        "diagnostics": 0,
+        "ownerSources": []
+      },
+      {
+        "assembly": "UnityEngine.UI",
+        "sourceCount": 89,
+        "diagnostics": 0,
+        "ownerSources": []
+      }
+    ]
+  },
+  "cohortQualification": {
+    "commandmentsCommit": "3758dd75274e9f00ed5d3f7db1d8f5324a9b22ad",
+    "packages": [
+      "com.geurts.gameforge.diagnostics",
+      "com.geurts.gameforge.objectpooling",
+      "com.geurts.gameforge.saveload"
+    ],
+    "testsInSharedFixture": 23,
+    "scope": "A single isolated Git-resolved Unity Editor fixture compiled and ran the owning checks for all three packages. The complete compiler response graph was replayed once with default diagnostics.",
+    "metadataAction": "Geurtsy/GeurtsGameForge_Commandments/Tools/GitHub/ValidateBrickMetadata@3758dd75274e9f00ed5d3f7db1d8f5324a9b22ad"
+  },
+  "previousValidation": "Documentation~/History/AIUsabilityValidation-0.11.21.json",
+  "limits": [
+    "Validation exercised the selected isolated Editor fixtures. Native services, player builds and installed consumer acceptance were outside its scope. Previous performance results retain their original evidence."
+  ],
+  "schemaVersion": "1.0.0",
+  "fixtureCommandmentsVersion": "0.81.160",
+  "documentationAuthorityCommit": "3758dd75274e9f00ed5d3f7db1d8f5324a9b22ad",
+  "recordedUtc": "2026-12-03T23:32:03.135256+00:00",
+  "hostRepairs": [
+    {
+      "profile": "quantum_console_267_unity_66",
+      "profileVersion": "2.0.0",
+      "sourceVersion": "2.6.7",
+      "validatedInputs": 227,
+      "repairedFiles": 8,
+      "originalsRetained": true,
+      "metadataPreserved": true,
+      "unrelatedEditsPreserved": true,
+      "ambiguousContextRefused": true,
+      "wrongVersionRefused": true,
+      "missingVersionRefused": true,
+      "idempotent": true,
+      "scope": "Licensed local QC 2.6.7 from the prepared dependency fixture. The eight reviewed contexts were reconstructed in the copied fixture before running the host tool. The two additional Compatibility API repairs remained in place."
+    },
+    {
+      "profile": "text_mesh_pro_ugui_260_unity_66",
+      "profileVersion": "2.0.0",
+      "sourceVersion": "2.6.0",
+      "validatedInputs": 2,
+      "repairedFiles": 2,
+      "originalsRetained": true,
+      "metadataPreserved": true,
+      "unrelatedEditsPreserved": true,
+      "ambiguousContextRefused": true,
+      "wrongVersionRefused": true,
+      "missingVersionRefused": true,
+      "idempotent": true,
+      "scope": "Two synthetic legacy shader files containing the reviewed pragma contexts. Also checked rejection of two shader sources extracted from the local TMP Essential Resources archive that already lack the older pragmas."
+    }
+  ],
+  "hostRepairEvidenceReuse": {
+    "sourceCommit": "8cdba0c6a1d67d490b665c4b7aa6bc0b51cb29c0",
+    "originalEvidence": "Documentation~/History/AIUsabilityValidation-0.11.21.json",
+    "scope": "The host repair implementations and profiles are byte-identical. The shared test project was prepared from the same licensed and local package inputs. The host regression evidence retains its original provenance."
+  }
+}

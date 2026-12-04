@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.23
+
+- Start short history pages near their file cursor using sparse checkpoints. Retain all captured records and apply the existing audience, pause, and grouping rules.
+
 ## 0.11.22
 
 - Check committed Unity metadata in the existing release job using the shared Commandments action.

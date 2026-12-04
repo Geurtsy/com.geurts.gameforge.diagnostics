@@ -1,0 +1,73 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.Diagnostics;
+using System.IO;
+using Geurts.GameForge.Diagnostics;
+using Geurts.GameForge.God;
+using NUnit.Framework;
+using Unity.Profiling;
+using UnityEngine;
+
+namespace Geurts.GameForge.Validation
+{
+    /// <summary>Measures bounded production history reads against an identical disk-backed fixture.</summary>
+    public sealed class HistoryCheckpointProbe
+    {
+        private const int Reads = 8;
+        private const int Capacity = 65536;
+
+        /// <summary>Measures the cost of a latest or historical page and verifies every selected record.</summary>
+        /// <param name="limit">The maximum number of original occurrences returned.</param>
+        /// <param name="before">The exclusive cursor for the page.</param>
+        [TestCase(8, 8193)]
+        [TestCase(16, 8174)]
+        [TestCase(1000, 8193)]
+        public void ReadExactWindow(int limit, int before)
+        {
+            string fixture = Path.GetDirectoryName(Application.dataPath);
+            Assert.That(File.Exists(Path.Combine(fixture, "HistoryCheckpointValidation.marker")), Is.True);
+            using var history = new DiagnosticsHistory(fixture);
+            var record = new DiagnosticsRecord
+            {
+                Details = "retained diagnostic details",
+                Audience = FORGE_AUDIENCE.PLAYER,
+                Severity = FORGE_SEVERITY.INFO,
+                Topics = new[] { "Scene", "History" }
+            };
+            for (int sequence = 1; sequence <= 8192; sequence++)
+            {
+                record.Message = "entry " + sequence;
+                record.UtcTicks = sequence;
+                history.Append(record);
+            }
+
+            var filter = new DiagnosticsFilter { Info = true };
+            for (int warmup = 0; warmup < 4; warmup++)
+                history.Read(filter, FORGE_AUDIENCE.PLAYER, limit, before);
+
+            for (int sample = 0; sample < 7; sample++)
+            {
+                long start = Stopwatch.GetTimestamp();
+                for (int read = 0; read < Reads; read++)
+                    history.Read(filter, FORGE_AUDIENCE.PLAYER, limit, before);
+                long ticks = Stopwatch.GetTimestamp() - start;
+                using var recorder = ProfilerRecorder.StartNew(ProfilerCategory.Internal, "GC.Alloc", Capacity,
+                    ProfilerRecorderOptions.CollectOnlyOnCurrentThread);
+                var page = history.Read(filter, FORGE_AUDIENCE.PLAYER, limit, before);
+                recorder.Stop();
+
+                Assert.That(recorder.Valid && recorder.Count > 0 && recorder.Count < Capacity, Is.True);
+                Assert.That(page.Count, Is.EqualTo(limit));
+                for (int row = 0; row < page.Count; row++)
+                {
+                    long sequence = before - limit + row;
+                    Assert.That(page[row].Record.Sequence, Is.EqualTo(sequence));
+                    Assert.That(page[row].Record.UtcTicks, Is.EqualTo(sequence));
+                    Assert.That(page[row].Record.Message, Is.EqualTo("entry " + sequence));
+                }
+                Console.WriteLine(FormattableString.Invariant(
+                    $"forge-history-checkpoint,{limit},{before},{Reads},{sample},{ticks},{Stopwatch.Frequency},{recorder.Count}"));
+            }
+        }
+    }
+}

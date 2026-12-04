@@ -140,6 +140,29 @@ namespace Geurts.GameForge.Diagnostics.Tests
             Assert.That(rows.Select(row => row.Count), Is.EqualTo(new[] { 2, 1, 1, 1, 1 }));
             Assert.That(rows[0].Record.UtcTicks, Is.EqualTo(100));
         }
+        /// <summary>Groups adjacent visible records across read checkpoints while leaving a filtered occurrence as a boundary.</summary>
+        [Test]
+        public void GroupedPageCrossesHistoryCheckpoints()
+        {
+            for (int sequence = 1; sequence <= 96; sequence++)
+            {
+                var audience = sequence == 61 || sequence == 62 || sequence == 64 || sequence == 65
+                    ? FORGE_AUDIENCE.PLAYER : FORGE_AUDIENCE.DEVELOPER;
+                var record = Record("checkpoint", audience);
+                record.UtcTicks = sequence;
+                _history.Append(record);
+            }
+
+            var filter = new DiagnosticsFilter { Info = true };
+            var latest = _history.Read(filter, FORGE_AUDIENCE.PLAYER, 3, group: true);
+            Assert.That(latest.Select(row => row.Record.Sequence), Is.EqualTo(new long[] { 62, 64 }));
+            Assert.That(latest.Select(row => row.Count), Is.EqualTo(new[] { 1, 2 }));
+            Assert.That(latest[1].Record.UtcTicks, Is.EqualTo(64));
+            var older = _history.Read(filter, FORGE_AUDIENCE.PLAYER, 2, before: 64, group: true).Single();
+            Assert.That(older.Record.Sequence, Is.EqualTo(61));
+            Assert.That(older.Count, Is.EqualTo(2));
+        }
+
         /// <summary>Reads paused history across block and cursor boundaries without hiding permitted responses.</summary>
         [Test]
         public void PausedPagesKeepOnlyEligibleResponsesAfterThePause()
