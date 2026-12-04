@@ -185,7 +185,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
         /// <summary>Explains how to start Diagnostics, navigate captured logs and request a health check.</summary>
         private void Help()
         {
-            using (var section = new ContentSection(this, "Help", "Help", null, initiallyExpanded: false))
+            using (var section = new ContentSection(this, "help", "Help", null, initiallyExpanded: false))
             {
                 if (!section.Expanded) return;
                 _helpScroll = EditorGUILayout.BeginScrollView(_helpScroll, GUILayout.MaxHeight(128));

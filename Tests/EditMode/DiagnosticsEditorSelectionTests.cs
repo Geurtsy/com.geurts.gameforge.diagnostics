@@ -70,6 +70,8 @@ namespace Geurts.GameForge.Diagnostics.Tests
             var page = _service.ReadPage();
             var expanded = new HashSet<long>();
             var style = new GUIStyle { fixedHeight = 48 };
+            var topic = new DiagnosticsTopic { Name = "Selection", Colour = Color.white };
+            _service.Preferences.TopicColours.Add(topic);
             layout.Refresh(page, expanded, _service, style, 400, 1);
             Assert.That(layout.Rows.Count, Is.EqualTo(80));
             Assert.That(layout.Height, Is.EqualTo(4000));
@@ -82,7 +84,6 @@ namespace Geurts.GameForge.Diagnostics.Tests
             layout.Refresh(page, expanded, _service, style, 400, 1);
             Assert.That(layout.Rows[0].Content, Is.SameAs(first));
 
-            var topic = _service.Preferences.TopicColours.Find(value => value.Name == "Selection");
             topic.Colour = Color.black;
             layout.Refresh(page, expanded, _service, style, 400, 1);
             Assert.That(layout.Rows[0].Content, Is.Not.SameAs(first));
