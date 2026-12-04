@@ -12,14 +12,15 @@ namespace Geurts.GameForge.Diagnostics
     public sealed class DiagnosticsHistory : IDisposable
     {
         private const int BlockSize = 256;
+        private const int CheckpointSpan = 32;
         private readonly FileStream _stream;
         private readonly BinaryWriter _writer;
         private readonly BinaryReader _reader;
         private readonly List<Block> _blocks = new List<Block>();
-        /// <summary>Stores a history block's file offset and per-audience filter summaries.</summary>
+        /// <summary>Stores sparse file offsets and per-audience summaries for a history block.</summary>
         private sealed class Block
         {
-            public long Offset;
+            public readonly long[] Checkpoints = new long[BlockSize / CheckpointSpan];
             public readonly Summary Player = new Summary(), Developer = new Summary();
         }
         /// <summary>Records which topics, severities and command responses occur in one audience's block.</summary>
@@ -63,8 +64,11 @@ namespace Geurts.GameForge.Diagnostics
             _appendCursorValid = false;
             _writer.Write(serialized);
             long nextOffset = _stream.Position;
-            if (Count % BlockSize == 0) _blocks.Add(new Block { Offset = _appendOffset });
-            var summary = record.Audience == FORGE_AUDIENCE.PLAYER ? _blocks[_blocks.Count - 1].Player : _blocks[_blocks.Count - 1].Developer;
+            int blockOffset = (int)(Count % BlockSize);
+            if (blockOffset == 0) _blocks.Add(new Block());
+            var block = _blocks[_blocks.Count - 1];
+            if (blockOffset % CheckpointSpan == 0) block.Checkpoints[blockOffset / CheckpointSpan] = _appendOffset;
+            var summary = record.Audience == FORGE_AUDIENCE.PLAYER ? block.Player : block.Developer;
             summary.Severities |= 1 << (int)record.Severity; summary.Response |= record.Response;
             foreach (string topic in record.Topics) summary.Topics.Add(topic);
             Count++;
@@ -105,30 +109,44 @@ namespace Geurts.GameForge.Diagnostics
                     blockEnd = pausedAt;
                 if (blockEnd <= blockStart || (!index.Player.Matches(filter) && (playerOnly || !index.Developer.Matches(filter)))) continue;
 
-                _appendCursorValid = false;
-                _stream.Position = index.Offset;
-                section ??= new List<DiagnosticsRecord>(BlockSize);
-                section.Clear();
-                for (long i = blockStart; i < blockEnd; i++)
+                while (blockEnd > blockStart)
                 {
-                    var record = JsonUtility.FromJson<DiagnosticsRecord>(_reader.ReadString());
-                    if (record.Sequence < before && (record.Sequence <= pausedAt || record.Response) && filter.Allows(record, tab)) section.Add(record);
-                }
-                for (int i = section.Count - 1; i >= 0; i--)
-                {
-                    var record = section[i];
-                    // Descending matches are adjacent only when there was no filtered record between them.
-                    if (group && currentRow != null && currentRow.Record.Sequence - 1 == record.Sequence && Same(currentRow.Record, record))
+                    // Read enough candidates for the remaining page from the nearest earlier checkpoint.
+                    // If filters leave the page short, continue with the preceding slice in the same block.
+                    long sliceStart = blockStart;
+                    if (limit > 0 && blockEnd - blockStart > limit - loaded)
                     {
-                        currentRow.Record = record;
-                        currentRow.Count++;
+                        long firstCandidate = blockEnd - (limit - loaded);
+                        sliceStart = firstCandidate - firstCandidate % CheckpointSpan;
                     }
-                    else
+
+                    _appendCursorValid = false;
+                    _stream.Position = index.Checkpoints[(int)((sliceStart - blockStart) / CheckpointSpan)];
+                    section ??= new List<DiagnosticsRecord>(BlockSize);
+                    section.Clear();
+                    for (long i = sliceStart; i < blockEnd; i++)
                     {
-                        currentRow = new DiagnosticsRow { Record = record };
-                        rows.Add(currentRow);
+                        var record = JsonUtility.FromJson<DiagnosticsRecord>(_reader.ReadString());
+                        if (record.Sequence < before && (record.Sequence <= pausedAt || record.Response) && filter.Allows(record, tab)) section.Add(record);
                     }
-                    if (limit > 0 && ++loaded == limit) break;
+                    for (int i = section.Count - 1; i >= 0; i--)
+                    {
+                        var record = section[i];
+                        // Descending matches are adjacent only when there was no filtered record between them.
+                        if (group && currentRow != null && currentRow.Record.Sequence - 1 == record.Sequence && Same(currentRow.Record, record))
+                        {
+                            currentRow.Record = record;
+                            currentRow.Count++;
+                        }
+                        else
+                        {
+                            currentRow = new DiagnosticsRow { Record = record };
+                            rows.Add(currentRow);
+                        }
+                        if (limit > 0 && ++loaded == limit) break;
+                    }
+                    if (limit > 0 && loaded == limit) break;
+                    blockEnd = sliceStart;
                 }
                 if (limit > 0 && loaded == limit) break;
             }

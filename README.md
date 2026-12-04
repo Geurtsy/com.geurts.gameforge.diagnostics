@@ -4,7 +4,7 @@ See [release capabilities and supported AI usage](Documentation~/AIUsability.md)
 
 This release requires **God 0.50.0**. Optional peer integrations retain their existing boundaries.
 
-Version **0.11.22** has a Unity **6000.6.3f1** package minimum and was verified on **6000.6.10f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.50.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
+Version **0.11.23** has a Unity **6000.6.3f1** package minimum and was verified on **6000.6.10f1**. Standalone package `com.geurts.gameforge.diagnostics`; God **0.50.0** is its only brick dependency. Licensed Odin Inspector and Quantum Console are required external libraries and are not bundled.
 
 Diagnostics extends the real Quantum Console with grouped Player/Developer channels, topic/severity filtering, paged temporary history, on-demand health checks, read-only inspection, gameplay cheat-session controls and six actual Windows performance metrics. Its runtime console uses dark panels and green active states, with labelled Channel, Views and Logs groups, short explanations, and an explicit Fullscreen/Restore button. Fullscreen expands the console inside its existing canvas and restores its previous window without changing the game's screen mode. The diagonal native grip remains a resize handle.
 
@@ -45,7 +45,7 @@ Register actual checks, read-only values and networking facts through `ForgeDiag
 
 ## Lifetime and performance
 
-The history writer streams consecutive records into the temporary file and flushes completed capture batches. Temporary on-disk history lasts for one application launch, across scenes, gameplay sessions and disable/enable. Stop drains all accepted messages; application-context exit removes only its owned file. The default loaded cap is 1,000 matching original records per channel. In Logs, use **Older** and **Newer** to page or **Latest** to jump to the current display boundary. Paging skips newer records when reading older sections. While display is paused, history reads skip newer blocks without a response visible in the selected channel. Capture and retention continue during pause. Grouping combines consecutive matching records without deleting occurrences. Keep a finite limit when working with large histories to bound the loaded records and rendered rows.
+The history writer streams consecutive records into the temporary file and flushes completed capture batches. Short history pages can start near the requested cursor using sparse file checkpoints. Temporary on-disk history lasts for one application launch, across scenes, gameplay sessions and disable/enable. Stop drains all accepted messages; application-context exit removes only its owned file. The default loaded cap is 1,000 matching original records per channel. In Logs, use **Older** and **Newer** to page or **Latest** to jump to the current display boundary. Paging skips newer records when reading older sections. While display is paused, history reads skip newer blocks without a response visible in the selected channel. Capture and retention continue during pause. Grouping combines consecutive matching records without deleting occurrences. Keep a finite limit when working with large histories to bound the loaded records and rendered rows.
 
 Six independent overlay toggles: FPS, process working-set RAM, PC physical RAM, actual GPU utilization, dedicated/shared graphics memory, and current-server ping (0 ms disconnected). The overlay automatically fits enabled content, can be dragged and resized at runtime, and persists its manual layout. In **Metrics**, the **Background transparency** slider ranges from **0% solid** to **100% clear**, previews immediately and saves between launches. Its default is 12%, preserving the previous appearance. Metric text and drag/resize handles stay readable. The same preference is available in the Editor's Performance overlay settings; resetting size and position leaves transparency unchanged. Native Windows sampling runs away from the main thread; unavailable data is labelled honestly. No frame-time/error-count overlays or diagnostic export commands exist.
 
@@ -69,7 +69,7 @@ Use the standalone Diagnostics Console Setup window for scene implantation, reso
 ```json
 {
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.22",
+  "packageVersion": "0.11.23",
   "dependencies": {
     "com.geurts.gameforge.god": "0.50.0",
     "com.unity.modules.uielements": "1.0.0"
