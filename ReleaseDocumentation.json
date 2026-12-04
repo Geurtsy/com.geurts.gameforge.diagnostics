@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.diagnostics",
-  "packageVersion": "0.11.23",
-  "previousVersion": "0.11.22",
+  "packageVersion": "0.11.24",
+  "previousVersion": "0.11.23",
   "currentDocuments": [
     "Documentation~/AIUsability.md",
     "Documentation~/GeurtsDiagnostics_CommandReference.md",
@@ -36,7 +36,8 @@
     "Documentation~/History/AIUsabilityValidation-0.11.19.json",
     "Documentation~/History/AIUsabilityValidation-0.11.20.json",
     "Documentation~/History/AIUsabilityValidation-0.11.21.json",
-    "Documentation~/History/AIUsabilityValidation-0.11.22.json"
+    "Documentation~/History/AIUsabilityValidation-0.11.22.json",
+    "Documentation~/History/AIUsabilityValidation-0.11.23.json"
   ],
   "examples": [
     {

@@ -1,6 +1,7 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Geurts.GameForge.God;
 using Geurts.GameForge.God.Editor;
@@ -17,6 +18,8 @@ namespace Geurts.GameForge.Diagnostics.Editor
         private DiagnosticsService _service;
         private PropertyTree _preferences;
         private List<DiagnosticsRow> _rows = new List<DiagnosticsRow>();
+        private readonly LogPageLayout _logLayout = new LogPageLayout();
+        private Vector2 _helpScroll;
         private readonly HashSet<long> _expanded = new HashSet<long>();
         private readonly Stack<long> _newer = new Stack<long>();
         private long _before = long.MaxValue;
@@ -86,6 +89,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             using (new EditorGUILayout.VerticalScope(_theme.Window))
             {
                 Header();
+                Help();
                 if (GUILayout.Button("Console setup · SCN_BigBang", _theme.Button)) DiagnosticsConsoleSetupWindow.Open();
                 if (_service == null)
                 {
@@ -120,6 +124,7 @@ namespace Geurts.GameForge.Diagnostics.Editor
             if (_service != null) _service.PreferencesChanged -= PreferencesChanged;
             _preferences?.Dispose(); _preferences = null; _authoring?.Dispose(); _authoring = null;
             _service = current; _revision = -1;
+            _logLayout.Invalidate();
             if (current == null) return;
             _preferences = PropertyTree.Create(current.Preferences);
             _authoring = new ForgeAuthoringValidation(() => new[] { DiagnosticsAuthoringRules.Preferences(_service?.Preferences) });
@@ -158,18 +163,43 @@ namespace Geurts.GameForge.Diagnostics.Editor
             private readonly EditorGUILayout.VerticalScope _box;
             public bool Expanded { get; }
             /// <summary>Draws the section's heading and restores the remembered foldout state.</summary>
-            public ContentSection(DiagnosticsWindow owner, string key, string title, GUIContent summary)
+            /// <param name="owner">The window that owns the section and shared theme.</param>
+            /// <param name="key">The section's existing per-session state key.</param>
+            /// <param name="title">The section's heading.</param>
+            /// <param name="summary">An optional workflow result to include in the heading.</param>
+            /// <param name="initiallyExpanded">Whether to expand the section before the user chooses a state.</param>
+            public ContentSection(DiagnosticsWindow owner, string key, string title, GUIContent summary, bool initiallyExpanded = true)
             {
                 _box = new EditorGUILayout.VerticalScope(owner._theme.Card);
                 owner._sectionHeader = owner._sectionHeader ?? ForgeAuthoringPresentation.CreateFoldoutStyle(owner._theme.Foldout);
                 string state = "Geurts.Diagnostics.Section." + key;
-                var heading = new GUIContent(title + " — " + summary.text, summary.image);
-                bool prior = SessionState.GetBool(state, true);
+                var heading = summary == null ? new GUIContent(title) : new GUIContent(title + " — " + summary.text, summary.image);
+                bool prior = SessionState.GetBool(state, initiallyExpanded);
                 Expanded = ForgeAuthoringPresentation.DrawFoldout(prior, heading, owner._sectionHeader);
                 if (Expanded != prior) SessionState.SetBool(state, Expanded);
             }
             /// <summary>Closes the layout scope for this content section.</summary>
             public void Dispose() => _box.Dispose();
+        }
+
+        /// <summary>Explains how to start Diagnostics, navigate captured logs and request a health check.</summary>
+        private void Help()
+        {
+            using (var section = new ContentSection(this, "Help", "Help", null, initiallyExpanded: false))
+            {
+                if (!section.Expanded) return;
+                _helpScroll = EditorGUILayout.BeginScrollView(_helpScroll, GUILayout.MaxHeight(128));
+                try
+                {
+                    GUILayout.Label("Enable Diagnostics in Game Forge God. The Editor window shares that service. Runtime console setup is optional.", _theme.Body);
+                    GUILayout.Space(8);
+                    GUILayout.Label("Open Logs, choose Player or Developer, then click a row for details. Use Older and Newer to browse retained history, Latest to return to new records, and Select text to copy the loaded page.", _theme.Body);
+                    GUILayout.Space(8);
+                    GUILayout.Label("If a record is missing, check its channel and the filters in Preferences. To check a system, choose Developer, open Health, and run its registered check.", _theme.Body);
+                }
+                finally { EditorGUILayout.EndScrollView(); }
+            }
+            GUILayout.Space(16);
         }
 
         /// <summary>Draws the Diagnostics title, capture status and retained record count.</summary>
@@ -280,31 +310,136 @@ namespace Geurts.GameForge.Diagnostics.Editor
                 _theme.Notice("No matching records", "Choose topics or severity overrides in Preferences. Player only includes explicitly Player-classified messages.", DiagnosticsEditorTheme.Green);
                 if (GUILayout.Button("Configure filters", _theme.Button)) { _section = 1; _scroll = Vector2.zero; }
             }
-            // Virtualize drawing inside the loaded disk page; no GUI control is created for offscreen records.
+            // Reuse the last resolved width during Layout, when GUILayout returns a placeholder.
             Rect viewport = GUILayoutUtility.GetRect(0, 10000, 0, 10000, GUILayout.ExpandHeight(true), GUILayout.ExpandWidth(true));
             EditorGUI.DrawRect(viewport, DiagnosticsEditorTheme.Panel);
-            float width = Mathf.Max(100, viewport.width - 20), total = 0;
-            var text = new string[_rows.Count]; var heights = new float[_rows.Count];
-            for (int i = 0; i < _rows.Count; i++) { text[i] = DiagnosticsConsolePanel.FormatRow(_rows[i], _service, _expanded.Contains(_rows[i].Record.Sequence)); heights[i] = Mathf.Max(40, _logStyle.CalcHeight(new GUIContent(text[i]), width)); total += heights[i] + 2; }
-            _scroll = GUI.BeginScrollView(viewport, _scroll, new Rect(0, 0, width, total));
-            float top = 0;
-            for (int i = 0; i < _rows.Count; i++)
+            float width = Event.current.type == EventType.Layout || Event.current.type == EventType.Used
+                ? _logLayout.Width : Mathf.Max(100, viewport.width - 20);
+            _logLayout.Refresh(_rows, _expanded, _service, _logStyle, width, EditorGUIUtility.pixelsPerPoint);
+
+            _scroll = GUI.BeginScrollView(viewport, _scroll, new Rect(0, 0, width, _logLayout.Height));
+            float bottom = _scroll.y + viewport.height;
+            bool expansionChanged = false;
+            for (int index = _logLayout.FirstVisible(_scroll.y); index < _rows.Count; index++)
             {
-                if (top + heights[i] >= _scroll.y && top < _scroll.y + viewport.height)
+                var layout = _logLayout.Rows[index];
+                if (layout.Top >= bottom) break;
+                var record = _rows[index].Record;
+                var rect = new Rect(0, layout.Top, width, layout.Height);
+                bool expanded = _expanded.Contains(record.Sequence);
+                EditorGUI.DrawRect(rect, expanded || rect.Contains(Event.current.mousePosition) ? DiagnosticsEditorTheme.Raised
+                    : index % 2 == 0 ? DiagnosticsEditorTheme.Panel : DiagnosticsEditorTheme.Background);
+                Color accent = record.Severity == FORGE_SEVERITY.ERROR ? DiagnosticsEditorTheme.Error
+                    : record.Severity == FORGE_SEVERITY.WARNING ? DiagnosticsEditorTheme.Warning : Color.white;
+                EditorGUI.DrawRect(new Rect(0, layout.Top + 6, 2, layout.Height - 12), accent);
+                if (GUI.Button(rect, layout.Content, _logStyle))
                 {
-                    var rect = new Rect(0, top, width, heights[i]);
-                    bool expanded = _expanded.Contains(_rows[i].Record.Sequence);
-                    EditorGUI.DrawRect(rect, expanded || rect.Contains(Event.current.mousePosition) ? DiagnosticsEditorTheme.Raised : i % 2 == 0 ? DiagnosticsEditorTheme.Panel : DiagnosticsEditorTheme.Background);
-                    var severity = _rows[i].Record.Severity;
-                    Color accent = severity == FORGE_SEVERITY.ERROR ? DiagnosticsEditorTheme.Error : severity == FORGE_SEVERITY.WARNING ? DiagnosticsEditorTheme.Warning : Color.white;
-                    EditorGUI.DrawRect(new Rect(0, top + 6, 2, heights[i] - 12), accent);
-                    if (GUI.Button(rect, text[i], _logStyle)) { long id = _rows[i].Record.Sequence; if (!_expanded.Add(id)) _expanded.Remove(id); Repaint(); }
+                    if (!_expanded.Add(record.Sequence)) _expanded.Remove(record.Sequence);
+                    expansionChanged = true;
                 }
-                top += heights[i] + 2;
             }
             GUI.EndScrollView();
+            if (expansionChanged)
+            {
+                _logLayout.Invalidate();
+                Repaint();
+            }
             GUILayout.Space(6);
             GUILayout.Label((_before == long.MaxValue ? "LATEST SECTION" : "HISTORY SECTION") + "  /  " + _rows.Count.ToString("N0") + " visible rows  /  " + (_service.DisplayPaused ? "VIEW PAUSED - CAPTURE CONTINUES" : "LIVE CAPTURE"), _theme.Small);
+            }
+        }
+
+        /// <summary>Retains formatted rows and their measured bounds for one loaded Editor log page.</summary>
+        internal sealed class LogPageLayout
+        {
+            private const float RowSpacing = 2;
+            private readonly List<(GUIContent Content, float Top, float Height)> _rows = new List<(GUIContent, float, float)>();
+            private readonly List<(string Name, Color Colour)> _topicColours = new List<(string, Color)>();
+            private IReadOnlyList<DiagnosticsRow> _page;
+            private GUIStyle _style;
+            private float _scale;
+            private string _timeSeparator;
+            private TimeZoneInfo _timeZone;
+            internal IReadOnlyList<(GUIContent Content, float Top, float Height)> Rows => _rows;
+            internal float Width { get; private set; } = 100;
+            internal float Height { get; private set; }
+
+            /// <summary>Releases measured rows when the service or expansion state changes.</summary>
+            internal void Invalidate()
+            {
+                _page = null;
+                _rows.Clear();
+            }
+
+            /// <summary>Measures the page when its text or layout inputs change.</summary>
+            /// <param name="page">The window-owned page replaced on a history revision.</param>
+            /// <param name="expanded">The record sequences whose details are open.</param>
+            /// <param name="service">The active owner of topic colours.</param>
+            /// <param name="style">The shared theme's log style.</param>
+            /// <param name="width">The available row width in Editor points.</param>
+            /// <param name="scale">The current number of pixels per Editor point.</param>
+            internal void Refresh(IReadOnlyList<DiagnosticsRow> page, ISet<long> expanded, DiagnosticsService service,
+                GUIStyle style, float width, float scale)
+            {
+                string timeSeparator = DateTimeFormatInfo.CurrentInfo.TimeSeparator;
+                TimeZoneInfo timeZone = TimeZoneInfo.Local;
+                var topicColours = service.Preferences.TopicColours;
+                if (ReferenceEquals(page, _page) && ReferenceEquals(style, _style) && Width == width && _scale == scale &&
+                    timeSeparator == _timeSeparator && ReferenceEquals(timeZone, _timeZone) && TopicColoursMatch(topicColours))
+                    return;
+
+                Invalidate();
+                _topicColours.Clear();
+                foreach (var topic in topicColours) _topicColours.Add((topic.Name, topic.Colour));
+
+                // Accumulate in page order to preserve exact row edges and the original scroll extent.
+                float top = 0;
+                foreach (var row in page)
+                {
+                    var content = new GUIContent(DiagnosticsConsolePanel.FormatRow(row, service, expanded.Contains(row.Record.Sequence)));
+                    float height = Mathf.Max(40, style.CalcHeight(content, width));
+                    _rows.Add((content, top, height));
+                    top += height + RowSpacing;
+                }
+
+                _page = page;
+                _style = style;
+                Width = width;
+                Height = top;
+                _scale = scale;
+                _timeSeparator = timeSeparator;
+                _timeZone = timeZone;
+            }
+
+            /// <summary>Finds the first measured row whose bottom reaches the top of the viewport.</summary>
+            /// <param name="scrollTop">The viewport's top in the scroll view's content coordinates.</param>
+            /// <returns>The first visible index, or the row count when the page ends before the viewport.</returns>
+            internal int FirstVisible(float scrollTop)
+            {
+                int first = 0, end = _rows.Count;
+                while (first < end)
+                {
+                    int middle = first + (end - first) / 2;
+                    var row = _rows[middle];
+                    if (row.Top + row.Height < scrollTop) first = middle + 1;
+                    else end = middle;
+                }
+                return first;
+            }
+
+            /// <summary>Detects direct edits to the mutable preferences as well as saved edits.</summary>
+            /// <param name="colours">The current topic definitions in preference order.</param>
+            /// <returns>Whether name and colour still match every definition used for the cached captions.</returns>
+            private bool TopicColoursMatch(List<DiagnosticsTopic> colours)
+            {
+                if (colours.Count != _topicColours.Count) return false;
+                for (int index = 0; index < colours.Count; index++)
+                {
+                    var topic = colours[index];
+                    if (topic.Name != _topicColours[index].Name || !topic.Colour.Equals(_topicColours[index].Colour))
+                        return false;
+                }
+                return true;
             }
         }
 

@@ -62,6 +62,51 @@ namespace Geurts.GameForge.Diagnostics.Tests
             }
         }
 
+        /// <summary>Checks cached row offsets, exact visibility boundaries and invalidation without opening an Editor window.</summary>
+        [Test]
+        public void LogPageLayoutReusesMeasurementsAndRefreshesChangedInputs()
+        {
+            var layout = new DiagnosticsWindow.LogPageLayout();
+            var page = _service.ReadPage();
+            var expanded = new HashSet<long>();
+            var style = new GUIStyle { fixedHeight = 48 };
+            layout.Refresh(page, expanded, _service, style, 400, 1);
+            Assert.That(layout.Rows.Count, Is.EqualTo(80));
+            Assert.That(layout.Height, Is.EqualTo(4000));
+            Assert.That(layout.FirstVisible(48), Is.Zero);
+            Assert.That(layout.FirstVisible(49), Is.EqualTo(1));
+            Assert.That(layout.FirstVisible(3999), Is.EqualTo(80));
+            var first = layout.Rows[0].Content;
+            Assert.That(first.text, Is.EqualTo(DiagnosticsConsolePanel.FormatRow(page[0], _service, false)));
+
+            layout.Refresh(page, expanded, _service, style, 400, 1);
+            Assert.That(layout.Rows[0].Content, Is.SameAs(first));
+
+            var topic = _service.Preferences.TopicColours.Find(value => value.Name == "Selection");
+            topic.Colour = Color.black;
+            layout.Refresh(page, expanded, _service, style, 400, 1);
+            Assert.That(layout.Rows[0].Content, Is.Not.SameAs(first));
+            Assert.That(layout.Rows[0].Content.text, Does.Contain("#000000"));
+            var recoloured = layout.Rows[0].Content;
+
+            layout.Refresh(page, expanded, _service, style, 350, 1);
+            Assert.That(layout.Rows[0].Content, Is.Not.SameAs(recoloured));
+            var resized = layout.Rows[0].Content;
+            layout.Refresh(page, expanded, _service, style, 350, 2);
+            Assert.That(layout.Rows[0].Content, Is.Not.SameAs(resized));
+
+            expanded.Add(page[0].Record.Sequence);
+            layout.Invalidate();
+            layout.Refresh(page, expanded, _service, style, 350, 2);
+            Assert.That(layout.Rows[0].Content.text, Is.EqualTo(DiagnosticsConsolePanel.FormatRow(page[0], _service, true)));
+
+            var empty = new List<DiagnosticsRow>();
+            layout.Refresh(empty, expanded, _service, style, 350, 2);
+            Assert.That(layout.Rows, Is.Empty);
+            Assert.That(layout.Height, Is.Zero);
+            Assert.That(layout.FirstVisible(0), Is.Zero);
+        }
+
         /// <summary>Capture and display pause do not rewrite the page being selected or mutate its source records.</summary>
         [Test]
         public void SnapshotSurvivesLiveCapturePauseAndUnrelatedPreferences()

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.24
+
+- Reuse formatted Editor log rows and their measured positions while scrolling an unchanged page.
+- Add a collapsible Help section for Editor setup, log navigation and health checks.
+
 ## 0.11.23
 
 - Start short history pages near their file cursor using sparse checkpoints. Retain all captured records and apply the existing audience, pause, and grouping rules.
